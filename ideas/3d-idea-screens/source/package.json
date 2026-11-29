@@ -1,0 +1,12 @@
+{
+  "name": "3d-idea-screens-source",
+  "private": true,
+  "description": "9案の画面イメージを3Dで描画して撮影するための素材",
+  "scripts": { "shoot": "node shoot.js" },
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "^5.0.0",
+    "@fontsource/zen-maru-gothic": "^5.0.0",
+    "three": "0.160.0"
+  },
+  "devDependencies": { "playwright": "^1.48.0" }
+}

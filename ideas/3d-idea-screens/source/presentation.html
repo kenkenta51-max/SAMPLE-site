@@ -1,0 +1,142 @@
+<title>3Dアイデア画面集</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+/* layout: 縦長スクリーンを左、説明を右に置いた行を9つ。スマホでも横並びを保つ */
+:root{
+  --bg:#f2f4f8; --surface:#ffffff; --fg:#1c2233; --muted:#5d667c; --line:#d9deea;
+  --accent:#e8356f; --accent-soft:#ffe3ec; --chip:#e7ebf4;
+  --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151f; --surface:#1b2030; --fg:#eef1f8; --muted:#a3acc2; --line:#2e3549;
+  --accent:#ff6f9c; --accent-soft:#3a1c2a; --chip:#262c3f; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#12151f; --surface:#1b2030; --fg:#eef1f8; --muted:#a3acc2; --line:#2e3549;
+  --accent:#ff6f9c; --accent-soft:#3a1c2a; --chip:#262c3f; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-weight:500;font-size:16px;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,6vw,40px);line-height:1.25;margin:0;text-wrap:balance}
+.lead{margin:12px 0 0;color:var(--muted);max-width:38em}
+h2{font-family:var(--display);font-weight:900;font-size:22px;margin:0 0 4px;text-wrap:balance}
+.sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+.list{display:flex;flex-direction:column;gap:20px}
+.idea{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:clamp(14px,3.5vw,28px);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(12px,3vw,20px)}
+.idea.pick{border:2px solid var(--accent)}
+.shot{margin:0;max-width:270px;justify-self:center;width:100%}
+.shot img{display:block;width:100%;max-width:100%;aspect-ratio:9/16;border-radius:14px;background:var(--chip)}
+.txt{min-width:0;display:flex;flex-direction:column;gap:10px}
+.tag{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.tag b{background:var(--chip);color:var(--fg);border-radius:99px;padding:2px 12px;font-weight:700}
+.tag .rec{background:var(--accent);color:#fff;border-radius:99px;padding:2px 12px}
+h3{font-family:var(--display);font-weight:900;font-size:clamp(20px,4.6vw,28px);line-height:1.3;margin:0}
+.txt p{margin:0;font-size:clamp(14px,3.5vw,16px)}
+.moment{background:var(--accent-soft);border-radius:12px;padding:10px 14px}
+.moment span{display:block;font-size:12px;font-weight:900;color:var(--accent);letter-spacing:.08em}
+.note{color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:20px;margin:0}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>9つのアイデアを、画面にしてみました</h1>
+    <p class="lead">文章だけでは伝わらなかった9案を、スマホの縦画面として1枚ずつ絵にしました。どれも実際に3Dで組んで撮ったものなので、作るとほぼこの見た目になります。</p>
+  </header>
+
+  <section>
+    <h2>さわって楽しい3D体験</h2>
+    <p class="sub">最初に出した5案です。</p>
+    <div class="list">
+      <article class="idea">
+        <figure class="shot"><img src="img/01.jpg" alt="声の高さと大きさでできた、輪が積み重なった壺のような立体"></figure>
+        <div class="txt">
+          <div class="tag"><b>体験 1</b></div>
+          <h3>声の彫刻</h3>
+          <p>マイクに喋ると、声がろくろの上で立体になります。大きい声の所は太く、小さい所は細くなります。</p>
+          <p class="moment"><span>見どころ</span>「おはよう」の4音が、4つのふくらみになって残ります。</p>
+        </div>
+      </article>
+      <article class="idea">
+        <figure class="shot"><img src="img/02.jpg" alt="手を振る人の映像が奥に積み重なり、手の動きがリボン状の塊になっている透明な箱"></figure>
+        <div class="txt">
+          <div class="tag"><b>体験 2</b></div>
+          <h3>時間の地層</h3>
+          <p>カメラの映像を奥へ積んでいきます。手前が今、奥が3秒前です。</p>
+          <p class="moment"><span>見どころ</span>振った手の動きが、オレンジの塊になって残ります。指で切ると断面が出ます。</p>
+        </div>
+      </article>
+      <article class="idea">
+        <figure class="shot"><img src="img/03.jpg" alt="指で押された所にシワが寄り、古い触り跡も残っている一枚の布"></figure>
+        <div class="txt">
+          <div class="tag"><b>体験 3</b></div>
+          <h3>触ると記憶する布</h3>
+          <p>画面いっぱいの布を指で撫でると、シワが寄ります。シワは少しずつしか戻りません。</p>
+          <p class="moment"><span>見どころ</span>周りの薄い跡は、他の人が触った名残です。</p>
+        </div>
+      </article>
+      <article class="idea">
+        <figure class="shot"><img src="img/04.jpg" alt="描いた線が針金になって垂れ下がり、床には絡まった針金の山がある"></figure>
+        <div class="txt">
+          <div class="tag"><b>体験 4</b></div>
+          <h3>重力の落書き</h3>
+          <p>指で描いた線が針金になり、重さで垂れて、落ちて、絡まります。青い線が今描いている線です。</p>
+          <p class="moment"><span>見どころ</span>きれいに書いた字ほど、情けなく崩れます。</p>
+        </div>
+      </article>
+      <article class="idea">
+        <figure class="shot"><img src="img/05.jpg" alt="ばらばらに浮いたガラクタの影が、壁に「あっ」という文字を作っている"></figure>
+        <div class="txt">
+          <div class="tag"><b>体験 5</b></div>
+          <h3>影が本体</h3>
+          <p>浮いているのは意味のないガラクタの群れです。指で回すと、ある角度でだけ影が文字になります。</p>
+          <p class="moment"><span>見どころ</span>この絵では、影が「あっ」になっています。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>簡単なのにクセになるゲーム</h2>
+    <p class="sub">指1本、1プレイ30〜60秒の4案です。</p>
+    <div class="list">
+      <article class="idea pick">
+        <figure class="shot"><img src="img/06.jpg" alt="空中に浮いた色とりどりの団子のうち、ピンク5個を竹串が貫いている"></figure>
+        <div class="txt">
+          <div class="tag"><b>ゲーム 1</b><span class="rec">いちばん推し</span></div>
+          <h3>串刺し</h3>
+          <p>浮いた団子を指で回し、同じ色が奥に向かって一直線に並んだらタップで串を打ちます。</p>
+          <p class="moment"><span>気持ちいい瞬間</span>バラバラだったピンクが5個、1本で抜けます。</p>
+        </div>
+      </article>
+      <article class="idea">
+        <figure class="shot"><img src="img/07.jpg" alt="だるまが乗った色つきの塔から青い段が横に飛び出し、赤い段同士がくっつこうとしている"></figure>
+        <div class="txt">
+          <div class="tag"><b>ゲーム 2</b></div>
+          <h3>だるま落とし連鎖</h3>
+          <p>1段を横にはじいて抜きます。上が落ちて同じ色がくっつくと消え、また落ちて連鎖します。</p>
+          <p class="moment"><span>気持ちいい瞬間</span>青を抜いたら、赤と赤がぶつかって光ります。</p>
+        </div>
+      </article>
+      <article class="idea">
+        <figure class="shot"><img src="img/08.jpg" alt="4色の層になったゼリーが斜めに切られ、上半分が滑り落ちている"></figure>
+        <div class="txt">
+          <div class="tag"><b>ゲーム 3</b></div>
+          <h3>ひと太刀</h3>
+          <p>層になったゼリーを、スワイプ1回で好きな角度に切ります。切れた上側が滑り落ちます。</p>
+          <p class="moment"><span>気持ちいい瞬間</span>落ちた同じ色のかけらが、ぷるんと合体します。</p>
+        </div>
+      </article>
+      <article class="idea">
+        <figure class="shot"><img src="img/09.jpg" alt="太鼓の皮を叩いた所から波紋が広がり、顔のついた駒が跳ね上がっている"></figure>
+        <div class="txt">
+          <div class="tag"><b>ゲーム 4</b></div>
+          <h3>ドン</h3>
+          <p>太鼓の皮を叩くと、そこから波が広がって駒が跳ねます。操作は叩くだけです。</p>
+          <p class="moment"><span>気持ちいい瞬間</span>空中でぶつかった赤と赤が、1つに合体します。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <p class="note">色・文字・キャラクターは仮のものです。気になった案は「体験3」「ゲーム1」のように番号で教えてください。</p>
+</div>
