@@ -1,6 +1,6 @@
 # Sample Site
 
-29件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
+30件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全29サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全30サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -188,3 +188,15 @@ JavaScript構文・82項目の機能検査・コレクションのビルドと�
 `?demo=1` を付けると自動デモが流れます（`?demo=short` は15秒版）。`?capture=1` は、1コマずつ書き出す録画用のモードです。店舗データは `data.js` で編集できます。
 
 公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/tsumugi-terrace/
+
+## TOGI RUNNING の追加
+
+`sites/togi-running/` に、架空のスニーカーブランド「TOGI（トギ）」のブランドサイトを追加しました。添付のプロモーション動画（赤いトレイルランシューズ、赤×白×グレーの斜めバー、「どこまでも走り続けられる快適さ。」「研ぎ澄まされた、その機能美。」「さあ、走り出そう。」）をデザインと原稿のもとにしています。
+
+FVは 21st.dev の `sneaker-product-hero`（`app/src/components/ui/sneaker-product-hero.tsx`）で、色を選ぶと靴が入れ替わり、サイズごとの在庫・レビュー数、ギャラリー、長押しルーペ、カート追加が動きます。続けて、コンセプト、番号をタップして切り替えるテクノロジー解説、性能チャートと仕様表、3色のラインナップ、レビュー、サイズガイド、ブランドストーリー、FAQ、最終CTAを置いています。カートの中身は右上のドロワーで確認できます。
+
+React 19・TypeScript・Tailwind CSS v4・GSAP・lucide-react（shadcn のディレクトリ構成）で制作しています。ソースは `app/`、公開用のビルド済みファイルは `dist/` です。動画の靴は2足組・斜め向きで文字が重なっていたため、同じ意匠の商品写真（3色×2アングル）とイメージ写真をCanvaのAI画像生成で作り直しました。商品・価格・数値・レビューはすべて架空で、注文・決済・メール送信は行いません。
+
+再ビルド: `cd sites/togi-running/app && npm install && npm run build`（`../dist/` に出力）
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/togi-running/
