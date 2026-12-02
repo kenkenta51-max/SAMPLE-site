@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>稜線 RYOSEN — 地方の魅力を届けるWeb・アプリ制作ポートフォリオ（案）</title>
+<meta name="description" content="大自然をコンセプトにしたポートフォリオサイトのFV試作。夜明けの稜線から里へ降りていくスクロール演出。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1e8; --ink:#1c2a24; --moss:#3f6b4f; --kaki:#c8643a; --line:#d9d4c4;
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --gothic:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--gothic);line-height:1.9;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;z-index:50;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,48px);color:#fff;transition:color .5s,background .5s}
+.nav.is-day{color:var(--ink)}
+.nav.on-paper{color:var(--ink);background:rgba(244,241,232,.88);backdrop-filter:blur(8px)}
+.logo{font-family:var(--mincho);font-weight:700;font-size:20px;letter-spacing:.2em;text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.logo small{font-family:var(--gothic);font-size:10px;letter-spacing:.3em;font-weight:500}
+.nav ul{display:flex;gap:clamp(14px,3vw,34px);list-style:none;margin:0;padding:0;font-size:12px;letter-spacing:.18em}
+.nav ul a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.nav ul a:hover,.nav ul a:focus-visible{border-color:currentColor}
+
+/* ---------- first view ---------- */
+.fv{position:relative;height:520vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b1026;color:#fff}
+.stage>*{position:absolute;inset:0}
+.sky-night{background:linear-gradient(#070b1d 0%,#18224a 55%,#3a4878 100%)}
+.sky-rise{background:linear-gradient(#3f4f8f 0%,#9a7fa8 34%,#f0a07a 58%,#ffd9a0 78%);opacity:0}
+.sky-day{background:linear-gradient(#8fc9e3 0%,#c9e7ee 46%,#eef6e9 78%);opacity:0}
+#stars{width:100%;height:100%}
+.sun{inset:auto;left:74%;top:0;width:11vmin;height:11vmin;margin-left:-5.5vmin;border-radius:50%;background:#fff6d8;box-shadow:0 0 6vmin 2vmin rgba(255,226,160,.75),0 0 22vmin 10vmin rgba(255,190,120,.35);will-change:transform}
+.layer{width:100%;height:100%;will-change:transform;transform-origin:50% 100%}
+.mist{inset:auto 0 0 -20%;width:140%;height:26%;pointer-events:none;background:
+  radial-gradient(ellipse 30% 46% at 22% 50%,rgba(255,255,255,.75),transparent 70%),
+  radial-gradient(ellipse 36% 40% at 58% 60%,rgba(255,255,255,.6),transparent 70%),
+  radial-gradient(ellipse 26% 50% at 86% 44%,rgba(255,255,255,.7),transparent 70%);
+  animation:drift 46s ease-in-out infinite alternate}
+.mist.m1{bottom:30%}
+.mist.m2{bottom:12%;height:22%;animation-duration:64s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(8%)}}
+.birds{opacity:0;pointer-events:none}
+.birds path{fill:none;stroke:#22342c;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.birds g{animation:fly 26s linear infinite}
+.birds g:nth-child(2){animation-duration:34s;animation-delay:-12s}
+@keyframes fly{from{transform:translate(-12%,4%)}to{transform:translate(112%,-8%)}}
+.birds g path{animation:flap 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(.35)}}
+.warm{background:radial-gradient(ellipse 70% 60% at 74% 52%,rgba(255,170,90,.75),rgba(255,120,80,.25) 45%,transparent 75%);mix-blend-mode:screen;opacity:0;pointer-events:none}
+.vignette{background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(5,8,22,.55));pointer-events:none}
+
+/* copy */
+.copy{display:flex;pointer-events:none}
+.copy-a{align-items:center;justify-content:center;gap:clamp(18px,3vw,36px);flex-direction:row-reverse}
+.copy-a h1{writing-mode:vertical-rl;font-family:var(--mincho);font-weight:500;font-size:clamp(30px,5.2vh,56px);letter-spacing:.32em;line-height:1.9;margin:0;text-shadow:0 2px 24px rgba(5,8,22,.6)}
+.copy-a p{writing-mode:vertical-rl;margin:0;font-size:11px;letter-spacing:.4em;opacity:.8;align-self:flex-end;padding-bottom:6vh}
+.copy-b{align-items:center;justify-content:center;padding:0 6vw;opacity:0}
+.copy-b p{margin:0;font-family:var(--mincho);font-weight:700;font-size:clamp(30px,7.4vw,112px);line-height:1.35;letter-spacing:.06em;text-align:center;text-shadow:0 2px 30px rgba(5,8,22,.45)}
+.copy-b span{opacity:.16;transition:opacity .25s}
+.copy-b span.on{opacity:1}
+.copy-c{flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:clamp(96px,17vh,170px) clamp(22px,7vw,110px) 0;color:var(--ink);opacity:0}
+.copy-c .eyebrow{font-size:11px;letter-spacing:.34em;font-weight:700;color:var(--moss);margin:0 0 14px}
+.copy-c h2{font-family:var(--mincho);font-weight:700;font-size:clamp(22px,5vw,68px);line-height:1.5;letter-spacing:.08em;margin:0}
+.copy-c a{pointer-events:auto;margin-top:26px;display:inline-flex;align-items:center;gap:14px;padding:13px 26px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:13px;letter-spacing:.18em;transition:background .3s,transform .3s}
+.copy-c a:hover,.copy-c a:focus-visible{background:var(--moss);transform:translateY(-2px)}
+
+/* meter + hint */
+.meter{inset:auto clamp(14px,3vw,40px) 0 auto;top:50%;height:44vh;width:64px;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;font-size:10px;letter-spacing:.24em;transition:color .5s}
+.meter .bar{flex:1;width:1px;background:currentColor;opacity:.4;margin:10px 5px 10px 0;position:relative}
+.meter .dot{position:absolute;left:-4px;width:9px;height:9px;border-radius:50%;background:currentColor;top:0}
+.meter b{font-family:var(--mincho);font-size:15px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.hint{inset:auto 0 26px 0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.42em}
+.hint i{width:1px;height:46px;background:linear-gradient(currentColor,transparent);animation:hint 2s ease-in-out infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.stage.is-day .meter{color:var(--ink)}
+.skip{position:absolute;inset:auto auto 24px clamp(18px,4vw,48px);z-index:3;font-size:11px;letter-spacing:.2em;color:inherit;opacity:.75}
+
+/* ---------- sections ---------- */
+section.block{padding:clamp(80px,13vw,170px) clamp(22px,7vw,110px);max-width:1280px;margin:auto}
+.label{font-size:11px;letter-spacing:.34em;font-weight:700;color:var(--moss);margin:0 0 26px;display:flex;align-items:center;gap:14px}
+.label::before{content:"";width:34px;height:1px;background:currentColor}
+.statement{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,7vw,110px);align-items:start}
+.statement h2{writing-mode:vertical-rl;font-family:var(--mincho);font-weight:700;font-size:clamp(28px,4vw,50px);letter-spacing:.24em;line-height:1.8;margin:0}
+.statement p{margin:0 0 1.6em;max-width:34em;font-size:clamp(14px,1.25vw,16px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.steps div{background:var(--paper);padding:26px 22px}
+.steps b{font-family:var(--mincho);font-size:22px;display:block;letter-spacing:.14em}
+.steps span{font-size:12px;color:#5a665f;line-height:1.8;display:block;margin-top:6px}
+.works h2,.contact h2{font-family:var(--mincho);font-weight:700;font-size:clamp(21px,4vw,48px);letter-spacing:.1em;line-height:1.5;margin:0 0 40px}
+.works ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.works li a{display:grid;grid-template-columns:54px 1fr auto;gap:18px;align-items:baseline;padding:26px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .35s,padding .35s}
+.works li a:hover,.works li a:focus-visible{background:#e9e5d6;padding-left:22px}
+.works .n{font-family:var(--mincho);font-size:13px;color:var(--kaki)}
+.works .t{font-family:var(--mincho);font-weight:700;font-size:clamp(18px,2.4vw,28px);letter-spacing:.06em;line-height:1.5}
+.works .t small{display:block;font-family:var(--gothic);font-weight:400;font-size:12px;color:#5a665f;letter-spacing:.04em;margin-top:4px}
+.works .r{font-size:11px;letter-spacing:.16em;color:#5a665f;white-space:nowrap}
+.note{font-size:12px;color:#6a756e;margin-top:22px}
+.contact{text-align:center;background:var(--ink);color:var(--paper);max-width:none}
+.contact .label{justify-content:center;color:#a9c7a0}
+.contact p{max-width:30em;margin:0 auto 34px;font-size:14px;opacity:.85}
+.contact a.btn{display:inline-block;padding:16px 40px;border:1px solid currentColor;border-radius:999px;text-decoration:none;letter-spacing:.2em;font-size:13px;transition:background .3s,color .3s}
+.contact a.btn:hover,.contact a.btn:focus-visible{background:var(--paper);color:var(--ink)}
+footer{background:var(--ink);color:#93a199;font-size:11px;letter-spacing:.1em;text-align:center;padding:0 20px 40px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--kaki);outline-offset:4px}
+
+@media(max-width:720px){
+  .nav ul{font-size:11px;gap:14px}.logo small{display:none}
+  .meter{height:30vh;width:52px}
+  .copy-b p{font-size:11vw}
+  .statement{grid-template-columns:1fr}
+  .statement h2{writing-mode:horizontal-tb;letter-spacing:.12em}
+  .steps{grid-template-columns:1fr}
+  .works li a{grid-template-columns:34px 1fr}.works .r{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .fv{height:auto}.stage{position:relative}
+  .mist,.birds g,.birds g path,.hint i{animation:none}
+  .hint,.skip{display:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top">稜線<small>RYOSEN</small></a>
+  <ul>
+    <li><a href="#statement">想い</a></li>
+    <li><a href="#works">制作実績</a></li>
+    <li><a href="#contact">相談する</a></li>
+  </ul>
+</header>
+
+<main>
+<section class="fv" id="top" aria-label="ファーストビュー">
+  <div class="stage" id="stage">
+    <div class="sky-night"></div>
+    <div class="sky-rise" id="skyRise"></div>
+    <div class="sky-day" id="skyDay"></div>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="sun" id="sun" aria-hidden="true"></div>
+
+    <svg class="layer" data-far="0" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <svg class="layer" data-far="1" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <div class="mist m1" aria-hidden="true"></div>
+    <svg class="layer" data-far="2" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+
+    <!-- 里（棚田・川・集落） -->
+    <svg class="layer" id="valley" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <clipPath id="vclip"><path d="M-100,900 L-100,612 Q400,584 800,600 T1700,606 L1700,900Z"/></clipPath>
+        <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef6e9" stop-opacity=".95"/><stop offset="1" stop-color="#eef6e9" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g clip-path="url(#vclip)">
+        <rect x="-100" y="580" width="1800" height="330" fill="#8fbc7b"/>
+        <path d="M-100,628 Q800,600 1700,628 L1700,652 Q800,620 -100,652Z" fill="#cfe5df"/>
+        <path d="M-100,652 Q800,620 1700,652 L1700,690 Q800,652 -100,690Z" fill="#9bc585"/>
+        <path d="M-100,690 Q800,652 1700,690 L1700,742 Q800,698 -100,742Z" fill="#d6ebe4"/>
+        <path d="M-100,742 Q800,698 1700,742 L1700,812 Q800,760 -100,812Z" fill="#86b872"/>
+        <path d="M-100,812 Q800,760 1700,812 L1700,910 L-100,910Z" fill="#c9e3da"/>
+        <g stroke="#5f9160" stroke-opacity=".55" stroke-width="2" id="furrows"></g>
+        <path d="M792,596 C770,650 868,676 822,734 C768,800 912,832 850,910 L1040,910 C1056,828 852,796 892,734 C918,684 812,650 808,596Z" fill="#f2fafa"/>
+        <path d="M800,596 C782,650 880,676 836,734 C786,800 930,832 880,910 L920,910 C968,832 820,800 862,734 C900,680 800,650 804,596Z" fill="#bfe0e6" opacity=".7"/>
+        <g id="village"></g>
+        <rect x="-100" y="580" width="1800" height="90" fill="url(#haze)"/>
+      </g>
+      <path class="shade" d="M-100,900 L-100,612 Q400,584 800,600 T1700,606 L1700,900Z" fill="#1b2548"/>
+    </svg>
+
+    <div class="mist m2" aria-hidden="true"></div>
+    <svg class="layer birds" id="birds" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g><path d="M0,300 q12,-14 24,0 q12,-14 24,0"/><path d="M70,330 q9,-11 18,0 q9,-11 18,0"/><path d="M-50,345 q9,-11 18,0 q9,-11 18,0"/></g>
+      <g><path d="M0,220 q8,-10 16,0 q8,-10 16,0"/><path d="M52,240 q7,-9 14,0 q7,-9 14,0"/></g>
+    </svg>
+
+    <svg class="layer" id="nearL" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    <svg class="layer" id="nearR" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+
+    <div class="warm" id="warm"></div>
+    <div class="vignette" id="vignette"></div>
+
+    <div class="copy copy-a" id="copyA">
+      <h1>まだ、知られていない<br>景色がある。</h1>
+      <p>PORTFOLIO — WEB / APP</p>
+    </div>
+    <div class="copy copy-b" id="copyB"><p id="fill" aria-label="地方の魅力を、もっと遠くへ。"></p></div>
+    <div class="copy copy-c" id="copyC">
+      <p class="eyebrow">WEB / APP DEVELOPER</p>
+      <h2>土地に通い、<br>Webとアプリで届ける。</h2>
+      <a href="#works">制作実績を見る <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <div class="meter" id="meter" aria-hidden="true"><span>標高</span><div class="bar"><span class="dot" id="dot"></span></div><b id="alt">1,820m</b></div>
+    <div class="hint" id="hint" aria-hidden="true">SCROLL<i></i></div>
+    <a class="skip" href="#statement">演出をスキップ</a>
+  </div>
+</section>
+
+<section class="block" id="statement">
+  <p class="label reveal">STATEMENT</p>
+  <div class="statement">
+    <h2 class="reveal">通って、聞いて、<br>つくる。</h2>
+    <div class="reveal">
+      <p>いい土地ほど、自分たちの良さを語るのが控えめです。朝の棚田、川の音、店先で交わす言葉。写真1枚では届かないものを、Webサイトとスマホアプリで遠くの人まで運びます。</p>
+      <p>企画・デザイン・実装・公開後の運用まで、ひとりで一貫して担当します。まず現地に足を運び、話を聞くところから始めます。</p>
+      <div class="steps">
+        <div><b>歩く</b><span>現地取材・撮影。土地の言葉と色を集める</span></div>
+        <div><b>編む</b><span>情報設計とデザイン。伝える順番を決める</span></div>
+        <div><b>届ける</b><span>Web・アプリの実装と、公開後の運用</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block works" id="works">
+  <p class="label reveal">WORKS</p>
+  <h2 class="reveal">これまでに、つくったもの。</h2>
+  <ol>
+    <li class="reveal"><a href="../tsumugi-terrace/"><span class="n">01</span><span class="t">つむぎテラス<small>歩いて回れる3Dフロアガイド</small></span><span class="r">WEB ／ DESIGN &amp; DEV</span></a></li>
+    <li class="reveal"><a href="../hidamari-bakery/"><span class="n">02</span><span class="t">ひだまりベーカリー<small>パン屋さんの朝を追う3Dスクロール</small></span><span class="r">WEB ／ DESIGN &amp; DEV</span></a></li>
+    <li class="reveal"><a href="../pantry-matcha/"><span class="n">03</span><span class="t">Pantry Matcha<small>抹茶カフェのモバイルオーダー</small></span><span class="r">APP UI ／ DESIGN &amp; DEV</span></a></li>
+    <li class="reveal"><a href="../sakuhi-furisode/"><span class="n">04</span><span class="t">振袖 咲日<small>振袖アトリエのブランドサイト</small></span><span class="r">WEB ／ DESIGN &amp; DEV</span></a></li>
+  </ol>
+  <p class="note reveal">※ 掲載しているのは制作サンプル（架空の店舗・ブランド）です。</p>
+</section>
+
+<section class="block contact" id="contact">
+  <p class="label reveal">CONTACT</p>
+  <h2 class="reveal">あなたの土地の話を、<br>聞かせてください。</h2>
+  <p class="reveal">観光・特産品・移住・お店のこと。まだ形になっていない段階のご相談も歓迎です。</p>
+  <a class="btn reveal" href="#top">相談する（デモ）</a>
+</section>
+</main>
+<footer>© 稜線 RYOSEN — ポートフォリオ案のデモです。送信機能はありません。</footer>
+
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = t => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
+
+  /* ---- 稜線を生成 ---- */
+  function ridge(seed, base, amp, teeth) {
+    const r = rng(seed), ph = [r() * 9, r() * 9, r() * 9];
+    let d = 'M-100,900';
+    for (let x = -100, i = 0; x <= 1700; x += 10, i++) {
+      const y = base - amp * (.55 * Math.sin(x * .0042 + ph[0]) + .3 * Math.sin(x * .011 + ph[1]) + .15 * Math.sin(x * .027 + ph[2]))
+        - amp * .5 * Math.abs(Math.sin(x * .0026 + ph[1])) - (i % 2 ? teeth * (.4 + r()) : 0);
+      d += ` L${x},${y.toFixed(1)}`;
+    }
+    return d + ' L1700,900Z';
+  }
+  function slope(seed, mirror) {
+    const r = rng(seed); let d = '';
+    for (let x = -100, i = 0; x <= 1160; x += 9, i++) {
+      const t = (x + 100) / 1000;
+      const y = Math.min(900, 318 + 420 * Math.pow(t, 1.4) + 14 * Math.sin(x * .02) - (i % 2 ? 9 + r() * 13 : 0));
+      d += ` L${mirror ? 1600 - x : x},${y.toFixed(1)}`;
+    }
+    return mirror ? 'M1700,900' + d + ' L440,900Z' : 'M-100,900' + d + ' L1160,900Z';
+  }
+  const farSpec = [
+    { seed: 11, base: 470, amp: 120, teeth: 0, fill: '#bcd6d8', shade: '#5a6a9a' },
+    { seed: 29, base: 530, amp: 95, teeth: 0, fill: '#93bab3', shade: '#3f4d7c' },
+    { seed: 47, base: 585, amp: 70, teeth: 5, fill: '#5d9685', shade: '#2a3663' },
+  ];
+  const far = [...document.querySelectorAll('[data-far]')].map((svg, i) => {
+    const s = farSpec[i], d = ridge(s.seed, s.base, s.amp, s.teeth);
+    el('path', { d, fill: s.fill }, svg);
+    return { svg, shade: el('path', { d, fill: s.shade }, svg) };
+  });
+  const near = [['nearL', 5, false, '#1e4d3b', '#0d1430'], ['nearR', 8, true, '#163a2c', '#090e24']].map(([id, seed, mirror, fill, shade]) => {
+    const svg = document.getElementById(id), d = slope(seed, mirror);
+    el('path', { d, fill }, svg);
+    return { svg, shade: el('path', { d, fill: shade }, svg), dir: mirror ? 1 : -1 };
+  });
+  const valley = document.getElementById('valley'), valleyShade = valley.querySelector('.shade');
+
+  /* 畦と集落 */
+  const furrows = document.getElementById('furrows');
+  for (let i = -9; i <= 9; i++) el('line', { x1: 800 + i * 26, y1: 612, x2: 800 + i * 210, y2: 910 }, furrows);
+  const village = document.getElementById('village');
+  [[470, 668, .8], [520, 676, 1], [566, 670, .85], [1130, 700, 1.15], [1186, 708, 1], [300, 760, 1.5], [1340, 790, 1.7]].forEach(([x, y, s]) => {
+    el('circle', { cx: x - 20 * s, cy: y - 4 * s, r: 13 * s, fill: '#2f6a4a' }, village);
+    el('circle', { cx: x + 24 * s, cy: y - 8 * s, r: 16 * s, fill: '#3a7a55' }, village);
+    el('rect', { x: x - 11 * s, y: y - 12 * s, width: 22 * s, height: 13 * s, fill: '#f1e9d6' }, village);
+    el('path', { d: `M${x - 15 * s},${y - 12 * s} L${x},${y - 24 * s} L${x + 15 * s},${y - 12 * s}Z`, fill: '#4a4f4b' }, village);
+  });
+
+  /* ---- 星 ---- */
+  const stars = document.getElementById('stars');
+  function drawStars() {
+    const w = stars.width = stars.clientWidth * devicePixelRatio, h = stars.height = stars.clientHeight * devicePixelRatio;
+    const c = stars.getContext('2d'), r = rng(73);
+    for (let i = 0; i < 190; i++) {
+      c.globalAlpha = .25 + r() * .75; c.fillStyle = '#fff';
+      c.beginPath(); c.arc(r() * w, r() * r() * h * .62, (.4 + r() * 1.1) * devicePixelRatio, 0, 7); c.fill();
+    }
+  }
+
+  /* ---- 文字の塗り ---- */
+  const fill = document.getElementById('fill');
+  const chars = [...'地方の魅力を、\nもっと遠くへ。'].map(ch => {
+    if (ch === '\n') { fill.appendChild(document.createElement('br')); return null; }
+    const s = document.createElement('span'); s.textContent = ch; s.setAttribute('aria-hidden', 'true'); fill.appendChild(s); return s;
+  }).filter(Boolean);
+
+  /* ---- スクロール連動 ---- */
+  const $ = id => document.getElementById(id);
+  const fv = $('top'), stage = $('stage'), nav = $('nav'), skip = document.querySelector('.skip');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let target = reduce ? 1 : 0, cur = target;
+
+  function render(p) {
+    const night = 1 - ease(seg(p, .1, .5));
+    const rise = seg(p, .08, .3) * (1 - seg(p, .4, .62));
+    const open = ease(seg(p, .52, .93));
+    $('skyRise').style.opacity = rise;
+    $('skyDay').style.opacity = ease(seg(p, .36, .62));
+    stars.style.opacity = night * night;
+    $('sun').style.transform = `translate3d(0,${lerp(66, 12, ease(seg(p, .1, .72)))}vh,0)`;
+    $('sun').style.opacity = seg(p, .1, .2);
+    $('warm').style.opacity = rise * .9;
+    $('vignette').style.opacity = .35 + night * .65;
+    far.forEach((l, i) => {
+      l.svg.style.transform = `translate3d(0,${(-p * (i + 1) * 1.6).toFixed(2)}%,0) scale(${(1 + p * .03 * (i + 1)).toFixed(4)})`;
+      l.shade.style.opacity = night * .97;
+    });
+    valley.style.transform = `translate3d(0,${lerp(7, 0, open).toFixed(2)}%,0) scale(${lerp(1.16, 1, open).toFixed(4)})`;
+    valleyShade.style.opacity = night * .97;
+    near.forEach((l, i) => {
+      l.svg.style.transform = `translate3d(${(l.dir * (p * 3 + open * (62 + i * 6))).toFixed(2)}%,${(open * 10).toFixed(2)}%,0) scale(${(1 + open * .45).toFixed(4)})`;
+      l.shade.style.opacity = night * .98;
+    });
+    document.querySelectorAll('.mist').forEach(m => m.style.opacity = .3 + night * .55);
+    $('birds').style.opacity = seg(p, .42, .56);
+
+    $('copyA').style.opacity = 1 - seg(p, .1, .2);
+    $('copyA').style.transform = `translate3d(0,${-seg(p, 0, .2) * 6}vh,0)`;
+    $('copyB').style.opacity = seg(p, .22, .28) * (1 - seg(p, .5, .56));
+    const n = seg(p, .27, .48) * chars.length;
+    chars.forEach((s, i) => s.classList.toggle('on', i < n));
+    const c = ease(seg(p, .8, .94));
+    $('copyC').style.opacity = c;
+    $('copyC').style.transform = `translate3d(0,${(1 - c) * 24}px,0)`;
+    $('copyC').style.visibility = c > .02 ? 'visible' : 'hidden';
+
+    $('hint').style.opacity = 1 - seg(p, .02, .08);
+    skip.style.opacity = .75 * (1 - seg(p, .42, .5));
+    skip.style.visibility = p < .5 ? 'visible' : 'hidden';
+    $('dot').style.top = `calc(${p * 100}% - 4px)`;
+    $('alt').textContent = Math.round(lerp(1820, 240, p)).toLocaleString('en-US') + 'm';
+    const day = p > .56;
+    stage.classList.toggle('is-day', day);
+    nav.classList.toggle('is-day', day);
+  }
+  function measure() {
+    const r = fv.getBoundingClientRect();
+    if (!reduce) target = clamp(-r.top / (fv.offsetHeight - innerHeight));
+    nav.classList.toggle('on-paper', r.bottom < 60);
+  }
+  function loop() {
+    cur += (target - cur) * .14;
+    if (Math.abs(target - cur) < .0004) cur = target;
+    render(cur);
+    requestAnimationFrame(loop);
+  }
+  addEventListener('scroll', measure, { passive: true });
+  addEventListener('resize', () => { drawStars(); measure(); });
+  drawStars(); measure(); cur = target; loop();
+
+  /* ---- 出現アニメーション ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+})();
+</script>
+</body>
+</html>
