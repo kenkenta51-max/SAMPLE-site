@@ -1,11 +1,11 @@
 import * as React from "react"
 import gsap from "gsap"
-import { ArrowDown, Check } from "lucide-react"
+import { ArrowDown, ArrowRight, Check } from "lucide-react"
 import { cn } from "@/lib/utils"
 import SneakerProductHero, { type SneakerVariant } from "@/components/ui/sneaker-product-hero"
 import { Reveal } from "@/components/ui/reveal"
 import { useInView } from "@/hooks/use-in-view"
-import { brand, heroLabels, img, sizes, stats, techs, variants } from "@/data/product"
+import { brand, colourInfo, heroLabels, img, scenes, sizes, stats, techs, variants } from "@/data/product"
 import { Bars, SectionHeading } from "./site-chrome"
 
 /* ------------------------------------------------------------------- FV */
@@ -233,6 +233,142 @@ export function Concept() {
   )
 }
 
+/* --------------------------------------------------------------- scenes */
+export function Scenes({ onSelectColour }: { onSelectColour: (i: number) => void }) {
+  const [active, setActive] = React.useState(0)
+  return (
+    <section id="scene" className="relative overflow-hidden bg-muted py-24 lg:py-36">
+      <Bars
+        bars={[
+          { r: "-9%", t: "4%", w: "26%", h: "12px", c: "var(--primary)" },
+          { r: "-12%", t: "8%", w: "26%", h: "24px", c: "color-mix(in oklab, var(--steel) 45%, transparent)" },
+        ]}
+      />
+      <div className="relative mx-auto max-w-[1440px] px-5 lg:px-10">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <SectionHeading
+            className="lg:col-span-7"
+            no="02"
+            en="SCENE"
+            jp="このシューズで、どこへ行く？"
+            lead="山の稜線へ。友達と街のカフェへ。夕焼けの河川敷へ。行き先を決めるのは、靴ではなくあなたです。EDGE TR-1 は、どの場面にもそのまま履いて出かけられます。"
+          />
+          <Reveal className="lg:col-span-5 lg:text-right" delay={120}>
+            <p className="font-display text-[clamp(2.4rem,5.2vw,4.8rem)] text-primary">
+              Where to
+              <br />
+              <span className="text-outline">next?</span>
+            </p>
+          </Reveal>
+        </div>
+
+        {/* stacked cards on small screens, an expanding row from lg up */}
+        <Reveal className="mt-14 flex flex-col gap-5 lg:h-[640px] lg:flex-row lg:gap-3" delay={100}>
+          {scenes.map((sc, i) => {
+            const on = i === active
+            const v = variants[sc.colour]
+            const c = colourInfo[sc.colour]
+            return (
+              <article
+                key={sc.id}
+                data-active={on}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                className={cn(
+                  "group/scene relative isolate flex flex-col overflow-hidden bg-ink text-white lg:justify-end",
+                  "lg:transition-[flex-grow] lg:duration-700 lg:ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:lg:transition-none",
+                  on ? "lg:flex-[3.4_1_0%]" : "lg:flex-[1_1_0%]",
+                )}
+              >
+                <img
+                  src={sc.src}
+                  alt={sc.alt}
+                  loading="lazy"
+                  style={{ objectPosition: sc.focus }}
+                  className={cn(
+                    "aspect-[4/3] w-full object-cover transition-[transform,filter] duration-[1200ms] ease-out motion-reduce:transition-none lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:size-full",
+                    on ? "lg:scale-100" : "lg:scale-110 lg:brightness-[.72] lg:saturate-[.85]",
+                  )}
+                />
+                <span className="absolute inset-0 -z-10 hidden bg-gradient-to-t from-black/90 via-black/35 to-black/10 lg:block" aria-hidden="true" />
+
+                {/* collapsed label (lg only): number and title set vertically */}
+                <button
+                  type="button"
+                  onClick={() => setActive(i)}
+                  aria-expanded={on}
+                  aria-controls={`scene-${sc.id}`}
+                  tabIndex={on ? -1 : 0}
+                  className={cn(
+                    "absolute inset-0 hidden flex-col items-center justify-end gap-5 pb-8 transition-opacity duration-300 lg:flex",
+                    on ? "pointer-events-none opacity-0" : "opacity-100",
+                  )}
+                >
+                  <span className="font-head text-lg tracking-[0.2em] [writing-mode:vertical-rl]">{sc.title}</span>
+                  <span className="font-display text-4xl text-white/90">{sc.no}</span>
+                  <span className="sr-only">を開く</span>
+                </button>
+
+                <span className="font-display absolute left-4 top-3 text-[4.5rem] leading-none text-white/85 [text-shadow:0_2px_18px_rgba(0,0,0,.45)] sm:left-6 lg:hidden" aria-hidden="true">
+                  {sc.no}
+                </span>
+
+                <div
+                  id={`scene-${sc.id}`}
+                  className={cn(
+                    "relative p-6 sm:p-8 lg:w-[min(46rem,60vw)] lg:p-10 lg:transition-[opacity,transform] lg:duration-500 motion-reduce:lg:transition-none",
+                    on ? "lg:translate-y-0 lg:opacity-100 lg:delay-200" : "lg:pointer-events-none lg:translate-y-4 lg:opacity-0",
+                  )}
+                >
+                  <p className="flex items-center gap-3 text-xs font-bold tracking-[0.28em] text-white/85">
+                    <span className="font-display hidden text-2xl tracking-[0.06em] text-white lg:inline">{sc.no}</span>
+                    <span className="hidden h-px w-8 bg-white/60 lg:inline-block" />
+                    <span className="font-display text-base tracking-[0.12em]">{sc.en}</span>
+                  </p>
+                  <h3 className="font-head mt-3 text-[clamp(1.7rem,3.2vw,2.75rem)]">{sc.title}</h3>
+                  <p className="mt-2 text-[15px] font-bold text-white/90">{sc.lead}</p>
+                  <p className="mt-4 max-w-[34em] text-sm leading-[2] text-white/80">{sc.body}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {sc.tags.map((t) => (
+                      <li key={t} className="flex items-center gap-1.5 border border-white/35 bg-black/25 px-3 py-1.5 text-xs backdrop-blur-sm">
+                        <Check className="size-3.5 text-primary" strokeWidth={3.5} />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#top"
+                    onClick={() => onSelectColour(sc.colour)}
+                    tabIndex={on ? 0 : undefined}
+                    className="group/link mt-6 inline-flex h-12 items-center gap-3 bg-white pl-4 pr-5 text-xs font-bold tracking-[0.08em] text-ink transition-colors hover:bg-primary hover:text-white"
+                  >
+                    <span className="size-4 rounded-full ring-1 ring-black/25" style={{ background: v.swatch }} />
+                    着用カラー：{c.name}（{c.jp}）を見る
+                    <ArrowRight className="size-4 transition-transform group-hover/link:translate-x-1" />
+                  </a>
+                </div>
+              </article>
+            )
+          })}
+        </Reveal>
+
+        <Reveal className="mt-12 flex flex-col items-start gap-4 border-l-4 border-primary bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8" delay={150}>
+          <div>
+            <p className="font-head text-xl sm:text-2xl">ひとつの靴で、三つの週末。</p>
+            <p className="mt-2 text-sm leading-[1.9] text-muted-foreground">
+              トレイルで信頼できるグリップと、街になじむ細身のかたち。履き替えのいらない一足だから、予定を決めるのは出かける朝で間に合います。
+            </p>
+          </div>
+          <a href="#technology" className="inline-flex flex-none items-center gap-2 text-sm font-bold text-primary underline-offset-4 hover:underline">
+            その理由（テクノロジー）を見る
+            <ArrowRight className="size-4" />
+          </a>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 /* ----------------------------------------------------------- technology */
 export function Technology() {
   const [active, setActive] = React.useState(0)
@@ -259,7 +395,7 @@ export function Technology() {
           <SectionHeading
             className="lg:col-span-6"
             tone="dark"
-            no="02"
+            no="03"
             en="TECHNOLOGY"
             jp="研ぎ澄まされた、その機能美。"
             lead="飾りの線は、一本もありません。アッパーを走るジグザグも、ソールの波形も、赤いヒールも。EDGE TR-1 のかたちは、すべて機能から決まっています。"

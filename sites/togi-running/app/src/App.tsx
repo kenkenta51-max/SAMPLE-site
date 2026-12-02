@@ -2,7 +2,7 @@ import * as React from "react"
 import type { SneakerVariant } from "@/components/ui/sneaker-product-hero"
 import { variants } from "@/data/product"
 import { AnnouncementBar, Footer, Header, type CartItem } from "@/components/sections/site-chrome"
-import { Concept, Hero, Marquee, Technology } from "@/components/sections/sections-top"
+import { Concept, Hero, Marquee, Scenes, Technology } from "@/components/sections/sections-top"
 import { Colours, Faq, FinalCta, Guide, Spec, Story, Voices } from "@/components/sections/sections-bottom"
 
 export default function App() {
@@ -38,6 +38,7 @@ export default function App() {
         <Hero variant={variant} heroKey={heroKey} onAdd={add} onVariantChange={setVariant} />
         <Marquee />
         <Concept />
+        <Scenes onSelectColour={selectColour} />
         <Technology />
         <Spec />
         <Colours selected={Math.min(variant, variants.length - 1)} onSelect={selectColour} />

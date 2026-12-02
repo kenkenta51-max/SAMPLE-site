@@ -12,7 +12,7 @@ app/src/
   components/ui/sneaker-product-hero.tsx   FVのヒーロー（21st.dev のコンポーネント）
   components/ui/button.tsx, reveal.tsx     共通UI
   components/sections/site-chrome.tsx      ヘッダー・カート・フッター・見出し・斜めバー
-  components/sections/sections-top.tsx     FV・マーキー・コンセプト・テクノロジー
+  components/sections/sections-top.tsx     FV・マーキー・コンセプト・シーン・テクノロジー
   components/sections/sections-bottom.tsx  スペック・カラー・レビュー・サイズ・ストーリー・FAQ・CTA
   data/product.ts                          原稿と商品データ（文言の変更はここ）
   index.css                                デザイントークンとブランド用スタイル

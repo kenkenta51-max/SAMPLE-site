@@ -17,7 +17,7 @@ export function Logo({ className, invert = false }: { className?: string; invert
         <path d="M22 28 34 14h10L32 28z" fill={invert ? "#fff" : "var(--ink)"} />
       </svg>
       <span className="font-display text-[26px] leading-none tracking-[0.06em]">{brand.name}</span>
-      <span className={cn("hidden text-[10px] font-bold tracking-[0.3em] sm:inline", invert ? "text-white/60" : "text-muted-foreground")}>
+      <span className={cn("hidden text-[10px] font-bold tracking-[0.3em] sm:inline lg:hidden xl:inline", invert ? "text-white/60" : "text-muted-foreground")}>
         RUNNING
       </span>
     </span>
@@ -136,12 +136,12 @@ export function Header({ cart, onRemove }: { cart: CartItem[]; onRemove: (id: st
             <Logo />
           </a>
           <nav className="hidden lg:block" aria-label="メインナビゲーション">
-            <ul className="flex items-center gap-7 xl:gap-9">
+            <ul className="flex items-center gap-5 xl:gap-8">
               {nav.map((n) => (
                 <li key={n.href}>
                   <a
                     href={n.href}
-                    className="group relative block py-2 text-[12px] font-bold tracking-[0.18em] text-ink transition-colors hover:text-primary"
+                    className="group relative block py-2 text-[11px] font-bold tracking-[0.14em] text-ink transition-colors hover:text-primary xl:text-[12px] xl:tracking-[0.18em]"
                   >
                     {n.label}
                     <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 group-hover:scale-x-100" />
@@ -151,7 +151,7 @@ export function Header({ cart, onRemove }: { cart: CartItem[]; onRemove: (id: st
             </ul>
           </nav>
           <div className="flex items-center gap-2">
-            <ButtonLink href="#top" variant="primary" className="hidden h-10 px-5 text-xs sm:inline-flex">
+            <ButtonLink href="#top" variant="primary" className="hidden h-10 px-5 text-xs sm:inline-flex lg:px-4">
               購入する
               <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" />
             </ButtonLink>
