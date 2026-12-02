@@ -1,6 +1,6 @@
 # Sample Site
 
-30件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
+31件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全30サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全31サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -200,3 +200,11 @@ React 19・TypeScript・Tailwind CSS v4・GSAP・lucide-react（shadcn のディ
 再ビルド: `cd sites/togi-running/app && npm install && npm run build`（`../dist/` に出力）
 
 公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/togi-running/
+
+## 稜線 RYOSEN（ポートフォリオ案）の追加
+
+`sites/ryosen-portfolio/` に、「地方の魅力をもっと知ってもらう」を軸にしたポートフォリオサイトのFV試作を追加しました。コンセプトは大自然です。スクロールに合わせて、夜明け前の稜線 → 日の出 → 山あいが左右に開いて棚田の里が現れる、という流れで進みます。右端には標高（1,820m → 240m）のメーターを置いています。
+
+山・里・星はSVGとcanvasでその場で描いており、画像ファイルと外部ライブラリは使っていません（Webフォントのみ Google Fonts）。動きを減らす設定の端末では、最後の里の場面を静止表示します。FVの下の「想い」「制作実績」「相談する」は構成を示すための仮の内容で、送信機能はありません。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/ryosen-portfolio/
