@@ -1,6 +1,6 @@
 # Sample Site
 
-30件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
+31件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全30サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全31サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -200,3 +200,18 @@ React 19・TypeScript・Tailwind CSS v4・GSAP・lucide-react（shadcn のディ
 再ビルド: `cd sites/togi-running/app && npm install && npm run build`（`../dist/` に出力）
 
 公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/togi-running/
+
+## ファラオの墓荒らし（3Dランゲーム試作）の追加
+
+`sites/hakaarashi/` に、ピラミッドの奥へ走って宝を集め、生きて外へ出た分だけが自分の物になる、スマホ向けの3Dランゲームの試作を追加しました。対象は中高生〜大人です。
+
+- **操作：** 左右スワイプでよける、上でジャンプ、下で前転。曲がり角では曲がる方向へスワイプ。PCは矢印キー。
+- **かけひき：** 深い階ほど宝は高価ですが、袋が重いほど呪いが追いつきます。「引き返す」を押して出口まで戻れた分だけ持ち帰れます。
+- **障害物と敵：** 人型棺・アヌビス像・カノプス壺・大壺、トゲ、梁、転がる岩、穴、黄金の番兵、霊、スカラベの群れ。
+- **道具屋：** 持ち帰った宝で、軽い袋・聖なる松明・守りのスカラベを強化できます。記録はブラウザに保存されます。
+
+Three.js r128（`vendor/` に同梱、MIT）で制作しています。人物と動きは Quaternius の Universal Animation Library（CC0）、金貨・トゲ・松明は KayKit Dungeon Remastered（CC0）です。床・壁・柱の模様と、エジプト風の小物（正面の写真を輪郭どおりの立体に貼ったもの）は、Codexの画像生成で作りました。出どころは `sites/hakaarashi/CREDITS.txt` にあります。
+
+スクリプトは `index.html` に内包しています。PC上の画面で表示と動作を確認しました。スマホ実機での軽さ・操作感は未確認です。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/hakaarashi/
