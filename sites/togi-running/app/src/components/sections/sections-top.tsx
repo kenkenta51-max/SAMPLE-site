@@ -20,8 +20,43 @@ export function Hero({
   onAdd: (info: { variant: SneakerVariant; size: string; price: number }) => void
   onVariantChange: (i: number) => void
 }) {
+  const rootRef = React.useRef<HTMLDivElement | null>(null)
+
+  // Opening sequence, once per page load: slanted bars cut across the screen
+  // (the film's transition), then the colour name, the shoe and the two
+  // columns arrive in turn. Skipped entirely with reduced motion.
+  React.useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const q = (sel: string) => Array.from(root.querySelectorAll<HTMLElement>(sel))
+    const shown = (els: HTMLElement[]) => els.filter((el) => el.style.visibility !== "hidden")
+    const stage = q(".snp-stage")
+    const word = shown(q(".snp-word"))
+    const shoe = shown(q(".snp-float img.snp-shoe"))
+    const info = q(".snp-eyebrow, .snp-title, .snp-desc, .snp-thumbs")
+    const buy = q(".snp-buy > *")
+    const extras = q("[data-intro-extra]")
+    const cut = q("[data-intro-cut]")
+    const sweep = q("[data-intro-cut] > span")
+
+    const ctx = gsap.context(() => {
+      gsap.set(cut, { autoAlpha: 1 })
+      gsap.set([stage, info, buy, extras], { autoAlpha: 0 })
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } })
+      tl.fromTo(sweep, { xPercent: -140 }, { xPercent: 420, duration: 1.05, ease: "power2.inOut", stagger: 0.07 }, 0)
+        .set(cut, { autoAlpha: 0 })
+        .to(stage, { autoAlpha: 1, duration: 0.3, ease: "none" }, 0.38)
+        .fromTo(word, { yPercent: 55, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.9 }, 0.38)
+        .fromTo(shoe, { yPercent: 60, rotation: 7, autoAlpha: 0 }, { yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.95, ease: "back.out(1.25)" }, 0.5)
+        .fromTo(info, { x: -28, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, stagger: 0.08, clearProps: "transform,opacity,visibility" }, 0.7)
+        .fromTo(buy, { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.06, clearProps: "transform,opacity,visibility" }, 0.8)
+        .to(extras, { autoAlpha: 1, duration: 0.6, clearProps: "opacity,visibility" }, 1.15)
+    }, root)
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <div id="top" className="relative">
+    <div id="top" ref={rootRef} className="relative overflow-hidden">
       <SneakerProductHero
         key={heroKey}
         variants={variants}
@@ -43,28 +78,36 @@ export function Hero({
         height="max(600px, calc(100svh - 100px))"
         className="togi-hero"
       />
-      {/* film-style bars in the corners; desktop only, never over the copy */}
-      <Bars
-        className="hidden lg:block"
-        bars={[
-          { r: "-12%", t: "2%", w: "24%", h: "14px", c: "var(--primary)" },
-          { r: "-15%", t: "7%", w: "24%", h: "26px", c: "color-mix(in oklab, var(--steel) 70%, transparent)" },
-          { r: "-17%", t: "13%", w: "22%", h: "8px", c: "var(--ink)" },
-          { l: "-9%", b: "5%", w: "22%", h: "12px", c: "var(--primary)" },
-          { l: "-11%", b: "0%", w: "22%", h: "22px", c: "color-mix(in oklab, var(--steel) 70%, transparent)" },
-          { l: "-6%", b: "12%", w: "14%", h: "6px", c: "var(--ink)" },
-        ]}
-      />
-      <p className="pointer-events-none absolute left-3 top-1/2 hidden origin-left -translate-y-1/2 rotate-90 whitespace-nowrap text-[10px] font-bold tracking-[0.4em] text-muted-foreground xl:block" aria-hidden="true">
-        NEW MODEL — 2026 A/W
-      </p>
-      <a
-        href="#concept"
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] font-bold tracking-[0.3em] text-muted-foreground transition-colors hover:text-primary lg:flex"
-      >
-        SCROLL
-        <ArrowDown className="size-3.5 animate-bounce" />
-      </a>
+      <div data-intro-extra className="pointer-events-none absolute inset-0">
+        {/* film-style bars in the corners; desktop only, never over the copy */}
+        <Bars
+          className="hidden lg:block"
+          bars={[
+            { r: "-12%", t: "2%", w: "24%", h: "14px", c: "var(--primary)" },
+            { r: "-15%", t: "7%", w: "24%", h: "26px", c: "color-mix(in oklab, var(--steel) 70%, transparent)" },
+            { r: "-17%", t: "13%", w: "22%", h: "8px", c: "var(--ink)" },
+            { l: "-9%", b: "5%", w: "22%", h: "12px", c: "var(--primary)" },
+            { l: "-11%", b: "0%", w: "22%", h: "22px", c: "color-mix(in oklab, var(--steel) 70%, transparent)" },
+            { l: "-6%", b: "12%", w: "14%", h: "6px", c: "var(--ink)" },
+          ]}
+        />
+        <p className="pointer-events-none absolute left-3 top-1/2 hidden origin-left -translate-y-1/2 rotate-90 whitespace-nowrap text-[10px] font-bold tracking-[0.4em] text-muted-foreground xl:block" aria-hidden="true">
+          NEW MODEL — 2026 A/W
+        </p>
+        <a
+          href="#concept"
+          className="pointer-events-auto absolute bottom-5 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] font-bold tracking-[0.3em] text-muted-foreground transition-colors hover:text-primary lg:flex"
+        >
+          SCROLL
+          <ArrowDown className="size-3.5 animate-bounce" />
+        </a>
+      </div>
+      {/* opening cut: three slanted bars that cross the first view once */}
+      <div data-intro-cut className="pointer-events-none invisible absolute inset-0 z-20 overflow-hidden" aria-hidden="true">
+        <span className="absolute inset-y-[-20%] left-0 w-[46%] -skew-x-[32deg] bg-primary" />
+        <span className="absolute inset-y-[-20%] left-0 w-[14%] -skew-x-[32deg] bg-steel" />
+        <span className="absolute inset-y-[-20%] left-0 w-[6%] -skew-x-[32deg] bg-ink" />
+      </div>
     </div>
   )
 }
