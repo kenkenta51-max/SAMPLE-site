@@ -3,431 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>稜線 RYOSEN — 地方のWebサイト・LP・アプリ・ゲーム制作ポートフォリオ（案）</title>
-<meta name="description" content="いい町ほど、検索に出てこない。地方のお店・まち・ひとを、Webサイトとアプリにする個人制作者のポートフォリオ案。">
+<title>稜線 RYOSEN — 地方のWeb・LP・アプリ・ゲーム制作ポートフォリオ（案）</title>
+<meta name="description" content="地方の魅力を、もっと遠くへ。土地に通って、Webサイト・LP・アプリ・ゲームをつくる個人制作者のポートフォリオ案。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=JetBrains+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 構成: 商店街の写真がブラウザの中のサイトに組み上がるFV → 人 → 実績（通りごとの店先） → お品書き → 路線図の流れ → 検索窓の相談 */
+/* 構成: 大自然の1枚 → 雲に入って白いページへ → 一本の稜線がページの最後まで続く */
 :root{
-  --ink:#16181d; --asphalt:#1b1e25; --paper:#f3f5f7; --white:#fff;
-  --indigo:#22318f; --yolk:#ffcf33; --tomato:#e5432d; --leaf:#178a5a; --sky:#7fd0ff;
-  --line:#d3d9e0; --mute:#5c6572;
-  --disp:"Dela Gothic One","Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
-  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --gut:clamp(18px,5vw,72px);
+  --bg:#fbfbf9; --ink:#1c2622; --sub:#66706b; --line:#dfe3df; --green:#2f5d4a; --mist:#f1f4f0;
+  --min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --go:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  --en:"Jost","Zen Kaku Gothic New",sans-serif;
+  --g:clamp(26px,7vw,120px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.85;-webkit-font-smoothing:antialiased}
-a{color:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--go);line-height:2;font-size:15px;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 h1,h2,h3,p{margin:0}
-:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
-.wrap{max-width:1240px;margin:auto;padding-inline:var(--gut)}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;display:inline-flex;align-items:center;gap:10px}
-.kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tomato)}
-.h{font-family:var(--disp);font-weight:400;font-size:clamp(28px,5.2vw,64px);line-height:1.3;letter-spacing:.02em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.en{font-family:var(--en);font-size:12px;letter-spacing:.34em;color:var(--green);margin-bottom:16px}
+h2{font-family:var(--min);font-weight:500;font-size:clamp(23px,2.8vw,40px);letter-spacing:.14em;line-height:1.8;text-wrap:balance}
 
 /* ---------- nav ---------- */
-.nav{position:fixed;z-index:60;inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px var(--gut);color:#fff;transition:background .4s,color .4s}
-.nav.solid{background:rgba(243,245,247,.92);color:var(--ink);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
-.logo{text-decoration:none;font-family:var(--body);font-weight:900;font-size:19px;letter-spacing:.1em;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.logo small{font-family:var(--body);font-weight:700;font-size:10px;letter-spacing:.08em;padding:3px 8px;border:1px solid currentColor;border-radius:99px}
-.nav ul{display:flex;gap:clamp(10px,2.4vw,28px);list-style:none;margin:0;padding:0;font-size:13px;font-weight:700}
-.nav ul a{text-decoration:none;padding:6px 2px}
-.nav ul a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav{position:fixed;z-index:40;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px var(--g);color:#fff;font-family:var(--en);letter-spacing:.2em;font-size:13px;transition:color .6s,background .6s,padding .4s}
+.nav.ink{color:var(--ink)}
+.nav.solid{background:rgba(251,251,249,.9);backdrop-filter:blur(8px);padding-block:16px}
+.nav .logo{font-family:var(--min);font-size:20px;letter-spacing:.3em;font-weight:500;text-decoration:none}
+.nav ul{display:flex;gap:clamp(14px,2.6vw,38px);list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
+.nav ul a:hover,.nav ul a:focus-visible{background-size:100% 1px}
 
 /* ---------- FV ---------- */
-.fv{height:480vh;position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background-color:#e6ebf1;background-image:radial-gradient(#b9c3cf 1px,transparent 1.2px);background-size:22px 22px}
-.win{position:absolute;left:0;top:0;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden;background:#fff;will-change:transform,width,height}
-.chrome{flex:none;height:0;overflow:hidden;background:#eef1f4;display:flex;align-items:center;gap:7px;padding:0 12px;border-bottom:1px solid var(--line)}
-.chrome i{width:10px;height:10px;border-radius:50%;background:#f0655a}
-.chrome i:nth-child(2){background:#f5bd4f}.chrome i:nth-child(3){background:#5fc454}
-.url{margin-left:10px;flex:1;max-width:420px;background:#fff;border-radius:99px;font-family:var(--mono);font-size:11px;padding:3px 14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.view{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size}
-.view>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:#0b0e16;opacity:.58}
-.site{position:absolute;inset:0;color:#fff;font-size:clamp(9px,1.9cqw,15px)}
-.site::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,22,.72),rgba(11,14,22,0) 62%)}
-.el{position:absolute;opacity:0;transition:opacity .25s,background .25s,color .25s}
-.el.wire{opacity:1}
-.el.wire:not(.on){outline:1.5px dashed var(--sky);background:rgba(127,208,255,.16)!important;color:transparent!important;box-shadow:none!important}
-.el.wire:not(.on) *{visibility:hidden}
-.s-nav{left:0;right:0;top:0;height:11cqh;min-height:26px;display:flex;align-items:center;gap:1.6em;padding:0 2.4em;background:rgba(11,14,22,.55);font-weight:700}
-.s-nav b{font-family:var(--disp);font-weight:400;font-size:1.25em;margin-right:auto}
-.s-ttl{left:2.4em;top:24cqh;font-family:var(--disp);font-size:clamp(15px,5.4cqw,54px);line-height:1.3;padding:.1em .15em}
-.s-btn{left:2.4em;top:57cqh;background:var(--yolk);color:var(--ink);font-weight:900;padding:.7em 1.5em;border-radius:99px}
-.s-cards{left:2.4em;right:2.4em;bottom:6cqh;height:22cqh;display:flex;gap:1.2em}
-.s-cards figure{margin:0;flex:1;position:relative;border-radius:.6em;overflow:hidden;background:#222}
-.s-cards img{width:100%;height:100%;object-fit:cover}
-.s-cards figcaption{position:absolute;left:.6em;bottom:.4em;font-weight:900;text-shadow:0 1px 6px #000}
-.sel{position:absolute;inset:-5px;border:1.5px solid #2f7cf6;pointer-events:none;opacity:0;border-radius:2px}
-.sel::before,.sel::after{content:"";position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid #2f7cf6;top:-6px;left:-6px;box-shadow:calc(var(--w) + 1px) 0 0 -1.5px #fff}
-.sel::after{top:auto;bottom:-6px;left:auto;right:-6px}
-.sel b{position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);background:#2f7cf6;color:#fff;font-family:var(--mono);font-size:11px;font-weight:400;padding:2px 8px;border-radius:4px;white-space:nowrap}
-.winbox{position:absolute;left:0;top:0;will-change:transform}
+.fv{height:330vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1426;color:#fff}
+.stage>*{position:absolute;inset:0}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,16,30,.36),rgba(10,16,30,0) 30%,rgba(10,16,30,.28))}
+#cloud{width:100%;height:100%;pointer-events:none}
+.white{background:var(--bg);opacity:0;pointer-events:none}
+.copy{inset:auto auto clamp(90px,15vh,140px) var(--g)}
+.copy h1{font-family:var(--min);font-weight:500;font-size:clamp(32px,5.2vw,76px);letter-spacing:.16em;line-height:1.6;text-shadow:0 2px 30px rgba(8,12,26,.35)}
+.copy p{margin-top:20px;font-size:clamp(12px,1.1vw,14px);letter-spacing:.2em}
+.scroll{inset:auto var(--g) 0 auto;writing-mode:vertical-rl;font-family:var(--en);font-size:11px;letter-spacing:.4em;display:flex;align-items:center;gap:14px}
+.scroll i{width:1px;height:90px;background:linear-gradient(#fff 50%,rgba(255,255,255,.25) 50%) 0 0/100% 200%;animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{from{background-position:0 100%}to{background-position:0 -100%}}
+.after{color:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:0 var(--g);opacity:0;visibility:hidden}
+.after p.l{font-family:var(--min);font-size:clamp(22px,3.4vw,50px);letter-spacing:.18em;line-height:1.9}
+.after p.s{margin-top:22px;font-size:clamp(12.5px,1.1vw,14px);letter-spacing:.14em;color:var(--sub)}
+.after svg{position:absolute;left:0;right:0;bottom:16vh;width:100%;height:22vh;overflow:visible}
+.after path,.spine path{fill:none;stroke:var(--green);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 
-.layers{position:absolute;left:3vw;top:15vh;width:15vw;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 14px 10px;font-size:12px;opacity:0;box-shadow:0 10px 30px rgba(22,24,29,.08)}
-.layers p{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--mute);margin-bottom:8px}
-.layers ol{list-style:none;margin:0;padding:0}
-.layers li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:#a3abb6;font-weight:700;transition:background .25s,color .25s}
-.layers li::before{content:"";width:12px;height:12px;border:1.5px dashed currentColor;border-radius:3px;flex:none}
-.layers li.act{background:#e8f3ff;color:#2f7cf6}
-.layers li.done{color:var(--ink)}
-.layers li.done::before{border-style:solid;background:var(--leaf);border-color:var(--leaf)}
-.pub{position:absolute;right:3vw;top:15vh;background:var(--ink);color:#fff;font-weight:900;font-size:13px;padding:10px 20px;border-radius:8px;opacity:0;transition:background .3s}
-.pub.done{background:var(--leaf)}
-.phone{position:absolute;border-radius:18px;border:5px solid var(--ink);background:#111;overflow:hidden;box-shadow:0 18px 40px rgba(22,24,29,.28)}
-.phone.el.wire:not(.on){border-color:var(--sky);border-style:dashed;border-width:2px}
-.phone img{width:100%;height:100%;object-fit:cover}
-.phone span{position:absolute;left:8%;right:8%;bottom:7%;background:var(--yolk);color:var(--ink);font-weight:900;font-size:clamp(8px,.85vw,12px);text-align:center;border-radius:99px;padding:.5em 0}
-.phone em{position:absolute;left:8%;top:9%;font-style:normal;font-family:var(--disp);color:#fff;font-size:clamp(10px,1.2vw,17px);line-height:1.3;text-shadow:0 2px 10px rgba(0,0,0,.7)}
-.cursor{position:absolute;left:0;top:0;z-index:5;opacity:0;pointer-events:none;will-change:transform}
-.cursor svg{width:20px;height:22px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
-.cursor b{position:absolute;left:16px;top:18px;background:var(--tomato);color:#fff;font-size:11px;padding:1px 9px;border-radius:4px 99px 99px 99px;white-space:nowrap}
+/* ---------- page ---------- */
+main{position:relative}
+.spine{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+section{position:relative;padding:clamp(100px,12vw,170px) var(--g) clamp(70px,8vw,120px)}
+.about{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.ph{aspect-ratio:4/5;background:#e9ece8;display:flex;align-items:center;justify-content:center;text-align:center;color:#8b948f;font-size:13px;letter-spacing:.1em;line-height:1.9}
+.about p.t{margin-top:28px;color:#3b4641;max-width:30em}
+.about dl{margin:34px 0 0;display:grid;grid-template-columns:6.5em 1fr;row-gap:10px;font-size:13.5px;border-top:1px solid var(--line);padding-top:24px}
+.about dt{font-family:var(--en);letter-spacing:.2em;color:var(--sub);font-size:12px}
+.about dd{margin:0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:54px;flex-wrap:wrap;gap:20px 40px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 28px}
+.tabs button{font:inherit;font-size:13.5px;letter-spacing:.1em;color:var(--sub);background:none;border:0;border-bottom:1px solid transparent;padding:4px 0;cursor:pointer;transition:color .3s,border-color .3s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.tabs sup{font-family:var(--en);font-size:10px;margin-left:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(22px,3vw,40px)}
+.card{text-decoration:none;display:block}
+.card .im{overflow:hidden;border-radius:3px;background:#e9ece8}
+.card img{aspect-ratio:8/5;object-fit:cover;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img,.card:focus-visible img{transform:scale(1.05)}
+.card small{display:block;margin-top:16px;font-family:var(--en);font-size:11px;letter-spacing:.26em;color:var(--green)}
+.card h3{font-size:16px;font-weight:500;letter-spacing:.06em;margin-top:2px}
+.card p{font-size:12.5px;color:var(--sub);line-height:1.8}
+.more{margin-top:64px;text-align:center}
+.more button{font:inherit;font-size:13px;letter-spacing:.2em;background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 6px;cursor:pointer;color:var(--ink)}
+.band{margin:0 var(--g);height:clamp(260px,40vw,520px);overflow:hidden;position:relative;border-radius:3px}
+.band img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;color:#fff;font-family:var(--min);font-size:clamp(17px,2.3vw,34px);letter-spacing:.26em;background:rgba(14,22,28,.22);text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.two{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(30px,6vw,80px)}
+.two>*{min-width:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:20px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
+tr:first-child th,tr:first-child td{border-top:1px solid var(--ink)}
+th{white-space:nowrap;font-weight:500}
+td.y{font-family:var(--en);font-size:19px;letter-spacing:.06em;white-space:nowrap;padding-inline:clamp(12px,2.4vw,30px);font-variant-numeric:tabular-nums}
+td small{color:var(--sub);font-size:12.5px}
+.note{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.8}
+.flow{background:var(--mist)}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:64px 0 0;border-top:1px solid #b9c4bc}
+.steps li{padding:26px 20px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.steps i{font-style:normal;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--green)}
+.steps b{display:block;font-family:var(--min);font-weight:500;font-size:20px;letter-spacing:.14em;margin:4px 0 8px}
+.steps p{font-size:12.5px;color:#4d5853;line-height:1.9}
+.contact{color:#fff;text-align:center;padding:clamp(110px,13vw,180px) var(--g);overflow:hidden}
+.contact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contact::after{content:"";position:absolute;inset:0;background:rgba(14,26,20,.5)}
+.contact>:not(img){position:relative;z-index:2}
+.contact .en{color:#d9e6dd}
+.contact p.t{margin:22px auto 40px;max-width:30em;font-size:14px}
+.btn{display:inline-block;border:1px solid #fff;padding:16px 56px;letter-spacing:.3em;font:inherit;font-size:13px;color:#fff;background:none;cursor:pointer;transition:background .4s,color .4s}
+.btn:hover,.btn:focus-visible{background:#fff;color:var(--ink)}
+.contact .msg{margin:26px auto 0;font-size:13px;max-width:32em}
+footer{padding:32px var(--g);font-family:var(--en);font-size:11px;letter-spacing:.16em;color:var(--sub);display:flex;justify-content:space-between;gap:8px 30px;flex-wrap:wrap}
+footer span:last-child{font-family:var(--go);letter-spacing:.04em}
 
-.open,.close{position:absolute;z-index:4}
-.open{inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(14px,2.6vh,26px);padding:70px var(--gut) 60px;color:#fff}
-.search{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:99px;padding:11px 20px;font-family:var(--mono);font-size:clamp(12px,1.3vw,15px);min-width:min(430px,82vw);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.search svg{width:17px;height:17px;flex:none}
-.search .q::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--tomato);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.hits{font-family:var(--mono);font-size:13px;display:flex;align-items:center;gap:10px}
-.hits b{background:var(--tomato);padding:1px 10px;border-radius:4px;font-weight:700}
-.open h1{font-family:var(--disp);font-weight:400;font-size:clamp(38px,9.4vw,138px);line-height:1.16;letter-spacing:.01em}
-.open h1 span{display:inline-block;background:var(--yolk);color:var(--ink);padding:0 .12em;transform:rotate(-1.5deg)}
-.open .lead{font-weight:700;font-size:clamp(13px,1.35vw,17px);max-width:34em;line-height:1.9}
-.open .lead b{border-bottom:2px solid var(--yolk)}
-.close{left:0;right:0;bottom:0;padding:0 var(--gut) clamp(18px,4vh,40px);display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;opacity:0;visibility:hidden}
-.close h2{font-family:var(--disp);font-weight:400;font-size:clamp(24px,4.3vw,58px);line-height:1.25}
-.close .hits{color:var(--ink);margin-bottom:8px}.close .hits b{background:var(--leaf);color:#fff}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:900;font-size:14px;padding:15px 28px;border-radius:99px;border:0;cursor:pointer;font-family:inherit;transition:transform .25s,background .25s}
-.btn:hover{transform:translateY(-2px);background:var(--tomato)}
-.hint{position:absolute;right:var(--gut);bottom:22px;z-index:4;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.2em;display:flex;align-items:center;gap:10px}
-.hint i{width:34px;height:1px;background:currentColor;animation:nudge 1.6s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(8px)}}
-.skip{position:absolute;left:var(--gut);bottom:20px;z-index:4;color:#fff;font-size:12px}
-
-/* ---------- about ---------- */
-.about{padding-block:clamp(70px,11vw,150px) clamp(40px,6vw,80px)}
-.about .grid{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:clamp(28px,6vw,90px);align-items:start;margin-top:26px}
-.me{position:relative;aspect-ratio:4/5;border-radius:6px;background:repeating-linear-gradient(135deg,#e3e8ee 0 14px,#edf1f5 14px 28px);border:2px dashed #9aa5b3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--mute);font-weight:700;font-size:13px;padding:20px;transform:rotate(-2deg)}
-.me svg{width:64px;height:64px;opacity:.6}
-.me::after{content:"制作者";position:absolute;right:-14px;top:18px;background:var(--tomato);color:#fff;font-family:var(--disp);font-size:14px;padding:4px 14px;transform:rotate(6deg)}
-.about p.t{font-size:clamp(15px,1.3vw,17px);max-width:34em;margin-top:22px}
-.facts{margin:30px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
-.facts li{display:grid;grid-template-columns:7.5em 1fr;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
-.facts b{font-family:var(--mono);font-size:12px;color:var(--mute);font-weight:400;padding-top:2px}
-.reel{margin-top:clamp(40px,6vw,80px);overflow:hidden;padding-block:14px}
-.reel .track{display:flex;gap:18px;width:max-content;animation:reel 46s linear infinite}
-.reel:hover .track{animation-play-state:paused}
-@keyframes reel{to{transform:translateX(-50%)}}
-.reel figure{margin:0;width:clamp(210px,24vw,330px);background:#fff;padding:8px 8px 0;box-shadow:0 8px 22px rgba(22,24,29,.12)}
-.reel figure:nth-child(odd){transform:rotate(-1.4deg)}.reel figure:nth-child(even){transform:rotate(1.1deg) translateY(8px)}
-.reel img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.reel figcaption{font-family:var(--mono);font-size:11px;padding:7px 2px 8px;color:var(--mute)}
-.fine{font-size:12px;color:var(--mute);margin-top:14px}
-
-/* ---------- works ---------- */
-.works{background:var(--asphalt);color:#fff;padding-block:clamp(70px,10vw,130px);position:relative;overflow:hidden}
-.works::before{content:"";position:absolute;inset:0 0 auto 0;height:26px;background:radial-gradient(circle at 50% 0,#ffcf33 0 5px,transparent 6px) 0 0/64px 26px repeat-x,linear-gradient(#3a3f4a,#3a3f4a) 0 0/100% 2px no-repeat}
-.works .kicker{color:var(--yolk)}
-.works .intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-top:18px}
-.works .intro p{max-width:30em;font-size:14px;color:#c4cad3}
-.jump{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:26px 0 0;padding:0}
-.jump a{display:block;text-decoration:none;font-weight:900;font-size:13px;padding:8px 16px;border-radius:99px;border:1.5px solid #4a505c}
-.jump a:hover{background:#fff;color:var(--ink);border-color:#fff}
-.street{margin-top:clamp(44px,6vw,76px)}
-.street header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.sign{font-family:var(--disp);font-size:clamp(20px,2.6vw,30px);background:var(--c);color:var(--ct,#fff);padding:6px 20px 8px;border-radius:6px;box-shadow:0 4px 0 rgba(0,0,0,.35);transform:rotate(-1deg)}
-.street header p{font-size:13px;color:#c4cad3;flex:1;min-width:14em}
-.arrows{display:flex;gap:8px}
-.arrows button{width:42px;height:42px;border-radius:50%;border:1.5px solid #4a505c;background:none;color:#fff;font-size:17px;cursor:pointer}
-.arrows button:hover{background:#fff;color:var(--ink)}
-.row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px var(--gut) 22px;margin-inline:calc(var(--gut) * -1);scrollbar-width:thin;scrollbar-color:#4a505c transparent}
-.shopf{flex:none;width:min(350px,80vw);scroll-snap-align:start;scroll-margin-left:var(--gut);text-decoration:none;display:flex;flex-direction:column;background:#262a33;border-radius:4px 4px 10px 10px;transition:transform .3s}
-.shopf:hover{transform:translateY(-6px)}
-.awning{height:26px;background:repeating-linear-gradient(90deg,var(--c) 0 26px,#fff 26px 52px);border-radius:4px 4px 0 0;position:relative}
-.awning::after{content:"";position:absolute;left:0;right:0;top:100%;height:9px;background:radial-gradient(circle at 13px 0,var(--c) 0 12px,transparent 13px) 0 0/52px 9px,radial-gradient(circle at 39px 0,#fff 0 12px,transparent 13px) 0 0/52px 9px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35))}
-.shopf .glass{display:block;margin:22px 14px 0;border:4px solid #0f1116;background:#0f1116;position:relative;overflow:hidden}
-.shopf img{aspect-ratio:8/5;object-fit:cover;width:100%;height:auto;transition:transform .5s}
-.shopf:hover img{transform:scale(1.05)}
-.shopf .glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16) 0 18%,transparent 18% 100%);pointer-events:none}
-.shopf .info{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.shopf h3{font-size:17px;font-weight:900;line-height:1.5}
-.shopf .d{font-size:12.5px;color:#c4cad3;line-height:1.7}
-.shopf .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;font-family:var(--mono);font-size:10.5px}
-.shopf .tags span{border:1px solid #4a505c;border-radius:4px;padding:1px 7px;color:#c4cad3}
-.shopf .tags span:first-child{background:var(--c);border-color:var(--c);color:var(--ct,#fff);font-weight:700}
-
-/* ---------- price ---------- */
-.price{background:var(--indigo);color:#fff;padding-block:clamp(70px,10vw,130px)}
-.price .kicker::before{background:var(--yolk)}
-.price .cols{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,90px);align-items:start;margin-top:30px}
-.tanzaku{display:flex;flex-direction:row-reverse;gap:clamp(8px,1.2vw,16px)}
-.tanzaku li{list-style:none;writing-mode:vertical-rl;background:#fbfaf5;color:var(--ink);padding:22px 10px 26px;min-height:clamp(250px,34vw,340px);width:clamp(50px,6.4vw,74px);display:flex;justify-content:space-between;align-items:center;box-shadow:3px 5px 0 rgba(0,0,0,.25);position:relative}
-.tanzaku li:nth-child(even){transform:translateY(14px) rotate(.8deg)}
-.tanzaku li:nth-child(3){transform:rotate(-1deg)}
-.tanzaku li::before{content:"";position:absolute;top:8px;left:50%;width:7px;height:7px;border-radius:50%;background:var(--tomato);transform:translateX(-50%)}
-.tanzaku b{font-family:var(--disp);font-weight:400;font-size:clamp(17px,2vw,24px);letter-spacing:.14em}
-.tanzaku span{font-weight:900;font-size:clamp(12px,1.3vw,15px);color:var(--tomato);letter-spacing:.14em}
-.tanzaku{margin:0;padding:0}
-.ptable{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}
-.ptable th,.ptable td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid rgba(255,255,255,.22);vertical-align:top}
-.ptable thead th{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.1em;color:#b8c2f5;border-bottom-color:#fff}
-.ptable tbody th{font-weight:900;white-space:nowrap}
-.ptable .yen{font-family:var(--disp);font-size:clamp(17px,1.8vw,22px);white-space:nowrap;color:var(--yolk);font-variant-numeric:tabular-nums}
-.ptable td small{display:block;color:#c9d0f7;font-size:12px}
-.price .fine{color:#c9d0f7}
-.tw{overflow-x:auto}
-.price .cols>*{min-width:0}
-
-/* ---------- flow ---------- */
-.flow{padding-block:clamp(70px,10vw,130px)}
-.flow .intro{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-top:18px}
-.flow .intro p{max-width:30em;font-size:14px;color:var(--mute)}
-.linemap{--prog:0;position:relative;margin:70px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7,1fr)}
-.linemap::before,.linemap::after{content:"";position:absolute;left:calc(100% / 14);right:calc(100% / 14);top:9px;height:8px;border-radius:9px;background:#cfd6de}
-.linemap::after{background:var(--leaf);right:auto;width:calc((100% - 100% / 7) * var(--prog))}
-.tram{position:absolute;z-index:2;top:-22px;left:calc(100% / 14 + (100% - 100% / 7) * var(--prog));transform:translateX(-50%);background:var(--yolk);border:2px solid var(--ink);border-radius:6px;font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 8px;white-space:nowrap}
-.tram::after{content:"";position:absolute;left:20%;right:20%;bottom:-6px;height:4px;background:radial-gradient(circle,var(--ink) 0 2px,transparent 2.5px) 0 0/50% 4px}
-.linemap li{position:relative;padding:44px 8px 0;text-align:center}
-.linemap li::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;border:6px solid #cfd6de;transition:border-color .3s}
-.linemap li.pass::before{border-color:var(--leaf)}
-.linemap b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(15px,1.7vw,21px)}
-.linemap em{display:block;font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--tomato);margin:2px 0 8px}
-.linemap span{display:block;font-size:12.5px;line-height:1.7;color:var(--mute);text-align:left}
-
-/* ---------- contact ---------- */
-.contact{background:var(--yolk);padding-block:clamp(70px,10vw,130px)}
-.contact .kicker::before{background:var(--ink)}
-.contact h2{margin-top:16px}
-.contact h2 mark{background:var(--ink);color:var(--yolk);padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.ask{margin-top:36px;display:grid;gap:22px;max-width:780px}
-.ask label,.ask legend{font-weight:900;font-size:13px;display:block;margin-bottom:8px;padding:0}
-.bigsearch{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:6px 8px 6px 22px;box-shadow:5px 6px 0 var(--ink)}
-.bigsearch svg{width:22px;height:22px;flex:none}
-.bigsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:700 clamp(16px,2vw,21px) var(--body);padding:10px 0;color:var(--ink)}
-.ask fieldset{border:0;margin:0;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips label{margin:0;cursor:pointer}
-.chips input{position:absolute;opacity:0}
-.chips span{display:block;border:2px solid var(--ink);border-radius:99px;padding:7px 16px;font-size:13px;font-weight:900;background:transparent;transition:background .2s,color .2s}
-.chips input:checked+span{background:var(--ink);color:var(--yolk)}
-.chips input:focus-visible+span{outline:3px solid var(--tomato);outline-offset:3px}
-.ask textarea{width:100%;border:2px solid var(--ink);border-radius:10px;background:#fff;font:500 15px/1.8 var(--body);padding:12px 16px;min-height:96px;resize:vertical;color:var(--ink)}
-.done{font-weight:900;font-size:14px;background:#fff;border-left:6px solid var(--leaf);padding:12px 16px}
-footer{background:var(--ink);color:#aab2bd;font-size:12px;padding:26px var(--gut);display:flex;justify-content:space-between;gap:10px 30px;flex-wrap:wrap}
+.rise{opacity:0;transform:translateY(26px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
 
 @media(max-width:860px){
-  .nav ul{font-size:12px}.logo small{display:none}
-  .layers,.pub{display:none}
-  .open{justify-content:flex-end;padding-bottom:84px}
-  .close{padding-bottom:26px}
-  .about .grid{grid-template-columns:1fr}.me{max-width:260px}
-  .price .cols{grid-template-columns:1fr}.tanzaku{justify-content:center}
-  .linemap{grid-template-columns:1fr;margin-top:40px;padding-left:6px}
-  .linemap::before,.linemap::after{left:15px;right:auto;top:13px;bottom:13px;width:8px;height:auto}
-  .linemap::after{height:calc((100% - 26px) * var(--prog));bottom:auto;width:8px}
-  .tram{display:none}
-  .linemap li{padding:0 0 30px 58px;text-align:left}
-  .linemap li::before{left:6px;margin-left:0}
-  .linemap em{display:inline-block;margin:0 0 4px}
+  .nav ul{gap:14px;font-size:11px;letter-spacing:.14em}
+  .about,.two{grid-template-columns:1fr}
+  .ph{max-width:320px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr;border-top:0;border-left:1px solid #b9c4bc;margin-top:40px}
+  .steps li{padding:0 0 28px 26px}.steps li::before{top:10px;left:-5px}
+  td.y{font-size:16px}
+}
+@media(max-width:560px){
+  h2{font-size:20px;letter-spacing:.1em}
+  .after p.l{font-size:19px;letter-spacing:.1em}
+  .nav ul li:nth-child(n+4){display:none}
+  .grid{grid-template-columns:1fr}
+  table,tbody,tr,th,td{display:block}
+  tr{border-bottom:1px solid var(--line);padding:16px 0}
+  tr:first-child{border-top:1px solid var(--ink)}
+  th,td,tr:first-child th,tr:first-child td{border:0;padding:0}
+  td.y{padding:0;margin:2px 0 4px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .fv{height:auto}.stage{position:relative}
-  .hint,.skip{display:none}
-  .search .q::after,.reel .track,.hint i{animation:none}
-  .reel{overflow-x:auto}
-  *{transition:none!important}
+  #cloud,.white,.after,.scroll{display:none}
+  .rise{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top">稜線 RYOSEN<small>Web・アプリ制作</small></a>
+  <a class="logo" href="#top">稜線</a>
   <ul>
-    <li><a href="#works">実績</a></li>
-    <li><a href="#price">料金</a></li>
-    <li><a href="#flow">流れ</a></li>
-    <li><a href="#contact">相談</a></li>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#works">WORKS</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+    <li><a href="#price">PRICE</a></li>
+    <li><a href="#flow">FLOW</a></li>
   </ul>
 </header>
 
-<main>
-<section class="fv" id="top" aria-label="ファーストビュー">
+<main id="main">
+<section class="fv" id="top" aria-label="ファーストビュー" style="padding:0">
   <div class="stage" id="stage">
-    <aside class="layers" id="layers" aria-hidden="true">
-      <p>LAYERS</p>
-      <ol><li data-k="nav">ヘッダー</li><li data-k="ttl">見出し</li><li data-k="btn">ボタン</li><li data-k="cards">お店カード</li><li data-k="sp">スマホ表示</li></ol>
-    </aside>
-    <div class="pub" id="pub" aria-hidden="true">公開する</div>
-
-    <div class="winbox" id="winbox">
-      <div class="win" id="win">
-        <div class="chrome" id="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">https://anomachi-shotengai.jp</span></div>
-        <div class="view">
-          <picture><source media="(orientation:portrait)" srcset="img/street-t.jpg"><img src="img/street-w.jpg" alt="夕方、明かりのともるアーケード商店街を行き交う人たち（イメージ）" fetchpriority="high"></picture>
-          <div class="shade" id="shade"></div>
-          <div class="site" id="site" aria-hidden="true">
-            <div class="el s-nav" data-k="nav"><b>あの町商店街</b><span>お店</span><span>催し</span><span>行き方</span></div>
-            <p class="el s-ttl" data-k="ttl">今日も、<br>あの店が開いている。</p>
-            <span class="el s-btn" data-k="btn">お店をさがす</span>
-            <div class="el s-cards" data-k="cards">
-              <figure><img src="img/shop.jpg" alt=""><figcaption>惣菜</figcaption></figure>
-              <figure><img src="img/market.jpg" alt=""><figcaption>朝市</figcaption></figure>
-              <figure><img src="img/craft.jpg" alt=""><figcaption>手しごと</figcaption></figure>
-            </div>
-          </div>
-        </div>
-      </div>
-      <span class="sel" id="sel" aria-hidden="true"><b>1440 × 900</b></span>
+    <div class="photo"><picture><source media="(orientation:portrait)" srcset="img/mountain-t.jpg"><img id="photo" src="img/mountain-w.jpg" alt="夜明け前、雲海の上に連なる雪の山並み（イメージ）" fetchpriority="high"></picture></div>
+    <canvas id="cloud" aria-hidden="true"></canvas>
+    <div class="white" id="white"></div>
+    <div class="copy" id="copy">
+      <h1>地方の魅力を、<br>もっと遠くへ。</h1>
+      <p>Web・LP・アプリ・ゲーム制作｜PORTFOLIO</p>
     </div>
-    <div class="el phone" id="phone" data-k="sp" aria-hidden="true"><img src="img/street-t.jpg" alt=""><em>今日も、<br>あの店が<br>開いている。</em><span>お店をさがす</span></div>
-    <div class="cursor" id="cursor" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 1l15 9-7 1.6L6.5 19z" fill="#16181d" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><b>制作中</b></div>
-
-    <div class="open" id="open">
-      <div class="search" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg><span class="q" id="q">駅前商店街 コロッケ 評判</span></div>
-      <p class="hits" aria-hidden="true"><b>0件</b>一致する情報は見つかりませんでした</p>
-      <h1>いい町ほど、<br><span>検索</span>に出てこない。</h1>
-      <p class="lead">地方のお店・まち・ひとを、<b>Webサイト・LP・アプリ・ゲーム</b>にして届ける個人制作者のポートフォリオです。</p>
-    </div>
-    <div class="close" id="close">
-      <div>
-        <p class="hits"><b>1件</b>anomachi-shotengai.jp が見つかりました</p>
-        <h2>見つけてもらえる形に、つくる。</h2>
-      </div>
-      <a class="btn" href="#works">制作実績を見る <span aria-hidden="true">↓</span></a>
-    </div>
-    <div class="hint" id="hint" aria-hidden="true">SCROLL<i></i></div>
-    <a class="skip" id="skip" href="#about">演出をスキップ</a>
-  </div>
-</section>
-
-<section class="about wrap" id="about">
-  <p class="kicker">つくっている人</p>
-  <div class="grid">
-    <div class="me" role="img" aria-label="制作者の写真が入る場所">
-      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><circle cx="32" cy="24" r="11"/><path d="M10 58c2-13 11-19 22-19s20 6 22 19"/></svg>
-      ここにご本人の写真が入ります<br><span style="font-weight:500;font-size:12px">（取材先やお店の人と写っている1枚がおすすめ）</span>
-    </div>
-    <div>
-      <h2 class="h">画面の前より先に、<br>現地に行きます。</h2>
-      <p class="t">店先で話を聞いて、写真を撮って、その土地の言葉を拾ってからつくり始めます。企画・デザイン・実装・公開後の運用まで、ひとりで担当します。窓口がずっと同じなので、話が早いです。</p>
-      <ul class="facts">
-        <li><b>BASE</b><span>富山県</span></li>
-        <li><b>MAKE</b><span>Webサイト ／ LP ／ スマホアプリ・モバイルオーダー ／ ブラウザゲーム</span></li>
-        <li><b>ROLE</b><span>企画・取材・デザイン・実装・運用</span></li>
-        <li><b>TOOLS</b><span>HTML / CSS / JavaScript・React・Three.js</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-<div class="reel" aria-label="取材でよく行く場所の写真">
-  <div class="track" id="reel"></div>
-</div>
-<p class="fine wrap">※ 風景・人物の写真はAIで生成したイメージです。実際の取材写真に差し替える前提です。</p>
-
-<section class="works" id="works">
-  <div class="wrap">
-    <p class="kicker">WORKS — 実績商店街</p>
-    <div class="intro">
-      <h2 class="h">通りごとに、<br>のぞいていってください。</h2>
-      <p>つくったものを4本の通りに分けました。どの店先も、クリックすると実物が開きます。掲載しているのは制作サンプル（架空の店舗・ブランド）です。</p>
-    </div>
-    <ul class="jump" id="jump"></ul>
-    <div id="streets"></div>
-  </div>
-</section>
-
-<section class="price" id="price">
-  <div class="wrap">
-    <p class="kicker">PRICE — お品書き</p>
-    <h2 class="h" style="margin-top:16px">料金のめやす。</h2>
-    <div class="cols">
-      <ul class="tanzaku" aria-hidden="true">
-        <li><b>ＬＰ制作</b><span>十五万円より</span></li>
-        <li><b>Ｗｅｂサイト</b><span>三十万円より</span></li>
-        <li><b>アプリ</b><span>五十万円より</span></li>
-        <li><b>ゲーム</b><span>二十万円より</span></li>
-        <li><b>運用・保守</b><span>月一万円より</span></li>
-      </ul>
-      <div>
-        <div class="tw">
-        <table class="ptable">
-          <thead><tr><th>つくるもの</th><th>料金</th><th>期間</th><th>含まれるもの</th></tr></thead>
-          <tbody>
-            <tr><th>LP制作</th><td class="yen">¥150,000〜</td><td>約3週間</td><td>1ページ・構成・原稿整理・スマホ対応<small>商品・催し・採用など、目的が1つのとき</small></td></tr>
-            <tr><th>Webサイト</th><td class="yen">¥300,000〜</td><td>約6週間</td><td>5ページ前後・お知らせ更新機能・基本のSEO<small>お店・会社・地域団体の公式サイト</small></td></tr>
-            <tr><th>アプリ・モバイルオーダー</th><td class="yen">¥500,000〜</td><td>約2か月〜</td><td>画面設計・実装・テスト<small>注文、予約、館内ガイドなど</small></td></tr>
-            <tr><th>ブラウザゲーム</th><td class="yen">¥200,000〜</td><td>約4週間〜</td><td>企画・イラスト素材の調整・スマホ操作対応<small>催しの集客、研修、子ども向けなど</small></td></tr>
-            <tr><th>運用・保守</th><td class="yen">月 ¥10,000〜</td><td>毎月</td><td>更新代行・不具合対応・アクセスの報告</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <p class="fine">※ 金額と期間は仮の数字です。実際の料金に差し替えてください。取材・撮影の交通費は別途、という想定で書いています。</p>
-      </div>
+    <div class="scroll" id="scroll" aria-hidden="true">SCROLL<i></i></div>
+    <div class="after" id="after">
+      <p class="l">雲を抜けた先に、<br>まだ知られていない景色がある。</p>
+      <p class="s">それを、画面の向こうの人に届ける仕事をしています。</p>
+      <svg id="ridge" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path id="ridgePath"/></svg>
     </div>
   </div>
 </section>
 
-<section class="flow wrap" id="flow">
-  <p class="kicker">FLOW — 制作の流れ</p>
-  <div class="intro">
-    <h2 class="h">相談から公開まで、<br>各駅停車で。</h2>
-    <p>急行はありません。ひと駅ずつ確認しながら進むので、途中で「思っていたのと違う」が起きにくい進め方です。</p>
+<svg class="spine" id="spine" aria-hidden="true"><path id="spinePath"/></svg>
+
+<section class="about" id="about" data-ridge>
+  <div class="ph rise" role="img" aria-label="制作者の写真が入る場所">ご本人の写真が<br>入ります</div>
+  <div class="rise">
+    <p class="en">ABOUT</p>
+    <h2>土地に通って、<br>Webとアプリをつくっています。</h2>
+    <p class="t">店先で話を聞き、写真を撮り、その土地の言葉を拾ってからつくり始めます。企画・デザイン・実装・公開後の運用まで、ひとりで担当します。</p>
+    <dl><dt>BASE</dt><dd>富山県</dd><dt>MAKE</dt><dd>Webサイト／LP／アプリ／ブラウザゲーム</dd><dt>ROLE</dt><dd>企画・取材・デザイン・実装・運用</dd></dl>
   </div>
-  <ol class="linemap" id="linemap">
-    <li><b>相談</b><em>無料・約60分</em><span>困りごとと予算感を聞きます。まだ何も決まっていなくて大丈夫です。</span></li>
-    <li><b>現地取材</b><em>1〜2日</em><span>お店や町を歩いて、話を聞き、写真を撮ります。</span></li>
-    <li><b>設計</b><em>約1週間</em><span>誰に何を伝えるか、ページの構成と見積もりを出します。</span></li>
-    <li><b>デザイン</b><em>1〜2週間</em><span>実際の画面の見た目をつくり、確認してもらいます。</span></li>
-    <li><b>実装</b><em>2〜4週間</em><span>スマホとPCで動く形に組み立て、テストします。</span></li>
-    <li><b>公開</b><em>1日</em><span>検索に出るよう設定して公開。更新の方法もお伝えします。</span></li>
-    <li><b>運用</b><em>毎月</em><span>更新と改善を続けます。ここからが本番です。</span></li>
-    <span class="tram" aria-hidden="true">各停</span>
+</section>
+
+<section id="works" data-ridge>
+  <div class="head rise">
+    <div><p class="en">WORKS</p><h2>制作実績</h2></div>
+    <div class="tabs" id="tabs" role="group" aria-label="実績の区分"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="more" id="more"><button type="button" id="moreBtn"></button></p>
+  <p class="note">※ 掲載しているのは制作サンプル（架空の店舗・ブランド）です。</p>
+</section>
+
+<div class="band rise" id="band"><img src="img/paddy.jpg" alt="夕焼けを映す水田に家々が点在する平野（イメージ）" loading="lazy"><p>その土地にしかない景色を、画面の向こうへ。</p></div>
+
+<section id="price" data-ridge>
+  <div class="two">
+    <div class="rise"><p class="en">PRICE</p><h2>料金のめやす</h2><p class="note">※ 金額と期間は仮の数字です。<br>実際の料金に差し替えてください。</p></div>
+    <table class="rise">
+      <tbody>
+        <tr><th>LP制作</th><td class="y">¥150,000〜</td><td>1ページ・構成・スマホ対応<br><small>約3週間</small></td></tr>
+        <tr><th>Webサイト</th><td class="y">¥300,000〜</td><td>5ページ前後・お知らせ更新機能<br><small>約6週間</small></td></tr>
+        <tr><th>アプリ</th><td class="y">¥500,000〜</td><td>画面設計・実装・テスト<br><small>約2か月〜</small></td></tr>
+        <tr><th>ブラウザゲーム</th><td class="y">¥200,000〜</td><td>企画・実装・スマホ操作対応<br><small>約4週間〜</small></td></tr>
+        <tr><th>運用・保守</th><td class="y">月 ¥10,000〜</td><td>更新代行・不具合対応</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="flow" id="flow" data-ridge>
+  <div class="rise"><p class="en">FLOW</p><h2>制作の流れ</h2></div>
+  <ol class="steps rise">
+    <li><i>01</i><b>相談</b><p>困りごとと予算感を伺います。無料です。</p></li>
+    <li><i>02</i><b>現地取材</b><p>歩いて、話を聞いて、写真を撮ります。</p></li>
+    <li><i>03</i><b>設計</b><p>構成と見積もりをお出しします。</p></li>
+    <li><i>04</i><b>デザイン</b><p>画面の見た目を確認いただきます。</p></li>
+    <li><i>05</i><b>実装</b><p>スマホとPCで動く形に組み立てます。</p></li>
+    <li><i>06</i><b>公開・運用</b><p>公開後も更新と改善を続けます。</p></li>
   </ol>
 </section>
 
 <section class="contact" id="contact">
-  <div class="wrap">
-    <p class="kicker">CONTACT — 相談する</p>
-    <h2 class="h"><mark id="town">あなたの町</mark>を、<br>検索で見つかる場所に。</h2>
-    <form class="ask" id="ask" novalidate>
-      <div>
-        <label for="townInput">町・お店・団体の名前を入れてみてください</label>
-        <div class="bigsearch">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg>
-          <input id="townInput" name="town" type="text" maxlength="24" placeholder="例：〇〇商店街" autocomplete="off">
-        </div>
-      </div>
-      <fieldset>
-        <legend>つくりたいもの（いくつでも）</legend>
-        <div class="chips">
-          <label><input type="checkbox" id="k1" name="kind" value="Webサイト"><span>Webサイト</span></label>
-          <label><input type="checkbox" id="k2" name="kind" value="LP"><span>LP</span></label>
-          <label><input type="checkbox" id="k3" name="kind" value="アプリ"><span>アプリ</span></label>
-          <label><input type="checkbox" id="k4" name="kind" value="ゲーム"><span>ゲーム</span></label>
-          <label><input type="checkbox" id="k5" name="kind" value="未定"><span>まだ決めていない</span></label>
-        </div>
-      </fieldset>
-      <div>
-        <label for="memo">ひとこと（任意）</label>
-        <textarea id="memo" name="memo" placeholder="例：来年の春の催しまでに、案内ページがほしい"></textarea>
-      </div>
-      <div><button class="btn" type="submit">この内容で相談する（デモ）</button></div>
-      <p class="done" id="done" hidden></p>
-    </form>
-  </div>
+  <img src="img/field.jpg" alt="朝霧の山あいの畑で収穫をする人たち（イメージ）" loading="lazy">
+  <p class="en">CONTACT</p>
+  <h2>あなたの土地の話を、<br>聞かせてください。</h2>
+  <p class="t">まだ形になっていない段階のご相談も歓迎です。</p>
+  <button class="btn" type="button" id="ask">相談する</button>
+  <p class="msg" id="msg" hidden>デモのため、ここから先の送信機能はありません。実際の連絡先に差し替えます。</p>
 </section>
 </main>
-<footer><span>© 稜線 RYOSEN — ポートフォリオ案のデモです。フォームは送信されません。</span><span>写真はAI生成のイメージ、実績は制作サンプルです。</span></footer>
+<footer><span>© RYOSEN — WEB / LP / APP / GAME</span><span>ポートフォリオ案のデモです。風景写真はAIで生成したイメージです。</span></footer>
 
 <script>
 (() => {
@@ -437,150 +246,192 @@ footer{background:var(--ink);color:#aab2bd;font-size:12px;padding:26px var(--gut
   const lerp = (a, b, t) => a + (b - a) * t;
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
-  /* ---------- FV ---------- */
-  const fv = $('top'), stage = $('stage'), nav = $('nav');
-  const winbox = $('winbox'), win = $('win'), chrome = $('chrome'), sel = $('sel'), phone = $('phone'), cursor = $('cursor');
-  const steps = [['nav', .40, .45], ['ttl', .46, .52], ['btn', .53, .57], ['cards', .58, .65], ['sp', .67, .74]];
-  const els = Object.fromEntries(steps.map(([k]) => [k, document.querySelector(`.el[data-k="${k}"]`)]));
-  const lis = Object.fromEntries(steps.map(([k]) => [k, document.querySelector(`.layers li[data-k="${k}"]`)]));
-  let target = reduce ? 1 : 0, cur = target, cx = 0, cy = 0;
-
-  function render(p) {
-    const W = stage.clientWidth, H = stage.clientHeight, sp = W < 860;
-    const e = ease(seg(p, .13, .36));
-    const r = sp ? { x: .05 * W, y: .13 * H, w: .9 * W, h: .47 * H } : { x: .22 * W, y: .15 * H, w: .56 * W, h: .56 * H };
-    const x = lerp(0, r.x, e), y = lerp(0, r.y, e), w = lerp(W, r.w, e), h = lerp(H, r.h, e);
-    winbox.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-    winbox.style.width = w.toFixed(1) + 'px'; winbox.style.height = h.toFixed(1) + 'px';
-    win.style.borderRadius = (e * 12) + 'px';
-    win.style.boxShadow = `0 ${30 * e}px ${70 * e}px rgba(22,24,29,${.3 * e})`;
-    chrome.style.height = (e * 34) + 'px';
-    $('shade').style.opacity = lerp(.58, .12, e);
-    const ui = seg(p, .3, .37) * (1 - seg(p, .84, .9));
-    sel.style.opacity = ui; sel.style.setProperty('--w', w.toFixed(0) + 'px');
-    $('layers').style.opacity = seg(p, .3, .37); $('pub').style.opacity = seg(p, .3, .37);
-    steps.forEach(([k, a, b]) => {
-      els[k].classList.toggle('wire', p >= a); els[k].classList.toggle('on', p >= b);
-      lis[k].classList.toggle('act', p >= a && p < b); lis[k].classList.toggle('done', p >= b);
-    });
-    const pw = sp ? .25 * W : Math.min(.125 * W, .34 * H), ph = pw * 2.05;
-    phone.style.width = pw + 'px'; phone.style.height = ph + 'px';
-    phone.style.left = (sp ? W - pw - .05 * W + 6 : .82 * W) + 'px';
-    phone.style.top = (sp ? r.y + r.h - ph * .62 : .22 * H) + 'px';
-    const pubDone = p >= .84;
-    $('pub').classList.toggle('done', pubDone); $('pub').textContent = pubDone ? '公開しました ✓' : '公開する';
-
-    $('open').style.opacity = 1 - seg(p, .05, .13);
-    $('open').style.visibility = p < .13 ? 'visible' : 'hidden';
-    $('open').style.transform = `translate3d(0,${-seg(p, 0, .13) * 40}px,0)`;
-    const c = ease(seg(p, .86, .94));
-    $('close').style.opacity = c; $('close').style.visibility = c > .02 ? 'visible' : 'hidden';
-    $('close').style.transform = `translate3d(0,${(1 - c) * 20}px,0)`;
-    $('hint').style.opacity = 1 - seg(p, .02, .07);
-    $('skip').style.visibility = p < .13 ? 'visible' : 'hidden';
-    nav.classList.toggle('dark', e > .5);
-    nav.style.color = nav.classList.contains('solid') ? '' : (e > .5 ? 'var(--ink)' : '#fff');
-
-    /* カーソル：いま組んでいる要素へ */
-    let aim = els.nav;
-    for (const [k, a] of steps) if (p >= a - .03) aim = els[k];
-    if (p >= .8 && !sp) aim = $('pub');
-    const sr = stage.getBoundingClientRect(), ar = aim.getBoundingClientRect();
-    const tx = ar.left - sr.left + ar.width * .7, ty = ar.top - sr.top + ar.height * .6;
-    cx += (tx - cx) * .12; cy += (ty - cy) * .12;
-    cursor.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
-    cursor.style.opacity = seg(p, .36, .4) * (1 - seg(p, .86, .9));
+  /* ---------- 稜線の形 ---------- */
+  // x: 0..1 → 高さ 0..1（山の輪郭）
+  function profile(seed) {
+    const r = rng(seed), ph = [r() * 9, r() * 9, r() * 9], peak = .25 + r() * .5;
+    return x => {
+      const env = Math.sin(Math.PI * x) ** .8;
+      const big = Math.exp(-((x - peak) ** 2) / .012);
+      const n = .5 + .28 * Math.sin(x * 9 + ph[0]) + .16 * Math.sin(x * 23 + ph[1]) + .06 * Math.sin(x * 61 + ph[2]);
+      return env * (.42 * n + .58 * big * (.8 + .2 * Math.sin(x * 40 + ph[2])));
+    };
   }
+
+  /* ---------- FV：雲 ---------- */
+  const fv = $('top'), stage = $('stage'), nav = $('nav');
+  const cv = $('cloud'), cx = cv.getContext('2d');
+  const tmp = document.createElement('canvas'), tx = tmp.getContext('2d');
+  let pattern = null;
+  function makeTexture() {
+    const N = 256, t = document.createElement('canvas'); t.width = t.height = N;
+    const c = t.getContext('2d'), im = c.createImageData(N, N), r = rng(20);
+    const grids = [4, 8, 16, 32].map(g => ({ g, v: Array.from({ length: g * g }, r) }));
+    const s = u => u * u * (3 - 2 * u);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      let n = 0, amp = .5;
+      for (const { g, v } of grids) {
+        const fx = x / N * g, fy = y / N * g, x0 = Math.floor(fx), y0 = Math.floor(fy), ux = s(fx - x0), uy = s(fy - y0);
+        const a = v[y0 % g * g + x0 % g], b = v[y0 % g * g + (x0 + 1) % g], d = v[(y0 + 1) % g * g + x0 % g], e = v[(y0 + 1) % g * g + (x0 + 1) % g];
+        n += amp * lerp(lerp(a, b, ux), lerp(d, e, ux), uy); amp *= .5;
+      }
+      const i = (y * N + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = 255;
+      im.data[i + 3] = 255 * s(clamp((n - .36) / .3));
+    }
+    c.putImageData(im, 0, 0);
+    pattern = tx.createPattern(t, 'repeat');
+  }
+  function sizeCloud() {
+    const k = Math.min(1, 820 / stage.clientWidth);
+    cv.width = tmp.width = Math.round(stage.clientWidth * k); cv.height = tmp.height = Math.round(stage.clientHeight * k);
+  }
+  function drawCloud(p, time) {
+    const w = cv.width, h = cv.height;
+    cx.clearRect(0, 0, w, h);
+    if (p <= .02) return;
+    const mix = seg(p, .15, .7), col = `rgb(${lerp(188, 251, mix) | 0},${lerp(198, 251, mix) | 0},${lerp(218, 249, mix) | 0})`;
+    [[5.2, .05, .7, 7], [3.4, .12, .8, -11], [2.3, .2, .9, 16]].forEach(([sc, start, end, drift], i) => {
+      const t = ease(seg(p, start, end)), front = lerp(1.2, -.5, t) * h, band = .26 * h, s = sc * w / 700;
+      tx.globalCompositeOperation = 'source-over'; tx.clearRect(0, 0, w, h);
+      pattern.setTransform(new DOMMatrix().translate(time * drift * .001 * s + i * 90, front * .35 + i * 60).scale(s, s * .55));
+      tx.fillStyle = pattern; tx.fillRect(0, 0, w, h);
+      let g = tx.createLinearGradient(0, front - band, 0, front + band);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000');
+      tx.globalCompositeOperation = 'destination-in'; tx.fillStyle = g; tx.fillRect(0, 0, w, h);
+      g = tx.createLinearGradient(0, front + band * .4, 0, front + band * 2.2);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, '#fff');
+      tx.globalCompositeOperation = 'source-over'; tx.fillStyle = g; tx.fillRect(0, 0, w, h);
+      tx.globalCompositeOperation = 'source-in'; tx.fillStyle = col; tx.fillRect(0, 0, w, h);
+      cx.globalAlpha = .72 + i * .14; cx.drawImage(tmp, 0, 0);
+    });
+    cx.globalAlpha = 1;
+  }
+
+  /* FVの終わりに引かれる稜線 */
+  const ridgePath = $('ridgePath'), f0 = profile(7);
+  let d0 = 'M0,190';
+  for (let i = 0; i <= 200; i++) d0 += ` L${i * 5},${(190 - f0(i / 200) * 180).toFixed(1)}`;
+  ridgePath.setAttribute('d', d0);
+  const ridgeLen = ridgePath.getTotalLength();
+  ridgePath.style.strokeDasharray = ridgeLen;
+
+  let target = 0, cur = 0;
+  function renderFV(p, time) {
+    $('photo').style.transform = `scale(${(1 + p * .16).toFixed(4)})`;
+    $('copy').style.opacity = 1 - seg(p, .06, .24);
+    $('copy').style.transform = `translate3d(0,${(-seg(p, 0, .24) * 50).toFixed(1)}px,0)`;
+    $('scroll').style.opacity = 1 - seg(p, .02, .1);
+    drawCloud(p, time);
+    $('white').style.opacity = ease(seg(p, .56, .78));
+    const a = ease(seg(p, .76, .88));
+    $('after').style.opacity = a; $('after').style.visibility = a > .01 ? 'visible' : 'hidden';
+    $('after').style.transform = `translate3d(0,${((1 - a) * 22).toFixed(1)}px,0)`;
+    ridgePath.style.strokeDashoffset = ridgeLen * (1 - ease(seg(p, .8, .99)));
+    nav.classList.toggle('ink', p > .66);
+  }
+
+  /* ---------- ページを貫く一本の線 ---------- */
+  const main = $('main'), spine = $('spine'), spinePath = $('spinePath');
+  let spineLen = 0, marks = [];
+  function buildSpine() {
+    const W = main.clientWidth, top = main.getBoundingClientRect().top;
+    const m = Math.max(12, Math.min(W * .035, 60)), secs = [...document.querySelectorAll('[data-ridge]')];
+    const amp = Math.min(72, W * .09);
+    let d = '', side = 0, y0 = fv.offsetHeight;
+    secs.forEach((s, k) => {
+      const y = s.getBoundingClientRect().top - top + Math.min(86, amp + 22), f = profile(31 + k * 17);
+      const xa = side ? W - m : m, xb = side ? m : W - m;
+      d += (k ? ' L' : 'M') + `${xa},${k ? y : y0} L${xa},${y}`;
+      for (let i = 1; i <= 160; i++) { const u = i / 160; d += ` L${lerp(xa, xb, u).toFixed(1)},${(y - f(side ? 1 - u : u) * amp).toFixed(1)}`; }
+      side = 1 - side;
+    });
+    const endY = $('contact').getBoundingClientRect().top - top;
+    d += ` L${side ? W - m : m},${endY}`;
+    spinePath.setAttribute('d', d);
+    spineLen = spinePath.getTotalLength();
+    spinePath.style.strokeDasharray = spineLen;
+    marks = []; let maxY = 0;
+    for (let l = 0; l <= spineLen; l += 24) { maxY = Math.max(maxY, spinePath.getPointAtLength(l).y); marks.push(maxY); }
+    drawSpine();
+  }
+  function drawSpine() {
+    if (!spineLen) return;
+    if (reduce) { spinePath.style.strokeDashoffset = 0; return; }
+    const y = scrollY + innerHeight * .72 - (main.getBoundingClientRect().top + scrollY);
+    let lo = 0, hi = marks.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; marks[mid] <= y ? lo = mid : hi = mid - 1; }
+    spinePath.style.strokeDashoffset = Math.max(0, spineLen - (marks[0] > y ? 0 : lo * 24));
+  }
+
+  /* ---------- スクロール ---------- */
+  const bandImg = document.querySelector('#band img');
   function measure() {
     const r = fv.getBoundingClientRect();
-    if (!reduce) target = clamp(-r.top / (fv.offsetHeight - innerHeight));
-    nav.classList.toggle('solid', r.bottom < 70);
-    const lm = $('linemap').getBoundingClientRect();
-    const prog = clamp((innerHeight * .72 - lm.top) / (lm.height + innerHeight * .2));
-    $('linemap').style.setProperty('--prog', prog.toFixed(3));
-    [...$('linemap').children].forEach((li, i) => li.tagName === 'LI' && li.classList.toggle('pass', prog >= i / 6 - .01));
+    target = clamp(-r.top / (fv.offsetHeight - innerHeight));
+    nav.classList.toggle('solid', r.bottom < 60);
+    drawSpine();
+    if (!reduce) { const b = $('band').getBoundingClientRect(); bandImg.style.transform = `translate3d(0,${(clamp((innerHeight - b.top) / (innerHeight + b.height)) - .5) * 16}%,0)`; }
   }
-  function loop() {
-    cur += (target - cur) * .14;
+  function loop(time) {
+    cur += (target - cur) * .12;
     if (Math.abs(target - cur) < .0004) cur = target;
-    render(cur);
+    if (cur < 1 || target < 1) renderFV(cur, time);
     requestAnimationFrame(loop);
   }
   addEventListener('scroll', measure, { passive: true });
-  addEventListener('resize', measure);
-
-  /* 検索窓のタイピング */
-  const phrases = ['駅前商店街 コロッケ 評判', '朝市 何時から', '山あいの木工所 見学', 'あの町 お祭り 今年'];
-  if (!reduce) {
-    const q = $('q'); let pi = 0, n = phrases[0].length, dir = -1, wait = 40;
-    setInterval(() => {
-      if (wait > 0) { wait--; return; }
-      n += dir;
-      if (n <= 0) { dir = 1; pi = (pi + 1) % phrases.length; }
-      if (n >= phrases[pi].length) { dir = -1; wait = 34; }
-      q.textContent = phrases[pi].slice(0, n);
-    }, 70);
-  }
-
-  /* ---------- 取材写真 ---------- */
-  const shots = [['market', '朝市'], ['shop', '惣菜店の店先'], ['craft', '木工所'], ['field', '畑'], ['paddy', '田んぼ'], ['street-w', '商店街']];
-  $('reel').innerHTML = [...shots, ...shots].map(([f, c], i) => `<figure${i >= shots.length ? ' aria-hidden="true"' : ''}><img src="img/${f}.jpg" alt="${i >= shots.length ? '' : c + '（イメージ）'}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+  let rt; const rebuild = () => { clearTimeout(rt); rt = setTimeout(() => { sizeCloud(); buildSpine(); measure(); }, 120); };
+  addEventListener('resize', rebuild);
+  new ResizeObserver(rebuild).observe(main);
 
   /* ---------- 実績 ---------- */
-  const streets = [
-    { id: 'web', name: 'Webサイト通り', c: '#e5432d', note: '会社・お店・施設の公式サイト。何ページもある、いちばん大きな通り。', tag: 'WEB', items: [
-      ['haruma-recruit', '晴間建設 新卒採用サイト', '建設会社の採用サイト。仕事と人が伝わる構成に。', ['採用', 'Design & Dev']],
-      ['kurahaus-sample', 'KURAHAUS', '工務店のサイト。下層ページとお問い合わせまで。', ['工務店', 'Design & Dev']],
-      ['sakuhi-furisode', '振袖 咲日', '振袖アトリエのブランドサイト。', ['ブランド', 'Design & Dev']],
-      ['togi-running', 'TOGI RUNNING', 'スニーカーのブランドサイト。色替え・カート付き。', ['EC', 'React']],
-      ['float-wash', 'FLOAT WASH', 'コインランドリー。スクロールで進むFV演出。', ['店舗', 'Design & Dev']],
-      ['hidamari-bakery', 'ひだまりベーカリー', 'パン屋さんの朝を3Dで歩くサイト。', ['店舗', 'Three.js']]] },
-    { id: 'lp', name: 'LP横丁', c: '#ffcf33', ct: '#16181d', note: '1ページで伝えきる縦長ページ。予約・申込みにつなげます。', tag: 'LP', items: [
-      ['UN-JOUL-LP', 'Un Jour', '美容室のLP。スタイル切り替えと予約導線。', ['美容室', 'Design & Dev']],
-      ['skillshift-ai-academy', 'SkillShift AI Academy', '社会人向けAI講座のLP。事例タブとFAQ。', ['スクール', 'Design & Dev']],
-      ['mirai-code-lab', 'MIRAI CODE LAB', '小学生向けプログラミング教室のLP。', ['教室', 'Design & Dev']],
-      ['melua-clinic', 'MELUA CLINIC', 'クリニックのLP。料金プランの切り替え付き。', ['クリニック', 'Design & Dev']],
-      ['lumina-skin-clinic', 'LUMINA SKIN CLINIC', '美容皮膚科のLP。', ['クリニック', 'Design & Dev']],
-      ['kogashi-biyori', 'こがし日和', '焼き菓子の商品LP。数量を選んでカートへ。', ['食品', 'Design & Dev']]] },
-    { id: 'app', name: 'アプリ小路', c: '#178a5a', note: 'スマホで注文する、案内する。使うためのもの。', tag: 'APP', items: [
-      ['pantry-matcha', 'Pantry Matcha', '抹茶カフェのモバイルオーダー。', ['注文', 'UI & Dev']],
-      ['big-burger-diner', 'Big burger Diner', 'カスタマイズできるバーガー店の注文アプリ。', ['注文', 'UI & Dev']],
-      ['tsumugi-terrace', 'つむぎテラス', '商業施設を3Dで歩けるフロアガイド。', ['館内ガイド', 'Three.js']]] },
-    { id: 'game', name: 'ゲームセンター', c: '#22318f', note: '催しの集客や研修に。ブラウザですぐ遊べます。', tag: 'GAME', items: [
-      ['horihori-dive', 'ほりほりダイブ', '掘って集めてクラフトする、スマホ向け3Dゲーム。', ['3D', 'Game Design & Dev']],
-      ['pukapuka-island', 'ぷかぷか島のスターしずく', '島を冒険する3Dアクションの体験版。', ['3D', 'Game Design & Dev']],
-      ['hoshi-catch-game', '星キャッチゲーム', 'タップで星を集めるミニゲーム。', ['カジュアル', 'Game Design & Dev']],
-      ['mosto-first-shift', 'MOSTO はじめての接客', '飲食店の新人研修を、選択式のゲームに。', ['研修', 'Game Design & Dev']]] },
+  const cats = { web: 'WEB SITE', lp: 'LP', app: 'APP', game: 'GAME' };
+  const works = [
+    ['kurahaus-sample', 'web', 'KURAHAUS', '工務店のコーポレートサイト'],
+    ['UN-JOUL-LP', 'lp', 'Un Jour', '美容室のランディングページ'],
+    ['pantry-matcha', 'app', 'Pantry Matcha', '抹茶カフェのモバイルオーダー'],
+    ['sakuhi-furisode', 'web', '振袖 咲日', '振袖アトリエのブランドサイト'],
+    ['horihori-dive', 'game', 'ほりほりダイブ', 'スマホ向け3Dブラウザゲーム'],
+    ['haruma-recruit', 'web', '晴間建設 採用サイト', '建設会社の新卒採用サイト'],
+    ['skillshift-ai-academy', 'lp', 'SkillShift AI Academy', '社会人向けAI講座のLP'],
+    ['tsumugi-terrace', 'app', 'つむぎテラス', '商業施設の3Dフロアガイド'],
+    ['pukapuka-island', 'game', 'ぷかぷか島のスターしずく', '島を冒険する3Dアクション'],
+    ['togi-running', 'web', 'TOGI RUNNING', 'スニーカーのブランドサイト'],
+    ['mirai-code-lab', 'lp', 'MIRAI CODE LAB', '小学生向けプログラミング教室のLP'],
+    ['big-burger-diner', 'app', 'Big burger Diner', 'バーガー店の注文アプリ'],
+    ['float-wash', 'web', 'FLOAT WASH', 'コインランドリーの店舗サイト'],
+    ['melua-clinic', 'lp', 'MELUA CLINIC', 'クリニックのLP'],
+    ['hoshi-catch-game', 'game', '星キャッチゲーム', 'タップで星を集めるミニゲーム'],
+    ['hidamari-bakery', 'web', 'ひだまりベーカリー', 'パン屋さんの朝を歩く3Dサイト'],
+    ['lumina-skin-clinic', 'lp', 'LUMINA SKIN CLINIC', '美容皮膚科のLP'],
+    ['mosto-first-shift', 'game', 'MOSTO はじめての接客', '新人研修のための選択式ゲーム'],
+    ['kogashi-biyori', 'lp', 'こがし日和', '焼き菓子の商品LP'],
   ];
-  $('jump').innerHTML = streets.map(s => `<li><a href="#${s.id}">${s.name}（${s.items.length}）</a></li>`).join('');
-  $('streets').innerHTML = streets.map(s => `
-    <section class="street" id="${s.id}" style="--c:${s.c};${s.ct ? `--ct:${s.ct}` : ''}" aria-label="${s.name}">
-      <header><h3 class="sign">${s.name}</h3><p>${s.note}</p>
-        <div class="arrows"><button type="button" data-d="-1" aria-label="${s.name}を左へ">←</button><button type="button" data-d="1" aria-label="${s.name}を右へ">→</button></div></header>
-      <div class="row" tabindex="0" role="group" aria-label="${s.name}の作品一覧（左右キーで移動）">${s.items.map(([slug, t, d, tags]) => `
-        <a class="shopf" href="../${slug}/"><span class="awning"></span><span class="glass"><img src="img/works/${slug}.jpg" alt="${t}の画面" loading="lazy" width="800" height="500"></span>
-          <span class="info"><h3>${t}</h3><span class="d">${d}</span><span class="tags"><span>${s.tag}</span>${tags.map(x => `<span>${x}</span>`).join('')}</span></span></a>`).join('')}
-      </div>
-    </section>`).join('');
-  document.querySelectorAll('.street').forEach(st => {
-    const row = st.querySelector('.row');
-    const go = d => row.scrollBy({ left: d * Math.min(372, row.clientWidth * .85), behavior: reduce ? 'auto' : 'smooth' });
-    st.querySelectorAll('.arrows button').forEach(b => b.addEventListener('click', () => go(+b.dataset.d)));
-    row.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') { go(1); ev.preventDefault(); } if (ev.key === 'ArrowLeft') { go(-1); ev.preventDefault(); } });
-  });
+  let cat = 'all', open = false;
+  const tabs = [['all', 'すべて'], ['web', 'Webサイト'], ['lp', 'LP'], ['app', 'アプリ'], ['game', 'ゲーム']];
+  $('tabs').innerHTML = tabs.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === 'all'}">${t}<sup>${k === 'all' ? works.length : works.filter(w => w[1] === k).length}</sup></button>`).join('');
+  function renderWorks() {
+    const list = works.filter(w => cat === 'all' || w[1] === cat), shown = cat === 'all' && !open ? list.slice(0, 6) : list;
+    $('grid').innerHTML = shown.map(([slug, c, t, d]) => `<a class="card" href="../${slug}/"><span class="im"><img src="img/works/${slug}.jpg" alt="${t}の画面" loading="lazy" width="800" height="500"></span><small>${cats[c]}</small><h3>${t}</h3><p>${d}</p></a>`).join('');
+    $('more').hidden = !(cat === 'all');
+    $('moreBtn').textContent = open ? '閉じる' : `もっと見る（全${works.length}件）`;
+    document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cat));
+  }
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.k; renderWorks(); } });
+  $('moreBtn').addEventListener('click', () => { open = !open; renderWorks(); });
+  renderWorks();
 
-  /* ---------- 相談 ---------- */
-  const town = $('town'), input = $('townInput');
-  input.addEventListener('input', () => { town.textContent = input.value.trim() || 'あなたの町'; });
-  $('ask').addEventListener('submit', ev => {
-    ev.preventDefault();
-    const kinds = [...document.querySelectorAll('.chips input:checked')].map(i => i.value);
-    const d = $('done'); d.hidden = false;
-    d.textContent = `「${input.value.trim() || '（名前未入力）'}」${kinds.length ? ' ／ ' + kinds.join('・') : ''} の内容を受け取る想定です。デモのため送信はされていません。`;
-  });
+  $('ask').addEventListener('click', () => { $('msg').hidden = false; });
 
-  measure(); cur = target; loop();
+  /* ---------- 出現 ---------- */
+  if (!reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.rise').forEach(n => io.observe(n));
+  }
+
+  makeTexture(); sizeCloud(); buildSpine(); measure(); cur = target;
+  if (!reduce) requestAnimationFrame(loop);
 })();
 </script>
 </body>
