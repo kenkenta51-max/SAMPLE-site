@@ -20,7 +20,7 @@ export function Spec() {
           </div>
           <div className="lg:col-span-7 lg:pl-6">
             <SectionHeading
-              no="03"
+              no="04"
               en="PERFORMANCE"
               jp="数字で見る、EDGE TR-1。"
               lead="突出した一点より、どの路面でも破綻しないバランスを。社内テストランナー12名・延べ6万kmの評価をもとに、6つの指標を10段階で示します。"
@@ -81,7 +81,7 @@ export function Colours({ selected, onSelect }: { selected: number; onSelect: (i
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <SectionHeading
           align="center"
-          no="04"
+          no="05"
           en="COLOUR"
           jp="紅・墨・雲。三つの色。"
           lead="どの色にも、かかとに赤をひとつ。後ろ姿でTOGIとわかる、小さな約束です。"
@@ -165,7 +165,7 @@ export function Voices() {
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading no="05" en="VOICE" jp="走った人の、声。" lead="発売前のテストランに参加した636名のレビューから。良い点も、足りない点も、そのまま掲載しています。" />
+            <SectionHeading no="06" en="VOICE" jp="走った人の、声。" lead="発売前のテストランに参加した636名のレビューから。良い点も、足りない点も、そのまま掲載しています。" />
             <Reveal className="mt-10 bg-white p-7" delay={120}>
               <div className="flex items-end gap-4">
                 <p className="font-display text-7xl leading-none tabular-nums">4.7</p>
@@ -231,7 +231,7 @@ export function Guide() {
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="min-w-0 lg:col-span-5">
-            <SectionHeading no="06" en="SIZE & FIT" jp="迷ったら、いつものサイズで。" lead="足幅は2E相当の標準ラスト。つま先に約1cmのゆとりが出るサイズが適正です。" />
+            <SectionHeading no="07" en="SIZE & FIT" jp="迷ったら、いつものサイズで。" lead="足幅は2E相当の標準ラスト。つま先に約1cmのゆとりが出るサイズが適正です。" />
             <Reveal className="mt-8 space-y-4" delay={120}>
               {[
                 ["足長を測る", "かかとを壁につけて立ち、いちばん長い指の先までを測ります。夕方の計測がおすすめです。"],
@@ -318,7 +318,7 @@ export function Story() {
             </Reveal>
           </div>
           <div className="lg:col-span-6 lg:pl-8">
-            <SectionHeading tone="dark" no="07" en="BRAND STORY" jp="研ぐように、つくる。" />
+            <SectionHeading tone="dark" no="08" en="BRAND STORY" jp="研ぐように、つくる。" />
             <Reveal delay={120}>
               <div className="mt-6 space-y-5 text-[15px] leading-[2.1] text-white/75">
                 <p>
@@ -356,7 +356,7 @@ export function Faq() {
     <section id="faq" className="bg-white py-24 lg:py-36">
       <div className="mx-auto grid max-w-[1440px] gap-12 px-5 lg:grid-cols-12 lg:px-10">
         <div className="lg:col-span-4">
-          <SectionHeading no="08" en="FAQ" jp="よくあるご質問。" lead="解決しない場合は、サポート窓口（平日10:00–18:00）までお気軽にどうぞ。" />
+          <SectionHeading no="09" en="FAQ" jp="よくあるご質問。" lead="解決しない場合は、サポート窓口（平日10:00–18:00）までお気軽にどうぞ。" />
         </div>
         <div className="lg:col-span-8">
           {faqs.map((f, i) => {

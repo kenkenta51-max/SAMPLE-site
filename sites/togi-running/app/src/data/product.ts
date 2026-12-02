@@ -100,6 +100,64 @@ export const stats = [
   { value: 800, unit: "km", label: "想定走行距離", sub: "社内耐摩耗試験より" },
 ]
 
+export type Scene = {
+  id: string
+  no: string
+  en: string
+  title: string
+  lead: string
+  body: string
+  tags: string[]
+  /** Index into `variants`: the colourway worn in the photo. */
+  colour: number
+  src: string
+  alt: string
+  /** object-position for the photo, so the shoes stay in frame when cropped. */
+  focus: string
+}
+
+export const scenes: Scene[] = [
+  {
+    id: "nature",
+    no: "01",
+    en: "Into the wild",
+    title: "大自然へ。",
+    lead: "稜線の先まで、迷わず踏み出す。",
+    body: "濡れた岩、浮いた砂利、木の根。4.5mmのラグが地面をつかみ、ロックプレートが突き上げを受け止めます。景色に見とれる余裕は、足元から生まれます。",
+    tags: ["FANG GRIP 4.5mmラグ", "ロックプレート内蔵", "濡れても乾きやすいメッシュ"],
+    colour: 0,
+    src: img("scene-nature.webp"),
+    alt: "山の稜線の岩の上に立ち、雲海の谷を見下ろすランナーの足元。赤い EDGE TR-1 を履いている",
+    focus: "42% 70%",
+  },
+  {
+    id: "city",
+    no: "02",
+    en: "In the city",
+    title: "街へ、友達とカフェへ。",
+    lead: "走らない日にも、履きたくなる。",
+    body: "細身のシルエットと片足268gの軽さは、デニムにもチノにも合います。石畳を一日歩いても疲れにくく、帰り道にそのまま走り出すこともできます。",
+    tags: ["片足268gの軽さ", "TOGI FOAM のクッション", "汚れが目立ちにくい CLOUD"],
+    colour: 2,
+    src: img("scene-city.webp"),
+    alt: "カフェのテラス席で友人と過ごす3人の足元。中央の人がライトグレーの EDGE TR-1 を履いている",
+    focus: "56% 70%",
+  },
+  {
+    id: "sunset",
+    no: "03",
+    en: "Into the sunset",
+    title: "夕焼けのランニングへ。",
+    lead: "一日の終わりを、いちばん好きな時間に。",
+    body: "仕事帰りの河川敷を、沈む夕日と同じペースで。日が落ちたあとも、4か所のリフレクターが後ろからのライトに応えます。",
+    tags: ["360°リフレクター", "反発弾性68%のミッドソール", "舗装路で減りにくいラバー"],
+    colour: 1,
+    src: img("scene-sunset.webp"),
+    alt: "夕焼けの川沿いを走るランナーのシルエット。黒い EDGE TR-1 を履いている",
+    focus: "46% 60%",
+  },
+]
+
 export type Tech = {
   id: string
   no: string
@@ -265,6 +323,7 @@ export const story = [
 
 export const nav = [
   { href: "#concept", label: "CONCEPT", jp: "コンセプト" },
+  { href: "#scene", label: "SCENE", jp: "シーン" },
   { href: "#technology", label: "TECHNOLOGY", jp: "テクノロジー" },
   { href: "#spec", label: "SPEC", jp: "スペック" },
   { href: "#colour", label: "COLOUR", jp: "カラー" },
