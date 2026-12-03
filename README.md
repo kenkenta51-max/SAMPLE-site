@@ -1,6 +1,6 @@
 # Sample Site
 
-31件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
+32件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全31サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全32サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -215,3 +215,9 @@ Three.js r128（`vendor/` に同梱、MIT）で制作しています。人物と
 スクリプトは `index.html` に内包しています。PC上の画面で表示と動作を確認しました。スマホ実機での軽さ・操作感は未確認です。
 
 公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/hakaarashi/
+
+## 翠雨 SUIU の追加
+
+`sites/suiu-matcha/` に、架空の抹茶菓子ブランドのサイトを追加しています。Canvaの抹茶ポスターと動画をもとに、FVでは抹茶の粒子が降って「抹茶」の文字になり、スクロールでポスターが組み上がります。構成・原稿・演出の説明は `sites/suiu-matcha/README.md` にあります。写真はAI生成、商品・店舗情報は仮のものです。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/suiu-matcha/
