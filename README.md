@@ -1,6 +1,6 @@
 # Sample Site
 
-32件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
+33件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全32サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全33サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -221,3 +221,9 @@ Three.js r128（`vendor/` に同梱、MIT）で制作しています。人物と
 `sites/suiu-matcha/` に、架空の抹茶菓子ブランドのサイトを追加しています。Canvaの抹茶ポスターと動画をもとに、FVでは抹茶の粒子が降って「抹茶」の文字になり、スクロールでポスターが組み上がります。構成・原稿・演出の説明は `sites/suiu-matcha/README.md` にあります。写真はAI生成、商品・店舗情報は仮のものです。
 
 公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/suiu-matcha/
+
+## DOODLE & DOUGH の追加
+
+`sites/doodle-and-dough/` に、子どものクレヨンの落書きから生まれた架空のドーナツ＆ジュース店のサイトを追加しています。落書きが本物のドーナツに変わるFV動画、味の切り替え、トッピングが降るカスタマイズ、ジュースの追加、箱詰めとカート、落書きと本物の比較、デモ注文を含みます。注文・決済・送信は行いません。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/doodle-and-dough/
