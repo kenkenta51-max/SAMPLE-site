@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>稜線 RYOSEN — 地方のWeb・LP・アプリ・ゲーム制作ポートフォリオ（案）</title>
-<meta name="description" content="地方の魅力を、もっと遠くへ。土地に通って、Webサイト・LP・アプリ・ゲームをつくる個人制作者のポートフォリオ案。">
+<meta name="description" content="地方の魅力を、もっと遠くへ。富山を拠点に、地方のお店や会社のWebサイト・LP・アプリ・ゲームを制作する個人制作者のポートフォリオ案。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 構成: 大自然の1枚 → 雲に入って白いページへ → 一本の稜線がページの最後まで続く */
+/* 構成: 山頂の1枚 → 雲に入る → 雲が晴れて地上の町へ → 町を歩く（実績・魅力・料金）→ もう一度山を登る（制作の流れ）→ 山頂（相談） */
 :root{
   --bg:#fbfbf9; --ink:#1c2622; --sub:#66706b; --line:#dfe3df; --green:#2f5d4a; --mist:#f1f4f0;
   --min:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -30,42 +30,48 @@ h2{font-family:var(--min);font-weight:500;font-size:clamp(23px,2.8vw,40px);lette
 /* ---------- nav ---------- */
 .nav{position:fixed;z-index:40;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:26px var(--g);color:#fff;font-family:var(--en);letter-spacing:.2em;font-size:13px;transition:color .6s,background .6s,padding .4s}
 .nav.ink{color:var(--ink)}
-.nav.solid{background:rgba(251,251,249,.9);backdrop-filter:blur(8px);padding-block:16px}
+.nav.solid{color:var(--ink);background:rgba(251,251,249,.9);backdrop-filter:blur(8px);padding-block:16px}
 .nav .logo{font-family:var(--min);font-size:20px;letter-spacing:.3em;font-weight:500;text-decoration:none}
 .nav ul{display:flex;gap:clamp(14px,2.6vw,38px);list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s}
 .nav ul a:hover,.nav ul a:focus-visible{background-size:100% 1px}
 
 /* ---------- FV ---------- */
-.fv{height:330vh;position:relative}
+.fv{height:400vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1426;color:#fff}
 .stage>*{position:absolute;inset:0}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.photo img,.ground img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,16,30,.36),rgba(10,16,30,0) 30%,rgba(10,16,30,.28))}
+.ground{opacity:0}
+.ground::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,20,16,.62),rgba(8,20,16,.12) 62%),linear-gradient(rgba(8,20,16,.3),rgba(8,20,16,0) 30%)}
 #cloud{width:100%;height:100%;pointer-events:none}
-.white{background:var(--bg);opacity:0;pointer-events:none}
+.white{background:#fbfbf9;opacity:0;pointer-events:none}
 .copy{inset:auto auto clamp(90px,15vh,140px) var(--g)}
 .copy h1{font-family:var(--min);font-weight:500;font-size:clamp(32px,5.2vw,76px);letter-spacing:.16em;line-height:1.6;text-shadow:0 2px 30px rgba(8,12,26,.35)}
 .copy p{margin-top:20px;font-size:clamp(12px,1.1vw,14px);letter-spacing:.2em}
 .scroll{inset:auto var(--g) 0 auto;writing-mode:vertical-rl;font-family:var(--en);font-size:11px;letter-spacing:.4em;display:flex;align-items:center;gap:14px}
 .scroll i{width:1px;height:90px;background:linear-gradient(#fff 50%,rgba(255,255,255,.25) 50%) 0 0/100% 200%;animation:drip 2.4s ease-in-out infinite}
 @keyframes drip{from{background-position:0 100%}to{background-position:0 -100%}}
-.after{color:var(--ink);display:flex;flex-direction:column;justify-content:center;padding:0 var(--g);opacity:0;visibility:hidden}
+.after{display:flex;flex-direction:column;justify-content:center;padding:0 var(--g);opacity:0;visibility:hidden;text-shadow:0 2px 26px rgba(4,14,10,.6)}
+.after .en{color:#dfeadf}
 .after p.l{font-family:var(--min);font-size:clamp(22px,3.4vw,50px);letter-spacing:.18em;line-height:1.9}
-.after p.s{margin-top:22px;font-size:clamp(12.5px,1.1vw,14px);letter-spacing:.14em;color:var(--sub)}
-.after svg{position:absolute;left:0;right:0;bottom:16vh;width:100%;height:22vh;overflow:visible}
-.after path,.spine path{fill:none;stroke:var(--green);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.after p.s{margin-top:22px;font-size:clamp(12.5px,1.1vw,14.5px);letter-spacing:.14em}
 
 /* ---------- page ---------- */
 main{position:relative}
-.spine{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
-section{position:relative;padding:clamp(100px,12vw,170px) var(--g) clamp(70px,8vw,120px)}
-.about{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:clamp(40px,7vw,100px);align-items:center}
-.ph{aspect-ratio:4/5;background:#e9ece8;display:flex;align-items:center;justify-content:center;text-align:center;color:#8b948f;font-size:13px;letter-spacing:.1em;line-height:1.9}
-.about p.t{margin-top:28px;color:#3b4641;max-width:30em}
-.about dl{margin:34px 0 0;display:grid;grid-template-columns:6.5em 1fr;row-gap:10px;font-size:13.5px;border-top:1px solid var(--line);padding-top:24px}
+section{position:relative;padding:clamp(110px,12vw,180px) var(--g) clamp(80px,9vw,130px)}
+.topo{background-image:var(--topo);background-size:560px}
+.rdg{position:absolute;left:0;right:0;bottom:calc(100% - 1px);width:100%;height:clamp(44px,7vw,110px);pointer-events:none}
+.lead{margin-top:26px;max-width:34em;font-size:14.5px}
+
+.about{background-color:#edf1ea;display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.ph{aspect-ratio:4/5;background:#dde3db;display:flex;align-items:center;justify-content:center;text-align:center;color:#7d8882;font-size:13px;letter-spacing:.1em;line-height:1.9}
+.about p.t{margin-top:28px;color:#3b4641;max-width:31em}
+.about dl{margin:34px 0 0;display:grid;grid-template-columns:6.5em 1fr;row-gap:10px;font-size:13.5px;border-top:1px solid #c9d1c9;padding-top:24px}
 .about dt{font-family:var(--en);letter-spacing:.2em;color:var(--sub);font-size:12px}
 .about dd{margin:0}
+
+.works{background-color:#f9f9f6}
 .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:54px;flex-wrap:wrap;gap:20px 40px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px 28px}
 .tabs button{font:inherit;font-size:13.5px;letter-spacing:.1em;color:var(--sub);background:none;border:0;border-bottom:1px solid transparent;padding:4px 0;cursor:pointer;transition:color .3s,border-color .3s}
@@ -74,7 +80,7 @@ section{position:relative;padding:clamp(100px,12vw,170px) var(--g) clamp(70px,8v
 .tabs sup{font-family:var(--en);font-size:10px;margin-left:3px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,64px) clamp(22px,3vw,40px)}
 .card{text-decoration:none;display:block}
-.card .im{overflow:hidden;border-radius:3px;background:#e9ece8}
+.card .im{display:block;overflow:hidden;border-radius:3px;background:#e9ece8}
 .card img{aspect-ratio:8/5;object-fit:cover;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .card:hover img,.card:focus-visible img{transform:scale(1.05)}
 .card small{display:block;margin-top:16px;font-family:var(--en);font-size:11px;letter-spacing:.26em;color:var(--green)}
@@ -82,65 +88,122 @@ section{position:relative;padding:clamp(100px,12vw,170px) var(--g) clamp(70px,8v
 .card p{font-size:12.5px;color:var(--sub);line-height:1.8}
 .more{margin-top:64px;text-align:center}
 .more button{font:inherit;font-size:13px;letter-spacing:.2em;background:none;border:0;border-bottom:1px solid var(--ink);padding:0 0 6px;cursor:pointer;color:var(--ink)}
-.band{margin:0 var(--g);height:clamp(260px,40vw,520px);overflow:hidden;position:relative;border-radius:3px}
-.band img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
-.band p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;color:#fff;font-family:var(--min);font-size:clamp(17px,2.3vw,34px);letter-spacing:.26em;background:rgba(14,22,28,.22);text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.two{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(30px,6vw,80px)}
-.two>*{min-width:0}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:20px 0;border-bottom:1px solid var(--line);font-weight:400;vertical-align:top}
-tr:first-child th,tr:first-child td{border-top:1px solid var(--ink)}
-th{white-space:nowrap;font-weight:500}
-td.y{font-family:var(--en);font-size:19px;letter-spacing:.06em;white-space:nowrap;padding-inline:clamp(12px,2.4vw,30px);font-variant-numeric:tabular-nums}
-td small{color:var(--sub);font-size:12.5px}
 .note{font-size:12px;color:var(--sub);margin-top:14px;line-height:1.8}
-.flow{background:var(--mist)}
-.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:64px 0 0;border-top:1px solid #b9c4bc}
-.steps li{padding:26px 20px 0 0;position:relative}
-.steps li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--green)}
-.steps i{font-style:normal;font-family:var(--en);font-size:12px;letter-spacing:.2em;color:var(--green)}
-.steps b{display:block;font-family:var(--min);font-weight:500;font-size:20px;letter-spacing:.14em;margin:4px 0 8px}
-.steps p{font-size:12.5px;color:#4d5853;line-height:1.9}
-.contact{color:#fff;text-align:center;padding:clamp(110px,13vw,180px) var(--g);overflow:hidden}
+
+/* まだ知られていない魅力 */
+.local{background-color:#17241e;color:#eef2ec;background-image:var(--topo-w);background-size:560px}
+.local .en{color:#9fc4ae}
+.local .lead{color:#c9d3cc}
+.finds{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(34px,5vw,70px) clamp(18px,3vw,44px);margin-top:clamp(50px,6vw,90px);align-items:start}
+.finds figure{margin:0}
+.finds .im{display:block;overflow:hidden;border-radius:3px}
+.finds img{width:100%;height:auto;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.finds figure:hover img{transform:scale(1.04)}
+.finds figcaption{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.finds b{font-family:var(--min);font-weight:500;font-size:17px;letter-spacing:.14em}
+.finds span.to{font-size:12.5px;color:#a9c9b6;letter-spacing:.06em}
+.finds span.to::before{content:"→ ";font-family:var(--en)}
+.f1{grid-column:1/8}.f1 img{aspect-ratio:4/3}
+.f2{grid-column:8/13;margin-top:clamp(40px,8vw,130px)}.f2 img{aspect-ratio:4/3.4}
+.f3{grid-column:2/6}.f3 img{aspect-ratio:1}
+.f4{grid-column:6/10;margin-top:clamp(30px,5vw,80px)}.f4 img{aspect-ratio:4/3}
+.f5{grid-column:10/13}.f5 img{aspect-ratio:3/4}
+.wide{position:relative;margin-top:clamp(60px,8vw,110px);height:clamp(220px,30vw,400px);overflow:hidden;border-radius:3px}
+.wide img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.wide p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;color:#fff;font-family:var(--min);font-size:clamp(16px,2.2vw,32px);letter-spacing:.24em;background:rgba(14,22,28,.24);text-shadow:0 2px 24px rgba(0,0,0,.5)}
+
+/* 料金 */
+.price{background-color:#e2eae2}
+.plans{list-style:none;margin:clamp(44px,5vw,70px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.plans li{background:rgba(255,255,255,.86);border-top:2px solid var(--green);padding:30px clamp(20px,2vw,30px) 26px;display:flex;flex-direction:column}
+.plans small{font-family:var(--en);font-size:11px;letter-spacing:.26em;color:var(--green)}
+.plans h3{font-family:var(--min);font-weight:500;font-size:21px;letter-spacing:.12em;margin-top:2px}
+.plans .y{font-family:var(--en);font-size:clamp(26px,2.5vw,34px);letter-spacing:.04em;line-height:1.3;margin:18px 0 14px;font-variant-numeric:tabular-nums}
+.plans .y i{font-style:normal;font-size:.5em;margin-left:2px;font-family:var(--go)}
+.plans .d{font-size:13px;line-height:1.9;color:#3f4a45;flex:1}
+.plans .w{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+.keep{margin-top:clamp(14px,1.6vw,24px);background:var(--green);color:#fff;padding:22px clamp(20px,2.4vw,34px);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 34px}
+.keep b{font-family:var(--min);font-weight:500;font-size:18px;letter-spacing:.12em}
+.keep .y{font-family:var(--en);font-size:22px;letter-spacing:.04em}
+.keep span:last-child{font-size:13px;opacity:.92}
+
+/* 制作の流れ：稜線を登る */
+.flow{background-color:#dbe7e8;background-image:linear-gradient(#dbe7e8,#f4ecdc 78%,#f7e6cf);padding-bottom:0;overflow:hidden}
+.swipe{display:none;font-size:12px;letter-spacing:.14em;color:var(--sub);margin-top:14px}
+.climbwrap{margin:clamp(30px,4vw,60px) calc(var(--g)*-1) 0}
+.climb{position:relative;height:clamp(480px,50vw,680px)}
+.climb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.climb .far{fill:#cfdcd6}.climb .mid{fill:#a9c2b7}
+.climb .trail0{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.5;stroke-dasharray:2 7;vector-effect:non-scaling-stroke}
+.climb .trail{fill:none;stroke:#fff3cf;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.sun{position:absolute;left:var(--sx);top:var(--sy);width:46vw;max-width:620px;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,236,190,.95),rgba(255,226,170,.42) 40%,rgba(255,226,170,0));pointer-events:none}
+.stops{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.stops li{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:0;height:0}
+.stops li::before{content:"";position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--green);transition:background .5s,transform .5s}
+.stops li.on::before{background:#f4c95d;transform:scale(1.15)}
+.stops div{position:absolute;bottom:26px;left:0;width:clamp(134px,13.8vw,196px);transform:translate(-50%,14px);opacity:.25;transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.stops li.on div{opacity:1;transform:translate(-50%,0)}
+.stops div::after{content:"";position:absolute;left:50%;bottom:-18px;width:1px;height:14px;background:var(--green)}
+.stops i{font-style:normal;font-family:var(--min);font-size:12px;letter-spacing:.2em;color:var(--green);display:block;line-height:1.6}
+.stops b{display:block;font-family:var(--min);font-weight:500;font-size:clamp(15px,1.45vw,20px);letter-spacing:.1em;line-height:1.6}
+.stops b em{font-style:normal;font-family:var(--en);font-size:.72em;letter-spacing:.14em;margin-right:8px;color:var(--green)}
+.stops b{white-space:nowrap}
+.stops p{font-size:clamp(11.5px,.95vw,12.5px);line-height:1.75;color:#34403b;margin-top:4px}
+.stops li:last-child::after{content:"";position:absolute;left:-1px;top:-34px;width:2px;height:30px;background:var(--ink);box-shadow:8px -10px 0 0 transparent}
+.flag{position:absolute;left:1px;top:-34px;width:0;height:0;border-left:16px solid #d9542b;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.stops li:last-child div{bottom:44px}
+.hiker{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff3cf;box-shadow:0 0 0 5px rgba(255,243,207,.35),0 0 22px 6px rgba(255,236,170,.7);pointer-events:none}
+
+/* 相談 */
+.contact{color:#fff;text-align:center;padding:clamp(120px,14vw,200px) var(--g);overflow:hidden;background:#1a2530}
 .contact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.contact::after{content:"";position:absolute;inset:0;background:rgba(14,26,20,.5)}
+.contact::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,26,40,.5),rgba(20,26,40,.34) 50%,rgba(20,22,30,.62))}
 .contact>:not(img){position:relative;z-index:2}
-.contact .en{color:#d9e6dd}
-.contact p.t{margin:22px auto 40px;max-width:30em;font-size:14px}
-.btn{display:inline-block;border:1px solid #fff;padding:16px 56px;letter-spacing:.3em;font:inherit;font-size:13px;color:#fff;background:none;cursor:pointer;transition:background .4s,color .4s}
-.btn:hover,.btn:focus-visible{background:#fff;color:var(--ink)}
+.contact .en{color:#f3e3c2}
+.contact h2{text-shadow:0 2px 26px rgba(10,14,26,.5)}
+.contact p.t{margin:22px auto 0;max-width:33em;font-size:14.5px}
+.asks{list-style:none;padding:0;margin:30px auto 40px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.asks li{border:1px solid rgba(255,255,255,.55);padding:3px 18px;font-size:12.5px;letter-spacing:.08em;border-radius:99px;background:rgba(20,26,40,.22)}
+.btn{display:inline-block;border:1px solid #fff;padding:16px 56px;letter-spacing:.3em;font:inherit;font-size:13px;color:var(--ink);background:#fff;cursor:pointer;transition:background .4s,color .4s}
+.btn:hover,.btn:focus-visible{background:transparent;color:#fff}
 .contact .msg{margin:26px auto 0;font-size:13px;max-width:32em}
-footer{padding:32px var(--g);font-family:var(--en);font-size:11px;letter-spacing:.16em;color:var(--sub);display:flex;justify-content:space-between;gap:8px 30px;flex-wrap:wrap}
+footer{padding:32px var(--g);font-family:var(--en);font-size:11px;letter-spacing:.16em;color:#aab4ae;background:#141b22;display:flex;justify-content:space-between;gap:8px 30px;flex-wrap:wrap}
 footer span:last-child{font-family:var(--go);letter-spacing:.04em}
 
 .rise{opacity:0;transform:translateY(26px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .rise.in{opacity:1;transform:none}
 
+@media(max-width:1000px){
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:860px){
   .nav ul{gap:14px;font-size:11px;letter-spacing:.14em}
-  .about,.two{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr}
   .ph{max-width:320px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:1fr;border-top:0;border-left:1px solid #b9c4bc;margin-top:40px}
-  .steps li{padding:0 0 28px 26px}.steps li::before{top:10px;left:-5px}
-  td.y{font-size:16px}
+  .swipe{display:block}
+  .climbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .climb{width:900px;height:500px}
+  .stops div{width:134px}
+  .stops b{font-size:15px}.stops p{font-size:11.5px}
+  .sun{width:420px}
 }
 @media(max-width:560px){
   h2{font-size:20px;letter-spacing:.1em}
   .after p.l{font-size:19px;letter-spacing:.1em}
   .nav ul li:nth-child(n+4){display:none}
-  .grid{grid-template-columns:1fr}
-  table,tbody,tr,th,td{display:block}
-  tr{border-bottom:1px solid var(--line);padding:16px 0}
-  tr:first-child{border-top:1px solid var(--ink)}
-  th,td,tr:first-child th,tr:first-child td{border:0;padding:0}
-  td.y{padding:0;margin:2px 0 4px}
+  .grid,.plans{grid-template-columns:1fr}
+  .finds{gap:36px 14px}
+  .f1,.f4{grid-column:1/12}.f2{grid-column:3/13;margin-top:0}.f3{grid-column:1/8}.f4{margin-top:0;grid-column:2/13}.f5{grid-column:5/13}
+  .finds b{font-size:15.5px}
+  .asks li{font-size:12px;padding:2px 14px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .fv{height:auto}.stage{position:relative}
-  #cloud,.white,.after,.scroll{display:none}
+  #cloud,.white,.ground,.after,.scroll,.hiker{display:none}
   .rise{opacity:1;transform:none;transition:none}
+  .stops div{opacity:1;transform:translate(-50%,0)}
 }
 </style>
 </head>
@@ -161,6 +224,7 @@ footer span:last-child{font-family:var(--go);letter-spacing:.04em}
 <section class="fv" id="top" aria-label="ファーストビュー" style="padding:0">
   <div class="stage" id="stage">
     <div class="photo"><picture><source media="(orientation:portrait)" srcset="img/mountain-t.jpg"><img id="photo" src="img/mountain-w.jpg" alt="夜明け前、雲海の上に連なる雪の山並み（イメージ）" fetchpriority="high"></picture></div>
+    <div class="ground" id="ground"><picture><source media="(orientation:portrait)" srcset="img/ground-t.jpg"><img id="groundImg" src="img/ground-w.jpg" alt="雲の切れ間から見える、川と田んぼに囲まれた山あいの町（イメージ）"></picture></div>
     <canvas id="cloud" aria-hidden="true"></canvas>
     <div class="white" id="white"></div>
     <div class="copy" id="copy">
@@ -169,26 +233,23 @@ footer span:last-child{font-family:var(--go);letter-spacing:.04em}
     </div>
     <div class="scroll" id="scroll" aria-hidden="true">SCROLL<i></i></div>
     <div class="after" id="after">
-      <p class="l">雲を抜けた先に、<br>まだ知られていない景色がある。</p>
-      <p class="s">それを、画面の向こうの人に届ける仕事をしています。</p>
-      <svg id="ridge" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path id="ridgePath"/></svg>
+      <p class="l">雲を抜けた先に、<br>まだ知られていない町がある。</p>
+      <p class="s">その魅力を、Webサイト・LP・アプリで届けています。</p>
     </div>
   </div>
 </section>
 
-<svg class="spine" id="spine" aria-hidden="true"><path id="spinePath"/></svg>
-
-<section class="about" id="about" data-ridge>
+<section class="about topo" id="about">
   <div class="ph rise" role="img" aria-label="制作者の写真が入る場所">ご本人の写真が<br>入ります</div>
   <div class="rise">
     <p class="en">ABOUT</p>
-    <h2>土地に通って、<br>Webとアプリをつくっています。</h2>
-    <p class="t">店先で話を聞き、写真を撮り、その土地の言葉を拾ってからつくり始めます。企画・デザイン・実装・公開後の運用まで、ひとりで担当します。</p>
-    <dl><dt>BASE</dt><dd>富山県</dd><dt>MAKE</dt><dd>Webサイト／LP／アプリ／ブラウザゲーム</dd><dt>ROLE</dt><dd>企画・取材・デザイン・実装・運用</dd></dl>
+    <h2>地方のお店や会社の<br>Webサイトとアプリを<br>つくっています。</h2>
+    <p class="t">富山を拠点に、ホームページ・LP・アプリ・ブラウザゲームを制作しています。企画からデザイン、実装、公開後の更新までひとりで担当するので、窓口はひとつ。打ち合わせで伺った内容が、そのまま画面に反映されます。</p>
+    <dl><dt>BASE</dt><dd>富山県（全国オンライン対応）</dd><dt>MAKE</dt><dd>Webサイト／LP／アプリ／ブラウザゲーム</dd><dt>ROLE</dt><dd>企画・撮影・デザイン・実装・運用</dd></dl>
   </div>
 </section>
 
-<section id="works" data-ridge>
+<section class="works" id="works" data-rdg="11">
   <div class="head rise">
     <div><p class="en">WORKS</p><h2>制作実績</h2></div>
     <div class="tabs" id="tabs" role="group" aria-label="実績の区分"></div>
@@ -198,45 +259,64 @@ footer span:last-child{font-family:var(--go);letter-spacing:.04em}
   <p class="note">※ 掲載しているのは制作サンプル（架空の店舗・ブランド）です。</p>
 </section>
 
-<div class="band rise" id="band"><img src="img/paddy.jpg" alt="夕焼けを映す水田に家々が点在する平野（イメージ）" loading="lazy"><p>その土地にしかない景色を、画面の向こうへ。</p></div>
+<section class="local" id="local" data-rdg="23">
+  <div class="rise">
+    <p class="en">LOCAL</p>
+    <h2>まだ知られていない魅力を、<br>見つけてもらえる形に。</h2>
+    <p class="lead">看板の小さな喫茶店、三代続く醤油蔵、朝だけ開く直売所。地方には、検索しても出てこない「いいもの」がたくさんあります。写真と文章とWebで、探している人のスマホまで届けます。</p>
+  </div>
+  <div class="finds">
+    <figure class="f1 rise"><span class="im"><img src="img/cafe.jpg" alt="古民家を改装した喫茶店で、店主がコーヒーを淹れている（イメージ）" loading="lazy"></span><figcaption><b>古民家の喫茶店</b><span class="to">席の予約ができる店舗サイトに</span></figcaption></figure>
+    <figure class="f2 rise"><span class="im"><img src="img/noren.jpg" alt="藍色の暖簾がかかる、古い醤油蔵の店先（イメージ）" loading="lazy"></span><figcaption><b>百年続く醤油蔵</b><span class="to">全国に届く通販LPに</span></figcaption></figure>
+    <figure class="f3 rise"><span class="im"><img src="img/craft.jpg" alt="工房で作業をする職人の手元（イメージ）" loading="lazy"></span><figcaption><b>町の工房</b><span class="to">つくり手が見えるブランドサイトに</span></figcaption></figure>
+    <figure class="f4 rise"><span class="im"><img src="img/market.jpg" alt="朝の直売所に並ぶ野菜と、買い物をする人たち（イメージ）" loading="lazy"></span><figcaption><b>朝の直売所</b><span class="to">入荷がわかるお知らせアプリに</span></figcaption></figure>
+    <figure class="f5 rise"><span class="im"><img src="img/shop.jpg" alt="通りに面した小さな商店の店先（イメージ）" loading="lazy"></span><figcaption><b>通りの小さな店</b><span class="to">地図で見つかる1ページに</span></figcaption></figure>
+  </div>
+  <div class="wide rise" id="band"><img src="img/paddy.jpg" alt="夕焼けを映す水田に家々が点在する平野（イメージ）" loading="lazy"><p>お店も、人も、景色も。<br>画面の向こうへ。</p></div>
+</section>
 
-<section id="price" data-ridge>
-  <div class="two">
-    <div class="rise"><p class="en">PRICE</p><h2>料金のめやす</h2><p class="note">※ 金額と期間は仮の数字です。<br>実際の料金に差し替えてください。</p></div>
-    <table class="rise">
-      <tbody>
-        <tr><th>LP制作</th><td class="y">¥150,000〜</td><td>1ページ・構成・スマホ対応<br><small>約3週間</small></td></tr>
-        <tr><th>Webサイト</th><td class="y">¥300,000〜</td><td>5ページ前後・お知らせ更新機能<br><small>約6週間</small></td></tr>
-        <tr><th>アプリ</th><td class="y">¥500,000〜</td><td>画面設計・実装・テスト<br><small>約2か月〜</small></td></tr>
-        <tr><th>ブラウザゲーム</th><td class="y">¥200,000〜</td><td>企画・実装・スマホ操作対応<br><small>約4週間〜</small></td></tr>
-        <tr><th>運用・保守</th><td class="y">月 ¥10,000〜</td><td>更新代行・不具合対応</td></tr>
-      </tbody>
-    </table>
+<section class="price topo" id="price" data-rdg="37">
+  <div class="rise"><p class="en">PRICE</p><h2>料金のめやす</h2><p class="lead">内容とご予算に合わせてお見積もりします。まずは「このくらいで何ができる？」からご相談ください。</p></div>
+  <ul class="plans rise">
+    <li><small>LANDING PAGE</small><h3>LP制作</h3><p class="y">¥150,000<i>〜</i></p><p class="d">商品やサービスをひとつ、しっかり伝える1ページ。構成・文章の整理・スマホ対応込み。</p><p class="w">制作期間　約3週間</p></li>
+    <li><small>WEB SITE</small><h3>Webサイト制作</h3><p class="y">¥300,000<i>〜</i></p><p class="d">お店や会社のホームページ（5ページ前後）。お知らせをご自身で更新できる仕組みつき。</p><p class="w">制作期間　約6週間</p></li>
+    <li><small>APP</small><h3>アプリ制作</h3><p class="y">¥500,000<i>〜</i></p><p class="d">予約・注文・会員証など、スマホで使うアプリ。画面設計から実装、テストまで。</p><p class="w">制作期間　約2か月〜</p></li>
+    <li><small>GAME</small><h3>ブラウザゲーム制作</h3><p class="y">¥200,000<i>〜</i></p><p class="d">キャンペーンやイベント向けの、インストール不要で遊べるゲーム。スマホ操作対応。</p><p class="w">制作期間　約4週間〜</p></li>
+  </ul>
+  <p class="keep rise"><b>公開後の運用・保守</b><span class="y">月 ¥10,000〜</span><span>文章や写真の更新代行、不具合対応、アクセス状況のご報告。</span></p>
+  <p class="note">※ 金額と期間は仮の数字です。実際の料金に差し替えてください。</p>
+</section>
+
+<section class="flow" id="flow" data-rdg="53">
+  <div class="rise"><p class="en">FLOW</p><h2>制作の流れ</h2><p class="lead">ご相談から公開まで、山をひとつ登るように一歩ずつ。いま何合目にいるのか、いつでもわかるように進めます。</p><p class="swipe" aria-hidden="true">横にスワイプできます →</p></div>
+  <div class="climbwrap">
+    <div class="climb" id="climb">
+      <i class="sun" id="sun" aria-hidden="true"></i>
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path class="far" id="mFar"/><path class="mid" id="mMid"/><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a6b56"/><stop offset="1" stop-color="#1b382d"/></linearGradient></defs><path id="mMain" fill="url(#mg)"/><path class="trail0" id="trail0"/><path class="trail" id="trail"/></svg>
+      <ol class="stops" id="stops">
+        <li><div><i>登山口</i><b><em>01</em>ご相談</b><p>つくりたいもの、困りごと、ご予算を伺います。無料です。</p></div></li>
+        <li><div><i>二合目</i><b><em>02</em>ヒアリング</b><p>お店や会社の強みを伺い、必要なら撮影もします。</p></div></li>
+        <li><div><i>四合目</i><b><em>03</em>構成・見積もり</b><p>ページ構成と金額、スケジュールをご提案します。</p></div></li>
+        <li><div><i>六合目</i><b><em>04</em>デザイン</b><p>画面のデザインをご確認いただき、修正を重ねます。</p></div></li>
+        <li><div><i>八合目</i><b><em>05</em>実装・テスト</b><p>スマホとPCで動く形に組み立て、動作を確認します。</p></div></li>
+        <li><span class="flag"></span><div><i>山頂</i><b><em>06</em>公開・運用</b><p>公開がゴールではなく、更新と改善を続けます。</p></div></li>
+      </ol>
+      <i class="hiker" id="hiker" aria-hidden="true"></i>
+    </div>
   </div>
 </section>
 
-<section class="flow" id="flow" data-ridge>
-  <div class="rise"><p class="en">FLOW</p><h2>制作の流れ</h2></div>
-  <ol class="steps rise">
-    <li><i>01</i><b>相談</b><p>困りごとと予算感を伺います。無料です。</p></li>
-    <li><i>02</i><b>現地取材</b><p>歩いて、話を聞いて、写真を撮ります。</p></li>
-    <li><i>03</i><b>設計</b><p>構成と見積もりをお出しします。</p></li>
-    <li><i>04</i><b>デザイン</b><p>画面の見た目を確認いただきます。</p></li>
-    <li><i>05</i><b>実装</b><p>スマホとPCで動く形に組み立てます。</p></li>
-    <li><i>06</i><b>公開・運用</b><p>公開後も更新と改善を続けます。</p></li>
-  </ol>
-</section>
-
 <section class="contact" id="contact">
-  <img src="img/field.jpg" alt="朝霧の山あいの畑で収穫をする人たち（イメージ）" loading="lazy">
+  <img src="img/summit.jpg" alt="山頂から見る、雲海の向こうの日の出（イメージ）" loading="lazy">
   <p class="en">CONTACT</p>
-  <h2>あなたの土地の話を、<br>聞かせてください。</h2>
-  <p class="t">まだ形になっていない段階のご相談も歓迎です。</p>
-  <button class="btn" type="button" id="ask">相談する</button>
-  <p class="msg" id="msg" hidden>デモのため、ここから先の送信機能はありません。実際の連絡先に差し替えます。</p>
+  <h2>ホームページやアプリのこと、<br>まずはお気軽にご相談ください。</h2>
+  <p class="t">「何から始めればいいかわからない」という段階でも大丈夫です。ご相談とお見積もりは無料。内容を伺ったうえで、できること・費用・期間をお伝えします。</p>
+  <ul class="asks"><li>新しくホームページをつくりたい</li><li>古いサイトをリニューアルしたい</li><li>LPで商品を売りたい</li><li>アプリ・ゲームをつくりたい</li></ul>
+  <button class="btn" type="button" id="ask">無料で相談する</button>
+  <p class="msg" id="msg" hidden>デモのため、ここから先の送信機能はありません。実際のお問い合わせフォームに差し替えます。</p>
 </section>
 </main>
-<footer><span>© RYOSEN — WEB / LP / APP / GAME</span><span>ポートフォリオ案のデモです。風景写真はAIで生成したイメージです。</span></footer>
+<footer><span>© RYOSEN — WEB / LP / APP / GAME</span><span>ポートフォリオ案のデモです。写真はAIで生成したイメージです。</span></footer>
 
 <script>
 (() => {
@@ -290,10 +370,12 @@ footer span:last-child{font-family:var(--go);letter-spacing:.04em}
   function drawCloud(p, time) {
     const w = cv.width, h = cv.height;
     cx.clearRect(0, 0, w, h);
-    if (p <= .02) return;
-    const mix = seg(p, .15, .7), col = `rgb(${lerp(188, 251, mix) | 0},${lerp(198, 251, mix) | 0},${lerp(218, 249, mix) | 0})`;
-    [[5.2, .05, .7, 7], [3.4, .12, .8, -11], [2.3, .2, .9, 16]].forEach(([sc, start, end, drift], i) => {
-      const t = ease(seg(p, start, end)), front = lerp(1.2, -.5, t) * h, band = .26 * h, s = sc * w / 700;
+    if (p <= .02 || p >= .93) return;
+    const mix = seg(p, .12, .44), col = `rgb(${lerp(188, 251, mix) | 0},${lerp(198, 251, mix) | 0},${lerp(218, 249, mix) | 0})`;
+    // 各層: 下から上がってきて画面を覆い（front）、そのまま上へ抜けていく（tail）
+    [[5.2, .04, .42, 7, .5, .86], [3.4, .09, .45, -11, .49, .78], [2.3, .14, .48, 16, .48, .7]].forEach(([sc, start, end, drift, ts, te], i) => {
+      const t = ease(seg(p, start, end)), front = lerp(1.2, -.8, t) * h, band = .26 * h, s = sc * w / 700;
+      const tail = lerp(1.8, -.5, ease(seg(p, ts, te))) * h;
       tx.globalCompositeOperation = 'source-over'; tx.clearRect(0, 0, w, h);
       pattern.setTransform(new DOMMatrix().translate(time * drift * .001 * s + i * 90, front * .35 + i * 60).scale(s, s * .55));
       tx.fillStyle = pattern; tx.fillRect(0, 0, w, h);
@@ -303,66 +385,106 @@ footer span:last-child{font-family:var(--go);letter-spacing:.04em}
       g = tx.createLinearGradient(0, front + band * .4, 0, front + band * 2.2);
       g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, '#fff');
       tx.globalCompositeOperation = 'source-over'; tx.fillStyle = g; tx.fillRect(0, 0, w, h);
+      if (tail < 1.4 * h) {
+        // 雲の下端：やわらかく消えて、下の景色が見えてくる
+        g = tx.createLinearGradient(0, tail - band * 2.2, 0, tail + band * .8);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.5, 'rgba(0,0,0,.45)'); g.addColorStop(1, '#000');
+        tx.globalCompositeOperation = 'destination-out';
+        tx.fillStyle = g; tx.fillRect(0, 0, w, h);
+      }
       tx.globalCompositeOperation = 'source-in'; tx.fillStyle = col; tx.fillRect(0, 0, w, h);
       cx.globalAlpha = .72 + i * .14; cx.drawImage(tmp, 0, 0);
     });
     cx.globalAlpha = 1;
   }
 
-  /* FVの終わりに引かれる稜線 */
-  const ridgePath = $('ridgePath'), f0 = profile(7);
-  let d0 = 'M0,190';
-  for (let i = 0; i <= 200; i++) d0 += ` L${i * 5},${(190 - f0(i / 200) * 180).toFixed(1)}`;
-  ridgePath.setAttribute('d', d0);
-  const ridgeLen = ridgePath.getTotalLength();
-  ridgePath.style.strokeDasharray = ridgeLen;
-
   let target = 0, cur = 0;
   function renderFV(p, time) {
-    $('photo').style.transform = `scale(${(1 + p * .16).toFixed(4)})`;
-    $('copy').style.opacity = 1 - seg(p, .06, .24);
-    $('copy').style.transform = `translate3d(0,${(-seg(p, 0, .24) * 50).toFixed(1)}px,0)`;
+    $('photo').style.transform = `scale(${(1 + p * .2).toFixed(4)})`;
+    $('copy').style.opacity = 1 - seg(p, .05, .2);
+    $('copy').style.transform = `translate3d(0,${(-seg(p, 0, .2) * 50).toFixed(1)}px,0)`;
     $('scroll').style.opacity = 1 - seg(p, .02, .1);
     drawCloud(p, time);
-    $('white').style.opacity = ease(seg(p, .56, .78));
-    const a = ease(seg(p, .76, .88));
+    // 雲の中（真っ白）で、山頂の写真から地上の写真へ入れ替える
+    $('white').style.opacity = ease(seg(p, .36, .46)) * (1 - ease(seg(p, .49, .58)));
+    $('ground').style.opacity = p > .475 ? 1 : 0;
+    $('groundImg').style.transform = `scale(${lerp(1.02, 1.14, seg(p, .47, 1)).toFixed(4)})`;
+    const a = ease(seg(p, .72, .88));
     $('after').style.opacity = a; $('after').style.visibility = a > .01 ? 'visible' : 'hidden';
     $('after').style.transform = `translate3d(0,${((1 - a) * 22).toFixed(1)}px,0)`;
-    ridgePath.style.strokeDashoffset = ridgeLen * (1 - ease(seg(p, .8, .99)));
-    nav.classList.toggle('ink', p > .66);
+    nav.classList.toggle('ink', p > .38 && p < .56);
   }
 
-  /* ---------- ページを貫く一本の線 ---------- */
-  const main = $('main'), spine = $('spine'), spinePath = $('spinePath');
-  let spineLen = 0, marks = [];
-  function buildSpine() {
-    const W = main.clientWidth, top = main.getBoundingClientRect().top;
-    const m = Math.max(12, Math.min(W * .035, 60)), secs = [...document.querySelectorAll('[data-ridge]')];
-    const amp = Math.min(72, W * .09);
-    let d = '', side = 0, y0 = fv.offsetHeight;
-    secs.forEach((s, k) => {
-      const y = s.getBoundingClientRect().top - top + Math.min(86, amp + 22), f = profile(31 + k * 17);
-      const xa = side ? W - m : m, xb = side ? m : W - m;
-      d += (k ? ' L' : 'M') + `${xa},${k ? y : y0} L${xa},${y}`;
-      for (let i = 1; i <= 160; i++) { const u = i / 160; d += ` L${lerp(xa, xb, u).toFixed(1)},${(y - f(side ? 1 - u : u) * amp).toFixed(1)}`; }
-      side = 1 - side;
-    });
-    const endY = $('contact').getBoundingClientRect().top - top;
-    d += ` L${side ? W - m : m},${endY}`;
-    spinePath.setAttribute('d', d);
-    spineLen = spinePath.getTotalLength();
-    spinePath.style.strokeDasharray = spineLen;
-    marks = []; let maxY = 0;
-    for (let l = 0; l <= spineLen; l += 24) { maxY = Math.max(maxY, spinePath.getPointAtLength(l).y); marks.push(maxY); }
-    drawSpine();
+  /* ---------- 等高線の地紋（背景） ---------- */
+  function makeTopo() {
+    const N = 384, K = 7, r = rng(77), s = u => u * u * (3 - 2 * u);
+    const grids = [3, 6, 12].map(g => ({ g, v: Array.from({ length: g * g }, r) }));
+    const f = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      let n = 0, amp = .6;
+      for (const { g, v } of grids) {
+        const fx = x / N * g, fy = y / N * g, x0 = Math.floor(fx), y0 = Math.floor(fy), ux = s(fx - x0), uy = s(fy - y0);
+        const a = v[y0 % g * g + x0 % g], b = v[y0 % g * g + (x0 + 1) % g], d = v[(y0 + 1) % g * g + x0 % g], e = v[(y0 + 1) % g * g + (x0 + 1) % g];
+        n += amp * lerp(lerp(a, b, ux), lerp(d, e, ux), uy); amp *= .42;
+      }
+      f[y * N + x] = n * K;
+    }
+    const tile = (rgb, al) => {
+      const c = document.createElement('canvas'); c.width = c.height = N;
+      const k = c.getContext('2d'), im = k.createImageData(N, N);
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+        const v = f[y * N + x], gx = f[y * N + (x + 1) % N] - v, gy = f[(y + 1) % N * N + x] - v;
+        const fr = v - Math.floor(v), d = Math.min(fr, 1 - fr) / (Math.hypot(gx, gy) + 1e-4), i = (y * N + x) * 4;
+        im.data[i] = rgb[0]; im.data[i + 1] = rgb[1]; im.data[i + 2] = rgb[2]; im.data[i + 3] = 255 * al * clamp(1.1 - d);
+      }
+      k.putImageData(im, 0, 0); return `url(${c.toDataURL()})`;
+    };
+    document.documentElement.style.setProperty('--topo', tile([47, 93, 74], .17));
+    document.documentElement.style.setProperty('--topo-w', tile([190, 220, 200], .09));
   }
-  function drawSpine() {
-    if (!spineLen) return;
-    if (reduce) { spinePath.style.strokeDashoffset = 0; return; }
-    const y = scrollY + innerHeight * .72 - (main.getBoundingClientRect().top + scrollY);
-    let lo = 0, hi = marks.length - 1;
-    while (lo < hi) { const mid = (lo + hi + 1) >> 1; marks[mid] <= y ? lo = mid : hi = mid - 1; }
-    spinePath.style.strokeDashoffset = Math.max(0, spineLen - (marks[0] > y ? 0 : lo * 24));
+
+  /* ---------- セクションの境目：山の稜線 ---------- */
+  document.querySelectorAll('[data-rdg]').forEach(sec => {
+    const f = profile(+sec.dataset.rdg), g = profile(+sec.dataset.rdg + 5);
+    let d = 'M0,100';
+    for (let i = 0; i <= 160; i++) { const u = i / 160; d += ` L${(u * 1000).toFixed(1)},${(100 - (f(u) * .7 + g(1 - u) * .3) * 92 - 4).toFixed(1)}`; }
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'rdg'); svg.setAttribute('viewBox', '0 0 1000 100'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = `<path d="${d} L1000,100 Z" fill="${getComputedStyle(sec).backgroundColor}"/>`;
+    sec.prepend(svg);
+  });
+
+  /* ---------- 制作の流れ：稜線を登る ---------- */
+  const climb = $('climb'), trail = $('trail'), stops = [...document.querySelectorAll('#stops li')];
+  const XS = [.085, .245, .405, .565, .725, .885], PEAK = .885;
+  // x:0..1 → 稜線の高さ（上が0）
+  const ridgeY = x => x <= PEAK
+    ? .9 - .58 * Math.pow(x / PEAK, 1.12) + .012 * Math.sin(x * 38) + .007 * Math.sin(x * 91)
+    : .32 + (x - PEAK) * 2.4 + .01 * Math.sin(x * 70);
+  let trailLen = 0;
+  (function buildClimb() {
+    let d = '', t = '';
+    for (let i = 0; i <= 250; i++) { const x = i / 250; d += `${i ? ' L' : 'M'}${(x * 1000).toFixed(1)},${(ridgeY(x) * 1000).toFixed(1)}`; }
+    $('mMain').setAttribute('d', d + ' L1000,1000 L0,1000 Z');
+    for (let i = 0; i <= 220; i++) { const x = lerp(.02, PEAK, i / 220); t += `${i ? ' L' : 'M'}${(x * 1000).toFixed(1)},${(ridgeY(x) * 1000).toFixed(1)}`; }
+    trail.setAttribute('d', t); $('trail0').setAttribute('d', t);
+    const back = (id, seed, base, amp) => {
+      const f = profile(seed), g = profile(seed + 3); let p = 'M0,1000';
+      for (let i = 0; i <= 160; i++) { const u = i / 160; p += ` L${(u * 1000).toFixed(1)},${((base - (f(u) * .65 + g(1 - u) * .35) * amp) * 1000).toFixed(1)}`; }
+      $(id).setAttribute('d', p + ' L1000,1000 Z');
+    };
+    back('mFar', 5, .97, .3); back('mMid', 12, 1.02, .26);
+    trailLen = trail.getTotalLength(); trail.style.strokeDasharray = trailLen;
+    stops.forEach((li, i) => { li.style.setProperty('--x', XS[i]); li.style.setProperty('--y', ridgeY(XS[i]).toFixed(4)); });
+    $('sun').style.setProperty('--sx', (PEAK * 100 + 4) + '%'); $('sun').style.setProperty('--sy', '30%');
+  })();
+  function drawClimb() {
+    const r = climb.getBoundingClientRect();
+    const pr = reduce ? 1 : ease(seg((innerHeight - r.top) / (innerHeight + r.height), .16, .62));
+    trail.style.strokeDashoffset = trailLen * (1 - pr);
+    const pt = trail.getPointAtLength(trailLen * pr);
+    $('hiker').style.left = pt.x / 10 + '%'; $('hiker').style.top = pt.y / 10 + '%';
+    stops.forEach((li, i) => li.classList.toggle('on', pt.x / 1000 >= XS[i] - .004));
   }
 
   /* ---------- スクロール ---------- */
@@ -371,7 +493,7 @@ footer span:last-child{font-family:var(--go);letter-spacing:.04em}
     const r = fv.getBoundingClientRect();
     target = clamp(-r.top / (fv.offsetHeight - innerHeight));
     nav.classList.toggle('solid', r.bottom < 60);
-    drawSpine();
+    drawClimb();
     if (!reduce) { const b = $('band').getBoundingClientRect(); bandImg.style.transform = `translate3d(0,${(clamp((innerHeight - b.top) / (innerHeight + b.height)) - .5) * 16}%,0)`; }
   }
   function loop(time) {
@@ -381,9 +503,7 @@ footer span:last-child{font-family:var(--go);letter-spacing:.04em}
     requestAnimationFrame(loop);
   }
   addEventListener('scroll', measure, { passive: true });
-  let rt; const rebuild = () => { clearTimeout(rt); rt = setTimeout(() => { sizeCloud(); buildSpine(); measure(); }, 120); };
-  addEventListener('resize', rebuild);
-  new ResizeObserver(rebuild).observe(main);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { sizeCloud(); measure(); }, 120); });
 
   /* ---------- 実績 ---------- */
   const cats = { web: 'WEB SITE', lp: 'LP', app: 'APP', game: 'GAME' };
@@ -430,7 +550,7 @@ footer span:last-child{font-family:var(--go);letter-spacing:.04em}
     document.querySelectorAll('.rise').forEach(n => io.observe(n));
   }
 
-  makeTexture(); sizeCloud(); buildSpine(); measure(); cur = target;
+  makeTexture(); makeTopo(); sizeCloud(); measure(); cur = target;
   if (!reduce) requestAnimationFrame(loop);
 })();
 </script>
