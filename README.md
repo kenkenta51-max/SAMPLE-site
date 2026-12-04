@@ -1,6 +1,6 @@
 # Sample Site
 
-32件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
+33件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全32サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全33サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -221,3 +221,14 @@ Three.js r128（`vendor/` に同梱、MIT）で制作しています。人物と
 `sites/suiu-matcha/` に、架空の抹茶菓子ブランドのサイトを追加しています。Canvaの抹茶ポスターと動画をもとに、FVでは抹茶の粒子が降って「抹茶」の文字になり、スクロールでポスターが組み上がります。構成・原稿・演出の説明は `sites/suiu-matcha/README.md` にあります。写真はAI生成、商品・店舗情報は仮のものです。
 
 公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/suiu-matcha/
+
+## AURORA SLEIGHの追加
+
+`sites/aurora-sleigh/index.html` に、トナカイのソリで夜空を滑空し、雪の村の煙突にプレゼントを届けるオリジナルの3Dブラウザゲームを追加しました。Three.jsで1つのHTMLに収めています。
+
+- 操作：PCはマウス／矢印キー（WASD）で上下左右、スペース／クリックで投下。スマホはドラッグで操作、タップか🎁ボタンで投下。下を向くと加速、上を向くと減速します。
+- 世界：家・煙突・木・雪雲はコードで手続き生成し、無限に続きます。空のオーロラはシェーダーで揺らめかせています。雪雲ゾーンでは霧が濃くなり、オーロラの輪をくぐるとブーストします。
+- 演出：着地予測マーカー（煙突に入る位置で緑に変化）、「NICE DROP!」「×3 CHAIN!」、UnrealBloomPassの発光、ブースト時の画角拡大とスピード線、雪のパーティクル。効果音はブラウザ内で合成しています。
+- 制限時間は90秒です。ベストスコアはブラウザに保存します。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/aurora-sleigh/
