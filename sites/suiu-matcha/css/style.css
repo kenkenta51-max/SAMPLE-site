@@ -189,7 +189,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .scene{position:relative;padding:var(--sec) 0;background-color:var(--sumi);background-size:cover;background-position:center;color:var(--kinari)}
 .scene[data-tone="light"],.tayori{color:var(--ink)}
 .scene--ame{background-image:url(../assets/img/t_washi.webp);background-color:var(--kinari)}
-.scene--hiku{background-image:linear-gradient(rgba(11,16,12,.25),rgba(11,16,12,.25)),url(../assets/img/t_stone.webp)}
+.scene--hiku{background-image:linear-gradient(rgba(11,16,12,.66),rgba(11,16,12,.66)),url(../assets/img/t_stone.webp)}
 .scene--koyomi{background-image:url(../assets/img/t_urushi.webp)}
 .scene--tsutsumu{background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28)),url(../assets/img/t_washi.webp);background-color:var(--kinari)}
 .scene--seki{background-image:url(../assets/img/t_tsuchi.webp);background-color:#2a281e}
@@ -321,8 +321,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cut-under li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(176,141,87,.7)}
 .cut-over{position:absolute;inset:0;clip-path:polygon(0 0,calc(var(--x)*1% + 12%) 0,calc(var(--x)*1% - 12%) 100%,0 100%)}
 .cut-over img{width:100%;height:100%;object-fit:cover}
-.cut--mont .cut-over{background:var(--sumi) url(../assets/img/brush.webp) 30% 30%/260%}
-.cut--mont .cut-over img{object-fit:contain;padding:12%}
 .cut-knife{position:absolute;top:-12%;bottom:-12%;left:calc(var(--x)*1%);width:2px;margin-left:-1px;background:linear-gradient(#fff,#d5dbd6 40%,#8c958e);transform:rotate(11deg);opacity:0;transition:opacity .3s;box-shadow:0 0 12px rgba(255,255,255,.5);pointer-events:none}
 .cut.is-cutting .cut-knife{opacity:1}
 .cut-btn{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--brass-l);background:rgba(11,16,12,.72);color:var(--kinari);font-size:11px;letter-spacing:.1em;z-index:2;transition:background .3s}
@@ -372,7 +370,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .koyomi-text{display:grid;gap:10px;justify-items:start}
 .today{font-size:14px;letter-spacing:.4em;color:var(--brass-l)}
 .sekki{font-size:clamp(15px,1.3vw,18px);letter-spacing:.24em;opacity:.85;padding-bottom:18px;margin-bottom:10px;border-bottom:1px solid rgba(176,141,87,.45);width:100%}
-.koyomi-text h3{font-size:clamp(24px,2.5vw,36px);font-weight:500;letter-spacing:.14em;line-height:1.5}
+.koyomi-text h3{font-size:clamp(22px,2.1vw,32px);font-weight:500;letter-spacing:.14em;line-height:1.5}
 .dish-say{font-size:14px;line-height:2.2;opacity:.88;min-height:6.6em}
 .dish-price{font-family:var(--latin);font-size:38px;line-height:1.2;color:var(--brass-l)}
 .dish-price small{font-family:var(--mincho);font-size:12px;margin-left:6px;color:var(--kinari)}
@@ -514,3 +512,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .js .scene-title .ch{opacity:1}
   .dust{display:none}
 }
+
+/* 断面は写真。図は写真が読めないときの控え */
+.cut-under{justify-content:flex-end;padding:0}
+.cut-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cut-under svg{display:none}
+.cut-under ul{position:relative;width:100%;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(8,12,9,.88) 55%)}

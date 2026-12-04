@@ -409,6 +409,7 @@
     const px = sr * .8, wg = m.createRadialGradient(px - 6, -6, 2, px, 0, R * .075); wg.addColorStop(0, '#c9a878'); wg.addColorStop(1, '#6b5237');
     m.fillStyle = 'rgba(0,0,0,.4)'; m.beginPath(); m.arc(px + 5, 7, R * .075, 0, TAU); m.fill();
     m.fillStyle = wg; m.beginPath(); m.arc(px, 0, R * .07, 0, TAU); m.fill();
+    const ph = new Image(); ph.onload = () => { m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, S, S); m.drawImage(ph, 0, 0, S, S); }; ph.src = 'assets/img/milltop.webp';
   })();
   const millTurns = $('#millTurns'), millGram = $('#millGram');
   const angAt = e => { const r = mill.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
@@ -484,10 +485,10 @@
   /* ---------- 暦 ---------- */
   const SEKKI = [['小寒', 1, 5], ['大寒', 1, 20], ['立春', 2, 4], ['雨水', 2, 19], ['啓蟄', 3, 5], ['春分', 3, 20], ['清明', 4, 4], ['穀雨', 4, 20], ['立夏', 5, 5], ['小満', 5, 21], ['芒種', 6, 5], ['夏至', 6, 21], ['小暑', 7, 7], ['大暑', 7, 22], ['立秋', 8, 7], ['処暑', 8, 23], ['白露', 9, 7], ['秋分', 9, 23], ['寒露', 10, 8], ['霜降', 10, 23], ['立冬', 11, 7], ['小雪', 11, 22], ['大雪', 12, 7], ['冬至', 12, 21]];
   const DISH = [
-    { key: '冬', name: 'あたため濃茶テリーヌ', price: '780', img: 'assets/img/terrine.webp', photo: true, alt: '濃茶テリーヌ', say: '冬のあいだは、少し温めてお出しします。寒い日は粉がよく舞うので、抹茶は湯気の上から、多めに。', fx: { speed: .5, size: 1.5, snow: 1 } },
-    { key: '春', name: '若葉のレアチーズ', price: '680', img: 'assets/img/cheese.webp', alt: '抹茶のレアチーズ', say: '新茶がまだ届かない春は、去年の茶を浅めに使います。上の葉っぱは、裏の庭のもの。洗ってあります。', fx: { speed: 1, size: 1, snow: 0 } },
+    { key: '冬', name: '焼き餅の抹茶ぜんざい', price: '880', img: 'assets/img/s_winter.webp', alt: '焼き餅と小豆をのせた抹茶ぜんざい', say: '冬は、点てた抹茶をそのまま椀に張ります。餅は注文を聞いてから焼くので、五分ください。焦げ目は、わざとです。', fx: { speed: .5, size: 1.5, snow: 1 } },
+    { key: '春', name: '翠の桜餅', price: '480', img: 'assets/img/s_spring.webp', alt: '抹茶をふった道明寺の桜餅', say: '新茶がまだ届かない春は、去年の茶を片側にだけふります。葉は塩漬け。一緒に食べるかどうかは、毎年お客さんと揉めます。', fx: { speed: 1, size: 1, snow: 0 } },
     { key: '夏', name: 'あずき抹茶かき氷', price: '880', img: 'assets/img/kakigori.webp', alt: 'あずき抹茶かき氷', say: '碾きたての新茶で、蜜をつくります。氷は、口に入れる前に消えるくらい薄く。頭が痛くなったら、ごめんなさい。', fx: { speed: 1.75, size: .8, snow: 0 } },
-    { key: '秋', name: '口切りモンブラン', price: '1,080', img: 'assets/img/montblanc.webp', alt: '抹茶モンブラン', say: '蔵で夏を越した茶は、秋に角が取れます。壺の封を切る十一月が、茶の正月。モンブランも、この時期がいちばんです。', fx: { speed: .85, size: 1.15, snow: 0 } }
+    { key: '秋', name: '口切りの栗モンブラン', price: '1,080', img: 'assets/img/s_autumn.webp', alt: '栗をのせた濃茶のモンブラン', say: '蔵で夏を越した茶は、秋に角が取れます。壺の封を切る十一月が、茶の正月。栗は、てっぺんにひとつだけ。', fx: { speed: .85, size: 1.15, snow: 0 } }
   ];
   const seasonOf = i => (i >= 2 && i <= 7 ? 1 : i >= 8 && i <= 13 ? 2 : i >= 14 && i <= 19 ? 3 : 0);
   const now = new Date(), yy = now.getFullYear();
