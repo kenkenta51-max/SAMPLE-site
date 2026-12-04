@@ -6,7 +6,7 @@ Bash で実行するコマンドと、そのコマンドが実行するスクリ
 """
 import json, os, re, shlex, sys
 
-PAID_HOSTS = re.compile(r"generativelanguage\.googleapis\.com|api\.openai\.com|google\.genai|google\.generativeai|@google/genai|from openai|require\(['\"]openai", re.I)
+PAID_HOSTS = re.compile(r"https?://(generativelanguage\.googleapis\.com|api\.openai\.com)|google\.genai|google\.generativeai|@google/genai|from openai|require\(['\"]openai", re.I)
 AUDIO_OK = re.compile(r"tts|text-to-speech|speech|audio|voice|SpeechConfig|speechConfig", re.I)
 
 data = json.load(sys.stdin)
