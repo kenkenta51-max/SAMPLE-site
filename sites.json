@@ -248,5 +248,13 @@
     "source_commit": null,
     "original_url": null,
     "public_directory": "."
+    },
+  {
+    "slug": "chocolat-strata",
+    "title": "Chocolat Strata（ショコラケーキのクリスマス予約サイト・架空のお店）",
+    "source_repository": "kenkenta51-max/SAMPLE-site",
+    "source_commit": null,
+    "original_url": null,
+    "public_directory": "."
   }
 ]
