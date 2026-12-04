@@ -6,6 +6,12 @@
 <title>翠雨 SUIU｜抹茶菓子司</title>
 <meta name="description" content="石臼で碾いた一番茶を、その日のうちに菓子へ。抹茶菓子司「翠雨（すいう）」のブランドサイト。抹茶モンブラン、テリーヌ、生大福、季節限定の抹茶フェアをご案内します。">
 <meta name="theme-color" content="#0b100c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="翠雨 SUIU｜抹茶菓子司">
+<meta property="og:description" content="抹茶が、降る。ひとさじの翠が、菓子になる。">
+<meta property="og:image" content="https://kenkenta51-max.github.io/SAMPLE-site/sites/suiu-matcha/assets/img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23c0402b'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23fff' font-family='serif'%3E翠%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -13,9 +19,11 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#concept">本文へ移動</a>
+<a class="skip" href="#ame">本文へ移動</a>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><i></i><b></b></div>
+<canvas class="dust" id="dust" aria-hidden="true"></canvas>
+<aside class="gauge" id="gauge" aria-label="このページを開いてから石臼で碾けた抹茶の量"><i class="gauge-mill" aria-hidden="true"></i><span class="gauge-lbl">開いてから<br>碾けた抹茶</span><b id="gaugeNum">0.00</b><small>g</small></aside>
 
 <header class="header" id="header">
   <a class="brand" href="#fv" aria-label="翠雨 SUIU トップへ">
@@ -24,12 +32,13 @@
   </a>
   <nav class="gnav" id="gnav" aria-label="メインメニュー">
     <ul>
-      <li><a href="#concept"><span>序</span>想い</a></li>
-      <li><a href="#craft"><span>壱</span>手しごと</a></li>
-      <li><a href="#lineup"><span>弐</span>お品書き</a></li>
-      <li><a href="#season"><span>参</span>季節限定</a></li>
-      <li><a href="#gift"><span>肆</span>贈りもの</a></li>
-      <li><a href="#salon"><span>伍</span>茶寮</a></li>
+      <li><a href="#ame"><span>一</span>雨</a></li>
+      <li><a href="#hiku"><span>二</span>碾く</a></li>
+      <li><a href="#shina"><span>三</span>品書き</a></li>
+      <li><a href="#koyomi"><span>四</span>暦</a></li>
+      <li><a href="#tsutsumu"><span>五</span>包む</a></li>
+      <li><a href="#seki"><span>六</span>席</a></li>
+      <li><a href="#shiage"><span>七</span>仕上げ</a></li>
     </ul>
   </nav>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><i></i><i></i></button>
@@ -66,202 +75,266 @@
     <p class="fv-copy"><span>抹茶が、降る。</span><span>ひとさじの翠が、</span><span>菓子になる。</span></p>
     <p class="fv-fair" aria-hidden="true">フェア</p>
     <p class="fv-hint" aria-hidden="true"><i></i>カーソルで抹茶を篩う</p>
-    <a class="fv-scroll" href="#concept" aria-label="下へスクロール"><span>SCROLL</span><i></i></a>
+    <a class="fv-scroll" href="#ame" aria-label="下へスクロール"><span>SCROLL</span><i></i></a>
   </div>
+  <div class="floor" data-floor></div>
 </section>
 
-<!-- ===================== 序 CONCEPT ===================== -->
-<section class="concept paper" id="concept">
-  <div class="enso" aria-hidden="true"><svg viewBox="0 0 200 200"><path d="M100 14c48 0 86 38 86 86s-38 86-86 86-86-38-86-86c0-33 18-61 46-76" pathLength="1"/></svg></div>
-  <div class="wrap concept-grid">
-    <div class="sec-head sec-head--v" data-reveal>
-      <p class="sec-no">序<span>Concept</span></p>
-      <h2 class="sec-title"><span>翠の雨が、</span><span>降るころ。</span></h2>
+<!-- ===================== 一 雨 ===================== -->
+<section class="scene scene--ame" id="ame" data-tone="light">
+  <div class="wrap ame-grid">
+    <header class="scene-head">
+      <p class="scene-no"><b>一</b><span>雨</span></p>
+      <h2 class="scene-title" data-powder>翠の雨が、<br>降るころ。</h2>
+    </header>
+    <div class="rain" data-rain>
+      <p>新茶のころ、茶畑を濡らす雨を</p>
+      <p>「翠雨（すいう）」と呼ぶそうです。</p>
+      <p class="gap">祖父の畑で、その匂いを覚えました。</p>
+      <p>濡れた葉の、青くて、甘い匂い。</p>
+      <p class="gap">あれを菓子にできないかと、</p>
+      <p>十年、粉まみれでやっています。</p>
+      <p class="gap">碾いた茶は、その日のうちに。</p>
+      <p>翌日には、もう別の匂いになるので。</p>
+      <p class="sign">店主<i class="rakkan" aria-hidden="true">翠<br>雨</i></p>
     </div>
-    <div class="concept-body">
-      <p class="lead" data-reveal>新茶の季節、<br>茶畑を濡らすやわらかな雨を<br>「翠雨（すいう）」と呼びます。</p>
-      <p data-reveal>私たちがつくりたいのは、その一滴のように澄んだ抹茶の菓子。<br>石臼で碾いた一番茶を、その日のうちに生地へ、クリームへ。<br>苦みも、甘みも、長くつづく余韻も、ごまかさずにそのまま。</p>
-      <p data-reveal>仕上げにひとさじ、茶こしで抹茶を降らせる。<br>菓子の上に翠の雨が降りたとき、<br>ひと皿はようやく、完成します。</p>
-      <a class="link-line" href="#craft" data-reveal>手しごとを見る</a>
-    </div>
-    <figure class="concept-photo" data-clip>
-      <img src="assets/img/sift.webp" alt="茶こしから抹茶を篩いかける仕上げの様子" loading="lazy" width="1000" height="1250" data-parallax="0.12">
-      <figcaption>仕上げの抹茶は、お出しする直前に。</figcaption>
+    <figure class="haraiphoto" data-brush>
+      <div class="harai-frame"><img src="assets/img/sift.webp" alt="茶こしで抹茶を降らせる、仕上げの手元" loading="lazy" width="806" height="1000"><canvas aria-hidden="true"></canvas></div>
+      <figcaption>粉を払うと、仕上げの手元が見えます。</figcaption>
     </figure>
   </div>
+  <div class="floor" data-floor></div>
 </section>
 
-<!-- ===================== 壱 CRAFT ===================== -->
-<section class="craft" id="craft">
-  <div class="craft-pin">
-    <div class="craft-track" id="craftTrack">
-      <div class="craft-intro">
-        <p class="sec-no">壱<span>Craft</span></p>
-        <h2 class="sec-title"><span>一葉が、</span><span>菓子になるまで。</span></h2>
-        <p class="craft-lead">覆い、摘み、碾き、点てる。<br>四つの手しごとを、ひとつも省かずに。</p>
-        <p class="craft-cue" aria-hidden="true">横へつづく<i></i></p>
+<!-- ===================== 二 碾く ===================== -->
+<section class="scene scene--hiku" id="hiku" data-tone="dark">
+  <div class="wrap hiku-grid">
+    <header class="scene-head">
+      <p class="scene-no"><b>二</b><span>碾く</span></p>
+      <h2 class="scene-title" data-powder>石臼は、<br>急がせない。</h2>
+    </header>
+    <div class="mill-area">
+      <div class="mill" id="mill" tabindex="0" role="img" aria-label="石臼。ドラッグまたは左右の矢印キーで回せます">
+        <canvas id="millCanvas" width="760" height="760"></canvas>
+        <span class="mill-hint" aria-hidden="true">回せます</span>
       </div>
-      <article class="step">
-        <figure data-clip><img src="assets/img/field.webp" alt="朝霧に包まれた覆い下の茶畑" loading="lazy" width="2000" height="1116"></figure>
-        <div class="step-text"><p class="step-no">一</p><h3>覆う</h3><p>摘み取りの二十日前から、茶畑に黒い覆いを。陽を遮ることで、渋みは旨みへ、葉は深い翠へと育ちます。</p></div>
-      </article>
-      <article class="step step--tall">
-        <figure data-clip><img src="assets/img/mill.webp" alt="石臼で碾かれる抹茶" loading="lazy" width="1000" height="1250"></figure>
-        <div class="step-text"><p class="step-no">二</p><h3>碾く</h3><p>石臼一台で碾けるのは、一時間にわずか四十グラム。熱を持たせない速さで、香りを閉じこめます。</p></div>
-      </article>
-      <article class="step step--tall">
-        <figure data-clip><img src="assets/img/whisk.webp" alt="茶筅で抹茶を点てる手元" loading="lazy" width="1000" height="1250"></figure>
-        <div class="step-text"><p class="step-no">三</p><h3>点てる</h3><p>生地に混ぜる前に、必ず一度お茶として点てる。その日の茶の機嫌を、舌で確かめてから仕込みます。</p></div>
-      </article>
-      <article class="step step--tall">
-        <figure data-clip><img src="assets/img/terrine.webp" alt="抹茶を篩いかけたテリーヌ" loading="lazy" width="1000" height="1250"></figure>
-        <div class="step-text"><p class="step-no">四</p><h3>篩う</h3><p>最後のひと手間は、茶こしの一振り。口に入る瞬間の香りは、このひとさじで決まります。</p></div>
-      </article>
-      <div class="craft-nums">
-        <dl><dt>碾茶の等級</dt><dd>一番茶<small>のみ</small></dd></dl>
-        <dl><dt>石臼の速さ</dt><dd>40<small>g / 時</small></dd></dl>
-        <dl><dt>碾いてから仕込むまで</dt><dd>24<small>時間以内</small></dd></dl>
-      </div>
-    </div>
-    <div class="craft-bar" aria-hidden="true"><i id="craftBar"></i></div>
-  </div>
-</section>
-
-<!-- ===================== 弐 LINEUP ===================== -->
-<section class="lineup" id="lineup">
-  <div class="wrap">
-    <div class="sec-head sec-head--row" data-reveal>
-      <p class="sec-no">弐<span>Lineup</span></p>
-      <h2 class="sec-title"><span>お品書き</span></h2>
-      <p class="sec-lead">濃さも、食感も、ひとつずつ違う。<br>抹茶だけで組み立てた、六つの定番。</p>
-    </div>
-    <ul class="items">
-      <li class="item item--hero" data-reveal>
-        <a href="#gift" class="item-link">
-          <div class="item-img item-img--cut"><img src="assets/img/montblanc.webp" alt="抹茶モンブラン" loading="lazy" width="1100" height="1072"></div>
-          <div class="item-body"><p class="item-tag">看板菓子</p><h3>抹茶モンブラン</h3><p class="item-desc">ご注文ごとに絞る、濃茶のクリーム。なかには白あんと生クリーム、土台は香ばしい発酵バターのサブレです。</p><p class="item-price">980<small>円（税込）</small></p></div>
-        </a>
-      </li>
-      <li class="item" data-reveal>
-        <a href="#gift" class="item-link">
-          <div class="item-img"><img src="assets/img/terrine.webp" alt="濃茶テリーヌ" loading="lazy" width="1000" height="1250"></div>
-          <div class="item-body"><p class="item-tag">濃さ ★★★★★</p><h3>濃茶テリーヌ</h3><p class="item-desc">粉を使わず、抹茶とホワイトチョコだけで焼き上げた、いちばん濃いひと切れ。</p><p class="item-price">2,800<small>円（一本）</small></p></div>
-        </a>
-      </li>
-      <li class="item item--down" data-reveal>
-        <a href="#gift" class="item-link">
-          <div class="item-img"><img src="assets/img/daifuku.webp" alt="抹茶生大福" loading="lazy" width="1000" height="1250"></div>
-          <div class="item-body"><p class="item-tag">濃さ ★★★☆☆</p><h3>抹茶生大福</h3><p class="item-desc">やわらかな求肥に、粒あんと生クリーム。朝に包み、その日のうちに。</p><p class="item-price">380<small>円</small></p></div>
-        </a>
-      </li>
-      <li class="item" data-reveal>
-        <a href="#gift" class="item-link">
-          <div class="item-img"><img src="assets/img/roll.webp" alt="翠雨ロール" loading="lazy" width="1000" height="1250"></div>
-          <div class="item-body"><p class="item-tag">濃さ ★★★☆☆</p><h3>翠雨ロール</h3><p class="item-desc">しっとり焼いた抹茶生地で、北海道産の生クリームと大納言をひと巻きに。</p><p class="item-price">1,900<small>円（一本）</small></p></div>
-        </a>
-      </li>
-      <li class="item item--down" data-reveal>
-        <a href="#gift" class="item-link">
-          <div class="item-img"><img src="assets/img/sable.webp" alt="茶の葉サンド" loading="lazy" width="1000" height="1250"></div>
-          <div class="item-body"><p class="item-tag">濃さ ★★★★☆</p><h3>茶の葉サンド</h3><p class="item-desc">薄く焼いたラングドシャで、抹茶チョコレートをはさみました。贈りものの定番。</p><p class="item-price">1,600<small>円（十枚）</small></p></div>
-        </a>
-      </li>
-      <li class="item" data-reveal>
-        <a href="#gift" class="item-link">
-          <div class="item-img"><img src="assets/img/warabi.webp" alt="抹茶わらび餅" loading="lazy" width="1000" height="1250"></div>
-          <div class="item-body"><p class="item-tag">濃さ ★★★★☆</p><h3>抹茶わらび餅</h3><p class="item-desc">本わらび粉を練り上げ、たっぷりの抹茶をまとわせた、とろける口どけ。</p><p class="item-price">1,200<small>円（一箱）</small></p></div>
-        </a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===================== 参 SEASON ===================== -->
-<section class="season" id="season">
-  <div class="season-bg" aria-hidden="true"><img src="assets/img/powder.webp" alt="" loading="lazy" width="1800" height="1005" data-parallax="0.08"></div>
-  <p class="season-latin" aria-hidden="true">Matcha Fair</p>
-  <div class="wrap season-grid">
-    <div class="season-head" data-reveal>
-      <p class="seal"><span>季節</span><span>限定</span></p>
-      <p class="sec-no">参<span>Seasonal</span></p>
-      <h2 class="season-title"><span>抹茶</span><small>フェア</small></h2>
-    </div>
-    <figure class="season-photo" data-reveal>
-      <img src="assets/img/kakigori.webp" alt="あずき抹茶かき氷" loading="lazy" width="986" height="1100" data-parallax="-0.06">
-    </figure>
-    <div class="season-body" data-reveal>
-      <p class="season-copy">新茶の香りを、<br>ひんやりと。</p>
-      <p>碾きたての新茶でつくる蜜を、ふわりと削った氷に。北海道産の大納言を、炊きたてで添えました。茶寮だけの、季節のひと皿です。</p>
-      <dl class="season-info">
-        <div><dt>期間</dt><dd>五月一日 — 六月三十日</dd></div>
-        <div><dt>ご提供</dt><dd>茶寮（本店二階）にて</dd></div>
-        <div><dt>お品</dt><dd>あずき抹茶かき氷 880円／抹茶のレアチーズ 680円／抹茶モンブラン 980円</dd></div>
+      <dl class="mill-read">
+        <div><dt>あなたが回した数</dt><dd><b id="millTurns">0</b><small>回</small></dd></div>
+        <div><dt>ここで碾けた抹茶</dt><dd><b id="millGram">0.000</b><small>グラム</small></dd></div>
       </dl>
-      <a class="btn btn--light" href="#salon"><span>茶寮のご案内</span></a>
+    </div>
+    <div class="hiku-text">
+      <p class="say" data-fall>石臼は、一時間に四十グラム。<br>急がせると、香りが先に逃げます。</p>
+      <p data-fall>だから、うちの厨房でいちばん偉いのは石臼です。<br>人間は、それを待つ係。</p>
+      <p data-fall>回してみてください。ひと回しで、およそ〇・〇一二グラム。<br>モンブランひとつに、三百三十回ほどです。</p>
     </div>
   </div>
+  <ul class="wrap notes">
+    <li data-fall><figure><img src="assets/img/field.webp" alt="黒い覆いをかけた朝の茶畑" loading="lazy" width="2000" height="1116"></figure><h3>覆う</h3><p>摘む二十日前から、畑に黒い覆いをかけます。日を遮ると、渋みが旨みに変わる。暗いところでよく育つ子も、いるんです。</p></li>
+    <li data-fall><figure><img src="assets/img/whisk.webp" alt="茶筅で抹茶を点てる手元" loading="lazy" width="806" height="1000"></figure><h3>点てる</h3><p>仕込みの前に、必ず一服点てて飲みます。その日の茶の機嫌は、飲まないとわかりません。</p></li>
+    <li data-fall><figure><img src="assets/img/mill.webp" alt="石臼の合わせ目からこぼれる抹茶" loading="lazy" width="806" height="1000"></figure><h3>雨の日</h3><p>雨の日は、粉が重い。だから雨の日のモンブランは、絞りを少しだけ細くします。気づいた方は、まだいません。</p></li>
+  </ul>
+  <div class="floor" data-floor></div>
 </section>
 
-<!-- ===================== 肆 GIFT ===================== -->
-<section class="gift paper" id="gift">
-  <div class="wrap gift-grid">
-    <figure class="gift-photo" data-clip>
-      <img src="assets/img/gift.webp" alt="風呂敷に包んだ抹茶菓子の詰め合わせ" loading="lazy" width="1800" height="1005" data-parallax="0.1">
+<!-- ===================== 三 品書き ===================== -->
+<section class="scene scene--maki" id="shina" data-tone="light">
+  <div class="maki-pin" id="makiPin">
+    <div class="maki-track" id="makiTrack">
+      <div class="maki-intro">
+        <header class="scene-head">
+          <p class="scene-no"><b>三</b><span>品書き</span></p>
+          <h2 class="scene-title" data-powder>濃さで、<br>選ぶ。</h2>
+        </header>
+        <div class="koi">
+          <label for="koiRange">今日の濃さ</label>
+          <div class="koi-row"><span>薄茶</span><input type="range" id="koiRange" min="1" max="5" step="1" value="3" aria-describedby="koiOut"><span>濃茶</span></div>
+          <output id="koiOut" for="koiRange">ほどよく。迷ったら、ここ。</output>
+          <p class="koi-note">巻物は右から左へ。写真はなぞると切れます。</p>
+        </div>
+      </div>
+
+      <article class="tanzaku" data-koi="3">
+        <div class="cut cut--mont" data-cut>
+          <div class="cut-under"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="38" y="112" width="124" height="15" rx="7" fill="#c99a5b"/><path d="M46 113Q46 26 100 26Q154 26 154 113Z" fill="#7e9f45"/><path d="M52 100Q70 40 100 34M148 100Q130 40 100 34M60 110Q66 60 96 40M140 110Q134 60 104 40" fill="none" stroke="#5f7f33" stroke-width="2"/><path d="M62 113Q62 48 100 48Q138 48 138 113Z" fill="#f3efe2"/><path d="M79 113Q79 70 100 70Q121 70 121 113Z" fill="#e0d3a8"/></svg><ul><li style="--c:#7e9f45">濃茶クリーム</li><li style="--c:#f3efe2">生クリーム</li><li style="--c:#e0d3a8">白あん</li><li style="--c:#c99a5b">発酵バターのサブレ</li></ul></div>
+          <div class="cut-over"><img src="assets/img/montblanc.webp" alt="抹茶モンブラン" loading="lazy" width="1100" height="1072"></div>
+          <i class="cut-knife" aria-hidden="true"></i><button class="cut-btn" type="button">切る</button>
+        </div>
+        <div class="tz-body"><h3>抹茶モンブラン</h3><p class="tz-say">注文をいただいてから絞ります。絞って三分で、香りが半分になるので。</p><p class="tz-koi" aria-label="濃さ 五段階の三"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></p><p class="tz-price">980<small>円</small></p></div>
+      </article>
+
+      <article class="tanzaku" data-koi="5">
+        <div class="cut" data-cut>
+          <div class="cut-under"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="40" y="46" width="120" height="70" rx="5" fill="#3f5f2a"/><rect x="40" y="46" width="120" height="6" rx="3" fill="#8fb04f"/><path d="M52 70h96M52 84h96M52 98h96" stroke="#34501f" stroke-width="1"/></svg><ul><li style="--c:#8fb04f">仕上げの抹茶</li><li style="--c:#3f5f2a">抹茶とホワイトチョコ</li><li style="--c:transparent">粉は、入れていません</li></ul></div>
+          <div class="cut-over"><img src="assets/img/terrine.webp" alt="濃茶テリーヌ" loading="lazy" width="806" height="1000"></div>
+          <i class="cut-knife" aria-hidden="true"></i><button class="cut-btn" type="button">切る</button>
+        </div>
+        <div class="tz-body"><h3>濃茶テリーヌ</h3><p class="tz-say">いちばん濃くて、いちばん売れません。でも、やめません。</p><p class="tz-koi" aria-label="濃さ 五段階の五"><i></i><i></i><i></i><i></i><i></i></p><p class="tz-price">2,800<small>円・一本</small></p></div>
+      </article>
+
+      <article class="tanzaku" data-koi="2">
+        <div class="cut" data-cut>
+          <div class="cut-under"><svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="80" rx="64" ry="50" fill="#8fb04f"/><ellipse cx="100" cy="82" rx="52" ry="39" fill="#f3efe2"/><ellipse cx="100" cy="86" rx="31" ry="22" fill="#6b2a2a"/></svg><ul><li style="--c:#8fb04f">抹茶の求肥</li><li style="--c:#f3efe2">生クリーム</li><li style="--c:#6b2a2a">粒あん</li></ul></div>
+          <div class="cut-over"><img src="assets/img/daifuku.webp" alt="抹茶生大福" loading="lazy" width="806" height="1000"></div>
+          <i class="cut-knife" aria-hidden="true"></i><button class="cut-btn" type="button">切る</button>
+        </div>
+        <div class="tz-body"><h3>抹茶生大福</h3><p class="tz-say">朝に包んで、夕方には売り切ります。残ったら、私が食べます。</p><p class="tz-koi" aria-label="濃さ 五段階の二"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></p><p class="tz-price">380<small>円</small></p></div>
+      </article>
+
+      <article class="tanzaku" data-koi="1">
+        <div class="cut" data-cut>
+          <div class="cut-under"><svg viewBox="0 0 200 150" aria-hidden="true"><circle cx="100" cy="78" r="58" fill="#7e9f45"/><path d="M100 78m-40 0a40 40 0 1 0 80 0a34 34 0 1 0-66 6a24 24 0 1 0 46-4" fill="none" stroke="#f3efe2" stroke-width="13" stroke-linecap="round"/><circle cx="92" cy="96" r="4" fill="#6b2a2a"/><circle cx="118" cy="62" r="4" fill="#6b2a2a"/><circle cx="74" cy="66" r="4" fill="#6b2a2a"/></svg><ul><li style="--c:#7e9f45">抹茶のスポンジ</li><li style="--c:#f3efe2">北海道の生クリーム</li><li style="--c:#6b2a2a">大納言</li></ul></div>
+          <div class="cut-over"><img src="assets/img/roll.webp" alt="翠雨ロール" loading="lazy" width="806" height="1000"></div>
+          <i class="cut-knife" aria-hidden="true"></i><button class="cut-btn" type="button">切る</button>
+        </div>
+        <div class="tz-body"><h3>翠雨ロール</h3><p class="tz-say">生地は、指で押すと戻ってくるくらい。大納言は前の晩から炊いています。</p><p class="tz-koi" aria-label="濃さ 五段階の一"><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></p><p class="tz-price">1,900<small>円・一本</small></p></div>
+      </article>
+
+      <article class="tanzaku" data-koi="4">
+        <div class="cut" data-cut>
+          <div class="cut-under"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="36" y="50" width="128" height="16" rx="4" fill="#9dbb58"/><rect x="42" y="68" width="116" height="16" rx="3" fill="#4a6b2c"/><rect x="36" y="86" width="128" height="16" rx="4" fill="#9dbb58"/></svg><ul><li style="--c:#9dbb58">ラングドシャ</li><li style="--c:#4a6b2c">抹茶チョコレート</li><li style="--c:#9dbb58">ラングドシャ</li></ul></div>
+          <div class="cut-over"><img src="assets/img/sable.webp" alt="茶の葉サンド" loading="lazy" width="806" height="1000"></div>
+          <i class="cut-knife" aria-hidden="true"></i><button class="cut-btn" type="button">切る</button>
+        </div>
+        <div class="tz-body"><h3>茶の葉サンド</h3><p class="tz-say">割れやすいので、一枚ずつ手で詰めています。贈りものには、これを。</p><p class="tz-koi" aria-label="濃さ 五段階の四"><i></i><i></i><i></i><i></i><i class="off"></i></p><p class="tz-price">1,600<small>円・十枚</small></p></div>
+      </article>
+
+      <article class="tanzaku" data-koi="4">
+        <div class="cut" data-cut>
+          <div class="cut-under"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="58" y="36" width="84" height="84" rx="14" fill="#4f7a2f"/><rect x="58" y="36" width="84" height="84" rx="14" fill="none" stroke="#b4cf74" stroke-width="6" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M72 52q14-8 30-4" stroke="#8fb04f" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg><ul><li style="--c:#b4cf74">まぶした抹茶</li><li style="--c:#4f7a2f">本わらび粉の餅</li></ul></div>
+          <div class="cut-over"><img src="assets/img/warabi.webp" alt="抹茶わらび餅" loading="lazy" width="806" height="1000"></div>
+          <i class="cut-knife" aria-hidden="true"></i><button class="cut-btn" type="button">切る</button>
+        </div>
+        <div class="tz-body"><h3>抹茶わらび餅</h3><p class="tz-say">粉がよく舞います。黒い服の日は、どうぞご注意ください。</p><p class="tz-koi" aria-label="濃さ 五段階の四"><i></i><i></i><i></i><i></i><i class="off"></i></p><p class="tz-price">1,200<small>円・一箱</small></p></div>
+      </article>
+
+      <div class="maki-end"><p>切ったら、<br>お早めに。</p><i class="maki-jiku" aria-hidden="true"></i></div>
+    </div>
+    <div class="maki-bar" aria-hidden="true"><i id="makiBar"></i></div>
+  </div>
+  <div class="floor" data-floor></div>
+</section>
+
+<!-- ===================== 四 暦 ===================== -->
+<section class="scene scene--koyomi" id="koyomi" data-tone="dark">
+  <div class="wrap koyomi-grid">
+    <header class="scene-head">
+      <p class="scene-no"><b>四</b><span>暦</span></p>
+      <h2 class="scene-title" data-powder>今日の、<br>ひと皿。</h2>
+    </header>
+    <div class="ring">
+      <svg id="ringSvg" viewBox="-220 -220 440 440" role="group" aria-label="二十四節気の暦"></svg>
+      <figure class="ring-dish"><img id="dishImg" src="assets/img/terrine.webp" alt="" width="806" height="1000"></figure>
+    </div>
+    <div class="koyomi-text" aria-live="polite">
+      <p class="today" id="today">—</p>
+      <p class="sekki" id="sekki">—</p>
+      <h3 id="dishName">—</h3>
+      <p class="dish-say" id="dishSay"></p>
+      <p class="dish-price"><span id="dishPrice"></span><small>円</small></p>
+      <p class="koyomi-note">暦の目盛りを押すと、ほかの季節も覗けます。<br>降る粉の速さも、季節で変わります。</p>
+    </div>
+  </div>
+  <div class="floor" data-floor></div>
+</section>
+
+<!-- ===================== 五 包む ===================== -->
+<section class="scene scene--tsutsumu" id="tsutsumu" data-tone="light">
+  <div class="tsu-pin">
+    <div class="wrap tsu-grid">
+      <div class="furo" id="furo">
+        <div class="furo-in"><img src="assets/img/gift.webp" alt="深い緑の箱に詰めた抹茶菓子の詰め合わせ" loading="lazy" width="1800" height="1005"></div>
+        <i class="flap flap--t" aria-hidden="true"></i><i class="flap flap--r" aria-hidden="true"></i><i class="flap flap--b" aria-hidden="true"></i><i class="flap flap--l" aria-hidden="true"></i>
+        <i class="furo-cord" aria-hidden="true"></i><i class="furo-knot" aria-hidden="true"></i>
+        <p class="furo-hint" aria-hidden="true">スクロールで、ほどく</p>
+      </div>
+      <div class="tsu-text">
+        <header class="scene-head scene-head--h">
+          <p class="scene-no"><b>五</b><span>包む</span></p>
+          <h2 class="scene-title" data-powder>翠を、包む。</h2>
+        </header>
+        <p data-fall>箱は、茶畑の土の色にしました。<br>風呂敷は、ほどいたあと、お弁当包みにどうぞ。<br>熨斗も、ひとこと添える札も、こちらで書きます。字は、あまり上手くありません。</p>
+        <ul class="gift-list" data-fall>
+          <li><span class="g-name">翠の詰め合わせ<small>小</small></span><span class="g-desc">茶の葉サンド・焼き菓子　八個</span><span class="g-price">3,240<small>円</small></span></li>
+          <li><span class="g-name">翠の詰め合わせ<small>大</small></span><span class="g-desc">テリーヌ・茶の葉サンド・焼き菓子　十六個</span><span class="g-price">5,940<small>円</small></span></li>
+          <li><span class="g-name">茶と菓子<small>特</small></span><span class="g-desc">薄茶一缶・濃茶テリーヌ・わらび餅</span><span class="g-price">8,640<small>円</small></span></li>
+        </ul>
+        <a class="btn" href="#seki" data-fall><span>取り寄せる</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="floor" data-floor></div>
+</section>
+
+<!-- ===================== 六 席 ===================== -->
+<section class="scene scene--seki" id="seki" data-tone="dark">
+  <div class="wrap seki-grid">
+    <header class="scene-head">
+      <p class="scene-no"><b>六</b><span>席</span></p>
+      <h2 class="scene-title" data-powder>席は、<br>八つ。</h2>
+    </header>
+    <figure class="haraiphoto haraiphoto--wide" data-brush>
+      <div class="harai-frame"><img src="assets/img/saryo.webp" alt="夕暮れの茶寮のカウンター" loading="lazy" width="2000" height="1116"><canvas aria-hidden="true"></canvas></div>
     </figure>
-    <div class="gift-body">
-      <div class="sec-head" data-reveal>
-        <p class="sec-no">肆<span>Gift</span></p>
-        <h2 class="sec-title"><span>翠を、贈る。</span></h2>
+    <div class="seats">
+      <p class="seats-lead" data-fall>二階の茶寮は、カウンターだけ。<br>どの席も、少しずつ見えるものが違います。</p>
+      <div class="counter" data-fall>
+        <p class="counter-side">厨房</p>
+        <div class="counter-plank" aria-hidden="true"><span style="--x:18.75%">花</span><span style="--x:31.25%">絞り口</span><span style="--x:43.75%">店主</span><span style="--x:56.25%">石臼</span><span style="--x:68.75%">窓</span></div>
+        <div class="counter-seats" role="radiogroup" aria-label="席を選ぶ" id="seatGroup">
+          <button type="button" role="radio" aria-checked="false" data-seat="0">一</button><button type="button" role="radio" aria-checked="false" data-seat="1">二</button><button type="button" role="radio" aria-checked="false" data-seat="2">三</button><button type="button" role="radio" aria-checked="true" data-seat="3">四</button><button type="button" role="radio" aria-checked="false" data-seat="4">五</button><button type="button" role="radio" aria-checked="false" data-seat="5">六</button><button type="button" role="radio" aria-checked="false" data-seat="6">七</button><button type="button" role="radio" aria-checked="false" data-seat="7">八</button>
+        </div>
+        <p class="counter-side counter-side--b">入口は左手</p>
       </div>
-      <p data-reveal>お世話になった方へ、遠くに暮らす家族へ。<br>深い翠の箱に、季節の菓子を詰め合わせてお届けします。<br>熨斗、風呂敷包み、メッセージカードも承ります。</p>
-      <ul class="gift-list" data-reveal>
-        <li><span class="g-name">翠の詰め合わせ<small>小</small></span><span class="g-desc">茶の葉サンド・焼き菓子 八個入</span><span class="g-price">3,240円</span></li>
-        <li><span class="g-name">翠の詰め合わせ<small>大</small></span><span class="g-desc">テリーヌ・茶の葉サンド・焼き菓子 十六個入</span><span class="g-price">5,940円</span></li>
-        <li><span class="g-name">茶と菓子<small>特</small></span><span class="g-desc">薄茶一缶・濃茶テリーヌ・わらび餅</span><span class="g-price">8,640円</span></li>
-      </ul>
-      <a class="btn" href="#salon" data-reveal><span>オンラインショップ</span></a>
+      <p class="seat-note" id="seatNote" aria-live="polite">四番。店主の正面です。話しかけられます。すみません。</p>
+      <div class="seat-cta" data-fall><a class="btn btn--light" href="#shiage"><span id="seatBtn">四番の席で予約する</span></a><small>※ サンプルのため、予約は送信されません。</small></div>
+    </div>
+    <dl class="shop" data-fall>
+      <div><dt>店名</dt><dd>抹茶菓子司 翠雨（すいう）本店</dd></div>
+      <div><dt>ところ</dt><dd>京都府宇治市 翠雨町一丁目二番地</dd></div>
+      <div><dt>ひらく</dt><dd>売り場　十時 — 十八時<br>茶寮　十一時 — 十七時（お仕舞いの注文は十六時半）</dd></div>
+      <div><dt>やすみ</dt><dd>水曜日と、第二火曜日。石臼の目立ての日です。</dd></div>
+    </dl>
+  </div>
+  <div class="floor" data-floor></div>
+</section>
+
+<!-- ===================== 七 仕上げ ===================== -->
+<section class="scene scene--shiage" id="shiage" data-tone="dark">
+  <div class="shiage-bg" aria-hidden="true"></div>
+  <div class="wrap shiage-grid">
+    <header class="scene-head">
+      <p class="scene-no"><b>七</b><span>仕上げ</span></p>
+      <h2 class="scene-title" data-powder>最後の、<br>ひとさじ。</h2>
+    </header>
+    <div class="sift" id="sift">
+      <img id="siftImg" src="assets/img/montblanc.webp" alt="仕上げ前の抹茶モンブラン" width="1100" height="1072">
+      <canvas id="siftCanvas" aria-label="なぞると抹茶が降ります"></canvas>
+      <p class="sift-hint" aria-hidden="true">なぞって、抹茶を降らせる</p>
+    </div>
+    <div class="shiage-text">
+      <p class="say" data-fall>仕上げは、あなたの番です。</p>
+      <p data-fall>茶こしは、ゆっくり、高いところから。<br>かけすぎたと思うくらいが、ちょうどいい。</p>
+      <div class="sift-meter" aria-hidden="true"><i id="siftBar"></i></div>
+      <button class="link-line link-line--light" type="button" id="siftAuto">店主に、まかせる</button>
+      <div class="done" id="siftDone" hidden>
+        <p class="done-seal" aria-hidden="true">出来</p>
+        <p class="done-ttl">できあがり。<br>お席で、お待ちしています。</p>
+        <p class="done-mill" id="doneMill"></p>
+        <div class="done-cta"><a class="btn btn--light" href="#seki"><span>席をえらぶ</span></a><button class="link-line link-line--light" type="button" id="siftAgain">もう一度、降らせる</button></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== 伍 SALON ===================== -->
-<section class="salon" id="salon">
-  <figure class="salon-photo" data-clip>
-    <img src="assets/img/saryo.webp" alt="夕暮れの茶寮のカウンター席" loading="lazy" width="2000" height="1116" data-parallax="0.1">
-  </figure>
-  <div class="wrap salon-grid">
-    <div class="sec-head sec-head--v" data-reveal>
-      <p class="sec-no">伍<span>Salon</span></p>
-      <h2 class="sec-title"><span>茶寮で、</span><span>ひと息。</span></h2>
-    </div>
-    <div class="salon-body">
-      <p data-reveal>一階は菓子の売り場、二階はカウンター八席の小さな茶寮。<br>目の前で絞るモンブランと、一服のお薄を、<br>静かな時間とともにどうぞ。</p>
-      <dl class="shop" data-reveal>
-        <div><dt>店名</dt><dd>抹茶菓子司 翠雨（すいう）本店</dd></div>
-        <div><dt>所在地</dt><dd>京都府宇治市 翠雨町一丁目二番地</dd></div>
-        <div><dt>営業時間</dt><dd>売り場 10:00 — 18:00<br>茶寮 11:00 — 17:00（L.O. 16:30）</dd></div>
-        <div><dt>定休日</dt><dd>水曜日・第二火曜日</dd></div>
-        <div><dt>お席</dt><dd>カウンター八席（ご予約優先）</dd></div>
-      </dl>
-      <div class="salon-cta" data-reveal>
-        <a class="btn btn--light" href="#fv"><span>お席を予約する</span></a>
-        <a class="link-line link-line--light" href="#lineup">お品書きへ戻る</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== NEWS ===================== -->
-<section class="news paper" id="news">
-  <div class="wrap news-grid">
-    <div class="sec-head" data-reveal>
-      <p class="sec-no">報<span>News</span></p>
-      <h2 class="sec-title"><span>お知らせ</span></h2>
-    </div>
-    <ul class="news-list" data-reveal>
-      <li><a href="#season"><time datetime="2026-05-01">2026.05.01</time><span class="cat">季節限定</span><span class="ttl">「抹茶フェア」をはじめました。茶寮にて六月末まで。</span></a></li>
-      <li><a href="#gift"><time datetime="2026-04-18">2026.04.18</time><span class="cat">贈りもの</span><span class="ttl">母の日の詰め合わせ、ご予約を承っています。</span></a></li>
-      <li><a href="#salon"><time datetime="2026-04-02">2026.04.02</time><span class="cat">茶寮</span><span class="ttl">大型連休中の営業時間についてのご案内。</span></a></li>
+<!-- ===================== 便り ===================== -->
+<section class="tayori" id="tayori" data-tone="light">
+  <div class="wrap tayori-grid">
+    <h2 class="tayori-ttl">便り</h2>
+    <ul class="tayori-list">
+      <li><a href="#koyomi"><time datetime="2026-12-01">十二月一日</time><span>冬のあいだ、テリーヌは少し温めてお出しします。</span></a></li>
+      <li><a href="#tsutsumu"><time datetime="2026-11-20">十一月二十日</time><span>年の瀬の詰め合わせ、ご予約をはじめました。</span></a></li>
+      <li><a href="#seki"><time datetime="2026-11-08">十一月八日</time><span>口切りの茶が届きました。今年は、香りが少し高めです。</span></a></li>
     </ul>
   </div>
 </section>
@@ -274,12 +347,11 @@
     <div class="footer-grid">
       <div class="footer-brand"><p class="brand-jp">翠雨</p><p class="brand-en">SUIU<small>抹茶菓子司</small></p></div>
       <ul class="footer-nav">
-        <li><a href="#concept">想い</a></li><li><a href="#craft">手しごと</a></li><li><a href="#lineup">お品書き</a></li>
-        <li><a href="#season">季節限定</a></li><li><a href="#gift">贈りもの</a></li><li><a href="#salon">茶寮</a></li>
+        <li><a href="#ame">雨</a></li><li><a href="#hiku">碾く</a></li><li><a href="#shina">品書き</a></li><li><a href="#koyomi">暦</a></li><li><a href="#tsutsumu">包む</a></li><li><a href="#seki">席</a></li><li><a href="#shiage">仕上げ</a></li>
       </ul>
       <p class="footer-note">※ 翠雨は架空のブランドです。本サイトはデザインサンプルであり、掲載の商品・価格・店舗情報は実在しません。写真はAIで生成したイメージです。</p>
     </div>
-    <p class="copyright">© SUIU Matcha Confectionery — Sample Site</p>
+    <p class="copyright">翠雨　抹茶菓子司</p>
   </div>
 </footer>
 
