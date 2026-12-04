@@ -310,7 +310,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .koi output{font-size:clamp(17px,1.6vw,21px);font-weight:500;letter-spacing:.14em;line-height:1.8;min-height:1.8em}
 .koi-note{font-size:11px;letter-spacing:.16em;opacity:.65;line-height:1.9}
 .tanzaku{position:relative;width:clamp(236px,20.5vw,296px);display:flex;flex-direction:column;background:var(--kinari) url(../assets/img/t_washi.webp) center/cover;color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.22);transition:opacity .6s ease,filter .6s ease,transform .8s var(--ease)}
-.tanzaku.is-dim{opacity:.34;filter:saturate(.4)}
+.tanzaku.is-dim{opacity:.8;filter:saturate(.8)}
+.tanzaku.is-dim:hover,.tanzaku.is-dim:focus-within{opacity:1;filter:none}
 .tanzaku.is-rec{transform:translateY(-14px)}
 .tanzaku.is-rec::after{content:"今日の一服";position:absolute;right:-10px;top:-12px;writing-mode:vertical-rl;padding:10px 5px;background:var(--shu);color:#fff;font-size:11px;letter-spacing:.2em;line-height:1;border-radius:2px;z-index:3}
 .cut{--x:112;position:relative;flex:0 0 54%;overflow:hidden;background:var(--moss);touch-action:pan-y}
