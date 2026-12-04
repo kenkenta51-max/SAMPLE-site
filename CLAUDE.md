@@ -1,5 +1,11 @@
 # このリポジトリでの作業ルール
 
+## APIクレジットの使い方（最優先ルール）
+
+- APIクレジットを消費するAPI（Gemini API: generativelanguage.googleapis.com、OpenAI API: api.openai.com など）は、**音声生成（TTS・ナレーションなど）のときだけ**使う。
+- 画像生成・文章生成・翻訳・要約など、音声以外の用途では使わない。環境で使える状態でも呼ばない。
+- `.claude/hooks/guard-paid-api.py` が、音声生成以外での呼び出しを自動でブロックする。ブロックされたら回避策を探さず、Codex を使うか、ユーザーに確認する。
+
 ## 画像生成
 
 - 画像生成は **Codex（ChatGPTログイン）の画像生成** を使う。
