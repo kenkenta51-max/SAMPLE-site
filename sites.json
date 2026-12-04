@@ -248,7 +248,7 @@
     "source_commit": null,
     "original_url": null,
     "public_directory": "."
-    },
+  },
   {
     "slug": "chocolat-strata",
     "title": "Chocolat Strata（ショコラケーキのクリスマス予約サイト・架空のお店）",
@@ -256,5 +256,53 @@
     "source_commit": null,
     "original_url": null,
     "public_directory": "."
+  },
+  {
+    "slug": "marumasu-town",
+    "title": "まるます町 MARUMASU TOWN（文房具ブランドの3Dティザーサイト）",
+    "source_repository": "kenkenta51-max/claude-code-original-WEBsite",
+    "source_commit": "8ac3cc5e8eb8d24ac460ebaa1ebbc23329a28d2b",
+    "original_url": "https://kenkenta51-max.github.io/claude-code-original-WEBsite/marumasu-town/",
+    "public_directory": "."
+  },
+  {
+    "slug": "east-christmas",
+    "title": "Dining & Bar East クリスマス特設サイト",
+    "source_repository": "kenkenta51-max/claude-code-original-WEBsite",
+    "source_commit": "8ac3cc5e8eb8d24ac460ebaa1ebbc23329a28d2b",
+    "original_url": "https://kenkenta51-max.github.io/claude-code-original-WEBsite/east-christmas/",
+    "public_directory": "."
+  },
+  {
+    "slug": "izakaya-rokushoukai",
+    "title": "居酒屋 緑青海（〆のとんこつラーメンLP）",
+    "source_repository": "kenkenta51-max/claude-code-original-WEBsite",
+    "source_commit": "8ac3cc5e8eb8d24ac460ebaa1ebbc23329a28d2b",
+    "original_url": "https://kenkenta51-max.github.io/claude-code-original-WEBsite/izakaya-rokushoukai/",
+    "public_directory": "."
+  },
+  {
+    "slug": "hyrule-market",
+    "title": "HYRULE MARKET 時のオカリナ 三つの店（非公式ファンサイト）",
+    "source_repository": "kenkenta51-max/claude-code-original-WEBsite",
+    "source_commit": "8ac3cc5e8eb8d24ac460ebaa1ebbc23329a28d2b",
+    "original_url": "https://kenkenta51-max.github.io/claude-code-original-WEBsite/hyrule-market/",
+    "public_directory": "."
+  },
+  {
+    "slug": "tsumugi-recruit",
+    "title": "税理士法人 つむぎ相続 採用サイト",
+    "source_repository": "kenkenta51-max/tsumugi-recruit",
+    "source_commit": "2bdf42aae590e50c416fd0dcfc33dccae15e3515",
+    "original_url": "https://kenkenta51-max.github.io/tsumugi-recruit/",
+    "public_directory": "."
+  },
+  {
+    "slug": "monster-trail",
+    "title": "MONSTER TRAIL（3Dモンスター収集RPG）",
+    "source_repository": "kenkenta51-max/monster-trail",
+    "source_commit": "e9da2a59797416bc0b49bffa2987b35d7f89835c",
+    "original_url": "https://kenkenta51-max.github.io/monster-trail/",
+    "public_directory": "dist"
   }
 ]
