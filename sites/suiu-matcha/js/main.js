@@ -441,9 +441,10 @@
   const gauge = $('#gauge'), gaugeNum = $('#gaugeNum'), pageT0 = performance.now();
   const grams = () => (performance.now() - pageT0) / 1000 * 40 / 3600 + millTotal / TAU * .012;
   const kan = n => { const k = '〇一二三四五六七八九'; if (n < 10) return k[n]; if (n < 20) return '十' + (n % 10 ? k[n % 10] : ''); return k[(n / 10) | 0] + '十' + (n % 10 ? k[n % 10] : ''); };
-  const doneMill = $('#doneMill');
+  const doneMill = $('#doneMill'), gaugeLeft = $('#gaugeLeft');
   function tickGauge() {
     const g = grams(); gaugeNum.textContent = g.toFixed(2);
+    { const m = Math.ceil((4 - g) / 40 * 60); gaugeLeft.textContent = g >= 4 ? 'モンブランひとつ分、碾けました' : `モンブランひとつ分まで、あと${kan(m)}分`; }
     if (doneMill && !doneMill.closest('[hidden]')) {
       if (g >= 4) doneMill.innerHTML = `このページを開いてから、石臼が碾いたのは ${g.toFixed(2)} グラム。<br>モンブランひとつ分、碾けました。`;
       else { const s = Math.ceil((4 - g) / 40 * 3600), mm = Math.floor(s / 60), ss = s % 60; doneMill.innerHTML = `このページを開いてから、石臼が碾いたのは ${g.toFixed(2)} グラム。<br>モンブランひとつ分（四グラム）まで、あと${mm ? kan(mm) + '分' : ''}${kan(ss)}秒。`; }
@@ -462,7 +463,7 @@
   const koi = $('#koiRange'), koiOut = $('#koiOut'), tz = $$('.tanzaku');
   const KOI_SAY = ['', 'さらりと。お茶を飲むように。', 'やわらかく。はじめての方に。', 'ほどよく。迷ったら、ここ。', 'しっかり。苦みが好きな方に。', 'とことん。店主は、ここです。'];
   function setKoi() {
-    const v = +koi.value; maki.style.setProperty('--k', [0, 0, 0, 0, .66, .97][v]); maki.style.setProperty('--kg', [0, 0, .3, .62, .7, .2][v]); maki.dataset.tone = v >= 4 ? 'dark' : 'light';
+    const v = +koi.value; maki.style.setProperty('--k', [0, 0, 0, 0, .66, .97][v]); maki.style.setProperty('--kg', [0, 0, .06, .16, .3, .1][v]); maki.dataset.tone = v >= 4 ? 'dark' : 'light';
     koiOut.textContent = KOI_SAY[v]; let best = null, bd = 9;
     tz.forEach(el => { const d = Math.abs(+el.dataset.koi - v); el.style.order = d; el.classList.toggle('is-dim', d >= 2); el.classList.remove('is-rec'); if (d < bd) { bd = d; best = el; } });
     best.classList.add('is-rec'); onScrollRest();

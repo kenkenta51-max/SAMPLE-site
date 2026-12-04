@@ -518,3 +518,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .cut-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cut-under svg{display:none}
 .cut-under ul{position:relative;width:100%;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(8,12,9,.88) 55%)}
+
+.gauge-left{margin-left:6px;padding-left:14px;border-left:1px solid rgba(176,141,87,.45);font-size:11px;letter-spacing:.12em;white-space:nowrap;opacity:.9}
+@media (max-width:760px){.gauge-left{font-size:10px;letter-spacing:.06em;margin-left:2px;padding-left:10px}}
+@media (max-width:600px){
+  .scene--koyomi .scene-head,.scene--shiage .scene-head{grid-column:1/-1;grid-row:1;justify-self:end}
+  .ring,.sift{grid-column:1/-1;grid-row:2}
+  .koyomi-text,.shiage-text{grid-row:3}
+}
