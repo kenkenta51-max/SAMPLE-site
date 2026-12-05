@@ -1,6 +1,6 @@
 # Sample Site
 
-33件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
+41件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全33サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全41サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -222,6 +222,33 @@ Three.js r128（`vendor/` に同梱、MIT）で制作しています。人物と
 
 公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/suiu-matcha/
 
+## DOODLE & DOUGH の追加
+
+`sites/doodle-and-dough/` に、子どものクレヨンの落書きから生まれた架空のドーナツ＆ジュース店のサイトを追加しています。落書きが本物のドーナツに変わるFV動画、味の切り替え、トッピングが降るカスタマイズ、ジュースの追加、箱詰めとカート、落書きと本物の比較、デモ注文を含みます。注文・決済・送信は行いません。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/doodle-and-dough/
+
+## 4リポジトリの統合（2026年12月4日）
+
+次のリポジトリの内容を、サイトごとのフォルダとして追加しました。元のリポジトリと公開中のサイトは変更していません。移行元のコミットは `sites.json` に記録しています。
+
+| 移行元 | 追加先 |
+|---|---|
+| `claude-code-original-WEBsite`（`main`ブランチ） | `sites/marumasu-town/`・`sites/east-christmas/`・`sites/izakaya-rokushoukai/`・`sites/hyrule-market/` |
+| `tsumugi-recruit` | `sites/tsumugi-recruit/` |
+| `monster-trail` | `sites/monster-trail/`（ソースは `app/`、公開用ビルドは `dist/`） |
+| `kurahaus-sample` | 統合済み（`sites/kurahaus-sample/`、最新コミットと同じ内容） |
+
+MONSTER TRAILはViteで制作しています。再ビルド: `cd sites/monster-trail/app && npm ci && npm test && npx vite build --outDir ../dist --emptyOutDir`
+
+公開URL:
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/marumasu-town/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/east-christmas/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/izakaya-rokushoukai/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/hyrule-market/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/tsumugi-recruit/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/monster-trail/
+
 ## AURORA SLEIGHの追加
 
 `sites/aurora-sleigh/index.html` に、トナカイのソリで夜空を滑空し、雪の村の煙突にプレゼントを届けるオリジナルの3Dブラウザゲームを追加しました。Three.jsで1つのHTMLに収めています。
@@ -232,3 +259,29 @@ Three.js r128（`vendor/` に同梱、MIT）で制作しています。人物と
 - 制限時間は90秒です。ベストスコアはブラウザに保存します。
 
 公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/aurora-sleigh/
+## DOODLE & DOUGH の追加
+
+`sites/doodle-and-dough/` に、子どものクレヨンの落書きから生まれた架空のドーナツ＆ジュース店のサイトを追加しています。落書きが本物のドーナツに変わるFV動画、味の切り替え、トッピングが降るカスタマイズ、ジュースの追加、箱詰めとカート、落書きと本物の比較、デモ注文を含みます。注文・決済・送信は行いません。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/doodle-and-dough/
+
+## 4リポジトリの統合（2026年12月4日）
+
+次のリポジトリの内容を、サイトごとのフォルダとして追加しました。元のリポジトリと公開中のサイトは変更していません。移行元のコミットは `sites.json` に記録しています。
+
+| 移行元 | 追加先 |
+|---|---|
+| `claude-code-original-WEBsite`（`main`ブランチ） | `sites/marumasu-town/`・`sites/east-christmas/`・`sites/izakaya-rokushoukai/`・`sites/hyrule-market/` |
+| `tsumugi-recruit` | `sites/tsumugi-recruit/` |
+| `monster-trail` | `sites/monster-trail/`（ソースは `app/`、公開用ビルドは `dist/`） |
+| `kurahaus-sample` | 統合済み（`sites/kurahaus-sample/`、最新コミットと同じ内容） |
+
+MONSTER TRAILはViteで制作しています。再ビルド: `cd sites/monster-trail/app && npm ci && npm test && npx vite build --outDir ../dist --emptyOutDir`
+
+公開URL:
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/marumasu-town/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/east-christmas/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/izakaya-rokushoukai/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/hyrule-market/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/tsumugi-recruit/
+- https://kenkenta51-max.github.io/SAMPLE-site/sites/monster-trail/

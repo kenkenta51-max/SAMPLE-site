@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DOODLE &amp; DOUGH — 落書きが、焼きたてになった。</title>
+<meta name="description" content="5さいの子がクレヨンで描いたドーナツを、そのまま本気で焼くお店。落書きは、直しません。（制作事例のための架空ブランドです）">
+<meta name="theme-color" content="#FBEB17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DOODLE &amp; DOUGH — 落書きが、焼きたてになった。">
+<meta property="og:description" content="クレヨンの落書きを、そのまま本気で焼くドーナツとジュースの店。（架空ブランドのデモサイト）">
+<meta property="og:image" content="https://kenkenta51-max.github.io/SAMPLE-site/sites/doodle-and-dough/assets/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/fv/doodle-donut-lines.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/fv/hero-donut.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darumadrop+One&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,600&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22%23F0669C%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2210%22 fill=%22%23FBEB17%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=20">
+<script>/* 動きを減らす設定（または ?motion=reduce）を描画前に反映 */
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||/motion=reduce/.test(location.search))document.documentElement.classList.add('is-reduced');document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- 子どもの声（クレヨン文字）のざらつき -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="crayon" x="-4%" y="-8%" width="108%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="1.7" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.3" result="holes"/>
+    <feComposite in="SourceGraphic" in2="holes" operator="in" result="g"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="9" result="w"/>
+    <feDisplacementMap in="g" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="hdr" id="hdr">
+  <a class="hdr-logo" href="#top" aria-label="DOODLE & DOUGH トップへ">
+    <span class="mark" aria-hidden="true"></span>DOODLE <i>&amp;</i> DOUGH
+  </a>
+  <nav class="hdr-nav" id="nav" aria-label="メイン">
+    <a href="#story">はじまり</a><a href="#menu">メニュー</a><a href="#flavors">つくる</a><a href="#shop">おみせ</a>
+  </nav>
+  <button class="hdr-cart" type="button" aria-label="カート（0点）"><span class="cart-ico" aria-hidden="true"></span><b>0</b></button>
+  <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="メニューを開く"><i></i><i></i><i></i></button>
+</header>
+
+<main id="top">
+<!-- ============ FV：落書きが本物になる ============ -->
+<section class="fv" id="fv" aria-label="ファーストビュー：落書きがドーナツになる動画">
+  <div class="fv-sticky">
+    <!-- 背景も「落書き → 本物」：クレヨンのたれが、本物のフロスティングに変わる -->
+    <div class="fv-paper" aria-hidden="true"><i class="bg-crayon"></i><i class="bg-real"></i></div>
+    <canvas class="fv-scribble" id="fvScribble" aria-hidden="true"></canvas>
+
+    <div class="fv-copy">
+      <p class="stamp">ドーナツと ジュースの店</p>
+      <h1 class="wordmark" aria-label="DOODLE & DOUGH">
+        <span class="wm-doodle" aria-hidden="true">
+          <img class="wm-lines" src="assets/crayon/wm-lines.webp" alt="" width="930" height="255" fetchpriority="high">
+          <img class="wm-full" src="assets/crayon/wm-full.webp" alt="" width="930" height="255">
+        </span>
+        <span class="wm-rest" aria-hidden="true"><i>&amp;</i> DOUGH</span>
+      </h1>
+      <p class="lead">落書きが、焼きたてになった。</p>
+      <div class="voices">
+        <p class="kid">ピンクは いっぱい。<br>つぶつぶも のせて。</p>
+        <p class="pen">ご注文どおり、焼きました。<br>ジュースつきで ¥980。</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-main" href="#flavors">セットをたのむ</a>
+        <p class="bake">きょうの焼きあがり<b>11:00</b><span>／</span><b>15:00</b></p>
+      </div>
+    </div>
+
+    <!-- 商品ステージ：落書き（静止画）→ 動画 → 完成写真 -->
+    <div class="stage-wrap">
+      <div class="stage" id="stage">
+        <div class="plate" aria-hidden="true"></div>
+
+        <div class="donut" id="donut">
+          <div class="donut-float">
+            <img class="d-hero" src="assets/fv/hero-donut.webp" alt="ピンクのフロスティングとカラースプレーのドーナツ" fetchpriority="high" decoding="async" width="1200" height="1200"
+                 onerror="this.onerror=null;this.src='assets/gen/hero-donut-v1.webp';document.documentElement.classList.add('img-fallback')">
+            <div class="d-sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- 動画の最初のコマと同じ落書き。動画を読み込むあいだ、これを見せる -->
+        <img class="lines" src="assets/fv/doodle-donut-lines.webp" alt="" aria-hidden="true" decoding="async" fetchpriority="high" width="900" height="900" onerror="this.hidden=true">
+
+        <!-- 最初のコマ＝落書き、最後のコマ＝完成写真。読めない・再生できないときは写真への切り替えだけ行う -->
+        <video class="hero-video" src="assets/fv/video/hero-transform.mp4" muted playsinline preload="auto"
+               disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+
+        <p class="tag" aria-label="セット 980円、ジュースつき"><b>¥980</b><small>ジュースつき</small></p>
+        <a class="taped" href="#story" aria-label="最初の落書きと、はじまりの話を見る">
+          <img src="assets/story/doodle-donut-crop.webp" alt="" width="800" height="800" loading="lazy">
+          <span class="kid">さいしょの え</span>
+        </a>
+        <button class="replay" type="button" aria-label="落書きからの変身をもう一度見る"><span aria-hidden="true">↻</span>もういっかい かく</button>
+      </div>
+    </div>
+
+    <a class="btn btn-main m-cta" href="#flavors">セットをたのむ</a>
+    <p class="fv-hint kid" aria-hidden="true">きいろい ところ、かいて いいよ</p>
+
+    <!-- 子どもの注文が流れる紙テープ -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>ピンクは いっぱい</span><i></i><span>つぶつぶも のせて</span><i></i><span>あなは ゆがんでて いい</span><i></i><span>はみだしても いい</span><i></i><span>ジュースも つけて</span><i></i>
+        <span>ピンクは いっぱい</span><i></i><span>つぶつぶも のせて</span><i></i><span>あなは ゆがんでて いい</span><i></i><span>はみだしても いい</span><i></i><span>ジュースも つけて</span><i></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ① はじまり：注文書と返事 ============ -->
+<section class="story sec torn" id="story" aria-labelledby="story-h">
+  <div class="sec-in">
+    <header class="sec-head">
+      <p class="kicker">はじまり</p>
+      <h2 id="story-h">落書きは、直さない。</h2>
+      <p>店主の子が5さいのとき、冷蔵庫に貼った1枚。「これ、つくって」と言われたのが、この店のはじまりです。ゆがんだ穴も、はみ出した線も、そのまま焼くことにしました。</p>
+    </header>
+
+    <div class="sheet-grid">
+      <figure class="sheet" id="sheet">
+        <span class="magnet m1" aria-hidden="true"></span><span class="magnet m2" aria-hidden="true"></span>
+        <img src="assets/story/doodle-donut-crop.webp" alt="クレヨンで描いたピンクのドーナツの落書き" width="800" height="800" loading="lazy">
+        <button type="button" class="pin" data-note="1" style="--x:30%;--y:46%" aria-label="1つめの注文を見る">1</button>
+        <button type="button" class="pin" data-note="2" style="--x:53%;--y:27%" aria-label="2つめの注文を見る">2</button>
+        <button type="button" class="pin" data-note="3" style="--x:49%;--y:55%" aria-label="3つめの注文を見る">3</button>
+        <button type="button" class="pin" data-note="4" style="--x:88%;--y:46%" aria-label="4つめの注文を見る">4</button>
+        <figcaption class="kid">ちゅうもんしょ</figcaption>
+      </figure>
+
+      <ol class="notes" id="notes">
+        <li data-note="1">
+          <button type="button" class="note" aria-expanded="true" aria-controls="r1"><b>1</b><span class="kid">ピンクは いっぱい</span><i aria-hidden="true"></i></button>
+          <p class="pen reply" id="r1">いちごのフロスティングを2度がけにしました。ふちから垂れるくらいが、正解です。</p>
+        </li>
+        <li data-note="2">
+          <button type="button" class="note" aria-expanded="false" aria-controls="r2"><b>2</b><span class="kid">つぶつぶも のせて</span><i aria-hidden="true"></i></button>
+          <p class="pen reply" id="r2" hidden>カラースプレーは、ひと粒ずつ手でのせています。数えたら、絵より2つ多くなりました。おまけです。</p>
+        </li>
+        <li data-note="3">
+          <button type="button" class="note" aria-expanded="false" aria-controls="r3"><b>3</b><span class="kid">あなは ゆがんでて いい</span><i aria-hidden="true"></i></button>
+          <p class="pen reply" id="r3" hidden>型では抜きません。手で穴をあけるので、ひとつずつ形がちがいます。</p>
+        </li>
+        <li data-note="4">
+          <button type="button" class="note" aria-expanded="false" aria-controls="r4"><b>4</b><span class="kid">はみだしても いい</span><i aria-hidden="true"></i></button>
+          <p class="pen reply" id="r4" hidden>はみ出した線は、フロスティングの「たれ」になりました。18時間ねかせた生地の上を、ゆっくり落ちます。</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="cmp-wrap">
+      <div class="cmp-text">
+        <h3><span class="kid">くらべて みて</span></h3>
+        <p class="pen">つまみを左右に動かすと、落書きと焼きあがりを見くらべられます。</p>
+      </div>
+      <div class="cmp" id="cmp" style="--x:50%">
+        <img class="cmp-real" src="assets/fv/hero-donut.webp" alt="焼きあがったドーナツ" width="1200" height="1200" loading="lazy">
+        <div class="cmp-doodle"><img src="assets/story/doodle-donut-crop.webp" alt="クレヨンで描いたドーナツの落書き" width="800" height="800" loading="lazy"></div>
+        <span class="cmp-bar" aria-hidden="true"><b>‹ ›</b></span>
+        <span class="cmp-tag t-l" aria-hidden="true">らくがき</span><span class="cmp-tag t-r" aria-hidden="true">焼きあがり</span>
+        <input type="range" min="0" max="100" value="50" aria-label="落書きと焼きあがりの表示の割合">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ② メニュー：落書きをめくると焼きあがり ============ -->
+<section class="menu sec" id="menu" aria-labelledby="menu-h">
+  <div class="sec-in">
+    <header class="sec-head">
+      <p class="kicker">メニュー</p>
+      <h2 id="menu-h">きょうの落書き、4まい。</h2>
+      <p>絵をめくると、焼きあがりが出てきます。どれも、もとの落書きから形を決めました。</p>
+    </header>
+
+    <ul class="cards">
+      <li class="card" style="--tilt:-1.6deg">
+        <button type="button" class="flip" aria-pressed="false" aria-label="いちご：落書きと焼きあがりを切り替える">
+          <span class="f-face f-doodle"><img src="assets/crayon/doodle-strawberry.webp" alt="" width="480" height="480" loading="lazy"></span>
+          <span class="f-face f-real"><img src="assets/builder/donut-strawberry.webp" alt="" width="900" height="900" loading="lazy"></span>
+          <span class="flip-hint" aria-hidden="true">めくる</span>
+        </button>
+        <p class="kid c-kid">ピンクの やつ</p>
+        <h3>いちご<b>¥600</b></h3>
+        <p class="c-desc">はじまりの1枚を、そのまま焼いた看板。いちごのフロスティングは2度がけです。</p>
+        <p class="c-alg">小麦・卵・乳成分</p>
+        <a class="btn-line" href="#flavors" data-pick="strawberry">これでつくる</a>
+      </li>
+      <li class="card" style="--tilt:1.2deg">
+        <button type="button" class="flip" aria-pressed="false" aria-label="ココア：落書きと焼きあがりを切り替える">
+          <span class="f-face f-doodle"><img src="assets/crayon/doodle-cocoa.webp" alt="" width="480" height="480" loading="lazy"></span>
+          <span class="f-face f-real"><img src="assets/builder/donut-cocoa.webp" alt="" width="900" height="900" loading="lazy"></span>
+          <span class="flip-hint" aria-hidden="true">めくる</span>
+        </button>
+        <p class="kid c-kid">ちゃいろの つやつや</p>
+        <h3>ココア<b>¥620</b></h3>
+        <p class="c-desc">ビターなココアグレーズ。甘さひかえめで、オレンジジュースとよく合います。</p>
+        <p class="c-alg">小麦・卵・乳成分・大豆</p>
+        <a class="btn-line" href="#flavors" data-pick="cocoa">これでつくる</a>
+      </li>
+      <li class="card" style="--tilt:-.8deg">
+        <button type="button" class="flip" aria-pressed="false" aria-label="レモン：落書きと焼きあがりを切り替える">
+          <span class="f-face f-doodle"><img src="assets/crayon/doodle-lemon.webp" alt="" width="480" height="480" loading="lazy"></span>
+          <span class="f-face f-real"><img src="assets/builder/donut-lemon.webp" alt="" width="900" height="900" loading="lazy"></span>
+          <span class="flip-hint" aria-hidden="true">めくる</span>
+        </button>
+        <p class="kid c-kid">すっぱい きいろ</p>
+        <h3>レモン<b>¥600</b></h3>
+        <p class="c-desc">レモンの皮を削って混ぜたグレーズ。あと味が、すっと消えます。</p>
+        <p class="c-alg">小麦・卵・乳成分</p>
+        <a class="btn-line" href="#flavors" data-pick="lemon">これでつくる</a>
+      </li>
+      <li class="card" style="--tilt:1.8deg">
+        <button type="button" class="flip" aria-pressed="false" aria-label="紫いも：落書きと焼きあがりを切り替える">
+          <span class="f-face f-doodle"><img src="assets/crayon/doodle-ube.webp" alt="" width="480" height="480" loading="lazy"></span>
+          <span class="f-face f-real"><img src="assets/builder/donut-ube.webp" alt="" width="900" height="900" loading="lazy"></span>
+          <span class="flip-hint" aria-hidden="true">めくる</span>
+        </button>
+        <p class="kid c-kid">むらさきの おいも</p>
+        <h3>紫いも<b>¥650</b></h3>
+        <p class="c-desc">蒸した紫いもをフロスティングに。色は、いもの色だけです。</p>
+        <p class="c-alg">小麦・卵・乳成分</p>
+        <a class="btn-line" href="#flavors" data-pick="ube">これでつくる</a>
+      </li>
+    </ul>
+
+    <div class="juice-row">
+      <img src="assets/fv/juice-cup.webp" alt="" width="1024" height="1281" loading="lazy">
+      <p><span class="kid">ジュースも つけて</span><b>しぼりたてオレンジジュース　¥380</b>注文を受けてから、しぼります。ドーナツといっしょなら、セットで ¥980 から。</p>
+    </div>
+    <p class="fine">同じ厨房でナッツ類を扱っています。架空のお店のため、原材料・アレルギー表示は見本です。</p>
+  </div>
+</section>
+
+<!-- ============ ③ つくる：色・つぶつぶ・ジュース・箱の落書き ============ -->
+<section class="build sec torn" id="flavors" data-flv="strawberry" aria-labelledby="build-h">
+  <div class="sec-in">
+    <header class="sec-head">
+      <p class="kicker">つくる</p>
+      <h2 id="build-h">じぶんの1個を、つくろう。</h2>
+      <p>クレヨンを1本えらんで、つぶつぶは好きな場所に。箱には、ひとこと落書きできます。</p>
+    </header>
+
+    <div class="build-grid">
+      <!-- ステージ（スマホでは画面上部に固定され、操作の結果が同じ画面で見える） -->
+      <div class="b-stage-wrap">
+        <div class="b-stage" id="bStage">
+          <div class="b-plate" aria-hidden="true"></div>
+
+          <!-- 箱（奥・内側）：箱詰めのときだけ出る -->
+          <div class="bx bx-in" aria-hidden="true"></div>
+          <div class="bx-lidwrap is-back" aria-hidden="true">
+            <div class="bx-lid">
+              <div class="lid-face lid-inner"><img src="assets/fv/doodle-donut-lines.webp" alt="" width="900" height="900" loading="lazy"></div>
+              <div class="lid-face lid-outer"></div>
+            </div>
+          </div>
+
+          <div class="b-donut" id="bDonut">
+            <img class="b-donut-img" id="bDonutImg" src="assets/builder/donut-strawberry.webp" alt="いちごフロスティングのドーナツ" width="900" height="900">
+            <div class="b-tops" id="bTops" aria-hidden="true"></div>
+            <button type="button" class="b-tap" id="bTap" aria-label="ドーナツの上をタップして、つぶつぶをのせる" tabindex="-1"></button>
+          </div>
+
+          <!-- 箱（手前） -->
+          <div class="bx bx-front" aria-hidden="true"><span class="bx-word">DOODLE <i>&amp;</i> DOUGH</span></div>
+
+          <!-- 閉じた箱を上から見たところ：ふたに落書きが載る -->
+          <div class="bx-top" aria-hidden="true">
+            <span class="bx-top-word">DOODLE <i>&amp;</i> DOUGH</span>
+            <img class="bx-top-art" id="bxArt" src="assets/fv/doodle-donut-lines.webp" alt="" width="900" height="900">
+            <span class="bx-seal">THANK<br>YOU!</span>
+          </div>
+
+          <img class="b-juice" id="bJuice" src="assets/fv/juice-cup.webp" alt="しぼりたてオレンジジュース" width="1024" height="1281" loading="lazy">
+
+          <p class="b-price"><span>ぜんぶで</span><b id="bTotal">¥600</b></p>
+          <p class="b-toast" id="bToast" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- 操作 -->
+      <div class="b-ctrl" id="bCtrl">
+        <fieldset class="opt">
+          <legend><b>1</b><span class="kid">いろを えらぶ</span><small>味は4種類</small></legend>
+          <div class="crbox" role="radiogroup" aria-label="味">
+            <button type="button" class="cr" role="radio" aria-checked="true"  data-flv="strawberry" style="--c:#F0669C;--d:#C93F78"><i class="cr-tip"></i><span class="cr-body"><span class="cr-label"><b>いちご</b><small>いちごのピンク</small><em>¥600</em></span></span></button>
+            <button type="button" class="cr" role="radio" aria-checked="false" data-flv="cocoa"      style="--c:#6A3A22;--d:#4A2414"><i class="cr-tip"></i><span class="cr-body"><span class="cr-label"><b>ココア</b><small>ココアのちゃいろ</small><em>¥620</em></span></span></button>
+            <button type="button" class="cr" role="radio" aria-checked="false" data-flv="lemon"      style="--c:#F5C400;--d:#C99A00"><i class="cr-tip"></i><span class="cr-body"><span class="cr-label"><b>レモン</b><small>レモンのきいろ</small><em>¥600</em></span></span></button>
+            <button type="button" class="cr" role="radio" aria-checked="false" data-flv="ube"        style="--c:#8E63E6;--d:#6A43BD"><i class="cr-tip"></i><span class="cr-body"><span class="cr-label"><b>紫いも</b><small>おいものむらさき</small><em>¥650</em></span></span></button>
+            <span class="crbox-tray" aria-hidden="true">くれよん</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend><b>2</b><span class="kid">つぶつぶを まく</span><small>3種類まで</small></legend>
+          <p class="opt-how">種類をえらんで、ドーナツをタップ。さわった場所に落ちます。</p>
+          <div class="top-list" id="topList">
+            <div class="top"><button type="button" class="top-pick" aria-pressed="false" data-top="sprinkle"><span class="ti ti-sprinkle"></span>カラースプレー<em>+¥60</em></button><button type="button" class="top-clear" data-clear="sprinkle" hidden aria-label="カラースプレーを全部とる">とる</button></div>
+            <div class="top"><button type="button" class="top-pick" aria-pressed="false" data-top="choco"><span class="ti ti-choco"></span>チョコチップ<em>+¥80</em></button><button type="button" class="top-clear" data-clear="choco" hidden aria-label="チョコチップを全部とる">とる</button></div>
+            <div class="top"><button type="button" class="top-pick" aria-pressed="false" data-top="heart"><span class="ti ti-heart"></span>ハートシュガー<em>+¥80</em></button><button type="button" class="top-clear" data-clear="heart" hidden aria-label="ハートシュガーを全部とる">とる</button></div>
+            <div class="top"><button type="button" class="top-pick" aria-pressed="false" data-top="pearl"><span class="ti ti-pearl"></span>ゴールドパール<em>+¥100</em></button><button type="button" class="top-clear" data-clear="pearl" hidden aria-label="ゴールドパールを全部とる">とる</button></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend><b>3</b><span class="kid">ジュースも つける</span></legend>
+          <button type="button" class="juice-tg" id="juiceTg" aria-pressed="false">
+            <img src="assets/fv/juice-cup.webp" alt="" width="1024" height="1281" loading="lazy">
+            <span>しぼりたてオレンジ<small>いちご＋ジュースで、いつものセット ¥980</small></span>
+            <em>+¥380</em><i class="sw" aria-hidden="true"></i>
+          </button>
+        </fieldset>
+
+        <fieldset class="opt">
+          <legend><b>4</b><span class="kid">はこに らくがき</span><small>描かなくてもOK</small></legend>
+          <p class="opt-how">箱のふたに載ります。指やマウスで、ひとことどうぞ。</p>
+          <div class="pad">
+            <canvas id="lidPad" width="600" height="360" aria-label="箱のふたに描く落書き。指やマウスで描けます"></canvas>
+            <span class="pad-ghost kid" id="lidGhost" aria-hidden="true">ここに かく</span>
+          </div>
+          <div class="pad-tools" id="lidTools">
+            <span class="swatches" role="radiogroup" aria-label="クレヨンの色">
+              <button type="button" role="radio" aria-checked="true"  style="--c:#F0669C" data-c="#F0669C" aria-label="ピンク"></button>
+              <button type="button" role="radio" aria-checked="false" style="--c:#2D5BFF" data-c="#2D5BFF" aria-label="あお"></button>
+              <button type="button" role="radio" aria-checked="false" style="--c:#2FA36B" data-c="#2FA36B" aria-label="みどり"></button>
+              <button type="button" role="radio" aria-checked="false" style="--c:#FF7A1A" data-c="#FF7A1A" aria-label="オレンジ"></button>
+              <button type="button" role="radio" aria-checked="false" style="--c:#8A5A2B" data-c="#8A5A2B" aria-label="ちゃいろ"></button>
+            </span>
+            <button type="button" class="btn-text" data-padclear>けす</button>
+          </div>
+        </fieldset>
+
+        <div class="b-actions">
+          <button type="button" class="btn btn-main" id="toBox">箱に詰める <span id="bTotal2">¥600</span></button>
+          <button type="button" class="btn-text" id="bReset">はじめから</button>
+        </div>
+        <div class="b-after" id="bAfter" hidden>
+          <a class="btn btn-main" href="#order">注文へすすむ</a>
+          <button type="button" class="btn-text" id="bAgain">もう1箱つくる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ④ デモ注文 ============ -->
+<section class="order sec torn" id="order" aria-labelledby="order-h">
+  <div class="sec-in">
+    <header class="sec-head">
+      <p class="kicker">注文</p>
+      <h2 id="order-h">ご注文（デモ）</h2>
+      <p class="demo-note"><b>デモ</b>制作事例のための架空のお店です。注文・決済・送信は一切行われません。</p>
+    </header>
+    <div class="order-grid">
+      <div class="o-card">
+        <h3>カートの中身</h3>
+        <ul class="o-list" id="oList"></ul>
+        <p class="o-empty" id="oEmpty">まだ箱がありません。<a href="#flavors">ドーナツをつくる</a></p>
+        <p class="o-total"><span>合計</span><b id="oTotal">¥0</b></p>
+      </div>
+      <div class="o-card">
+        <h3>受け取り時間</h3>
+        <div class="o-times" role="radiogroup" aria-label="受け取り時間">
+          <button type="button" role="radio" aria-checked="true">11:00</button>
+          <button type="button" role="radio" aria-checked="false">13:00</button>
+          <button type="button" role="radio" aria-checked="false">15:00</button>
+          <button type="button" role="radio" aria-checked="false">17:00</button>
+        </div>
+        <p class="o-small">11:00 と 15:00 は、焼きあがりの時間です。</p>
+        <button type="button" class="btn btn-main o-go" id="oGo" disabled>デモで注文してみる</button>
+        <p class="o-small">ボタンを押しても、どこにも送信されません。画面に控えが出るだけです。</p>
+      </div>
+    </div>
+    <div class="receipt" id="receipt" hidden tabindex="-1">
+      <span class="r-stamp" aria-hidden="true">デモ</span>
+      <p class="r-head kid">りょうしゅうしょ</p>
+      <p class="r-no">控え番号 <b id="rNo"></b></p>
+      <ul id="rList"></ul>
+      <p class="r-total"><span class="kid">ぜんぶで</span><b id="rTotal"></b></p>
+      <p class="r-small">受け取り時間 <b id="rTime"></b>。実際の注文・決済は行われていません。</p>
+      <button type="button" class="btn-text" id="rClose">とじる</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑤ おみせ：子どもの地図と、大人の案内 ============ -->
+<section class="shop sec torn" id="shop" aria-labelledby="shop-h">
+  <div class="sec-in shop-grid">
+    <figure class="map">
+      <img src="assets/crayon/map.webp" alt="クレヨンで描いた地図。駅から道をまっすぐ進み、赤いポストの角を曲がるとお店があります" width="1080" height="720" loading="lazy">
+      <span class="kid ml" style="--x:11%;--y:51%">えき</span>
+      <span class="kid ml" style="--x:71%;--y:64%">ここ まがる</span>
+      <span class="kid ml" style="--x:86%;--y:57%">おみせ</span>
+      <span class="pen ml" style="--x:23%;--y:34%">駅から歩いて4分</span>
+      <span class="pen ml" style="--x:76%;--y:89%">赤いポストの角を左へ</span>
+    </figure>
+    <div>
+      <header class="sec-head">
+        <p class="kicker">おみせ</p>
+        <h2 id="shop-h">ポストを、まがったら。</h2>
+      </header>
+      <dl class="info">
+        <div><dt>住所</dt><dd>東京都 絵空区 くれよん町 3-12<small>（架空の住所です）</small></dd></div>
+        <div><dt>営業時間</dt><dd>10:00 – 18:00<small>売り切れたら、おしまい</small></dd></div>
+        <div><dt>焼きあがり</dt><dd>11:00 と 15:00</dd></div>
+        <div><dt>定休日</dt><dd>火曜</dd></div>
+        <div><dt>受け取り</dt><dd>このサイトで時間をえらんで、店頭でお名前をどうぞ。<small>（デモのため、実際の受け取りはできません）</small></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ⑥ しめ：冷蔵庫に貼る ============ -->
+<section class="fridge sec" id="next" aria-labelledby="next-h">
+  <div class="sec-in fridge-grid">
+    <div>
+      <header class="sec-head">
+        <p class="kicker">つぎの1枚</p>
+        <h2 id="next-h">つぎは、あなたの落書きを。</h2>
+        <p>毎月1枚、お客さんの落書きを本気で焼きます。まずはここに描いて、冷蔵庫に貼ってみてください。</p>
+      </header>
+      <div class="pad pad-big">
+        <canvas id="nextPad" width="720" height="540" aria-label="ドーナツの落書きを描くところ。指やマウスで描けます"></canvas>
+        <span class="pad-ghost kid" id="nextGhost" aria-hidden="true">すきな ドーナツを かいてね</span>
+      </div>
+      <div class="pad-tools" id="nextTools">
+        <span class="swatches" role="radiogroup" aria-label="クレヨンの色">
+          <button type="button" role="radio" aria-checked="true"  style="--c:#8A5A2B" data-c="#8A5A2B" aria-label="ちゃいろ"></button>
+          <button type="button" role="radio" aria-checked="false" style="--c:#F0669C" data-c="#F0669C" aria-label="ピンク"></button>
+          <button type="button" role="radio" aria-checked="false" style="--c:#F5C400" data-c="#F5C400" aria-label="きいろ"></button>
+          <button type="button" role="radio" aria-checked="false" style="--c:#2D5BFF" data-c="#2D5BFF" aria-label="あお"></button>
+          <button type="button" role="radio" aria-checked="false" style="--c:#2FA36B" data-c="#2FA36B" aria-label="みどり"></button>
+          <button type="button" role="radio" aria-checked="false" style="--c:#8E63E6" data-c="#8E63E6" aria-label="むらさき"></button>
+        </span>
+        <button type="button" class="btn-text" data-padclear>けす</button>
+        <button type="button" class="btn btn-main" id="stick">冷蔵庫に貼る</button>
+      </div>
+      <p class="pen stick-msg" id="stickMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="door" aria-label="冷蔵庫のとびら">
+      <span class="door-handle" aria-hidden="true"></span>
+      <figure class="stuck s-first">
+        <span class="magnet" aria-hidden="true"></span>
+        <img src="assets/story/doodle-donut-crop.webp" alt="最初の落書き" width="800" height="800" loading="lazy">
+        <figcaption class="kid">さいしょの え</figcaption>
+      </figure>
+      <figure class="stuck s-yours" id="yours" hidden>
+        <span class="magnet" aria-hidden="true"></span>
+        <img id="yoursImg" alt="あなたが描いた落書き" width="720" height="540">
+        <figcaption class="kid">こんげつの こうほ</figcaption>
+      </figure>
+      <p class="door-empty kid" id="doorEmpty" aria-hidden="true">ここ、あいてるよ</p>
+    </div>
+  </div>
+</section>
+
+<!-- カート（右から出る） -->
+<div class="cart" id="cart" hidden>
+  <div class="cart-bg" data-close></div>
+  <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-h">
+    <header><h2 id="cart-h">カート</h2><button type="button" class="cart-x" data-close aria-label="カートを閉じる">×</button></header>
+    <ul class="o-list" id="cList"></ul>
+    <p class="o-empty" id="cEmpty">まだ箱がありません。</p>
+    <p class="o-total"><span>合計</span><b id="cTotal">¥0</b></p>
+    <a class="btn btn-main" href="#order" data-close>注文へすすむ</a>
+  </aside>
+</div>
+</main>
+
+<footer class="ftr">
+  <p class="ftr-logo">DOODLE <i>&amp;</i> DOUGH</p>
+  <nav aria-label="フッター"><a href="#story">はじまり</a><a href="#menu">メニュー</a><a href="#flavors">つくる</a><a href="#order">注文</a><a href="#shop">おみせ</a></nav>
+  <p class="ftr-note">DOODLE &amp; DOUGH は制作事例のための架空ブランドです。実際の注文・決済はできません。</p>
+</footer>
+
+<script src="crayon.js?v=20" defer></script>
+<script src="fv.js?v=20" defer></script>
+<script src="shop.js?v=20" defer></script>
+</body>
+</html>
