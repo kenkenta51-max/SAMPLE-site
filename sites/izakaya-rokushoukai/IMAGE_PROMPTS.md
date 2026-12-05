@@ -83,3 +83,28 @@ Photorealistic scene inside a warm Japanese izakaya at night: a group of four Ja
 
 各画像を作るたびに、「1枚目 hero-ramen」のように番号と名前を添えてください。
 ```
+
+---
+
+## 追加素材（2026年12月 リニューアル、Codex の画像生成で作成）
+
+FVの「全部のせが完成する」演出用に、真上から撮った丼と具材を1つずつ作り、マゼンタ（#FF00FF）の背景を抜いて透過WebPにしています。
+
+| ファイル | 使う場所 | 内容 |
+|---|---|---|
+| assets/fv/bowl.webp | FV／選ばれる理由②／食べ方 | 真上から見た黒い丼。白いとんこつスープと細麺だけ（具なし） |
+| assets/fv/chashu.webp | 同上 | 炙りチャーシュー1枚（2枚目は回転して再利用） |
+| assets/fv/egg.webp | 同上 | 半分に切った味玉 |
+| assets/fv/mentaiko.webp | 同上 | 明太子1腹 |
+| assets/fv/nori.webp | 同上 | 海苔1枚 |
+| assets/fv/kikurage.webp | 同上 | きくらげの細切り |
+| assets/fv/negi.webp | 同上 | 青ねぎの小口切り |
+| assets/pot.webp | 選ばれる理由① | 寸胴で炊いている白い豚骨スープ |
+| assets/kaedama.webp | 食べ方 STEP3 | 替え玉を残りのスープに入れるところ |
+| assets/queue.webp | 悩み・解決策の見比べ | 夜の路地で行列に並ぶ後ろ姿 |
+| assets/counter.webp | 選ばれる理由③ | 半個室の格子とちょうちん、テーブルにラーメン |
+
+具材の共通指示：
+```
+Exact top-down overhead view, photorealistic food photograph, soft even light from the upper left, sharp focus. Background: flat solid pure magenta (#FF00FF), completely uniform, no shadow, no plate, no texture. The object is centered, fully inside the frame with generous margin. Square 1024x1024. No text.
+```
