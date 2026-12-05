@@ -304,5 +304,13 @@
     "source_commit": "e9da2a59797416bc0b49bffa2987b35d7f89835c",
     "original_url": "https://kenkenta51-max.github.io/monster-trail/",
     "public_directory": "dist"
+  },
+  {
+    "slug": "aurora-sleigh",
+    "title": "AURORA SLEIGH（トナカイ滑空ゲーム）",
+    "source_repository": "kenkenta51-max/SAMPLE-site",
+    "source_commit": null,
+    "original_url": null,
+    "public_directory": "."
   }
 ]
