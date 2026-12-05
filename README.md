@@ -1,6 +1,6 @@
 # Sample Site
 
-41件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
+42件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全41サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全42サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -285,3 +285,14 @@ MONSTER TRAILはViteで制作しています。再ビルド: `cd sites/monster-t
 - https://kenkenta51-max.github.io/SAMPLE-site/sites/hyrule-market/
 - https://kenkenta51-max.github.io/SAMPLE-site/sites/tsumugi-recruit/
 - https://kenkenta51-max.github.io/SAMPLE-site/sites/monster-trail/
+
+## JINGLE ROUTEの追加
+
+`sites/jingle-route/index.html` に、サンタがクリスマスの町を走ってプレゼントを配達するオリジナルの3Dランゲームを追加しました。Three.js（`sites/jingle-route/vendor/three/` に同梱）で作り、イメージ図（`sites/jingle-route/images/`）を見本にしています。
+
+- 操作：PCは←→でレーン移動、↑でジャンプ、↓で急降下、スペースでプレゼントを投げる。スマホはスワイプで移動・ジャンプ、🎁ボタンで投げる。
+- ゲーム性：光る配達ゾーンの家の前でプレゼントを投げるとGOOD、ドアの正面ならPERFECT。連続成功でコンボ倍率が上がります。雪だるま・ソリ・雪の山などの障害物はジャンプかレーン移動でよけ、ジャンプ台で大ジャンプ。ハートは3つ、袋の中のプレゼントは道で拾って補充します。
+- 町：雪の住宅街 → クリスマスマーケット → お菓子の路地 → 光の大通りと、進むほど町並みが変わり、スピードも上がります。20個配達すると巨大ツリーの広場でフィナーレです。
+- 演出：UnrealBloomPassによる窓と電飾の発光、オーロラの空、雪、スピード線、PERFECT!／COMBO!のポップアップ。効果音はブラウザ内で合成しています。制限時間は120秒で、ベストスコアはブラウザに保存します。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/jingle-route/

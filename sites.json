@@ -312,5 +312,13 @@
     "source_commit": null,
     "original_url": null,
     "public_directory": "."
+  },
+  {
+    "slug": "jingle-route",
+    "title": "JINGLE ROUTE（サンタのよるみち配達便・3Dランゲーム）",
+    "source_repository": "kenkenta51-max/SAMPLE-site",
+    "source_commit": null,
+    "original_url": null,
+    "public_directory": "."
   }
 ]
