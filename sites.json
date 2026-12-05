@@ -1,12 +1,5 @@
 [
   {
-    "slug": "hoshi-catch-game",
-    "title": "星キャッチゲーム",
-    "source_repository": "kenkenta51-max/hoshi-catch-game",
-    "source_commit": "6370c0c8df64c91df6403f5128200cbac1f67daa",
-    "original_url": "https://kenkenta51-max.github.io/hoshi-catch-game/"
-  },
-  {
     "slug": "UN-JOUL-LP",
     "title": "Un Jour",
     "source_repository": "kenkenta51-max/UN-JOUL-LP",
@@ -33,13 +26,6 @@
     "source_repository": "kenkenta51-max/koetomori",
     "source_commit": "ac2bac62d11fbc5a4b6898d15ddc2271dcee04a0",
     "original_url": "https://kenkenta51-max.github.io/koetomori/"
-  },
-  {
-    "slug": "mosto-first-shift",
-    "title": "MOSTO はじめての接客",
-    "source_repository": "kenkenta51-max/mosto-first-shift",
-    "source_commit": "9c9646e1555f48796580789ec05a8a05ea4b4f3b",
-    "original_url": "https://kenkenta51-max.github.io/mosto-first-shift/"
   },
   {
     "slug": "kurahaus-sample",
@@ -194,22 +180,6 @@
     "public_directory": "."
   },
   {
-    "slug": "horihori-dive",
-    "title": "ほりほりダイブ",
-    "source_repository": "kenkenta51-max/SAMPLE-site",
-    "source_commit": null,
-    "original_url": null,
-    "public_directory": "."
-  },
-  {
-    "slug": "pukapuka-island",
-    "title": "ぷかぷか島のスターしずく（3Dアクション体験版）",
-    "source_repository": "kenkenta51-max/SAMPLE-site",
-    "source_commit": null,
-    "original_url": null,
-    "public_directory": "dist"
-  },
-  {
     "slug": "tsumugi-terrace",
     "title": "つむぎテラス（3Dショッピングモール フロアガイド）",
     "source_repository": "kenkenta51-max/SAMPLE-site",
@@ -224,14 +194,6 @@
     "source_commit": null,
     "original_url": null,
     "public_directory": "dist"
-  },
-  {
-    "slug": "hakaarashi",
-    "title": "ファラオの墓荒らし（3Dランゲーム試作）",
-    "source_repository": "kenkenta51-max/SAMPLE-site",
-    "source_commit": null,
-    "original_url": null,
-    "public_directory": "."
   },
   {
     "slug": "suiu-matcha",
@@ -295,30 +257,6 @@
     "source_repository": "kenkenta51-max/tsumugi-recruit",
     "source_commit": "2bdf42aae590e50c416fd0dcfc33dccae15e3515",
     "original_url": "https://kenkenta51-max.github.io/tsumugi-recruit/",
-    "public_directory": "."
-  },
-  {
-    "slug": "monster-trail",
-    "title": "MONSTER TRAIL（3Dモンスター収集RPG）",
-    "source_repository": "kenkenta51-max/monster-trail",
-    "source_commit": "e9da2a59797416bc0b49bffa2987b35d7f89835c",
-    "original_url": "https://kenkenta51-max.github.io/monster-trail/",
-    "public_directory": "dist"
-  },
-  {
-    "slug": "aurora-sleigh",
-    "title": "AURORA SLEIGH（トナカイ滑空ゲーム）",
-    "source_repository": "kenkenta51-max/SAMPLE-site",
-    "source_commit": null,
-    "original_url": null,
-    "public_directory": "."
-  },
-  {
-    "slug": "jingle-route",
-    "title": "JINGLE ROUTE（サンタのよるみち配達便・3Dランゲーム）",
-    "source_repository": "kenkenta51-max/SAMPLE-site",
-    "source_commit": null,
-    "original_url": null,
     "public_directory": "."
   }
 ]

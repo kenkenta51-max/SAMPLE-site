@@ -14,6 +14,16 @@ BASE = '/' + os.environ.get('PAGES_BASE_PATH', 'SAMPLE-site').strip('/') + '/'
 EXCLUDE = {'previews', 'inputs', 'rules', 'qa', 'delivery', 'docs', 'scripts', 'tests', 'site-dist', 'node_modules', '__pycache__'}
 SKIP_SUFFIXES = {'.md', '.py', '.pyc', '.cjs', '.yml', '.yaml', '.toml'}
 
+REDIRECT = """<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}（移動しました）</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{{URL}}">
+<meta http-equiv="refresh" content="0; url={{URL}}">
+<script>location.replace("{{URL}}" + location.search + location.hash);</script>
+<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#14112e;color:#fff;text-align:center;line-height:2}a{color:#ffd54a}</style>
+</head><body><p>{{TITLE}} は Sample Game に移動しました。<br><a href="{{URL}}">新しいページへ移動する</a></p></body></html>
+"""
+
 def main():
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
@@ -48,6 +58,14 @@ def main():
                     bundle.write(image, image.name)
         if not (target / 'index.html').is_file():
             raise RuntimeError('Missing entry point: ' + site['slug'])
+    # games moved to the sample-game repository: keep the old URLs working with redirect pages
+    moved_file = ROOT / 'moved.json'
+    for m in (json.loads(moved_file.read_text()) if moved_file.is_file() else []):
+        for page in ['index.html'] + m.get('pages', []):
+            dest_url = m['url'] + ('' if page == 'index.html' else page)
+            target = OUTPUT / 'sites' / m['slug'] / page
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(REDIRECT.replace('{{URL}}', escape(dest_url)).replace('{{TITLE}}', escape(m['title'])))
     cards = '\n'.join(
         '<li><span class="number">' + f'{i:02}' + '</span><div><h2><a href="sites/' + escape(s['slug']) + '/">' + escape(s['title']) + '</a></h2>'
         '<p>' + escape(s['slug']) + '</p></div><a class="visit" href="sites/' + escape(s['slug']) + '/" aria-label="' + escape(s['title']) + 'を開く">サイトを見る <span aria-hidden="true">↗</span></a></li>'
