@@ -108,3 +108,22 @@ FVの「全部のせが完成する」演出用に、真上から撮った丼と
 ```
 Exact top-down overhead view, photorealistic food photograph, soft even light from the upper left, sharp focus. Background: flat solid pure magenta (#FF00FF), completely uniform, no shadow, no plate, no texture. The object is centered, fully inside the frame with generous margin. Square 1024x1024. No text.
 ```
+
+---
+
+## 追加素材（2026年12月 FV写真化・予約セクション、Codex の画像生成で作成）
+
+FVを「具材が落ちてくる3D風の演出」から、1枚のおいしそうな写真を主役にした演出（湯気・照り・具材の説明ラベル）に変更しました。
+
+| ファイル | 使う場所 | 内容 |
+|---|---|---|
+| assets/fv/ramen-pc.webp | FV（PC） | 斜め前から見た全部のせとんこつラーメン。右側を文字用に暗く空けた横長 |
+| assets/fv/ramen-sp.webp | FV（スマホ） | 同じラーメンの縦長。上側を文字用に暗く空けている |
+| assets/rsv-room.webp | 予約（半個室） | 格子とちょうちんの半個室で、ジョッキを合わせて乾杯（手元のみ・顔なし） |
+| assets/rsv-counter.webp | 予約（カウンター） | カウンターにとんこつラーメンと生ビール |
+| assets/rsv-course.webp | 予約（飲み放題コース） | 刺身・唐揚げ・焼き鳥などのコース料理と〆のラーメン |
+
+FV写真の共通指示（抜粋）：
+```
+An irresistibly delicious, mouth-watering bowl of rich Hakata-style tonkotsu ramen, "zenbu-nose" with every topping. Photorealistic high-end commercial food photography, 85mm, f/2.8, shallow depth of field. Low 30-degree angle from the front. Deep black ceramic bowl with a thin vermilion rim. Creamy ivory-white broth with golden droplets of aroma oil. Two torched chashu slices, two halves of jammy ajitama, one mentaiko sac, chopped scallions, julienned kikurage, two sheets of nori. Backlit steam, warm amber rim light, dark navy izakaya background with red lantern bokeh. No text, no people.
+```
