@@ -698,9 +698,9 @@ function snowRoof(S, cx, h, rh, w, d, zc, cap = true, seg = 1, roofCol = null) {
     const mz = zc + s * w / 4 + nz * th * 0.42 + dz * 0.3, my = h + rh / 2 + ny * th * 0.42 + dy * 0.3;
     part(S, RB(d + 0.8, th, sl, 0.27, seg), SNOW, cx, my, mz, s * a);
     if (roofCol) part(S, RB(d + 1.0, 0.24, sl + 0.25, 0.08), roofCol, cx, h + rh / 2 + ny * 0.02 + dy * 0.45, zc + s * w / 4 + nz * 0.02 + dz * 0.45, s * a);
-    if (cap && !isCoarse) { // icicle-ish soft drips along the eave
+    if (cap) { // icicle-ish soft drips along the eave
       const ez = zc + s * (w / 2 + 0.55), ey = h - 0.12;
-      for (let x = -d / 2 - 0.2; x <= d / 2 + 0.2; x += rnd(0.8, 1.1)) part(S, SPH(rnd(0.17, 0.26), 6, 4), SNOW2, cx + x, ey - rnd(0, 0.08), ez, 0, 0, 0, 1, rnd(1.1, 1.6), 1);
+      for (let x = -d / 2 - 0.2; x <= d / 2 + 0.2; x += isCoarse ? rnd(1.1, 1.4) : rnd(0.8, 1.1)) part(S, SPH(rnd(0.17, 0.26), 6, 4), SNOW2, cx + x, ey - rnd(0, 0.08), ez, 0, 0, 0, 1, rnd(1.1, 1.6), 1);
     }
   }
   part(S, new THREE.CylinderGeometry(0.36, 0.36, d + 0.85, 10, 1, true), SNOW, cx, h + rh + 0.3, zc, 0, 0, Math.PI / 2);
@@ -711,7 +711,7 @@ const DOOR_COLS = [DOOR, hex(0x5a3a7a), hex(0x2f6f5e), hex(0xa83a46), hex(0x3a5f
 const SHUTTERS = [0x3aa863, 0x2f6f9e, 0xd9546a, 0x7a5aa8, 0x2f6f5e, 0xf4a340].map(hex);
 const FLOWERS = [REDC, hex(0xff8fb8), hex(0xfff1a8)];
 const AWNING = [REDC, hex(0x3aa863), hex(0x3a86ff), hex(0xff7eb6), hex(0x9b5de5)];
-const BEAM = hex(0x5a3a2a), STONE = hex(0x9a97b0), ICING = hex(0xfff6fb);
+const INK_C = hex(0x2b2230), BEAM = hex(0x5a3a2a), STONE = hex(0x9a97b0), ICING = hex(0xfff6fb);
 const LOGS = [0xa8724a, 0x9a6440, 0xb98258].map(hex);
 const TUDOR_WALLS = [0xfff1dc, 0xffe6c7, 0xf6e0ff, 0xe6f4e0].map(hex);
 const GINGER = [0xc98a5a, 0xb87a4b, 0xd69a66, 0xc07a48].map(hex);
@@ -762,6 +762,12 @@ function winRound(S, W, ff, side, y, z, r, trim, lit = true) {
   part(S, new THREE.TorusGeometry(r + 0.04, 0.08, 5, 16), trim, ff - side * 0.02, y, z, 0, Math.PI / 2);
   part(lit ? W : S, new THREE.CylinderGeometry(r, r, 0.1, 16), lit ? pick(WIN_ON) : WIN_OFF, ff, y, z, 0, 0, Math.PI / 2);
 }
+function winAny(o, ff, side, y, z, trim, lit, sc = 1, box = true) { // y = bottom of the window
+  if (o.ws === 'square') winSquare(o.S, o.W, ff, side, y + 0.75 * sc, z, 0.9 * sc, 1.25 * sc, trim, lit, o.shutter);
+  else if (o.ws === 'round') { winRound(o.S, o.W, ff, side, y + 0.75 * sc, z, 0.5 * sc, trim, lit); if (box) flowerBox(o.S, ff, side, y + 0.1, z, 1.1 * sc); }
+  else winArch(o.S, o.W, ff, side, y, z, trim, lit, sc, box);
+}
+const BREAD = hex(0xd99a4e), BREAD_GLOW = glow(2.7, 1.55, 0.55);
 function frontDoor(S, W, ff, side, zc, trim, lit, col) {
   part(S, DOOR_FRAME.clone(), trim, ff, 0, zc);
   part(S, DOOR_ARCH.clone(), col || pick(DOOR_COLS), ff - side * 0.04, 0, zc);
@@ -771,14 +777,16 @@ function frontDoor(S, W, ff, side, zc, trim, lit, col) {
   POOLS.push([ff - side * 1.6, zc, 2.6, 0.55]);
   for (const s of [-1, 1]) if (s === 1 || lit) part(W, new THREE.CylinderGeometry(0.13, 0.11, 0.36, 8), LANTERN, ff - side * 0.22, 2.35, zc + s * 0.95);
 }
-function shopWindow(S, W, ff, side, wz, ww, trim, awn) {
+function shopWindow(S, W, ff, side, wz, ww, trim, awn, bread = false) {
   part(S, RB(0.12, 1.75, ww + 0.25, 0.05), trim, ff, 1.4, wz);
   part(W, Box(0.14, 1.5, ww), pick(WIN_ON), ff - side * 0.02, 1.4, wz);
   for (const t of [-1, 1]) part(S, Box(0.06, 1.5, 0.06), trim, ff - side * 0.09, 1.4, wz + t * ww / 6);
   part(S, RB(0.4, 0.14, ww + 0.3, 0.05), trim, ff - side * 0.15, 0.55, wz);
   for (let k = 0; k < 3; k++) {
     const gz = wz + (k - 1) * ww * 0.3, gx = ff - side * 0.2;
-    if (k === 1) part(S, SPH(0.2, 10, 7), pick(CANDY), gx, 0.82, gz); else part(S, RB(0.3, 0.3, 0.3, 0.06), pick(AWNING), gx, 0.77, gz, 0, Math.random());
+    if (bread) { if (k === 1) { part(S, new THREE.CylinderGeometry(0.22, 0.24, 0.26, 14), hex(0xfff0f5), gx, 0.75, gz); part(S, new THREE.CylinderGeometry(0.16, 0.18, 0.2, 14), hex(0xff9ec4), gx, 0.98, gz); part(S, SPH(0.06, 6, 4), REDC, gx, 1.12, gz); }
+      else part(S, SPH(0.22, 10, 7), BREAD, gx, 0.74, gz, 0, Math.random(), 0, 0.6, 0.55, 1.3); }
+    else if (k === 1) part(S, SPH(0.2, 10, 7), pick(CANDY), gx, 0.82, gz); else part(S, RB(0.3, 0.3, 0.3, 0.06), pick(AWNING), gx, 0.77, gz, 0, Math.random());
   }
   for (let k = 0; k < 5; k++) part(S, RB(1.15, 0.07, ww / 5 + 0.02, 0.03), k % 2 ? SNOW : awn, ff - side * 0.5, 2.55, wz - ww / 2 + ww / 10 + k * ww / 5, 0, 0, side * 0.5);
   bulbString(W, ff - side * 1.02, 2.27, wz - ww / 2, ff - side * 1.02, 2.27, wz + ww / 2, 0.1, 5);
@@ -788,13 +796,12 @@ function shopWindow(S, W, ff, side, wz, ww, trim, awn) {
 const HOUSES = {
   cottage(o) {
     const { S, W, side, fx, zc, w, pal, target } = o;
-    const d = rnd(6, 8), h = rnd(3.9, 5.4), rh = rnd(2.0, 2.9), cx = side * (10 + d / 2), wall = pick(pal.walls), trim = pal.trim, ff = fx - side * 0.02;
+    const d = rnd(6, 8), h = rnd(3.6, 4.4), rh = rnd(1.6, 2.2), cx = side * (10 + d / 2), wall = pick(pal.walls), trim = pal.trim, ff = fx - side * 0.02;
     body(S, d, h, w, cx, zc, wall, 2);
     gableRoof(S, W, side, fx, cx, h, rh, w, d, zc, wall, o.roof, target || Math.random() < 0.75);
     const chim = chimney(S, cx + side * d * 0.12, h + roofAt(rh, w, w * 0.24), zc + w * 0.24, Math.random() < 0.65 ? BRICK : BRICK2);
     for (const s of [-1, 1]) winArch(S, W, ff, side, 1.0, zc + s * w * 0.29, trim, target || Math.random() < 0.88);
-    if (h > 4.6) for (const s of [-1, 1]) winArch(S, W, ff, side, h - 1.5, zc + s * w * 0.27, trim, target || Math.random() < 0.7, 0.8, false);
-    winRound(S, W, ff, side, h + rh * 0.38, zc, 0.38, trim);
+    winRound(S, W, ff, side, h + rh * 0.4, zc, 0.3, trim);
     frontDoor(S, W, ff, side, zc, trim, target);
     return { chimney: chim, doorX: fx };
   },
@@ -804,7 +811,7 @@ const HOUSES = {
     body(S, d, h, w, cx, zc, wall);
     gableRoof(S, W, side, fx, cx, h, rh, w, d, zc, wall, o.roof, target || Math.random() < 0.6);
     const chim = chimney(S, cx - side * d * 0.15, h + roofAt(rh, w, w * 0.2), zc - w * 0.2);
-    for (const s of [-1, 1]) winSquare(S, W, ff, side, 1.35, zc + s * w * 0.33, 0.7, 1.1, trim, target || Math.random() < 0.85, null);
+    for (const s of [-1, 1]) winAny(o, ff, side, 0.75, zc + s * w * 0.33, trim, target || Math.random() < 0.85, 0.72, false);
     for (let y = 3.7; y < h - 0.9; y += 2.0) for (const s of [-1, 1]) winSquare(S, W, ff, side, y, zc + s * w * 0.24, 0.8, 1.15, trim, target || Math.random() < 0.75, sh);
     // balcony
     const bx = ff - side * 0.45, bw = w * 0.62;
@@ -833,7 +840,7 @@ const HOUSES = {
     winArch(S, W, tf + side * 0.05, side, 1.0, tz, trim, target || Math.random() < 0.85, 0.7, false);
     winRound(S, W, tf, side, h + 0.6, tz, 0.3, trim, target || Math.random() < 0.85);
     if (th - h > 2.6) winRound(S, W, tf + side * 0.02, side, h + 1.6, tz, 0.24, trim);
-    winArch(S, W, ff, side, 1.0, zc - ts * w * 0.3, trim, target || Math.random() < 0.88);
+    winAny(o, ff, side, 1.0, zc - ts * w * 0.3, trim, target || Math.random() < 0.88);
     const chim = chimney(S, cx + side * d * 0.15, h + roofAt(rh, w, w * 0.22), zc - ts * w * 0.22);
     frontDoor(S, W, ff, side, zc, trim, target);
     return { chimney: chim, doorX: fx };
@@ -845,29 +852,61 @@ const HOUSES = {
     let i = 0; for (let y = 0.25; y < h - 0.1; y += 0.4, i++) part(S, new THREE.CylinderGeometry(0.21, 0.21, w + 0.4, 8, 1, true), shade(wall, i % 2 ? 1.1 : 0.9), fx - side * 0.04, y, zc, Math.PI / 2);
     gableRoof(S, W, side, fx - side * 0.2, cx, h, rh, w, d + 0.4, zc, shade(wall, 0.95), hex(0x55607a), target || Math.random() < 0.5);
     const sh = pick(SHUTTERS);
-    for (const s of [-1, 1]) winSquare(S, W, ff, side, 1.55, zc + s * w * 0.3, 0.9, 1.0, trim, target || Math.random() < 0.85, sh);
+    o.shutter = sh; for (const s of [-1, 1]) winAny(o, ff, side, 0.95, zc + s * w * 0.3, trim, target || Math.random() < 0.85, 0.9, false);
     for (const s of [-1, 1]) part(S, SPH(0.6, 8, 5), SNOW, fx - side * 0.5, 0.1, zc + s * (w * 0.42), 0, 0, 0, 1, 0.35, 1.5);
     const chim = chimney(S, cx + side * d * 0.2, h + roofAt(rh, w, w * 0.25), zc + w * 0.25, STONE);
     frontDoor(S, W, ff, side, zc, trim, target, WOOD2);
     return { chimney: chim, doorX: fx - side * 0.22 };
   },
-  shop(o) { // bakery / toy shop: display windows, striped awnings, hanging sign
+  bakery(o) { // glass shop windows, red & white striped awnings, hanging sign with a glowing loaf
     const { S, W, side, fx, zc, w, pal, target } = o;
-    const d = rnd(6, 7.5), h = rnd(4.4, 5.4), rh = rnd(1.7, 2.3), cx = side * (10 + d / 2), wall = pick(pal.walls), trim = pal.trim, ff = fx - side * 0.02, awn = pick(AWNING);
+    const d = rnd(6, 7.5), h = rnd(4.4, 5.4), rh = rnd(1.7, 2.3), cx = side * (10 + d / 2), wall = pick(pal.walls), trim = pal.trim, ff = fx - side * 0.02;
     body(S, d, h, w, cx, zc, wall);
-    gableRoof(S, W, side, fx, cx, h, rh, w, d, zc, wall, o.roof, true);
+    gableRoof(S, W, side, fx, cx, h, rh, w, d, zc, wall, o.roof, target || Math.random() < 0.7);
     const chim = chimney(S, cx + side * d * 0.15, h + roofAt(rh, w, w * 0.25), zc + w * 0.25);
-    for (const s of [-1, 1]) shopWindow(S, W, ff, side, zc + s * w * 0.3, w * 0.28, trim, awn);
-    part(S, RB(0.16, 0.6, 2.0, 0.08), awn, ff - side * 0.05, 3.05, zc);
-    for (let k = 0; k < 3; k++) part(W, SPH(0.12, 6, 4), pick(BULBS), ff - side * 0.14, 3.05, zc + (k - 1) * 0.55);
-    if (h > 4.7) for (const s of [-1, 1]) winArch(S, W, ff, side, h - 1.35, zc + s * w * 0.27, trim, target || Math.random() < 0.7, 0.7, false);
-    const sz = zc + (w / 2 - 0.3) * (Math.random() < 0.5 ? -1 : 1);
+    for (const s of [-1, 1]) shopWindow(S, W, ff, side, zc + s * w * 0.3, w * 0.28, trim, REDC, true);
+    part(S, RB(0.16, 0.6, 2.0, 0.08), hex(0x8a5a3c), ff - side * 0.05, 3.05, zc);
+    for (let k = 0; k < 3; k++) part(W, SPH(0.18, 8, 6), BREAD_GLOW, ff - side * 0.15, 3.05, zc + (k - 1) * 0.6, 0, 0, 0, 0.5, 0.55, 1.2);
+    if (h > 4.7) for (const s of [-1, 1]) winAny(o, ff, side, h - 1.35, zc + s * w * 0.27, trim, target || Math.random() < 0.7, 0.7, false);
+    const sz = zc + (w / 2 - 0.3) * (Math.random() < 0.5 ? -1 : 1), sx = ff - side * 0.85;
     part(S, Box(1.3, 0.07, 0.07), BEAM, ff - side * 0.65, 3.5, sz);
     for (const t of [-1, 1]) part(S, Box(0.03, 0.25, 0.03), BEAM, ff - side * (0.85 + t * 0.35), 3.36, sz);
-    part(S, RB(0.95, 0.75, 0.12, 0.05), trim, ff - side * 0.85, 2.85, sz);
-    part(W, new THREE.CylinderGeometry(0.24, 0.24, 0.16, 14), pick(BULBS), ff - side * 0.85, 2.85, sz, Math.PI / 2);
+    part(S, RB(1.0, 0.78, 0.12, 0.05), hex(0x8a5a3c), sx, 2.85, sz);
+    part(W, SPH(0.3, 12, 8), BREAD_GLOW, sx, 2.85, sz, 0, 0, 0, 1.25, 0.62, 0.45);
+    for (const t of [-1, 0, 1]) part(S, Box(0.05, 0.16, 0.5), shade(BREAD, 0.7), sx + t * 0.17, 2.98, sz, 0, 0, 0.5);
     frontDoor(S, W, ff, side, zc, trim, target);
     return { chimney: chim, doorX: fx };
+  },
+  clock(o) { // slim clock tower with glowing faces on a small house
+    const { S, W, side, fx, zc, w, pal, target } = o;
+    const d = rnd(6, 7.5), h = rnd(3.8, 4.6), rh = rnd(1.8, 2.4), cx = side * (10 + d / 2), wall = pick(pal.walls), trim = pal.trim, ff = fx - side * 0.02;
+    body(S, d, h, w, cx, zc, wall);
+    gableRoof(S, W, side, fx, cx, h, rh, w, d, zc, wall, o.roof, target || Math.random() < 0.6);
+    const tw = 1.9, tx = fx + side * 0.25, th = h + rnd(5, 6.5), tf = tx - side * tw / 2, tcol = Math.random() < 0.5 ? BRICK : pick(pal.walls);
+    part(S, RB(tw, th, tw, 0.14), tcol, tx, th / 2, zc);
+    for (const y of [h + 0.4, th - 2.6]) part(S, RB(tw + 0.25, 0.22, tw + 0.25, 0.08), trim, tx, y, zc);
+    part(S, RB(tw + 0.45, 0.35, tw + 0.45, 0.15), SNOW, tx, th + 0.1, zc);
+    part(S, new THREE.ConeGeometry(1.5, 3.0, 4), o.roof, tx, th + 0.25 + 1.5, zc, 0, Math.PI / 4);
+    part(S, new THREE.ConeGeometry(0.88, 1.7, 4), SNOW, tx, th + 0.25 + 3.0 - 0.84, zc, 0, Math.PI / 4);
+    part(S, SPH(0.16, 8, 6), hex(0xffd54a), tx, th + 3.4, zc);
+    const cy = th - 1.35, hh = Math.random() * Math.PI * 2, mh = Math.random() * Math.PI * 2;
+    // face toward the street and face toward the runner (+z)
+    part(S, new THREE.TorusGeometry(0.72, 0.1, 6, 24), hex(0xffd54a), tf - side * 0.06, cy, zc, 0, Math.PI / 2);
+    part(W, new THREE.CylinderGeometry(0.68, 0.68, 0.1, 24), glow(2.8, 2.5, 1.7), tf - side * 0.02, cy, zc, 0, 0, Math.PI / 2);
+    const hand = (a, b, c) => Box(a, b, c).translate(0, b / 2 - 0.05, 0);
+    part(S, hand(0.05, 0.55, 0.08), INK_C, tf - side * 0.1, cy, zc, mh, 0, 0);
+    part(S, hand(0.05, 0.38, 0.11), INK_C, tf - side * 0.12, cy, zc, hh, 0, 0);
+    const zf = zc + tw / 2;
+    part(S, new THREE.TorusGeometry(0.72, 0.1, 6, 24), hex(0xffd54a), tx, cy, zf + 0.06);
+    part(W, new THREE.CylinderGeometry(0.68, 0.68, 0.1, 24), glow(2.8, 2.5, 1.7), tx, cy, zf + 0.02, Math.PI / 2);
+    part(S, hand(0.08, 0.55, 0.05), INK_C, tx, cy, zf + 0.1, 0, 0, mh);
+    part(S, hand(0.11, 0.38, 0.05), INK_C, tx, cy, zf + 0.12, 0, 0, hh);
+    part(S, SPH(0.07, 6, 4), INK_C, tx, cy, zf + 0.12); part(S, SPH(0.07, 6, 4), INK_C, tf - side * 0.12, cy, zc);
+    winAny(o, tf + side * 0.02, side, h + 1.0, zc, trim, target || Math.random() < 0.85, 0.65, false);
+    for (const s of [-1, 1]) winAny(o, ff, side, 1.0, zc + s * (w / 2 - 0.95), trim, target || Math.random() < 0.88, 0.85);
+    bulbString(W, tf - side * 0.1, th - 2.5, zc - tw / 2, tf - side * 0.1, th - 2.5, zc + tw / 2, 0.15, 5);
+    frontDoor(S, W, tf, side, zc, trim, target);
+    return { chimney: new THREE.Vector3(tx, cy + 0.2, zc), doorX: tf };
   },
   tudor(o) { // half-timbered with an overhanging upper floor
     const { S, W, side, fx, zc, w, target } = o;
@@ -886,7 +925,7 @@ const HOUSES = {
     gableRoof(S, W, side, uf, cx - side * 0.35, h, rh, w + 0.3, d + 0.7, zc, wall, o.roof, target || Math.random() < 0.6);
     part(S, Box(0.1, rh * 0.75, 0.14), BEAM, uf - side * 0.02, h + rh * 0.37, zc);
     part(S, Box(0.1, 0.12, w * 0.5), BEAM, uf - side * 0.02, h + rh * 0.35, zc);
-    for (const s of [-1, 1]) winArch(S, W, ff, side, 0.9, zc + s * w * 0.29, pick([hex(0xfff8f0), BEAM]), target || Math.random() < 0.88, 0.8);
+    for (const s of [-1, 1]) winAny(o, ff, side, 0.9, zc + s * w * 0.29, pick([hex(0xfff8f0), BEAM]), target || Math.random() < 0.88, 0.8);
     const chim = chimney(S, cx + side * d * 0.1, h + roofAt(rh, w + 0.3, w * 0.22), zc - w * 0.22);
     frontDoor(S, W, ff, side, zc, hex(0xfff8f0), target);
     return { chimney: chim, doorX: fx };
@@ -905,77 +944,39 @@ const HOUSES = {
       for (let i = 0; i < 6; i++) part(S, new THREE.CylinderGeometry(0.11, 0.11, 0.4, 10), i % 2 ? REDC : SNOW, ff - side * 0.3, 0.2 + i * 0.4, zc + s * 1.05);
       part(S, SPH(0.16, 8, 6), REDC, ff - side * 0.3, 2.5, zc + s * 1.05);
     }
-    for (const s of [-1, 1]) winArch(S, W, ff, side, 1.05, zc + s * w * 0.3, trim, target || Math.random() < 0.88, 0.85, false);
+    for (const s of [-1, 1]) winAny(o, ff, side, 1.05, zc + s * w * 0.3, trim, target || Math.random() < 0.88, 0.85, false);
+    if (Math.random() < 0.5) { // giant lollipop beside the house
+      const lz = zc + (w / 2 + 0.2) * (Math.random() < 0.5 ? -1 : 1), lx = fx - side * 0.7;
+      part(S, new THREE.CylinderGeometry(0.07, 0.07, 3.2, 8), SNOW, lx, 1.6, lz);
+      part(S, new THREE.CylinderGeometry(0.75, 0.75, 0.2, 20), pick(CANDY), lx, 3.4, lz, 0, 0, Math.PI / 2);
+      part(S, new THREE.TorusGeometry(0.45, 0.09, 6, 20), SNOW, lx - side * 0.11, 3.4, lz, 0, Math.PI / 2);
+    }
+    if (Math.random() < 0.5) for (let k = 0; k < 4; k++) part(S, SPH(0.16, 8, 6), pick(CANDY), ff - side * 0.05, h + rh * (0.15 + k * 0.17), zc + (k % 2 ? 1 : -1) * (w / 2) * (0.82 - k * 0.17));
     winRound(S, W, ff, side, h + rh * 0.38, zc, 0.36, trim);
     const chim = chimney(S, cx + side * d * 0.12, h + roofAt(rh, w, w * 0.24), zc + w * 0.24, hex(0xff9ec4));
     frontDoor(S, W, ff, side, zc, trim, target, pick([hex(0x8be0ff), hex(0xff7eb6), hex(0x7a4a2a)]));
     return { chimney: chim, doorX: fx };
   },
-  city(o) { // tall flat-roofed building with a shop floor
-    const { S, W, side, fx, zc, w, pal, target } = o;
-    const d = rnd(7, 9), h = rnd(8.5, 11), cx = side * (10 + d / 2), wall = Math.random() < 0.45 ? pick(CITY_WALLS) : pick(pal.walls), trim = pal.trim, ff = fx - side * 0.02;
-    part(S, RB(d, h, w, 0.2), wall, cx, h / 2, zc);
-    part(S, RB(d + 0.2, 0.9, w + 0.2, 0.2), shade(wall, 0.72), cx, 0.45, zc);
-    part(S, RB(d + 0.5, 0.35, w + 0.5, 0.1), trim, cx, h, zc);
-    part(S, RB(d + 0.6, 0.45, w + 0.6, 0.2), SNOW, cx, h + 0.36, zc);
-    part(S, RB(0.25, 0.2, w + 0.1, 0.06), trim, ff - side * 0.1, 3.0, zc);
-    for (let y = 4.3; y < h - 0.8; y += 2.1) for (const c of [-1, 0, 1]) winSquare(S, W, ff, side, y, zc + c * w * 0.3, 0.8, 1.15, trim, target || Math.random() < 0.75, null);
-    const awn = pick(AWNING);
-    for (const s of [-1, 1]) shopWindow(S, W, ff, side, zc + s * w * 0.3, w * 0.26, trim, awn);
-    bulbString(W, ff - side * 0.3, h - 0.3, zc - w / 2, ff - side * 0.3, h - 0.3, zc + w / 2, 0.3, 11);
-    const chim = chimney(S, cx + side * 1.2, h + 0.55, zc + w * 0.25);
-    const r = Math.random();
-    if (r < 0.4) { // water tank
-      const tx = cx - side * 0.6, tz = zc - w * 0.2;
-      for (const a of [-1, 1]) for (const b of [-1, 1]) part(S, Box(0.1, 0.9, 0.1), BEAM, tx + a * 0.5, h + 1.0, tz + b * 0.5);
-      part(S, new THREE.CylinderGeometry(0.75, 0.75, 1.4, 14), WOOD, tx, h + 2.1, tz);
-      part(S, new THREE.ConeGeometry(0.9, 0.7, 14), SNOW, tx, h + 3.15, tz);
-    } else if (r < 0.75) { // glowing rooftop star
-      part(W, starGeo.clone(), glow(3.2, 2.6, 1.0), cx - side * (d / 2 - 0.4), h + 2.1, zc - w * 0.18, 0, Math.PI / 2, 0, 3.2, 3.2, 3.2);
-      part(S, Box(0.08, 1.4, 0.08), POST, cx - side * (d / 2 - 0.4), h + 0.9, zc - w * 0.18);
-    } else bulbString(W, cx, h + 0.5, zc - w / 2, cx - side * 0.2, h + 3.6, zc, 0.05, 8, 2);
-    frontDoor(S, W, ff, side, zc, trim, target);
-    return { chimney: chim, doorX: fx };
-  },
-  chapel(o) { // little chapel with a bell tower and spire
-    const { S, W, side, fx, zc, w, pal, target } = o;
-    const d = rnd(7, 8.5), h = rnd(4.2, 5), rh = rnd(3, 3.6), cx = side * (10 + d / 2), wall = shade(pick(pal.walls), 1.06), trim = pal.trim;
-    body(S, d, h, w, cx, zc, wall);
-    gableRoof(S, W, side, fx, cx, h, rh, w, d, zc, wall, o.roof, false);
-    const tx = fx + side * 0.3, th = h + rnd(3.2, 4.2), tf = fx - side * 0.82;
-    part(S, RB(2.25, th, 2.1, 0.15), wall, tx, th / 2, zc);
-    part(S, RB(2.6, 0.3, 2.5, 0.12), SNOW, tx, th + 0.1, zc);
-    part(S, new THREE.ConeGeometry(1.6, 3.6, 4), o.roof, tx, th + 0.25 + 1.8, zc, 0, Math.PI / 4);
-    part(S, new THREE.ConeGeometry(0.97, 2.1, 4), SNOW, tx, th + 0.25 + 3.6 - 1.04, zc, 0, Math.PI / 4);
-    part(S, SPH(0.18, 8, 6), hex(0xffd54a), tx, th + 4.05, zc);
-    part(W, ARCH_GLASS.clone(), LANTERN, tf - side * 0.02, th - 2.0, zc, 0, 0, 0, 0.85, 0.85, 0.85);
-    part(S, ARCH_FRAME.clone(), trim, tf, th - 2.06, zc, 0, 0, 0, 0.85, 0.85, 0.85);
-    winRound(S, W, tf, side, 3.35, zc, 0.45, trim);
-    for (const s of [-1, 1]) winArch(S, W, fx - side * 0.02, side, 1.0, zc + s * w * 0.34, trim, target || Math.random() < 0.9, 1.1, false);
-    bulbString(W, tf - side * 0.1, th + 0.2, zc - 1.1, fx - side * 0.2, h - 0.1, zc - w / 2 - 0.3, 0.3, 8);
-    bulbString(W, tf - side * 0.1, th + 0.2, zc + 1.1, fx - side * 0.2, h - 0.1, zc + w / 2 + 0.3, 0.3, 8, 2);
-    frontDoor(S, W, tf, side, zc, trim, target);
-    return { chimney: new THREE.Vector3(tx, th - 1.2, zc), doorX: tf };
-  }
 };
-const TYPE_W = { cottage: [5.6, 7.4], town: [4.8, 5.6], tower: [6.6, 7.6], cabin: [5.8, 7.2], shop: [6.0, 7.4], tudor: [5.4, 6.8], ginger: [5.4, 7.0], city: [6.2, 7.6], chapel: [6.8, 7.6] };
+const TYPE_W = { cottage: [5.6, 7.4], tower: [6.6, 7.6], bakery: [6.0, 7.4], clock: [6.2, 7.4], town: [4.8, 5.6], cabin: [5.8, 7.2], tudor: [5.4, 6.8], ginger: [5.4, 7.0] };
 const HOUSE_MIX = [
-  { cottage: 4, town: 2, tower: 2, cabin: 2.2, tudor: 1, chapel: 0.6 },
-  { shop: 4, tudor: 3, town: 2, cottage: 1.5, tower: 0.8 },
-  { ginger: 6, cottage: 1.2, tower: 1.2, shop: 1 },
-  { city: 4, town: 2.5, shop: 1.5, tower: 1, chapel: 0.6 }
+  { cottage: 4, tower: 2, town: 2, cabin: 2, clock: 0.8, bakery: 0.8 },   // snowy lane
+  { bakery: 5, tudor: 2.5, town: 1.5, clock: 1, cottage: 1 },             // market: mostly shops
+  { ginger: 1 },                                                          // candy alley: candy houses only
+  { town: 3, clock: 2, tower: 2, bakery: 2, tudor: 1, cottage: 1 }        // avenue of lights
 ];
 function pickType(prev) {
   const mix = HOUSE_MIX[area], keys = Object.keys(mix), tot = keys.reduce((a, k) => a + mix[k], 0);
   for (let tries = 0; tries < 3; tries++) {
     let r = Math.random() * tot, t = keys[0];
     for (const k of keys) { r -= mix[k]; if (r <= 0) { t = k; break; } }
-    if (t !== prev || t === 'ginger') return t;
+    if (t !== prev || keys.length === 1) return t;
   }
-  return 'cottage';
+  return keys[0];
 }
 function buildHouse(ch, S, G, side, zc, w, pal, target, type = 'cottage') {
-  const o = { S, G, W: target ? target.list : G, side, fx: side * 10, zc, w, pal, target: !!target, roof: hex(pick(pal.roof)) };
+  const o = { S, G, W: target ? target.list : G, side, fx: side * 10, zc, w, pal, target: !!target, roof: hex(pick(pal.roof)), ws: pick(['arch', 'arch', 'square', 'round']), shutter: Math.random() < 0.5 ? pick(SHUTTERS) : null };
+  if (type === 'cottage') o.ws = 'arch';
   const r = HOUSES[type](o);
   if (target) { target.chimney = r.chimney; target.doorX = r.doorX; target.z = zc; }
 }
@@ -1664,8 +1665,8 @@ function update(dt) {
 
 /* ============ loop ============ */
 /* ============ gallery (?gallery): look at every house type one by one ============ */
-const GAL_TYPES = [['cottage', 0, 'コテージ'], ['town', 0, '三階建てタウンハウス'], ['tower', 0, 'とんがり塔の家'], ['cabin', 0, 'ログハウス'], ['chapel', 0, '鐘楼のチャペル'],
-  ['tudor', 1, '木組みの家'], ['shop', 1, 'お店（パン屋・おもちゃ屋）'], ['ginger', 2, 'ジンジャーブレッドハウス'], ['city', 3, '街のビル']];
+const GAL_TYPES = [['cottage', 0, 'コテージ'], ['tower', 0, '塔の家'], ['bakery', 1, 'パン屋'], ['clock', 3, '時計台'],
+  ['town', 0, '三階建てタウンハウス'], ['cabin', 0, 'ログハウス'], ['tudor', 1, '木組みの家'], ['ginger', 2, 'お菓子の家']];
 let galIdx = 0;
 function galStep(d) { galIdx = (galIdx + d + GAL_TYPES.length) % GAL_TYPES.length; $('galName').textContent = GAL_TYPES[galIdx][2]; $('galNo').textContent = `${galIdx + 1} / ${GAL_TYPES.length}　← → で切り替え`; }
 function buildGallery() {
@@ -1681,7 +1682,7 @@ function buildGallery() {
   for (const m of [merged(S, solidMat), merged(G, glowMat), poolMesh()]) if (m) scene.add(m);
 }
 function galleryUpdate(dt) {
-  const z = -galIdx * 14, t = GAL_TYPES[galIdx][0], hi = t === 'city' ? 6 : t === 'chapel' || t === 'town' || t === 'tower' ? 4.8 : 3.6;
+  const z = -galIdx * 14, t = GAL_TYPES[galIdx][0], hi = t === 'clock' ? 6.2 : t === 'town' || t === 'tower' ? 4.8 : 3.6;
   const portrait = camera.aspect < 0.8;
   camPos.lerp(tmp.set(portrait ? 4 : 2.6, hi * 0.7 + 1.2, z + 4.5), damp(3, dt));
   camLook.lerp(tmp.set(-12, hi, z), damp(3, dt));
