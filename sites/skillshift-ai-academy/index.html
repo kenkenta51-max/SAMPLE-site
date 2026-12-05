@@ -1,493 +1,391 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SkillShift AI Academyは、生成AIを明日の仕事で使える力に変える、会社員向けの実践型オンラインスクールです。">
-  <title>SkillShift AI Academy｜AIを、明日の仕事で使える力に。</title>
-  <link rel="stylesheet" href="src/styles.css?v=6">
-  <script src="src/script.js?v=4" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillShift AI Academy｜AIを、使える人に。会社員のための生成AI実務スクール</title>
+<meta name="description" content="ChatGPT・Claude・Codexを、資料作成・メール・リサーチ・営業の“いつもの仕事”で使いこなす。プログラミング未経験の会社員のためのオンラインスクール。まずは無料説明会へ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles.css?v=21">
+<script src="src/script.js?v=21" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">本文へ移動</a>
+<a class="skip" href="#main">本文へ移動</a>
 
-  <header class="site-header" data-header>
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="SkillShift AI Academy トップへ">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M7 24V9h8v15M17 24V4h8v20M4 24h24"/></svg>
-        </span>
-        <span>SkillShift <b>AI Academy</b></span>
-      </a>
+<header class="hd" id="hd">
+ <div class="wrap hd-in">
+  <a class="logo" href="#top" aria-label="SkillShift AI Academy トップへ"><span class="logo-key" aria-hidden="true">⇧</span><span class="logo-t">SkillShift<small>AI Academy</small></span></a>
+  <nav class="gnav" aria-label="ページ内">
+   <a href="#gap">変わること</a><a href="#curriculum">カリキュラム</a><a href="#method">学び方</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
+  </nav>
+  <a class="btn btn-s" href="#entry">無料説明会に参加する</a>
+ </div>
+</header>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="global-nav" data-menu-toggle>
-        <span class="sr-only">メニューを開く</span>
-        <span></span><span></span><span></span>
-      </button>
+<main id="main">
 
-      <nav class="global-nav" id="global-nav" aria-label="メインナビゲーション" data-nav>
-        <a href="#problems">こんな悩み</a>
-        <a href="#transformation">AI活用の変化</a>
-        <a href="#about">講座の特徴</a>
-        <a href="#outcomes">できること</a>
-        <a class="button button-small" href="#briefing-form">無料説明会に参加する</a>
-      </nav>
+<!-- ================= FV ================= -->
+<section class="fv" id="top" aria-labelledby="fvTitle">
+ <div class="wrap fv-grid">
+  <div class="fv-copy">
+   <p class="eyebrow fv-in" style="--i:0"><span class="pulse" aria-hidden="true"></span>会社員のための 生成AI実務スクール</p>
+   <h1 class="fv-title" id="fvTitle" aria-label="AIを、使える人に。">
+    <span class="ln fv-in" style="--i:1" aria-hidden="true">AIを、</span>
+    <span class="ln fv-in" style="--i:2" aria-hidden="true"><span class="swap" id="swap"><span class="w from">知ってる</span><span class="w to">使える</span></span><button class="key" id="shiftKey" type="button" aria-label="シフトキー：知ってる と 使える を切り替える"><span class="key-cap"><span class="key-arr">⇧</span><span class="key-lb">shift</span></span></button></span>
+    <span class="ln fv-in" style="--i:3" aria-hidden="true">人に。</span>
+   </h1>
+   <p class="fv-lead fv-in" style="--i:4">ChatGPT・Claude・Codexを、資料作成・メール・リサーチ・営業の<strong>“いつもの仕事”</strong>で使いこなす。プログラミング未経験の会社員のための、オンラインスクールです。</p>
+   <div class="fv-cta fv-in" style="--i:5">
+    <a class="btn btn-l" href="#entry">無料説明会に参加する<span class="arw" aria-hidden="true">→</span></a>
+    <a class="link-more" href="#curriculum">カリキュラムを見る</a>
+   </div>
+   <p class="fv-note fv-in" style="--i:6">オンライン開催・参加無料／無理な勧誘はありません</p>
+  </div>
+
+  <div class="fv-visual">
+   <figure class="fv-photo"><img src="assets/images/hero.webp" alt="ノートパソコンで仕事を進める会社員の女性（イメージ）" width="1024" height="1536" fetchpriority="high"></figure>
+   <div class="demo" aria-hidden="true">
+    <div class="demo-bar"><i></i><i></i><i></i><span id="demoTag">提案資料</span></div>
+    <div class="demo-body">
+     <div class="me"><span class="me-t" id="demoQ"></span><span class="caret"></span></div>
+     <div class="ai" id="demoA"><span class="think"><i></i><i></i><i></i></span><ol id="demoList"></ol></div>
     </div>
-  </header>
+    <div class="demo-foot"><span class="t-lb">いつもなら</span><span class="t-was" id="demoWas">60分</span><span class="t-arrow">→</span><span class="t-now" id="demoNow">8分</span></div>
+   </div>
+  </div>
+ </div>
 
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <picture class="hero-media">
-        <source media="(max-width: 700px)" srcset="assets/images/hero-mobile.webp">
-        <img src="assets/images/hero-desktop.webp" alt="オフィスでノートPCを操作する会社員" width="1920" height="1080" fetchpriority="high" sizes="100vw">
-      </picture>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-grid" aria-hidden="true"></div>
+ <div class="wrap">
+  <ul class="trust fv-in" style="--i:7">
+   <li><b><span data-count="1200" data-comma>1,200</span><small>名</small></b><span>累計受講者数<sup>※</sup></span></li>
+   <li><b><span data-count="92">92</span><small>%</small></b><span>受講継続率<sup>※</sup></span></li>
+   <li><b>14<small>日</small></b><span>全額返金保証</span></li>
+   <li><b>0<small>行</small></b><span>コードを書けなくてOK</span></li>
+  </ul>
+  <p class="tmp-note">※ 仮データです。公開前に、調査時期・対象範囲を明記した実数へ差し替えます。</p>
+ </div>
+</section>
 
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="hero-kicker">生成AI初心者の会社員向け</p>
-          <h1 id="hero-title">AIを、学ぶだけで<br>終わらせない。<br><span>明日の仕事で<br>使える力に。</span></h1>
-          <p class="hero-lead">ChatGPT・Claudeなどの生成AIを、営業・資料作成・リサーチに活かす。実務で試しながら身につけるオンラインスクールです。</p>
+<!-- ================= 悩み ================= -->
+<section class="sec worry" id="worry" aria-labelledby="worryTitle">
+ <div class="wrap worry-grid">
+  <div class="worry-head">
+   <p class="eyebrow">01 — こんなこと、ありませんか</p>
+   <h2 class="h2" id="worryTitle">ChatGPT、<br>開いて、閉じた。</h2>
+   <p class="lead">「AIは気になる。でも、仕事でどう使えばいいのか分からない」。そう感じている会社員は、あなただけではありません。</p>
+   <figure class="worry-photo rv"><img src="assets/images/worry.webp" alt="夜のオフィスで、空のチャット画面を前に考え込む会社員（イメージ）" width="1536" height="1024" loading="lazy"></figure>
+  </div>
+  <div class="chat" id="chat" aria-label="よくある悩み">
+   <p class="chat-day">よくある、心の声</p>
+   <ul class="chat-list">
+    <li>何から学べばいいのか、正直わからない。</li>
+    <li>質問しても、ふわっとした答えしか返ってこない。</li>
+    <li>メールや資料に、どう使えばいいかイメージできない。</li>
+    <li>プログラミングなんてやったことがない。自分には無理かも。</li>
+    <li>動画で独学してみたけど、3日で止まった。</li>
+    <li>ChatGPT、Claude、Codex……ツールが多すぎて選べない。</li>
+   </ul>
+   <p class="chat-typing" aria-hidden="true"><i></i><i></i><i></i></p>
+  </div>
+ </div>
+ <div class="wrap">
+  <p class="bridge rv">原因は、才能でもITスキルでもありません。<br><mark>“仕事での使い方”を、まだ知らないだけ</mark>です。</p>
+ </div>
+</section>
 
-          <ul class="hero-assurances" aria-label="講座の特徴">
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 7c0-3.2-3.1-5-7-5s-7 1.8-7 5"/></svg>未経験OK</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg>オンライン完結</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 13H2v5h4v-5H4Zm16 0h2v5h-4v-5h2ZM18 19c-1 1.2-2.8 2-5 2"/></svg>個別サポート</li>
-          </ul>
+<!-- ================= 差 ================= -->
+<section class="sec gap" id="gap" aria-labelledby="gapTitle">
+ <div class="wrap">
+  <div class="sec-head">
+   <p class="eyebrow">02 — 使い方を知ると、変わること</p>
+   <h2 class="h2" id="gapTitle">同じAIでも、<br>1日の進み方は<br class="sp">こんなに違う。</h2>
+  </div>
 
-          <div class="hero-actions">
-            <a class="button button-primary" href="#briefing-form">無料説明会に参加する<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-            <a class="text-link" href="#curriculum">カリキュラムを見る<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-          </div>
-          <p class="hero-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/></svg>参加無料・オンライン開催</p>
-        </div>
+  <div class="day" id="day" data-state="before">
+   <div class="day-top">
+    <p class="day-lb"><span class="b">Before ｜ 自己流でAIを触る日</span><span class="a">After ｜ 使い方を知っている日</span></p>
+    <button class="key key-s" id="dayKey" type="button" aria-pressed="false"><span class="key-cap"><span class="key-arr">⇧</span><span class="key-lb">shift</span></span><span class="key-txt">押して切り替え</span></button>
+   </div>
+   <div class="tl" aria-hidden="true">
+    <div class="track">
+     <div class="blk k1"></div><div class="blk k2"></div><div class="blk k3"></div><div class="blk k4"></div><div class="blk k5"></div>
+     <div class="blk k6"><b>顧客と話す・提案を磨く</b></div>
+     <div class="blk k7"><b>残業</b></div>
+     <div class="blk k8"><b>早めに上がれる</b></div>
+    </div>
+    <span class="teiji"><i>定時</i></span>
+    <div class="axis"><span style="--x:0">9:00</span><span style="--x:30">12:00</span><span style="--x:60">15:00</span><span style="--x:90">18:00</span><span style="--x:100">19:00</span></div>
+   </div>
+   <ul class="legend">
+    <li><i class="c1"></i>資料作成<span><s>150分</s>→<b>20分</b></span></li>
+    <li><i class="c2"></i>メール<span><s>60分</s>→<b>15分</b></span></li>
+    <li><i class="c3"></i>リサーチ<span><s>180分</s>→<b>40分</b></span></li>
+    <li><i class="c4"></i>会議<span><s>60分</s>→<b>60分</b></span></li>
+    <li><i class="c5"></i>雑務・転記<span><s>90分</s>→<b>25分</b></span></li>
+    <li><i class="c6"></i>顧客と話す・提案<span><s>0分</s>→<b>320分</b></span></li>
+   </ul>
+   <p class="day-msg"><span class="b">作業に追われて、考える時間が残らない。</span><span class="a">作業はAIと片づけて、<mark>人にしかできない仕事</mark>に時間を使う。</span></p>
+  </div>
 
-        <div class="floating-ui floating-ui-document" aria-hidden="true">
-          <span class="float-label">ドキュメント要約</span>
-          <span class="document-sheet"><i></i><i></i><i></i></span>
-        </div>
-        <div class="floating-ui floating-ui-slide" aria-hidden="true">
-          <span class="float-label">プレゼン資料</span>
-          <span class="slide-sheet"><i></i><b></b></span>
-        </div>
-        <div class="floating-ui floating-ui-data" aria-hidden="true">
-          <span class="float-label">データ整理</span>
-          <span class="mini-chart"><i style="--h:40%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:92%"></i></span>
-        </div>
-        <div class="floating-ui floating-ui-chat" aria-hidden="true">
-          <span class="float-label">AIに相談</span>
-          <span class="chat-lines"><i></i><i></i><i></i></span>
-        </div>
-      </div>
-    </section>
+  <div class="bars">
+   <div class="bar-row rv"><p class="bar-t">提案資料の骨子</p><div class="bar"><span class="bb" style="--w:100%"><i>60分</i></span><span class="ba" style="--w:17%"><i>10分</i></span></div></div>
+   <div class="bar-row rv" style="--d:1"><p class="bar-t">お客さまへのメール</p><div class="bar"><span class="bb" style="--w:25%"><i>15分</i></span><span class="ba" style="--w:5%"><i>3分</i></span></div></div>
+   <div class="bar-row rv" style="--d:2"><p class="bar-t">競合リサーチのまとめ</p><div class="bar"><span class="bb" style="--w:100%"><i>半日</i></span><span class="ba" style="--w:12%"><i>30分</i></span></div></div>
+   <p class="bar-legend"><span class="lg-b"></span>これまで<span class="lg-a"></span>使い方を知ったあと<small>※ 一例です。業務内容により異なります。</small></p>
+  </div>
+ </div>
+</section>
 
-    <section class="work-strip" aria-label="AIを活用できる業務">
-      <div class="container work-strip-inner">
-        <div class="work-item"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v16H5zM10 27h12M16 22v5M10 11h8m-8 5h12"/></svg><span>営業資料</span></div>
-        <div class="work-item"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="2"/><path d="m5 9 11 9L27 9"/></svg><span>メール・文章</span></div>
-        <div class="work-item"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M6 11h20M6 18h20M13 4v24M20 4v24"/></svg><span>データ整理</span></div>
-        <div class="work-item"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25V15m7 10V10m7 15V6m7 19V3M3 28h26"/></svg><span>業務効率化</span></div>
-      </div>
-    </section>
+<!-- ================= とは ================= -->
+<section class="sec about" id="about" aria-labelledby="aboutTitle">
+ <div class="wrap">
+  <p class="eyebrow eyebrow-d">03 — SkillShift AI Academy とは</p>
+  <h2 class="statement rv" id="aboutTitle">AIを<span class="strike">学ぶ</span>講座ではなく、<br>AIで<mark>仕事を進める</mark>講座です。</h2>
+  <div class="about-grid">
+   <p class="about-txt rv">ChatGPT・Claude・Codexなどの生成AIを、営業・事務・企画の実務に合わせて学ぶオンラインスクールです。ゴールは「AIに詳しくなること」ではなく、<strong>明日の仕事で、実際に使えること</strong>。プログラミング経験がなくても進められるよう、カリキュラムと個別サポートを設計しています。</p>
+   <ul class="pillars">
+    <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg><div><b>実務に直結</b><span>資料・メール・リサーチ・Excelなど、いつもの業務を題材に学ぶ</span></div></li>
+    <li class="rv" style="--d:1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><div><b>未経験でOK</b><span>コードは書けなくて大丈夫。パソコンの基本操作ができれば始められる</span></div></li>
+    <li class="rv" style="--d:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M9 10h6"/></svg><div><b>止まらない</b><span>チャット質問と個別相談で、つまずいたところから進められる</span></div></li>
+   </ul>
+  </div>
+ </div>
+</section>
 
-    <section class="section problems" id="problems" aria-labelledby="problems-title">
-      <div class="container problems-layout">
-        <div class="problems-copy reveal">
-          <p class="eyebrow">Your challenges</p>
-          <h2 id="problems-title">こんな悩み、<br>ありませんか？</h2>
-          <p class="section-lead">「AIは気になっているけど、何から始めればいいか分からない」そう感じている会社員は、あなただけではありません。</p>
-          <ul class="problem-list">
-            <li><span>01</span>AIを何から学べばいいか分からない</li>
-            <li><span>02</span>ChatGPTを使っても、思った回答が出ない</li>
-            <li><span>03</span>仕事にどう使えばいいかイメージできない</li>
-            <li><span>04</span>プログラミング経験がなく不安</li>
-            <li><span>05</span>独学だと途中で止まってしまう</li>
-            <li><span>06</span>ツールが多すぎて選べない</li>
-          </ul>
-          <p class="bridge-copy">実は、これらの悩みは<br><strong>「学び方」を変えるだけで解決できます。</strong></p>
-        </div>
-        <figure class="problem-visual reveal">
-          <img src="assets/images/problem-worker.webp" alt="仕事でのAI活用方法を考える会社員" width="1448" height="1086" loading="lazy">
-          <figcaption>AIに興味はある。でも、仕事への活かし方が分からない。</figcaption>
-        </figure>
-      </div>
-    </section>
+<!-- ================= できるようになること ================= -->
+<section class="can" id="can" aria-labelledby="canTitle">
+ <div class="can-pin" id="canPin">
+  <div class="wrap can-head">
+   <p class="eyebrow">04 — できるようになること</p>
+   <h2 class="h2" id="canTitle">卒業するころ、<br>あなたの手元にあるもの。</h2>
+   <p class="can-hint" aria-hidden="true">スクロールで次へ →</p>
+  </div>
+  <div class="can-rail" id="canRail">
+   <ul class="docs" id="docs">
+    <li class="doc"><div class="sheet"><p class="s-h">提案資料の骨子</p><i class="ln w90"></i><i class="ln w70"></i><p class="s-n">1. 課題の整理</p><i class="ln w80"></i><p class="s-n">2. 解決の方向性</p><i class="ln w60"></i><p class="s-n">3. 導入スケジュール</p><i class="ln w70"></i></div><p class="doc-t">提案資料の骨子を<b>10分</b>で</p><p class="doc-s">ChatGPT・Claude</p></li>
+    <li class="doc"><div class="sheet mail"><p class="s-h">Re: お見積りの件</p><p class="s-m">〇〇様<br>いつもお世話になっております。</p><i class="ln w90"></i><i class="ln w80"></i><i class="ln w60"></i><p class="s-m">よろしくお願いいたします。</p></div><p class="doc-t">伝わるメールを<b>すばやく</b></p><p class="doc-s">文章作成</p></li>
+    <li class="doc"><div class="sheet"><p class="s-h">市場リサーチ メモ</p><p class="s-n">要点</p><i class="ln w80"></i><i class="ln w70"></i><p class="s-n">出典</p><i class="ln w50"></i><i class="ln w60"></i></div><p class="doc-t">調べものを<b>要点だけ</b></p><p class="doc-s">情報収集・リサーチ</p></li>
+    <li class="doc"><div class="sheet xl"><p class="s-h">月次売上まとめ</p><div class="grid-x"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="chart"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:72%"></i></div></div><p class="doc-t">集計とグラフを<b>ミスなく</b></p><p class="doc-s">Excel・データ整理</p></li>
+    <li class="doc"><div class="sheet"><p class="s-h">商談トーク台本</p><p class="s-n">導入</p><i class="ln w70"></i><p class="s-n">ヒアリング</p><i class="ln w90"></i><i class="ln w60"></i><p class="s-n">切り返し</p><i class="ln w80"></i></div><p class="doc-t">営業の準備を<b>AIと二人で</b></p><p class="doc-s">営業へのAI活用</p></li>
+    <li class="doc"><div class="sheet web"><p class="s-bar"><i></i><i></i><i></i></p><p class="s-hero"></p><i class="ln w70"></i><i class="ln w50"></i><p class="s-btn"></p></div><p class="doc-t">簡単なWebページを<b>自分で</b></p><p class="doc-s">Codex</p></li>
+    <li class="doc"><div class="sheet"><p class="s-h">副業の企画メモ</p><p class="s-n">できること</p><i class="ln w80"></i><p class="s-n">届けたい相手</p><i class="ln w60"></i><p class="s-n">最初の一歩</p><i class="ln w70"></i></div><p class="doc-t">副業の<b>最初の一歩</b>を</p><p class="doc-s">AI副業入門</p></li>
+   </ul>
+  </div>
+ </div>
+</section>
 
-    <section class="section transformation" id="transformation" aria-labelledby="transformation-title">
-      <div class="transformation-grid" aria-hidden="true"></div>
-      <div class="container">
-        <div class="section-heading section-heading-light reveal">
-          <p class="eyebrow">Before / After</p>
-          <h2 id="transformation-title">AIで、仕事のやり方は<br>ここまで変わる。</h2>
-          <p>差をつくっているのは、才能やITスキルではなく「使い方を知っているかどうか」です。</p>
-        </div>
+<!-- ================= カリキュラム ================= -->
+<section class="sec curri" id="curriculum" aria-labelledby="curTitle">
+ <div class="wrap curri-grid">
+  <div class="curri-side">
+   <p class="eyebrow">05 — カリキュラム</p>
+   <h2 class="h2" id="curTitle">10ステップで、<br>基礎から<br class="pc">副業入門まで。</h2>
+   <p class="lead">すべての講座は「明日の仕事にどう使うか」から逆算してつくっています。</p>
+   <ol class="phases" id="phases" aria-label="学習フェーズ">
+    <li data-ph="1"><span>PHASE 1</span>基礎をつかむ</li>
+    <li data-ph="2"><span>PHASE 2</span>実務で使う</li>
+    <li data-ph="3"><span>PHASE 3</span>広げる</li>
+   </ol>
+  </div>
+  <div class="road" id="road">
+   <span class="road-line" aria-hidden="true"><span class="road-fill" id="roadFill"></span></span>
+   <ol class="steps">
+    <li data-ph="1"><span class="no">01</span><div><h3>ChatGPT基礎</h3><p>基本操作と、得意・不得意を知る。</p><p class="tags"><span>ChatGPT</span></p></div></li>
+    <li data-ph="1"><span class="no">02</span><div><h3>プロンプトの作り方</h3><p>「思った答えが出ない」をなくす、指示の組み立て方。</p><p class="tags"><span>ChatGPT</span><span>Claude</span></p></div></li>
+    <li data-ph="2"><span class="no">03</span><div><h3>メール・文章作成</h3><p>下書きはAI、仕上げはあなた。伝わる文章を速く。</p><p class="tags"><span>ChatGPT</span></p></div></li>
+    <li data-ph="2"><span class="no">04</span><div><h3>情報収集・リサーチ</h3><p>調べて、要点をまとめ、出典を確かめるまで。</p><p class="tags"><span>ChatGPT</span><span>Claude</span></p></div></li>
+    <li data-ph="2"><span class="no">05</span><div><h3>資料作成</h3><p>提案書・報告書の骨子を、短時間で組み立てる。</p><p class="tags"><span>Claude</span></p></div></li>
+    <li data-ph="2"><span class="no">06</span><div><h3>Excel・データ整理</h3><p>集計・整形・関数づくりをAIと進める。</p><p class="tags"><span>ChatGPT</span><span>Excel</span></p></div></li>
+    <li data-ph="2"><span class="no">07</span><div><h3>営業業務へのAI活用</h3><p>ヒアリング準備、提案トーク、顧客対応に活かす。</p><p class="tags"><span>ChatGPT</span><span>Claude</span></p></div></li>
+    <li data-ph="3"><span class="no">08</span><div><h3>Claude活用</h3><p>長い資料の読み込みや文章の推敲。ツールを使い分ける。</p><p class="tags"><span>Claude</span></p></div></li>
+    <li data-ph="3"><span class="no">09</span><div><h3>Codexで簡単なWeb制作</h3><p>コードを書かずに、小さなWebページやツールを形にする。</p><p class="tags"><span>Codex</span></p></div></li>
+    <li data-ph="3"><span class="no">10</span><div><h3>AIを使った副業入門</h3><p>身につけたスキルを、副業の最初の一歩につなげる。</p><p class="tags"><span>総合</span></p></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
 
-        <div class="workflow reveal" aria-label="AI活用前後の業務フロー比較">
-          <div class="workflow-side workflow-before">
-            <div class="workflow-label"><span>Before</span>時間がかかる手作業</div>
-            <div class="workflow-steps">
-              <div class="flow-node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 5h20v22H6zM10 10h12m-12 5h12m-12 5h8"/></svg><span>情報収集</span></div>
-              <i class="flow-arrow" aria-hidden="true"></i>
-              <div class="flow-node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4h13l5 5v19H8zM21 4v6h5M12 15h10m-10 5h10"/></svg><span>手作業で整理</span></div>
-              <i class="flow-arrow" aria-hidden="true"></i>
-              <div class="flow-node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5h18v22H7zM11 10h10m-10 5h10m-10 5h6"/></svg><span>資料作成</span></div>
-            </div>
-            <p>就業時間いっぱいかかり、考える余裕がない。</p>
-          </div>
+<!-- ================= 学び方 ================= -->
+<section class="sec method" id="method" aria-labelledby="methodTitle">
+ <div class="wrap method-grid">
+  <figure class="method-photo rv"><img src="assets/images/consult.webp" alt="自宅からオンラインで講師に個別相談をしている受講生（イメージ）" width="1536" height="1024" loading="lazy"><figcaption>個別相談のようす（イメージ）</figcaption></figure>
+  <div class="method-body">
+   <p class="eyebrow">06 — 学び方</p>
+   <h2 class="h2" id="methodTitle">忙しい会社員でも、<br>止まらない仕組み。</h2>
+   <p class="lead">オンライン完結。動画は好きな時間に見られるので、通勤時間や昼休みでも進められます。目安は<strong>週2〜3時間</strong>。</p>
+   <div class="loop" id="loop" aria-label="学習の流れ">
+    <svg class="loop-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80"/><circle class="loop-prog" cx="100" cy="100" r="80"/></svg>
+    <span class="loop-dot" aria-hidden="true"></span>
+    <p class="loop-c" aria-hidden="true"><b>1週間</b>のサイクル</p>
+    <ol>
+     <li style="--a:0"><b>動画で学ぶ</b><span>好きな時間に</span></li>
+     <li style="--a:1"><b>実務課題</b><span>自分の仕事で試す</span></li>
+     <li style="--a:2"><b>チャット質問</b><span>止まったらすぐ</span></li>
+     <li style="--a:3"><b>個別相談</b><span>振り返りと軌道修正</span></li>
+    </ol>
+   </div>
+   <p class="small">※ 個別相談の回数はプランにより異なります。</p>
+  </div>
+ </div>
+</section>
 
-          <div class="workflow-shift" aria-hidden="true"><span>AIの活用で</span><svg viewBox="0 0 100 32"><path d="M2 16h80M70 4l18 12-18 12"/></svg></div>
+<!-- ================= 選ばれる理由 ================= -->
+<section class="sec reasons" id="reasons" aria-labelledby="reasonsTitle">
+ <div class="wrap">
+  <div class="sec-head">
+   <p class="eyebrow">07 — 選ばれる理由</p>
+   <h2 class="h2" id="reasonsTitle">「使える」まで、<br class="sp">ちゃんと届く5つの理由。</h2>
+  </div>
+  <ol class="rs">
+   <li class="rv"><span class="rs-no">01</span><h3>実務直結のカリキュラム</h3><p>ツールの操作説明で終わらせず、営業・事務・企画の実際の業務フローに沿って学びます。</p></li>
+   <li class="rv"><span class="rs-no">02</span><h3>再現できるプロンプト設計</h3><p>たまたまうまくいった、で終わらせない。誰が書いても狙った答えに近づく「型」を身につけます。</p></li>
+   <li class="rv"><span class="rs-no">03</span><h3>資料・Excelに、そのまま効く</h3><p>毎日触る資料作成やデータ整理を題材にするので、学んだ翌日から使えます。</p></li>
+   <li class="rv"><span class="rs-no">04</span><h3>個別サポートで、挫折しにくい</h3><p>チャット質問と個別相談で、独学の「わからないところで止まる」を防ぎます。</p></li>
+   <li class="rv"><span class="rs-no">05</span><h3>副業入門まで学べる</h3><p>身につけたスキルを、仕事だけでなく副業やキャリアアップにも広げられます。</p></li>
+  </ol>
+ </div>
+</section>
 
-          <div class="workflow-side workflow-after">
-            <div class="workflow-label"><span>After</span>価値を生む仕事へ</div>
-            <div class="workflow-steps">
-              <div class="flow-node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7h18v14H7zM11 26h10M16 21v5M11 12h10m-10 4h7"/></svg><span>AIで要約</span></div>
-              <i class="flow-arrow" aria-hidden="true"></i>
-              <div class="flow-node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 5h20v22H6zM10 21l4-5 4 3 4-7M10 10h6"/></svg><span>骨子を生成</span></div>
-              <i class="flow-arrow" aria-hidden="true"></i>
-              <div class="flow-node"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 25 9 8l7-4 7 4 3 17M10 18h12M16 4v21"/></svg><span>提案を磨く</span></div>
-            </div>
-            <p>短時間で完成。伝える内容を考える時間が増える。</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- ================= 受講者の変化 ================= -->
+<section class="sec voices" id="voices" aria-labelledby="voicesTitle">
+ <div class="wrap">
+  <div class="sec-head">
+   <p class="eyebrow">08 — 受講者の変化</p>
+   <h2 class="h2" id="voicesTitle">受講後、仕事のここが変わった。</h2>
+   <p class="tmp-note">※ 掲載許可を得た実際の受講者事例へ差し替える前の、構成イメージ（仮データ・イメージ写真）です。</p>
+  </div>
+  <div class="vc">
+   <article class="v rv"><img src="assets/images/student1.webp" alt="" width="1024" height="1024" loading="lazy"><p class="v-who">20代後半・営業職</p><p class="v-ba"><span>資料の骨子づくり</span><s>2〜3時間</s><b>30分</b></p><p class="v-q">「最初は不安でしたが、課題が自分の仕事そのものだったので、受講の翌日から使えました。」</p></article>
+   <article class="v rv" style="--d:1"><img src="assets/images/student2.webp" alt="" width="1024" height="1024" loading="lazy"><p class="v-who">30代後半・事務職</p><p class="v-ba"><span>月末の集計作業</span><s>まる1日</s><b>半日</b></p><p class="v-q">「Excelの関数をAIと一緒に作れるようになって、手作業のミスが減りました。」</p></article>
+   <article class="v rv" style="--d:2"><img src="assets/images/student3.webp" alt="" width="1024" height="1024" loading="lazy"><p class="v-who">30代半ば・企画職</p><p class="v-ba"><span>市場リサーチ</span><s>半日</s><b>1時間</b></p><p class="v-q">「調べる時間が減ったぶん、企画を考える時間が増えました。週末に副業の準備も始めています。」</p></article>
+  </div>
+ </div>
+</section>
 
-    <section class="section academy" id="about" aria-labelledby="about-title">
-      <div class="container academy-layout">
-        <div class="academy-copy reveal">
-          <p class="eyebrow">About SkillShift</p>
-          <h2 id="about-title">何を学ぶかより、<br><span>何ができるようになるか。</span></h2>
-          <p class="section-lead">SkillShift AI Academyは、ChatGPT・Claude・Codexなどの生成AIを、日常業務や副業に活用する方法を学べるオンラインスクールです。</p>
-          <p>「AIを学ぶこと」自体を目的にはしません。大切にしているのは、<strong>明日の仕事で実際に使えるようになること。</strong>営業・事務・企画など、実務に直結する形で身につけます。</p>
-          <dl class="academy-features">
-            <div><dt>01</dt><dd><strong>実務直結</strong><span>仕事を題材にしたカリキュラム</span></dd></div>
-            <div><dt>02</dt><dd><strong>未経験対応</strong><span>プログラミング経験は不要</span></dd></div>
-            <div><dt>03</dt><dd><strong>個別伴走</strong><span>つまずきを一人で抱えない</span></dd></div>
-          </dl>
-        </div>
+<!-- ================= 講師 ================= -->
+<section class="sec teacher" id="teacher" aria-labelledby="teacherTitle">
+ <div class="wrap teacher-grid">
+  <figure class="teacher-photo rv"><img src="assets/images/instructor.webp" alt="主任講師（イメージ写真）" width="1024" height="1536" loading="lazy"></figure>
+  <div class="teacher-body">
+   <p class="eyebrow">09 — 講師</p>
+   <h2 class="h2" id="teacherTitle">AIは、怖いものではなく<br>使い方を知れば<mark>誰でも武器</mark>になる。</h2>
+   <p class="t-name">主任講師　〔講師名〕<small>AI活用支援・法人研修 〔〇〕年</small></p>
+   <p>営業・企画の現場を経て、企業のAI活用研修に携わる。「最初の一回で、仕事が少し楽になる体験」を大切に、会社員がつまずきやすいポイントを先回りして教える。</p>
+   <ul class="t-facts"><li><b>各分野5年以上</b><span>講師陣の実務経験</span></li><li><b>運営2年目</b><span>会社員向けに特化</span></li></ul>
+   <p class="tmp-note">※ 講師名・経歴は仮データです。実際のプロフィールへ差し替えます。</p>
+  </div>
+ </div>
+</section>
 
-        <div class="academy-stage reveal" aria-label="講座で使用する教材と業務画面のイメージ">
-          <div class="mock-laptop">
-            <div class="laptop-screen">
-              <div class="screen-bar"><i></i><i></i><i></i><span>SkillShift Learning</span></div>
-              <div class="lesson-layout">
-                <nav aria-label="教材メニュー"><span class="active">プロンプト設計</span><span>資料作成</span><span>メール文章</span><span>データ整理</span></nav>
-                <div class="lesson-content"><small>LESSON 03</small><strong>伝わる依頼の組み立て方</strong><div class="video-mock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7 8 5-8 5Z"/></svg></div><p>目的・相手・条件を整理して、再現できる型をつくります。</p></div>
-              </div>
-            </div>
-            <div class="laptop-base"></div>
-          </div>
-          <div class="mock-sheet mock-sheet-prompt"><span>プロンプトの基本構造</span><div class="prompt-row"><b>役割</b><b>背景</b><b>条件</b><b>出力</b></div></div>
-          <div class="mock-sheet mock-sheet-data"><span>見積データ整理</span><div class="data-table"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="data-bars"><b style="--v:45%"></b><b style="--v:66%"></b><b style="--v:82%"></b><b style="--v:58%"></b></div></div>
-        </div>
-      </div>
-    </section>
+<!-- ================= 料金 ================= -->
+<section class="sec price" id="price" aria-labelledby="priceTitle">
+ <div class="wrap">
+  <div class="sec-head center">
+   <p class="eyebrow">10 — 料金プラン</p>
+   <h2 class="h2" id="priceTitle">目的に合わせて、3つのプラン。</h2>
+  </div>
+  <div class="plans">
+   <article class="plan rv"><p class="p-name">ベーシック</p><p class="p-for">自分のペースで学びたい方</p><p class="p-price">98,000<span>円</span><small>税込・予定価格</small></p><ul><li class="y">全10ステップの動画教材</li><li class="y">実務課題</li><li class="y">チャット質問</li><li class="n">個別コンサル</li><li class="n">副業サポート</li><li class="n">卒業後フォロー</li></ul></article>
+   <article class="plan pick rv" style="--d:1"><p class="p-badge">迷ったらこれ</p><p class="p-name">スタンダード</p><p class="p-for">サポートを受けながら学びたい方</p><p class="p-price">178,000<span>円</span><small>税込・予定価格</small></p><ul><li class="y">全10ステップの動画教材</li><li class="y">実務課題</li><li class="y">チャット質問</li><li class="y">個別コンサル 月2回</li><li class="n">副業サポート</li><li class="n">卒業後フォロー</li></ul></article>
+   <article class="plan rv" style="--d:2"><p class="p-name">プレミアム</p><p class="p-for">副業まで見据えてしっかり学びたい方</p><p class="p-price">298,000<span>円</span><small>税込・予定価格</small></p><ul><li class="y">全10ステップの動画教材</li><li class="y">実務課題</li><li class="y">チャット質問</li><li class="y">個別コンサル 月2回</li><li class="y">副業サポート</li><li class="y">卒業後3か月フォロー</li></ul></article>
+  </div>
+  <p class="tmp-note center">※ 価格は未確定（仮）です。公開前に正式な料金へ差し替えます。</p>
+ </div>
+</section>
 
-    <section class="section outcomes" id="outcomes" aria-labelledby="outcomes-title">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Practical outcomes</p>
-          <h2 id="outcomes-title">こんな成果が、<br>あなたの仕事を変える。</h2>
-          <p>知識を増やすだけではなく、毎日の仕事で使える「完成形」までつくります。</p>
-        </div>
+<!-- ================= サポート ================= -->
+<section class="sec support" id="support" aria-labelledby="supportTitle">
+ <div class="wrap support-grid">
+  <div class="guarantee rv" aria-hidden="true"><svg viewBox="0 0 220 220"><defs><path id="gc" d="M110 110m-86 0a86 86 0 1 1 172 0a86 86 0 1 1 -172 0"/></defs><circle cx="110" cy="110" r="104"/><circle cx="110" cy="110" r="72"/><text><textPath href="#gc">SKILLSHIFT AI ACADEMY ・ MONEY BACK GUARANTEE ・ </textPath></text></svg><p><small>受講開始から</small><b>14<span>日間</span></b><small>全額返金保証</small></p></div>
+  <div>
+   <p class="eyebrow">11 — サポート</p>
+   <h2 class="h2" id="supportTitle">合わなかったら、<br>14日以内なら全額返金。</h2>
+   <ul class="sp-list">
+    <li><b>全額返金保証</b><span>受講開始から14日以内なら全額返金（適用条件は個別にご案内します）</span></li>
+    <li><b>チャットサポート</b><span>受講中、わからないことはいつでも質問できます</span></li>
+    <li><b>個別相談</b><span>スタンダード以上は月2回、学習の振り返りと業務への当てはめ</span></li>
+    <li><b>卒業後フォロー</b><span>プレミアムは卒業後3か月まで相談を継続できます</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
 
-        <div class="outcome-showcase reveal" id="curriculum-preview">
-          <article class="outcome-feature outcome-proposal">
-            <div class="outcome-copy"><span>01 / SALES</span><h3>営業資料</h3><p>情報整理から提案の骨子まで。短時間で、相手に伝わる資料へ。</p></div>
-            <div class="proposal-mock" aria-hidden="true"><div class="proposal-cover"><small>PROPOSAL</small><strong>業務改善のご提案</strong><i></i></div><div class="proposal-chart"><span>導入効果</span><b style="--v:38%"></b><b style="--v:60%"></b><b style="--v:86%"></b></div></div>
-          </article>
-          <article class="outcome-feature outcome-mail">
-            <div class="outcome-copy"><span>02 / WRITING</span><h3>メール・文章</h3><p>相手と目的に合わせ、伝わる下書きをすぐに作成。</p></div>
-            <div class="mail-mock" aria-hidden="true"><span>件名：次回ご提案について</span><i></i><i></i><i></i><i class="short"></i><b>文章を整える</b></div>
-          </article>
-          <article class="outcome-feature outcome-data">
-            <div class="outcome-copy"><span>03 / DATA</span><h3>データ整理</h3><p>表の整理や集計を効率化し、確認と判断に時間を使う。</p></div>
-            <div class="table-mock" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-          </article>
-          <article class="outcome-feature outcome-research">
-            <div class="outcome-copy"><span>04 / RESEARCH</span><h3>リサーチ／議事録</h3><p>長い情報から要点を抽出し、次のアクションまで整理。</p></div>
-            <div class="research-mock" aria-hidden="true"><div><i></i><i></i><i></i></div><ul><li>重要論点</li><li>決定事項</li><li>次のアクション</li></ul></div>
-          </article>
-        </div>
-      </div>
-    </section>
+<!-- ================= 流れ ================= -->
+<section class="sec flow" id="flow" aria-labelledby="flowTitle">
+ <div class="wrap">
+  <div class="sec-head">
+   <p class="eyebrow">12 — 受講までの流れ</p>
+   <h2 class="h2" id="flowTitle">申し込みから、<br class="sp">最短で翌週スタート。</h2>
+  </div>
+  <ol class="fl" id="fl">
+   <li><span>STEP 1</span><b>無料説明会</b><p>講座の内容と進め方を、オンラインで確認</p></li>
+   <li><span>STEP 2</span><b>個別相談</b><p>あなたの業務に合うプランと学び方をご提案</p></li>
+   <li><span>STEP 3</span><b>お申し込み</b><p>プランを選んで手続き</p></li>
+   <li><span>STEP 4</span><b>受講スタート</b><p>最短で申し込みの翌週から</p></li>
+  </ol>
+ </div>
+</section>
 
-    <section class="mid-cta" id="briefing-intent" aria-labelledby="mid-cta-title">
-      <div class="mid-cta-grid" aria-hidden="true"></div>
-      <div class="container mid-cta-inner reveal">
-        <div>
-          <p class="eyebrow">Free briefing</p>
-          <h2 id="mid-cta-title">自分の仕事に使えるか、<br>無料説明会で確かめてください。</h2>
-          <p>講座の内容や学び方、仕事別の活用例をご案内します。参加は無料、オンラインで完結します。</p>
-        </div>
-        <div class="mid-cta-action">
-          <a class="button button-primary" href="#briefing-form">無料説明会に参加する<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-          <span>所要時間：約60分・無理な勧誘なし</span>
-        </div>
-      </div>
-    </section>
+<!-- ================= FAQ ================= -->
+<section class="sec faq" id="faq" aria-labelledby="faqTitle">
+ <div class="wrap faq-grid">
+  <div><p class="eyebrow">13 — よくある質問</p><h2 class="h2" id="faqTitle">よくある質問</h2></div>
+  <div class="qa">
+   <details><summary>パソコン初心者でも大丈夫ですか？</summary><p>はい。基本的なパソコン操作ができれば、プログラミング経験がなくても受講できます。</p></details>
+   <details><summary>どのくらいの学習時間が必要ですか？</summary><p>目安は週2〜3時間です。動画は好きな時間に見られるので、ご自身のペースで進められます。</p></details>
+   <details><summary>ChatGPT以外のツールも学べますか？</summary><p>はい。Claude、Codexなど複数の生成AIの使い方と、使い分け方を学べます。</p></details>
+   <details><summary>副業に活かせますか？</summary><p>カリキュラムの最後に「AIを使った副業入門」があり、副業の最初の一歩を学べます。収入を保証するものではありません。</p></details>
+   <details><summary>途中でわからなくなったら？</summary><p>チャットサポートと個別相談があるので、独学のように一人で悩み続けることはありません。</p></details>
+   <details><summary>返金保証はありますか？</summary><p>受講開始から14日以内なら全額返金保証をご利用いただけます（適用条件は個別にご案内します）。</p></details>
+   <details><summary>会社でAIの利用が禁止されています。</summary><p>業務でのAI利用が禁止されている方や、エンジニア転職を目的とした高度なAI開発を学びたい方には、本講座はおすすめしていません。</p></details>
+  </div>
+ </div>
+</section>
 
-    <section class="section curriculum" id="curriculum" aria-labelledby="curriculum-title">
-      <div class="container">
-        <div class="curriculum-intro reveal">
-          <div>
-            <p class="eyebrow">Curriculum roadmap</p>
-            <h2 id="curriculum-title">基礎から実務活用、<br>そして副業入門まで。</h2>
-          </div>
-          <p class="section-lead">段階的に学べる10のステップです。すべての講座は「明日の仕事にどう使うか」を意識して設計されています。</p>
-        </div>
+<!-- ================= 説明会・申込 ================= -->
+<section class="entry" id="entry" aria-labelledby="entryTitle">
+ <div class="wrap entry-grid">
+  <div class="entry-copy">
+   <p class="eyebrow eyebrow-d">14 — 無料説明会</p>
+   <h2 class="statement" id="entryTitle">まずは、<br><span class="swap mini" id="swap2"><span class="w from">知る</span><span class="w to">使う</span></span>側へ。</h2>
+   <p>「自分に合うか分からない」という方こそ、まずは無料説明会へ。無理な勧誘はしません。あなたの仕事に合わせて、AI活用の最初の一歩をご案内します。</p>
+   <figure class="entry-photo"><img src="assets/images/seminar.webp" alt="自宅からオンライン説明会に参加する女性（イメージ）" width="1536" height="1024" loading="lazy"></figure>
+   <ul class="learn">
+    <li>カリキュラムの詳しい中身</li>
+    <li>あなたの業務での、AI活用の具体例</li>
+    <li>プランとサポートの違い</li>
+   </ul>
+  </div>
+  <form class="form" id="form" novalidate>
+   <p class="form-h">無料説明会に申し込む<small>オンライン開催・参加無料</small></p>
+   <div class="f"><label for="fName">お名前<em>必須</em></label><input id="fName" name="name" autocomplete="name" required placeholder="例）山田 花子"><p class="err" data-for="fName"></p></div>
+   <div class="f"><label for="fMail">メールアドレス<em>必須</em></label><input id="fMail" name="email" type="email" autocomplete="email" required placeholder="例）hanako@example.com"><p class="err" data-for="fMail"></p></div>
+   <div class="f"><label for="fTel">電話番号<span>任意</span></label><input id="fTel" name="tel" type="tel" autocomplete="tel" placeholder="例）090-1234-5678"></div>
+   <div class="f"><label for="fDate">希望の日時<em>必須</em></label><select id="fDate" name="date" required><option value="">選択してください</option></select><p class="err" data-for="fDate"></p></div>
+   <fieldset class="f"><legend>いまのAI活用<span>任意</span></legend><div class="chips"><label><input type="radio" name="level" value="none">ほぼ使っていない</label><label><input type="radio" name="level" value="some">たまに使う</label><label><input type="radio" name="level" value="work">仕事で使い始めた</label></div></fieldset>
+   <label class="agree"><input type="checkbox" id="fAgree" required>個人情報の取り扱いに同意する<em>必須</em></label>
+   <p class="err" data-for="fAgree"></p>
+   <button class="btn btn-l btn-w" type="submit">無料説明会に参加する<span class="arw" aria-hidden="true">→</span></button>
+   <p class="form-done" id="formDone" role="status"></p>
+   <p class="form-note">※ ポートフォリオ用の見本サイトのため、入力内容は送信・保存されません。実際の個人情報は入力しないでください。</p>
+  </form>
+ </div>
+</section>
+</main>
 
-        <div class="roadmap reveal">
-          <div class="roadmap-line" aria-hidden="true"><i></i><i></i><i></i></div>
-          <details class="phase phase-foundation" open>
-            <summary><span class="phase-number">01</span><span><b>基礎</b><small>AIへ正しく頼む土台をつくる</small></span><span class="phase-toggle" aria-hidden="true"></span></summary>
-            <ol class="lesson-list" start="1">
-              <li><div><b>ChatGPT基礎</b><p>ChatGPTの基本操作と特性を理解する</p></div><span>成果物：基本操作チェック</span></li>
-              <li><div><b>プロンプトの作り方</b><p>望んだ回答を得るためのプロンプト設計を学ぶ</p></div><span>成果物：自分専用テンプレート</span></li>
-              <li><div><b>メール・文章作成</b><p>業務メール・文章をAIで効率的に作成する</p></div><span>成果物：業務メール3種</span></li>
-            </ol>
-          </details>
-          <details class="phase phase-practical">
-            <summary><span class="phase-number">02</span><span><b>実務</b><small>毎日の仕事で成果物をつくる</small></span><span class="phase-toggle" aria-hidden="true"></span></summary>
-            <ol class="lesson-list" start="4">
-              <li><div><b>情報収集・リサーチ</b><p>AIを使った効率的な情報収集の方法</p></div><span>成果物：調査レポート</span></li>
-              <li><div><b>資料作成</b><p>提案書・報告書の骨子をAIで素早く組み立てる</p></div><span>成果物：提案書の骨子</span></li>
-              <li><div><b>Excel・データ整理</b><p>データ整理・集計業務へのAI活用</p></div><span>成果物：集計手順</span></li>
-              <li><div><b>営業業務へのAI活用</b><p>提案トーク・顧客対応にAIを活かす</p></div><span>成果物：商談準備セット</span></li>
-              <li><div><b>Claude活用</b><p>Claudeの特性を理解し、業務に使い分ける</p></div><span>成果物：長文資料の要約</span></li>
-            </ol>
-          </details>
-          <details class="phase phase-advanced">
-            <summary><span class="phase-number">03</span><span><b>発展／副業</b><small>できることを仕事の外へ広げる</small></span><span class="phase-toggle" aria-hidden="true"></span></summary>
-            <ol class="lesson-list" start="9">
-              <li><div><b>Codexによる簡単なWeb制作</b><p>プログラミング未経験でも簡単なWeb制作を体験</p></div><span>成果物：簡単なWebページ</span></li>
-              <li><div><b>AIを使った副業入門</b><p>AIスキルを副業に活かす第一歩</p></div><span>成果物：行動プラン</span></li>
-            </ol>
-          </details>
-        </div>
-        <p class="curriculum-note">各段階を選ぶと、講座内容と作れる成果物を確認できます。</p>
-      </div>
-    </section>
+<footer class="ft">
+ <div class="wrap ft-grid">
+  <div><a class="logo logo-w" href="#top"><span class="logo-key" aria-hidden="true">⇧</span><span class="logo-t">SkillShift<small>AI Academy</small></span></a><p class="ft-co">運営：株式会社SkillShift（架空）／所在地・代表者は公開前に正式情報へ差し替え</p></div>
+  <nav aria-label="フッター"><a href="#curriculum">カリキュラム</a><a href="#price">料金プラン</a><a href="#faq">よくある質問</a><a href="#entry">無料説明会</a></nav>
+  <div class="ft-legal"><button type="button" data-dlg="commerce">特定商取引法に基づく表記</button><button type="button" data-dlg="privacy">個人情報保護方針</button><button type="button" data-dlg="contact">お問い合わせ</button></div>
+ </div>
+ <p class="wrap ft-fic">本サイトはポートフォリオ用に制作した架空のサービスのLPです。実績・価格・講師・受講者の声はすべて仮データです。</p>
+</footer>
 
-    <section class="section learning" id="learning" aria-labelledby="learning-title">
-      <div class="container learning-layout">
-        <div class="learning-copy reveal">
-          <p class="eyebrow">A day of learning</p>
-          <h2 id="learning-title">忙しい会社員でも、<br>続けられる学習設計。</h2>
-          <p class="section-lead">オンライン完結で全国どこからでも受講できます。短いインプットと実務課題、質問、振り返りを生活の中へ無理なく組み込みます。</p>
-          <p>独学で起きやすい「分からないところで止まってしまう」問題を、個別相談とチャットサポートで防ぎます。</p>
-          <div class="learning-assurance" aria-label="学習方法の特徴">
-            <strong><span>1日</span>30〜45分</strong>
-            <ul><li>スマホ・PC対応</li><li>繰り返し学習</li></ul>
-          </div>
-        </div>
-        <ol class="day-timeline reveal">
-          <li><time datetime="07:00">7:00</time><div><span>Input</span><h3>動画教材で基礎を学ぶ</h3><p>1本10〜20分。通勤前の短い時間で要点をつかみます。</p></div></li>
-          <li><time datetime="12:30">12:30</time><div><span>Try</span><h3>実務課題へ取り組む</h3><p>昼休みに、メールや資料など仕事に近い課題を少しずつ進めます。</p></div></li>
-          <li><time datetime="19:00">19:00</time><div><span>Support</span><h3>チャットで質問する</h3><p>止まった箇所を抱え込まず、分からない点を具体的に整理します。</p></div></li>
-          <li><time datetime="22:00">22:00</time><div><span>Review</span><h3>振り返り・軌道修正</h3><p>学びを仕事へどう使うか確認します。個別相談はプラン別の回数設定です。</p></div></li>
-        </ol>
-      </div>
-    </section>
+<div class="mcta" id="mcta"><a class="btn btn-w" href="#entry">無料説明会に参加する<span class="arw" aria-hidden="true">→</span></a></div>
 
-    <section class="section reasons" id="reasons" aria-labelledby="reasons-title">
-      <div class="container">
-        <div class="reasons-heading reveal">
-          <p class="eyebrow">Why SkillShift?</p>
-          <h2 id="reasons-title">ツールの使い方だけでは、<br>仕事は変わらないから。</h2>
-          <p class="section-lead">実際の業務へ持ち帰り、繰り返し使えることを基準に学習体験を設計しています。</p>
-        </div>
-        <div class="reason-list">
-          <article class="reason-item reason-primary reveal">
-            <div class="reason-copy"><span>01</span><h3>実務直結のカリキュラム</h3><p>ツールの使い方だけでなく、営業・事務・企画などの実務フローに合わせて学べます。</p></div>
-            <div class="reason-visual workflow-ui" aria-label="AIを実務フローへ組み込む画面イメージ"><b>依頼を整理</b><i></i><b>AIで下書き</b><i></i><b>人が確認</b><i></i><b>完成</b></div>
-          </article>
-          <article class="reason-item reveal">
-            <div class="reason-copy"><span>02</span><h3>体系的なプロンプト設計</h3><p>「思った回答が出ない」を解消する、再現性のあるプロンプトの考え方を習得できます。</p></div>
-            <div class="reason-visual prompt-ui" aria-label="プロンプト設計画面のイメージ"><small>目的</small><p>提案の骨子を作成</p><small>前提・条件・出力形式</small><div><i></i><i></i><i></i></div></div>
-          </article>
-          <article class="reason-item reveal">
-            <div class="reason-copy"><span>03</span><h3>Excel・資料作成など具体業務に直結</h3><p>日々の業務にそのまま活かせる内容に特化しています。</p></div>
-            <div class="reason-visual data-ui" aria-label="データ整理と資料作成の画面イメージ"><div class="data-grid-ui"></div><div class="data-chart-ui"><i></i><i></i><i></i><i></i></div></div>
-          </article>
-          <article class="reason-item reveal">
-            <div class="reason-copy"><span>04</span><h3>個別サポートで挫折しにくい</h3><p>チャットサポートと個別相談で、独学の「止まってしまう」問題を解決します。</p></div>
-            <div class="reason-visual support-ui" aria-label="チャットサポート画面のイメージ"><p>どこで止まりましたか？</p><p>資料の目的から一緒に整理しましょう。</p><span>個別相談で振り返り</span></div>
-          </article>
-          <article class="reason-item reveal">
-            <div class="reason-copy"><span>05</span><h3>副業入門まで学べる</h3><p>スキルを仕事だけでなく、副業・キャリアアップにも活かせます。</p></div>
-            <div class="reason-visual path-ui" aria-label="本業から副業へスキルを広げる道筋"><b>本業で実践</b><i></i><b>成果物を蓄積</b><i></i><b>小さく始める</b></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section cases" id="cases" aria-labelledby="cases-title">
-      <div class="container">
-        <div class="cases-intro reveal">
-          <div class="cases-intro-copy">
-            <p class="eyebrow">Student stories</p>
-            <h2 id="cases-title">受講者の変化。</h2>
-            <p class="section-lead">悩みから学習内容、仕事の変化までを一つのストーリーとして紹介します。</p>
-            <p class="provisional-note"><strong>構成用の仮データ</strong>公開時は、掲載許可を得た実在受講者の事例・数値・写真へ必ず差し替えてください。</p>
-          </div>
-          <figure class="cases-main-visual"><img src="assets/images/result-worker.webp" alt="AIを仕事へ活用し成果を確認する会社員" width="1448" height="1086" loading="lazy"></figure>
-        </div>
-
-        <div class="case-tabs reveal" role="tablist" aria-label="受講者事例を選ぶ">
-          <button type="button" role="tab" id="case-tab-1" aria-controls="case-panel-1" aria-selected="true" tabindex="0">事例 01</button>
-          <button type="button" role="tab" id="case-tab-2" aria-controls="case-panel-2" aria-selected="false" tabindex="-1">事例 02</button>
-          <button type="button" role="tab" id="case-tab-3" aria-controls="case-panel-3" aria-selected="false" tabindex="-1">事例 03</button>
-        </div>
-        <div class="case-panels reveal">
-          <article class="case-story" id="case-panel-1" role="tabpanel" aria-labelledby="case-tab-1">
-            <figure><img src="assets/images/student-01.webp" alt="受講者事例1の仮人物写真" width="1122" height="1402" loading="lazy"><figcaption>〔30代・営業職〕構成用仮データ</figcaption></figure>
-            <div class="case-journey"><section><span>Before</span><h3>資料作成に毎回2〜3時間</h3><p>構成を考えるところから一人で抱えていました。</p></section><section><span>Learning</span><h3>プロンプト設計と資料作成</h3><p>実務を題材に、提案書の骨子をつくる流れを学びました。</p></section><section class="case-after"><span>After</span><h3>AIで30分ほどで骨子を作成</h3><p>顧客に合わせて内容を磨く時間を確保できるようになりました。</p></section><blockquote>「実務に直結した内容だったので、すぐに仕事で使えました」</blockquote></div>
-          </article>
-          <article class="case-story" id="case-panel-2" role="tabpanel" aria-labelledby="case-tab-2">
-            <figure><img src="assets/images/student-02.webp" alt="受講者事例2の仮人物写真" width="1122" height="1402" loading="lazy"><figcaption>〔40代・事務職〕構成用仮データ</figcaption></figure>
-            <div class="case-journey"><section><span>Before</span><h3>文章作成と集計に時間がかかる</h3><p>AIへ何を聞けばよいか分からない状態でした。</p></section><section><span>Learning</span><h3>メール文章とデータ整理</h3><p>用途別の依頼方法と、繰り返し使える型を学びました。</p></section><section class="case-after"><span>After</span><h3>定型業務をテンプレート化</h3><p>メールとExcel作業を迷わず進められるようになりました。</p></section><blockquote>「普段の仕事に置き換えた説明で、取り組み方が分かりました」</blockquote></div>
-          </article>
-          <article class="case-story" id="case-panel-3" role="tabpanel" aria-labelledby="case-tab-3">
-            <figure><img src="assets/images/student-03.webp" alt="受講者事例3の仮人物写真" width="1122" height="1402" loading="lazy"><figcaption>〔30代・企画職〕構成用仮データ</figcaption></figure>
-            <div class="case-journey"><section><span>Before</span><h3>調査だけで半日が終わる</h3><p>集めた情報を整理しきれず、企画へ進めませんでした。</p></section><section><span>Learning</span><h3>リサーチと資料作成</h3><p>論点を整理し、出典を確認しながら骨子へまとめる流れを学びました。</p></section><section class="case-after"><span>After</span><h3>論点整理から資料化まで効率化</h3><p>情報を集めるだけでなく、企画を考える時間を確保できるようになりました。</p></section><blockquote>「AIに任せる部分と、自分が考える部分を切り分けられました」</blockquote></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section instructor" id="instructor" aria-labelledby="instructor-title">
-      <div class="instructor-grid" aria-hidden="true"></div>
-      <div class="container instructor-layout reveal">
-        <figure class="instructor-photo"><img src="assets/images/instructor.webp" alt="オフィスで受講者を支援する講師の仮人物写真" width="1448" height="1086" loading="lazy"></figure>
-        <div class="instructor-profile">
-          <p class="eyebrow">Instructor</p>
-          <h2 id="instructor-title">実務でAIを使うための、<br>伴走者として。</h2>
-          <p class="instructor-name"><strong>〔講師名・要確認〕</strong><span>AI活用支援・法人研修（経歴確認中）</span></p>
-          <p>難しい言葉を並べるのではなく、会社員の実際の業務へ置き換えて説明します。「何が分からないか分からない」状態からでも、一緒に整理します。</p>
-          <blockquote>「AIは怖いものではありません。正しい頼み方を知れば、誰でも仕事の頼れる相棒にできます。」</blockquote>
-        </div>
-        <aside class="instructor-scope" aria-label="講師の専門領域">
-          <p>Expertise</p>
-          <dl><div><dt>実務への置換</dt><dd>営業・事務・企画の業務活用</dd></div><div><dt>初心者支援</dt><dd>専門用語に頼らない指導</dd></div><div><dt>個別伴走</dt><dd>目的に合わせた学び方の整理</dd></div></dl>
-          <small>講師名・経歴・実績は実データ未支給です。公開前に証拠資料と一致する内容へ差し替えてください。</small>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
-      <div class="container">
-        <div class="pricing-heading reveal">
-          <div><p class="eyebrow">Plans</p><h2 id="pricing-title">目的とサポート量で選べる、<br>3つのプラン。</h2></div>
-          <p class="section-lead">ご自身の目的に合わせてお選びいただけます。価格は未確定の仮データです。</p>
-        </div>
-        <div class="pricing-table reveal" aria-label="料金プラン比較">
-          <article class="plan">
-            <p class="plan-code">Basic</p><h3>ベーシック</h3><p class="plan-for">自分のペースで学びたい方</p>
-            <p class="plan-price"><span>税込・未確定</span><strong>〔98,000円〕</strong></p>
-            <dl><div><dt>提供内容</dt><dd>基礎講座＋教材動画</dd></div><div><dt>対象者</dt><dd>基礎から自分のペースで進めたい方</dd></div></dl>
-          </article>
-          <article class="plan plan-recommended">
-            <p class="recommend-label">おすすめ</p><p class="plan-code">Standard</p><h3>スタンダード</h3><p class="plan-for">サポートを受けながら学びたい方</p>
-            <p class="plan-price"><span>税込・未確定</span><strong>〔178,000円〕</strong></p>
-            <dl><div><dt>提供内容</dt><dd>基礎講座＋個別コンサル月2回</dd></div><div><dt>対象者</dt><dd>伴走を受けながら実務で使いたい方</dd></div></dl>
-          </article>
-          <article class="plan">
-            <p class="plan-code">Premium</p><h3>プレミアム</h3><p class="plan-for">副業まで見据えてしっかり学びたい方</p>
-            <p class="plan-price"><span>税込・未確定</span><strong>〔298,000円〕</strong></p>
-            <dl><div><dt>提供内容</dt><dd>全内容＋副業サポート＋卒業後3か月フォロー</dd></div><div><dt>対象者</dt><dd>学びを副業・キャリアへ広げたい方</dd></div></dl>
-          </article>
-        </div>
-        <div class="pricing-foot reveal">
-          <p><strong>要確認</strong>価格・支払方法・各プランの範囲は未確定です。公開前に正式情報へ差し替えます。</p>
-          <a class="button button-primary" href="#briefing-form">無料説明会に参加する<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section support" id="support" aria-labelledby="support-title">
-      <div class="container support-layout">
-        <div class="support-intro reveal"><p class="eyebrow">Support</p><h2 id="support-title">学習前から卒業後まで、<br>一人にしない仕組み。</h2><p class="section-lead">料金・継続・理解度への不安を、学びの段階に合わせた支援で解消します。</p></div>
-        <ol class="support-path reveal">
-          <li><span class="support-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 27 7v8c0 7-4.8 11.3-11 14C9.8 26.3 5 22 5 15V7l11-4Z"/><path d="m11 16 3 3 7-7"/></svg></span><div><small>学習前・開始直後</small><h3>全額返金保証</h3><p>受講開始14日以内は全額返金保証。</p><em>適用条件は未確定です。説明会・規約での正式確認が必要です。</em></div></li>
-          <li><span class="support-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v16H12l-7 5V7Z"/><path d="M10 13h12M10 18h8"/></svg></span><div><small>学習中</small><h3>チャットサポート</h3><p>分からないことはいつでも質問可能。</p></div></li>
-          <li><span class="support-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="11" r="5"/><path d="M3 27c0-5 3.5-8 9-8 2.4 0 4.4.6 5.9 1.8M22 16v12M17 23h10"/></svg></span><div><small>実践・軌道修正</small><h3>個別相談</h3><p>プランに応じて月2回の個別コンサルティング。</p></div></li>
-          <li><span class="support-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 26V9h18v17M11 9V5h10v4M4 26h24"/><path d="M12 16h8M12 21h8"/></svg></span><div><small>学習後</small><h3>卒業後フォロー</h3><p>プレミアムプランは卒業後3か月間サポート継続。</p></div></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section enrollment" id="enrollment" aria-labelledby="enrollment-title">
-      <div class="container">
-        <div class="section-heading reveal"><p class="eyebrow">How to start</p><h2 id="enrollment-title">受講開始までの4ステップ。</h2><p class="section-lead">無料説明会へ参加しても、受講申込みは必須ではありません。</p></div>
-        <ol class="enrollment-flow reveal">
-          <li><span>01</span><div><h3>無料説明会に申し込む</h3><p>まずは無料説明会でサービス内容を確認。</p></div></li>
-          <li><span>02</span><div><h3>個別相談</h3><p>あなたの状況に合わせたプラン・学習方法をご提案。</p></div></li>
-          <li><span>03</span><div><h3>お申込み</h3><p>プランを選択し、お申込み手続き。</p></div></li>
-          <li><span>04</span><div><h3>受講開始</h3><p>最短で申込みから翌週より受講スタート。</p></div></li>
-        </ol>
-        <p class="flow-action reveal"><a class="button button-primary" href="#briefing-form">無料説明会に参加する<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></p>
-      </div>
-    </section>
-
-    <section class="section faq" id="faq" aria-labelledby="faq-title">
-      <div class="container faq-layout">
-        <div class="faq-intro reveal"><p class="eyebrow">FAQ</p><h2 id="faq-title">よくある質問。</h2><p>受講前によくいただく疑問をまとめました。</p></div>
-        <div class="faq-list reveal">
-          <details open><summary><span>Q.</span>パソコン初心者でも大丈夫ですか？</summary><div><p>はい、大丈夫です。基本的なパソコン操作ができれば、プログラミング経験がなくても受講いただけます。</p></div></details>
-          <details><summary><span>Q.</span>どのくらいの学習時間が必要ですか？</summary><div><p>目安として週2〜3時間程度です。動画教材は好きな時間に視聴できるため、ご自身のペースで進められます。</p></div></details>
-          <details><summary><span>Q.</span>ChatGPT以外のツールも学べますか？</summary><div><p>はい。ChatGPTだけでなく、Claude、Codexなど複数の生成AIツールの活用方法を学べます。</p></div></details>
-          <details><summary><span>Q.</span>副業に活かせますか？</summary><div><p>カリキュラムの中に「AIを使った副業入門」講座があり、副業の第一歩を学べる内容になっています。</p></div></details>
-          <details><summary><span>Q.</span>途中で分からないことがあったら？</summary><div><p>チャットサポートと個別相談がありますので、独学のように一人で悩む心配はありません。</p></div></details>
-          <details><summary><span>Q.</span>返金保証はありますか？</summary><div><p>受講開始14日以内であれば全額返金保証をご利用いただけます（適用条件は個別にご案内します）。正式な適用条件は未確定のため、公開前に規約との照合が必要です。</p></div></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section briefing" id="briefing" aria-labelledby="briefing-title">
-      <div class="briefing-grid" aria-hidden="true"></div>
-      <div class="container briefing-layout">
-        <div class="briefing-copy reveal">
-          <p class="eyebrow">Free briefing</p><h2 id="briefing-title">まずは無料説明会に<br>ご参加ください。</h2>
-          <p class="section-lead">「自分に合うか分からない」という方も、まずは無料説明会で講座の内容や進め方を詳しくご確認いただけます。無理な勧誘は行いません。あなたの状況に合わせて、AI活用の第一歩をご案内します。</p>
-          <h3>説明会で分かること</h3><ul class="briefing-benefits"><li>SkillShift AI Academyのカリキュラム詳細</li><li>ご自身の業務に合わせたAI活用の具体例</li><li>受講プランとサポート内容</li></ul>
-          <figure class="consultation-photo"><img src="assets/images/consultation.webp" alt="オンラインで無料説明会を案内する担当者" width="1672" height="941" loading="lazy"></figure>
-        </div>
-        <div class="booking reveal" id="briefing-form">
-          <p class="booking-kicker">Reservation</p><h3>無料説明会 申込フォーム</h3>
-          <p class="demo-alert"><strong>ポートフォリオ用デモ</strong>送信先は未設定です。入力内容は送信・保存されません。実際の個人情報は入力しないでください。</p>
-          <form novalidate data-briefing-form>
-            <div class="form-field"><label for="name">氏名 <span>必須</span></label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><p class="field-error" id="name-error" aria-live="polite"></p></div>
-            <div class="form-field"><label for="email">メールアドレス <span>必須</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="email-error"><p class="field-error" id="email-error" aria-live="polite"></p></div>
-            <div class="form-field"><label for="phone">電話番号 <small>任意</small></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-hint phone-error"><p class="field-hint" id="phone-hint">ハイフンあり・なしのどちらでも入力できます。</p><p class="field-error" id="phone-error" aria-live="polite"></p></div>
-            <div class="form-field"><label for="schedule">希望参加日時 <span>必須</span></label><input id="schedule" name="schedule" type="datetime-local" required aria-describedby="schedule-hint schedule-error"><p class="field-hint" id="schedule-hint">日程は仮受付です。正式な開催枠との接続は未設定です。</p><p class="field-error" id="schedule-error" aria-live="polite"></p></div>
-            <div class="form-field"><label for="ai-status">現在のAI活用状況 <small>任意</small></label><select id="ai-status" name="ai-status"><option value="">選択してください</option><option>まだ使ったことがない</option><option>試したことがある</option><option>ときどき仕事で使う</option><option>日常的に仕事で使う</option></select></div>
-            <div class="form-consent"><input id="privacy-consent" name="privacy-consent" type="checkbox" required aria-describedby="privacy-error"><div><label for="privacy-consent">個人情報保護方針を確認し、同意します <span>必須</span></label><button type="button" class="inline-link" data-info-dialog="privacy">個人情報保護方針（仮表示）を確認する</button><p class="field-error" id="privacy-error" aria-live="polite"></p></div></div>
-            <button class="button button-primary form-submit" type="submit">無料説明会に参加する<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-            <div class="form-status" data-form-status role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="final-cta" id="final-cta" aria-labelledby="final-cta-title">
-      <div class="container final-cta-inner reveal"><p class="eyebrow">Start your shift</p><h2 id="final-cta-title">AIを、明日から仕事で使える<br>スキルに変えませんか？</h2><p>「AIを何から学べばいいか分からない」——そのお悩みは、今日で終わりにできます。まずは無料説明会で、あなたに合ったAI活用の第一歩を確認してみてください。</p><ul><li>受講開始14日以内 全額返金保証（適用条件あり・詳細要確認）</li><li>プログラミング未経験でも安心のサポート体制</li><li>実務直結のカリキュラムで、明日から使えるスキルに</li></ul><a class="button button-primary" href="#briefing-form">無料説明会に参加する<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></div>
-    </section>
-  </main>
-
-  <footer class="site-footer" id="footer">
-    <div class="container footer-main"><div><a class="footer-brand" href="#top">SkillShift AI Academy</a><p>運営会社：要確認（公開前に正式情報へ差し替え）</p><strong>本サイトはポートフォリオ用に制作した架空のサービスです。</strong></div><nav aria-label="フッターナビゲーション"><a href="#curriculum">カリキュラム</a><a href="#pricing">料金プラン</a><a href="#faq">よくある質問</a><a href="#briefing-form">無料説明会</a></nav><div class="footer-info"><button type="button" data-info-dialog="company">会社情報</button><button type="button" data-info-dialog="commerce">特定商取引法に基づく表記</button><button type="button" data-info-dialog="privacy">プライバシーポリシー</button><button type="button" data-info-dialog="contact">お問い合わせ</button></div></div>
-    <div class="container footer-bottom"><span>© 2026 SkillShift AI Academy</span><span>架空サービス／公開前確認用</span></div>
-  </footer>
-
-  <aside class="mobile-sticky-cta" data-mobile-cta hidden><a class="button button-primary" href="#briefing-form">無料説明会に参加する</a></aside>
-
-  <dialog class="info-dialog" data-info-dialog-modal aria-labelledby="info-dialog-title"><div class="info-dialog-inner"><button class="dialog-close" type="button" data-dialog-close aria-label="案内を閉じる"><span aria-hidden="true"></span></button><p class="eyebrow">Provisional information</p><h2 id="info-dialog-title" data-dialog-title>仮表示</h2><div data-dialog-content></div><button class="button dialog-bottom-close" type="button" data-dialog-close>閉じる</button></div></dialog>
-
-  <template id="info-company"><p><strong>ポートフォリオ用の仮表示です。</strong></p><p>運営会社名・所在地・代表者などの正式情報は未支給です。公開前に確認済みの会社情報へ差し替えてください。</p></template>
-  <template id="info-commerce"><p><strong>公開前に正式文書へ差し替えます。</strong></p><p>販売事業者、所在地、連絡先、支払方法、提供時期、返品・解約条件などの確定情報が未支給のため、特定商取引法に基づく表記は未掲載です。</p></template>
-  <template id="info-privacy"><p><strong>ポートフォリオ用の仮表示です。公開前に正式文書へ差し替えてください。</strong></p><p>現在のフォームは送信先未設定で、入力内容を外部へ送信・保存・ログ出力しません。実際の個人情報は入力しないでください。</p></template>
-  <template id="info-contact"><p><strong>お問い合わせ先は要確認です。</strong></p><p>正式なメールアドレス・電話番号は未支給です。公開前に確認済みの連絡先と受付方法へ差し替えてください。</p></template>
+<dialog class="dlg" id="dlg"><div class="dlg-in"><p class="dlg-t" id="dlgT"></p><div id="dlgB"></div><button type="button" class="btn btn-s" id="dlgX">閉じる</button></div></dialog>
 </body>
 </html>
