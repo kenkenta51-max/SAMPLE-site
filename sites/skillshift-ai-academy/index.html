@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="src/styles.css?v=21">
-<script src="src/script.js?v=21" defer></script>
+<link rel="stylesheet" href="src/styles.css?v=22">
+<script src="src/script.js?v=22" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -28,6 +28,7 @@
 
 <!-- ================= FV ================= -->
 <section class="fv" id="top" aria-labelledby="fvTitle">
+ <div class="fv-bg" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="big-arrow ba-blue" data-par="-.12"></span></div>
  <div class="wrap fv-grid">
   <div class="fv-copy">
    <p class="eyebrow fv-in" style="--i:0"><span class="pulse" aria-hidden="true"></span>会社員のための 生成AI実務スクール</p>
@@ -45,6 +46,8 @@
   </div>
 
   <div class="fv-visual">
+   <div class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="stk" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/></defs><text><textPath href="#stk">NO CODE ・ FOR BUSINESS ・ AI SKILL ・ </textPath></text></svg><b>未経験<br>から</b></div>
+   <ul class="fchips" aria-hidden="true"><li class="fc1"><i></i>ChatGPT</li><li class="fc2"><i></i>Claude</li><li class="fc3"><i></i>Excel</li><li class="fc4"><i></i>Codex</li></ul>
    <figure class="fv-photo"><img src="assets/images/hero.webp" alt="ノートパソコンで仕事を進める会社員の女性（イメージ）" width="1024" height="1536" fetchpriority="high"></figure>
    <div class="demo" aria-hidden="true">
     <div class="demo-bar"><i></i><i></i><i></i><span id="demoTag">提案資料</span></div>
@@ -68,8 +71,13 @@
  </div>
 </section>
 
+<div class="marq" aria-hidden="true">
+ <div class="mq mq-b"><div class="mq-in"><span>ChatGPT</span><i>⇧</i><span>資料作成</span><i>⇧</i><span>Claude</span><i>⇧</i><span>メール</span><i>⇧</i><span>Codex</span><i>⇧</i><span>リサーチ</span><i>⇧</i><span>Excel</span><i>⇧</i><span>営業</span><i>⇧</i><span>副業入門</span><i>⇧</i><span>ChatGPT</span><i>⇧</i><span>資料作成</span><i>⇧</i><span>Claude</span><i>⇧</i><span>メール</span><i>⇧</i><span>Codex</span><i>⇧</i><span>リサーチ</span><i>⇧</i><span>Excel</span><i>⇧</i><span>営業</span><i>⇧</i><span>副業入門</span><i>⇧</i></div></div>
+ <div class="mq mq-a"><div class="mq-in"><span>ChatGPT</span><i>⇧</i><span>資料作成</span><i>⇧</i><span>Claude</span><i>⇧</i><span>メール</span><i>⇧</i><span>Codex</span><i>⇧</i><span>リサーチ</span><i>⇧</i><span>Excel</span><i>⇧</i><span>営業</span><i>⇧</i><span>副業入門</span><i>⇧</i><span>ChatGPT</span><i>⇧</i><span>資料作成</span><i>⇧</i><span>Claude</span><i>⇧</i><span>メール</span><i>⇧</i><span>Codex</span><i>⇧</i><span>リサーチ</span><i>⇧</i><span>Excel</span><i>⇧</i><span>営業</span><i>⇧</i><span>副業入門</span><i>⇧</i></div></div>
+</div>
+
 <!-- ================= 悩み ================= -->
-<section class="sec worry" id="worry" aria-labelledby="worryTitle">
+<section class="sec worry dk" id="worry" aria-labelledby="worryTitle">
  <div class="wrap worry-grid">
   <div class="worry-head">
    <p class="eyebrow">01 — こんなこと、ありませんか</p>
@@ -91,7 +99,7 @@
   </div>
  </div>
  <div class="wrap">
-  <p class="bridge rv">原因は、才能でもITスキルでもありません。<br><mark>“仕事での使い方”を、まだ知らないだけ</mark>です。</p>
+  <p class="bridge rv">原因は、才能でもITスキルでもありません。<br><span class="scr">“仕事での使い方”<svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 40 C 30 10, 230 0, 290 28 C 304 52, 190 68, 110 64 C 40 60, 2 50, 22 18"/></svg></span>を、まだ知らないだけです。</p>
  </div>
 </section>
 
@@ -139,10 +147,11 @@
 </section>
 
 <!-- ================= とは ================= -->
-<section class="sec about" id="about" aria-labelledby="aboutTitle">
+<section class="sec about slant" id="about" aria-labelledby="aboutTitle">
  <div class="wrap">
   <p class="eyebrow eyebrow-d">03 — SkillShift AI Academy とは</p>
-  <h2 class="statement rv" id="aboutTitle">AIを<span class="strike">学ぶ</span>講座ではなく、<br>AIで<mark>仕事を進める</mark>講座です。</h2>
+  <span class="big-arrow ba-white a1" data-par=".18" aria-hidden="true"></span><span class="big-arrow ba-white a2" data-par="-.1" aria-hidden="true"></span>
+  <h2 class="statement rv" id="aboutTitle">AIを<span class="strike">学ぶ</span>講座ではなく、<br>AIで<mark>仕事を進める</mark><br class="sp">講座です。</h2>
   <div class="about-grid">
    <p class="about-txt rv">ChatGPT・Claude・Codexなどの生成AIを、営業・事務・企画の実務に合わせて学ぶオンラインスクールです。ゴールは「AIに詳しくなること」ではなく、<strong>明日の仕事で、実際に使えること</strong>。プログラミング経験がなくても進められるよう、カリキュラムと個別サポートを設計しています。</p>
    <ul class="pillars">
@@ -161,6 +170,7 @@
    <p class="eyebrow">04 — できるようになること</p>
    <h2 class="h2" id="canTitle">卒業するころ、<br>あなたの手元にあるもの。</h2>
    <p class="can-hint" aria-hidden="true">スクロールで次へ →</p>
+   <p class="wm can-wm" aria-hidden="true">OUTPUT</p>
   </div>
   <div class="can-rail" id="canRail">
    <ul class="docs" id="docs">
@@ -232,11 +242,12 @@
 </section>
 
 <!-- ================= 選ばれる理由 ================= -->
-<section class="sec reasons" id="reasons" aria-labelledby="reasonsTitle">
+<section class="sec reasons dk" id="reasons" aria-labelledby="reasonsTitle">
  <div class="wrap">
   <div class="sec-head">
    <p class="eyebrow">07 — 選ばれる理由</p>
-   <h2 class="h2" id="reasonsTitle">「使える」まで、<br class="sp">ちゃんと届く5つの理由。</h2>
+   <span class="big-arrow ba-white r1" data-par=".14" aria-hidden="true"></span>
+   <h2 class="h2" id="reasonsTitle">「使える」まで、<br>ちゃんと届く5つの理由。</h2>
   </div>
   <ol class="rs">
    <li class="rv"><span class="rs-no">01</span><h3>実務直結のカリキュラム</h3><p>ツールの操作説明で終わらせず、営業・事務・企画の実際の業務フローに沿って学びます。</p></li>
@@ -253,7 +264,7 @@
  <div class="wrap">
   <div class="sec-head">
    <p class="eyebrow">08 — 受講者の変化</p>
-   <h2 class="h2" id="voicesTitle">受講後、仕事のここが変わった。</h2>
+   <h2 class="h2" id="voicesTitle">受講後、<br class="sp">仕事のここが変わった。</h2>
    <p class="tmp-note">※ 掲載許可を得た実際の受講者事例へ差し替える前の、構成イメージ（仮データ・イメージ写真）です。</p>
   </div>
   <div class="vc">
@@ -266,11 +277,12 @@
 
 <!-- ================= 講師 ================= -->
 <section class="sec teacher" id="teacher" aria-labelledby="teacherTitle">
+ <p class="wm teacher-wm" aria-hidden="true">SHIFT YOUR WORK</p>
  <div class="wrap teacher-grid">
   <figure class="teacher-photo rv"><img src="assets/images/instructor.webp" alt="主任講師（イメージ写真）" width="1024" height="1536" loading="lazy"></figure>
   <div class="teacher-body">
    <p class="eyebrow">09 — 講師</p>
-   <h2 class="h2" id="teacherTitle">AIは、怖いものではなく<br>使い方を知れば<mark>誰でも武器</mark>になる。</h2>
+   <h2 class="h2" id="teacherTitle">AIは、怖いものではなく<br>使い方を知れば<br><mark>誰でも武器</mark>になる。</h2>
    <p class="t-name">主任講師　〔講師名〕<small>AI活用支援・法人研修 〔〇〕年</small></p>
    <p>営業・企画の現場を経て、企業のAI活用研修に携わる。「最初の一回で、仕事が少し楽になる体験」を大切に、会社員がつまずきやすいポイントを先回りして教える。</p>
    <ul class="t-facts"><li><b>各分野5年以上</b><span>講師陣の実務経験</span></li><li><b>運営2年目</b><span>会社員向けに特化</span></li></ul>
@@ -284,7 +296,7 @@
  <div class="wrap">
   <div class="sec-head center">
    <p class="eyebrow">10 — 料金プラン</p>
-   <h2 class="h2" id="priceTitle">目的に合わせて、3つのプラン。</h2>
+   <h2 class="h2" id="priceTitle">目的に合わせて、<br class="sp">3つのプラン。</h2>
   </div>
   <div class="plans">
    <article class="plan rv"><p class="p-name">ベーシック</p><p class="p-for">自分のペースで学びたい方</p><p class="p-price">98,000<span>円</span><small>税込・予定価格</small></p><ul><li class="y">全10ステップの動画教材</li><li class="y">実務課題</li><li class="y">チャット質問</li><li class="n">個別コンサル</li><li class="n">副業サポート</li><li class="n">卒業後フォロー</li></ul></article>
@@ -313,11 +325,12 @@
 </section>
 
 <!-- ================= 流れ ================= -->
-<section class="sec flow" id="flow" aria-labelledby="flowTitle">
+<section class="sec flow slant dk" id="flow" aria-labelledby="flowTitle">
  <div class="wrap">
   <div class="sec-head">
    <p class="eyebrow">12 — 受講までの流れ</p>
-   <h2 class="h2" id="flowTitle">申し込みから、<br class="sp">最短で翌週スタート。</h2>
+   <span class="big-arrow ba-white f1" data-par=".1" aria-hidden="true"></span>
+   <h2 class="h2" id="flowTitle">申し込みから、<br>最短で翌週スタート。</h2>
   </div>
   <ol class="fl" id="fl">
    <li><span>STEP 1</span><b>無料説明会</b><p>講座の内容と進め方を、オンラインで確認</p></li>
@@ -346,6 +359,7 @@
 
 <!-- ================= 説明会・申込 ================= -->
 <section class="entry" id="entry" aria-labelledby="entryTitle">
+ <div class="entry-bg" aria-hidden="true"><span class="glow g3"></span><span class="big-arrow ba-white e1" data-par=".12"></span></div>
  <div class="wrap entry-grid">
   <div class="entry-copy">
    <p class="eyebrow eyebrow-d">14 — 無料説明会</p>
