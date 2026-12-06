@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "hoshi-catch-game",
+    "title": "星キャッチゲーム",
+    "url": "https://kenkenta51-max.github.io/sample-game/games/hoshi-catch-game/"
+  },
+  {
+    "slug": "mosto-first-shift",
+    "title": "MOSTO はじめての接客",
+    "url": "https://kenkenta51-max.github.io/sample-game/games/mosto-first-shift/"
+  },
+  {
+    "slug": "horihori-dive",
+    "title": "ほりほりダイブ",
+    "url": "https://kenkenta51-max.github.io/sample-game/games/horihori-dive/"
+  },
+  {
+    "slug": "pukapuka-island",
+    "title": "ぷかぷか島のスターしずく（3Dアクション体験版）",
+    "url": "https://kenkenta51-max.github.io/sample-game/games/pukapuka-island/"
+  },
+  {
+    "slug": "hakaarashi",
+    "title": "ファラオの墓荒らし（3Dランゲーム試作）",
+    "url": "https://kenkenta51-max.github.io/sample-game/games/hakaarashi/"
+  },
+  {
+    "slug": "monster-trail",
+    "title": "MONSTER TRAIL（3Dモンスター収集RPG）",
+    "url": "https://kenkenta51-max.github.io/sample-game/games/monster-trail/",
+    "pages": [
+      "player.html",
+      "showcase.html",
+      "citizens.html"
+    ]
+  },
+  {
+    "slug": "aurora-sleigh",
+    "title": "AURORA SLEIGH（トナカイ滑空ゲーム）",
+    "url": "https://kenkenta51-max.github.io/sample-game/games/aurora-sleigh/"
+  },
+  {
+    "slug": "jingle-route",
+    "title": "JINGLE ROUTE（サンタのよるみち配達便・3Dランゲーム）",
+    "url": "https://kenkenta51-max.github.io/sample-game/games/jingle-route/"
+  }
+]

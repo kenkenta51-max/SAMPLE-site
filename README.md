@@ -1,6 +1,6 @@
 # Sample Site
 
-42件のサンプルサイト・ブラウザゲームを、1つのリポジトリで管理します。
+34件のサンプルサイトを、1つのリポジトリで管理します。ブラウザゲームは [sample-game](https://github.com/kenkenta51-max/sample-game) に移しました（一覧：https://kenkenta51-max.github.io/sample-game/ ）。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全42サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全34サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -149,7 +149,7 @@ JavaScript構文・82項目の機能検査・コレクションのビルドと�
 
 キャラクター・ブロック・敵・地形はすべて、Three.js（`vendor/` に同梱、MITライセンス）を使ってコードで作ったオリジナルです。ドット絵はcanvasで、効果音はWeb Audioで生成しています。PCでは矢印キーで移動、1〜9キーでホットバー、Cキーでクラフトを開けます。
 
-公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/horihori-dive/
+公開URL: https://kenkenta51-max.github.io/sample-game/games/horihori-dive/
 
 ## ぷかぷか島のスターしずく（3Dアクション体験版）の追加
 
@@ -159,7 +159,7 @@ JavaScript構文・82項目の機能検査・コレクションのビルドと�
 
 ソースは `sites/pukapuka-island/app/`、公開用ビルドは `sites/pukapuka-island/dist/` です（`cd sites/pukapuka-island/app && npm install && npm run build` で再ビルド）。
 
-公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/pukapuka-island/
+公開URL: https://kenkenta51-max.github.io/sample-game/games/pukapuka-island/
 
 ## つむぎテラス（3Dショッピングモール フロアガイド）の追加
 
@@ -214,7 +214,7 @@ Three.js r128（`vendor/` に同梱、MIT）で制作しています。人物と
 
 スクリプトは `index.html` に内包しています。PC上の画面で表示と動作を確認しました。スマホ実機での軽さ・操作感は未確認です。
 
-公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/hakaarashi/
+公開URL: https://kenkenta51-max.github.io/sample-game/games/hakaarashi/
 
 ## 翠雨 SUIU の追加
 
@@ -247,7 +247,7 @@ MONSTER TRAILはViteで制作しています。再ビルド: `cd sites/monster-t
 - https://kenkenta51-max.github.io/SAMPLE-site/sites/izakaya-rokushoukai/
 - https://kenkenta51-max.github.io/SAMPLE-site/sites/hyrule-market/
 - https://kenkenta51-max.github.io/SAMPLE-site/sites/tsumugi-recruit/
-- https://kenkenta51-max.github.io/SAMPLE-site/sites/monster-trail/
+- https://kenkenta51-max.github.io/sample-game/games/monster-trail/
 
 ## AURORA SLEIGHの追加
 
@@ -258,7 +258,7 @@ MONSTER TRAILはViteで制作しています。再ビルド: `cd sites/monster-t
 - 演出：着地予測マーカー（煙突に入る位置で緑に変化）、「NICE DROP!」「×3 CHAIN!」、UnrealBloomPassの発光、ブースト時の画角拡大とスピード線、雪のパーティクル。効果音はブラウザ内で合成しています。
 - 制限時間は90秒です。ベストスコアはブラウザに保存します。
 
-公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/aurora-sleigh/
+公開URL: https://kenkenta51-max.github.io/sample-game/games/aurora-sleigh/
 ## DOODLE & DOUGH の追加
 
 `sites/doodle-and-dough/` に、子どものクレヨンの落書きから生まれた架空のドーナツ＆ジュース店のサイトを追加しています。落書きが本物のドーナツに変わるFV動画、味の切り替え、トッピングが降るカスタマイズ、ジュースの追加、箱詰めとカート、落書きと本物の比較、デモ注文を含みます。注文・決済・送信は行いません。
@@ -284,7 +284,7 @@ MONSTER TRAILはViteで制作しています。再ビルド: `cd sites/monster-t
 - https://kenkenta51-max.github.io/SAMPLE-site/sites/izakaya-rokushoukai/
 - https://kenkenta51-max.github.io/SAMPLE-site/sites/hyrule-market/
 - https://kenkenta51-max.github.io/SAMPLE-site/sites/tsumugi-recruit/
-- https://kenkenta51-max.github.io/SAMPLE-site/sites/monster-trail/
+- https://kenkenta51-max.github.io/sample-game/games/monster-trail/
 
 ## JINGLE ROUTEの追加
 
@@ -293,7 +293,16 @@ MONSTER TRAILはViteで制作しています。再ビルド: `cd sites/monster-t
 - 操作：PCは←→でレーン移動、↑でジャンプ、↓で急降下、スペースでプレゼントを投げる。スマホはスワイプで移動・ジャンプ、🎁ボタンで投げる。
 - ゲーム性：光る配達ゾーンの家の前でプレゼントを投げるとGOOD、ドアの正面ならPERFECT。連続成功でコンボ倍率が上がります。雪だるま・ソリ・雪の山などの障害物はジャンプかレーン移動でよけ、ジャンプ台で大ジャンプ。ハートは3つ、袋の中のプレゼントは道で拾って補充します。
 - 町：雪の住宅街 → クリスマスマーケット → お菓子の路地 → 光の大通りと、進むほど町並みが変わり、スピードも上がります。20個配達すると巨大ツリーの広場でフィナーレです。
-- 建物：コテージ、塔の家、パン屋、時計台、三階建てタウンハウス、ログハウス、木組みの家、お菓子の家の8タイプをコードで組み立てています。どの家も屋根に厚い雪としずく状の雪、玄関にリースとランプが付きます。壁・屋根・ドアの色、窓の形（アーチ・四角・丸）、電飾の有無はランダムです。マーケットはパン屋が多め、お菓子の路地はお菓子の家だけになります。`?gallery` を付けて開くと、全タイプを1軒ずつ見られます（https://kenkenta51-max.github.io/SAMPLE-site/sites/jingle-route/?gallery ）。
+- 建物：コテージ、塔の家、パン屋、時計台、三階建てタウンハウス、ログハウス、木組みの家、お菓子の家の8タイプをコードで組み立てています。どの家も屋根に厚い雪としずく状の雪、玄関にリースとランプが付きます。壁・屋根・ドアの色、窓の形（アーチ・四角・丸）、電飾の有無はランダムです。マーケットはパン屋が多め、お菓子の路地はお菓子の家だけになります。`?gallery` を付けて開くと、全タイプを1軒ずつ見られます（https://kenkenta51-max.github.io/sample-game/games/jingle-route/?gallery ）。
 - 演出：UnrealBloomPassによる窓と電飾の発光、オーロラの空、雪、スピード線、PERFECT!／COMBO!のポップアップ。効果音はブラウザ内で合成しています。制限時間は120秒で、ベストスコアはブラウザに保存します。
 
-公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/jingle-route/
+公開URL: https://kenkenta51-max.github.io/sample-game/games/jingle-route/
+
+## ブラウザゲームを Sample Game へ移動
+
+ゲーム8作品（お星さまキャッチ、MOSTO はじめての接客、ほりほりダイブ、ぷかぷか島のスターしずく、ファラオの墓荒らし、MONSTER TRAIL、AURORA SLEIGH、JINGLE ROUTE）を、ゲーム専用のリポジトリ [kenkenta51-max/sample-game](https://github.com/kenkenta51-max/sample-game) に移しました。
+
+- 一覧ページ：https://kenkenta51-max.github.io/sample-game/
+- 各ゲーム：`https://kenkenta51-max.github.io/sample-game/games/<名前>/`
+- このリポジトリの `sites/<名前>/` からは削除しました。上の各節にある `sites/<名前>/` の説明は移動前の記録です。ファイルは sample-game の `games/<名前>/`（ビルドするゲームのソースは `sources/<名前>/`）にあります。
+- 旧URL（`/SAMPLE-site/sites/<名前>/`）は、`moved.json` をもとに `scripts/build.py` が転送ページを作り、新しいURLへ自動で移動します。

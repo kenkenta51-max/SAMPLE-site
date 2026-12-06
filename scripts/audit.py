@@ -23,6 +23,8 @@ def check(value, path):
     if target.netloc != urlsplit(ORIGIN).netloc:
         return
     pathname = unquote(target.path)
+    if pathname.startswith('/sample-game/'):  # games moved to the sample-game repository
+        return
     if not pathname.startswith(BASE):
         errors.add((str(path.relative_to(ROOT)), value, 'outside publication'))
         return
