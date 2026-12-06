@@ -185,3 +185,27 @@
   $('#dlgX').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 })();
+
+
+/* v2: parallax for ⇧ graphics */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = [...document.querySelectorAll('[data-par]')];
+  let tick = false;
+  const run = () => {
+    tick = false;
+    const vh = innerHeight;
+    els.forEach(el => {
+      const host = el.closest('section') || el.parentElement;
+      const r = host.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const c = r.top + r.height / 2 - vh / 2;
+      el.style.setProperty('--py', (c * parseFloat(el.dataset.par)).toFixed(1) + 'px');
+    });
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener('resize', run); run();
+  /* reveal for elements that only need an .in class */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .3 });
+  document.querySelectorAll('.guarantee, .rs li').forEach(el => io.observe(el));
+})();
