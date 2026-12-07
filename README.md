@@ -1,6 +1,6 @@
 # Sample Site
 
-34件のサンプルサイトを、1つのリポジトリで管理します。ブラウザゲームは [sample-game](https://github.com/kenkenta51-max/sample-game) に移しました（一覧：https://kenkenta51-max.github.io/sample-game/ ）。
+35件のサンプルサイトを、1つのリポジトリで管理します。ブラウザゲームは [sample-game](https://github.com/kenkenta51-max/sample-game) に移しました（一覧：https://kenkenta51-max.github.io/sample-game/ ）。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -39,7 +39,7 @@ http://localhost:8000/SAMPLE-site/ を開きます。2回目以降、シンボ�
 
 ## 公開設定
 
-GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全34サイトが1つのPagesサイトとして公開されます。
+GitHubの Settings → Pages → Build and deployment → Source で **GitHub Actions** を選択します。公開ワークフローを実行すると、一覧ページと全35サイトが1つのPagesサイトとして公開されます。
 
 サイトの公開URLは `https://kenkenta51-max.github.io/SAMPLE-site/sites/<サイト名>/` です。
 
@@ -306,3 +306,9 @@ MONSTER TRAILはViteで制作しています。再ビルド: `cd sites/monster-t
 - 各ゲーム：`https://kenkenta51-max.github.io/sample-game/games/<名前>/`
 - このリポジトリの `sites/<名前>/` からは削除しました。上の各節にある `sites/<名前>/` の説明は移動前の記録です。ファイルは sample-game の `games/<名前>/`（ビルドするゲームのソースは `sources/<名前>/`）にあります。
 - 旧URL（`/SAMPLE-site/sites/<名前>/`）は、`moved.json` をもとに `scripts/build.py` が転送ページを作り、新しいURLへ自動で移動します。
+
+## SALT & GOLD の追加
+
+`sites/salt-and-gold/` に、揚げたてフライドポテト専門店の架空ブランドサイトを追加しています。油の温度で進むローディング、縦長動画を額縁にしたFV（斜めの帯・見出しドン・動画からこぼれるスパイス）、スクロールで4場面を進む「こだわり」、タップで「サクッ」と鳴る音の章、カット切り替え、味の粉とソースの小皿が回る章、LOADED、メニュー、店舗、注文を含みます。企画書は `sites/salt-and-gold/PLAN.md` です。写真はCodexで生成し、元のPNGは `inputs/`（公開対象外）に置いています。地図・注文・SNSはデモ表示のみです。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/salt-and-gold/

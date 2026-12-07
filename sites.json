@@ -258,5 +258,13 @@
     "source_commit": "2bdf42aae590e50c416fd0dcfc33dccae15e3515",
     "original_url": "https://kenkenta51-max.github.io/tsumugi-recruit/",
     "public_directory": "."
+  },
+  {
+    "slug": "salt-and-gold",
+    "title": "SALT & GOLD — 揚げたてフライドポテト専門店",
+    "source_repository": "kenkenta51-max/SAMPLE-site",
+    "source_commit": null,
+    "original_url": null,
+    "public_directory": "."
   }
 ]
