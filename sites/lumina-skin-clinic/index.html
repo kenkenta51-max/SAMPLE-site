@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="シミ・くすみ・赤み・毛穴・ハリ。重なる肌悩みに、顔全体へ光をあてるフォトフェイシャルM22。医師の診察のもと、肌に合わせた設定で照射します。初回限定 顔全体1回 8,900円（税込）。" />
-<meta name="theme-color" content="#f8f4ee" />
+<meta name="theme-color" content="#070718" />
 <title>LUMINA SKIN CLINIC | フォトフェイシャルM22 ― 重なる肌悩みに、ひと筋の光を。</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
 <link rel="preload" as="image" href="assets/images/hero.webp" />
-<link rel="stylesheet" href="styles.css?v=2" />
+<link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
 <a class="skip" href="#concern">本文へ移動</a>
@@ -51,16 +51,24 @@
     </div>
 
     <div class="fv-visual">
-      <div class="fv-arch">
+      <div class="orb" aria-hidden="true">
+        <span class="orb-glow"></span>
+        <span class="orb-orbit"></span>
+        <span class="orb-ring"></span>
+        <span class="orb-dot"></span>
+      </div>
+      <div class="fv-photo">
         <img src="assets/images/hero.webp" alt="光を浴びて透明感のある素肌の女性" width="900" height="1125" fetchpriority="high" />
         <span class="fv-beam" aria-hidden="true"></span>
         <span class="fv-flare" aria-hidden="true"></span>
       </div>
       <ul class="fv-chips" aria-hidden="true">
-        <li class="c1">シミ</li><li class="c2">くすみ</li><li class="c3">赤み</li><li class="c4">毛穴</li><li class="c5">ハリ</li>
+        <li class="c1" style="--c:#ffd27a">シミ</li><li class="c2" style="--c:#b99bff">くすみ</li><li class="c3" style="--c:#ff7bc0">赤み</li><li class="c4" style="--c:#7fb6ff">毛穴</li><li class="c5" style="--c:#7cf0d0">ハリ</li>
       </ul>
-          </div>
+    </div>
   </div>
+  <p class="fv-big" aria-hidden="true">Luminous</p>
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
   <a class="fv-scroll" href="#concern" aria-label="下へスクロール"><span>Scroll</span><i></i></a>
 </section>
 
@@ -385,6 +393,6 @@
   </div>
 </div>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

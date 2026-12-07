@@ -63,6 +63,18 @@
     new IntersectionObserver(([e]) => { const was = run; run = e.isIntersecting; if (run && !was) tick(); }).observe(fv);
   }
 
+  /* FV sparkles */
+  const sk = $('#sparks');
+  if (sk) {
+    const n = innerWidth < 760 ? 14 : 24;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span'); s.className = 'spk';
+      const R = Math.random;
+      s.style.cssText = `left:${(innerWidth < 760 ? 4 : 40) + R() * (innerWidth < 760 ? 92 : 58)}%;top:${4 + R() * (innerWidth < 760 ? 52 : 88)}%;--s:${6 + R() * 16}px;--d:${2.4 + R() * 3}s;--dl:${R() * 4}s`;
+      sk.appendChild(s);
+    }
+  }
+
   /* price count-up */
   const cnt = $('[data-count]');
   if (cnt && !reduce) {
