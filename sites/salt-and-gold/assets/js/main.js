@@ -19,25 +19,83 @@
   };
   $$('.js-demo').forEach((b) => b.addEventListener('click', () => toast('これは制作サンプルです。地図・注文・SNSにはつながりません。')));
 
+  /* ---------- 効果音（Web Audio で合成。ボタンでONにしたときだけ鳴る） ---------- */
+  let sfxOn = false;
+  let sfxCtx = null;
+  const audio = () => {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    sfxCtx = sfxCtx || new AC();
+    if (sfxCtx.state === 'suspended') sfxCtx.resume();
+    return sfxCtx;
+  };
+  const noise = (ac, sec) => {
+    const len = Math.floor(ac.sampleRate * sec);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i += 1) d[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    return src;
+  };
+  const env = (ac, g, t, peak, a, r) => {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + a);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + a + r);
+  };
+  const filtered = (ac, type, freq, q, t, peak, a, r, sec) => {
+    const src = noise(ac, sec);
+    const f = ac.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = ac.createGain(); env(ac, g, t, peak, a, r);
+    src.connect(f).connect(g).connect(ac.destination);
+    src.start(t); src.stop(t + sec);
+    return f;
+  };
+  const thump = (ac, t, from, to, peak) => {
+    const o = ac.createOscillator(); const g = ac.createGain();
+    o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + 0.18);
+    env(ac, g, t, peak, 0.005, 0.25);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.3);
+  };
+  const SFX = [
+    (ac, t) => { // ジュワッ：揚げる音
+      filtered(ac, 'highpass', 2500, 0.7, t, 0.5, 0.05, 1.0, 1.1);
+      for (let k = 0; k < 14; k += 1) filtered(ac, 'bandpass', 3000 + Math.random() * 4000, 2, t + Math.random() * 0.9, 0.35, 0.002, 0.03, 0.05);
+    },
+    (ac, t) => { thump(ac, t, 180, 50, 0.9); filtered(ac, 'bandpass', 2500, 1, t, 0.6, 0.002, 0.06, 0.1); }, // ザクッ
+    (ac, t) => { filtered(ac, 'lowpass', 500, 0.8, t, 0.5, 0.25, 0.6, 1); }, // トロッ
+    (ac, t) => { const f = filtered(ac, 'bandpass', 300, 0.8, t, 0.9, 0.08, 0.7, 0.9); f.frequency.exponentialRampToValueAtTime(1400, t + 0.5); thump(ac, t, 90, 40, 0.6); }, // ボッ
+    (ac, t) => { for (let k = 0; k < 10; k += 1) filtered(ac, 'bandpass', 1800 + Math.random() * 2600, 0.9, t + k * 0.04 + Math.random() * 0.03, 0.6, 0.002, 0.05, 0.07); }, // ザザッ
+  ];
+  const slamSfx = (ac, t) => { thump(ac, t, 160, 40, 1); filtered(ac, 'lowpass', 1200, 0.7, t, 0.5, 0.005, 0.4, 0.5); };
+  const playSfx = (fn) => { if (!sfxOn) return; const ac = audio(); if (ac) fn(ac, ac.currentTime + 0.01); };
+
   /* ---------- 0. ローディング（油の温度＝読み込み率） ---------- */
   const fvA = $('#fvVideoA');
   const fvB = $('#fvVideoB');
+  const cmVideo = $('#cmVideo');
+  if (MOTION) cmVideo.src = cmVideo.dataset[isSP() ? 'sp' : 'pc'];
+
   const open = () => {
     if (root.classList.contains('is-open')) return;
     root.classList.add('is-open');
     try { sessionStorage.setItem('sg-visited', '1'); } catch (e) { /* 保存できなくても続ける */ }
-    if (MOTION) setTimeout(startFvVideo, 500); else startFvVideo();
+    if (MOTION) startCM(); else showHero(false);
   };
 
   const loader = $('#loader');
+  const waitVideo = (v) => new Promise((r) => {
+    if (v.readyState >= 3) r();
+    else { v.addEventListener('canplaythrough', r, { once: true }); v.addEventListener('error', r, { once: true }); }
+  });
   if (MOTION && !root.classList.contains('revisit')) {
     const tempEl = $('#loaderTemp');
     const barEl = $('#loaderBar');
     const jobs = [
       document.fonts ? document.fonts.ready : Promise.resolve(),
-      new Promise((r) => { if (fvA.readyState >= 3) r(); else { fvA.addEventListener('canplaythrough', r, { once: true }); fvA.addEventListener('error', r, { once: true }); } }),
+      waitVideo(cmVideo),
+      waitVideo(fvA),
       new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = 'assets/img/poster-fv.webp'; }),
-      new Promise((r) => { if (document.readyState === 'complete') r(); else window.addEventListener('load', r, { once: true }); }),
     ];
     let done = 0;
     let shown = 0;
@@ -61,16 +119,104 @@
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-    // 読み込みが止まっても6秒で始める
-    setTimeout(() => { done = jobs.length; }, 6000);
+    setTimeout(() => { done = jobs.length; }, 7000); // 読み込みが止まっても7秒で始める
   } else {
     if (loader) loader.remove();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', open); else open();
   }
 
-  /* ---------- 1. FV 動画：2本を重ねて継ぎ目を溶かす ---------- */
+  /* ---------- 1. CM：5カットを効果音の文字と一緒にたたみかける ---------- */
+  const fv = $('.fv');
+  const cm = $('#cm');
+  const cmWord = $('#cmWord');
+  const cmCap = $('#cmCap');
+  const cmNo = $('#cmNo');
+  const cmBar = $('#cmBar');
+  const fvFlash = $('#fvFlash');
+  const CUES = [
+    { t: 0, w: 'ジュワッ', c: '160℃→180℃、2度揚げ。' },
+    { t: 1.1, w: 'ザクッ', c: '毎朝、店で手切り。' },
+    { t: 2.1, w: 'トロッ', c: 'ソースとチーズで、もっと。' },
+    { t: 3.2, w: 'ボッ', c: '炎で焼いて、全部のせ。' },
+    { t: 4.1, w: 'ザザッ', c: 'ふりたての、塩。' },
+  ];
+  let cue = -1;
+  let cmRunning = false;
+  const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  const flash = () => restart(fvFlash, 'is-on');
+  const hit = (i) => {
+    cue = i;
+    cmWord.textContent = CUES[i].w;
+    cmCap.textContent = CUES[i].c;
+    cmNo.textContent = String(i + 1).padStart(2, '0');
+    restart(cm, 'is-hit');
+    if (i > 0) flash();
+    playSfx(SFX[i]);
+  };
+  const cmLoop = () => {
+    if (!cmRunning) return;
+    const t = cmVideo.currentTime;
+    let i = 0;
+    CUES.forEach((c, k) => { if (t >= c.t) i = k; });
+    if (i !== cue) hit(i);
+    if (cmVideo.duration) cmBar.style.width = (t / cmVideo.duration) * 100 + '%';
+    requestAnimationFrame(cmLoop);
+  };
+  function startCM() {
+    root.classList.remove('is-hero');
+    root.classList.add('is-cm');
+    cue = -1;
+    cm.classList.add('is-on');
+    cm.setAttribute('aria-hidden', 'false');
+    $('#cmSkip').tabIndex = 0;
+    cmRunning = true;
+    cmVideo.currentTime = 0;
+    const p = cmVideo.play();
+    if (p && p.catch) p.catch(() => endCM());
+    requestAnimationFrame(cmLoop);
+  }
+  function endCM() {
+    if (!cmRunning) return;
+    cmRunning = false;
+    restart(fv, 'is-wipe');
+    playSfx(slamSfx);
+    setTimeout(() => root.classList.remove('is-cm'), 700);
+    setTimeout(() => {
+      cm.classList.remove('is-on', 'is-hit');
+      cm.setAttribute('aria-hidden', 'true');
+      $('#cmSkip').tabIndex = -1;
+      cmVideo.pause();
+      showHero(true);
+    }, 520);
+    setTimeout(() => fv.classList.remove('is-wipe'), 1300);
+  }
+  cmVideo.addEventListener('ended', endCM);
+  $('#cmSkip').addEventListener('click', endCM);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cmRunning) endCM(); });
+  $('#cmReplay').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (!cmVideo.src) cmVideo.src = cmVideo.dataset[isSP() ? 'sp' : 'pc'];
+    startCM();
+  });
+  const soundBtn = $('#cmSound');
+  soundBtn.addEventListener('click', () => {
+    sfxOn = !sfxOn;
+    soundBtn.setAttribute('aria-pressed', String(sfxOn));
+    soundBtn.textContent = sfxOn ? '🔊 効果音：ON' : '🔈 効果音：OFF';
+    if (sfxOn) { audio(); toast('効果音をONにしました。「CMをもう一度」で音つきで見られます。'); }
+  });
+
+  function showHero(withFlash) {
+    root.classList.add('is-hero');
+    if (withFlash) setTimeout(flash, 900);
+    startFvVideo();
+  }
+
+  /* ---------- 1. メイン画面の動画：2本を重ねて継ぎ目を溶かす ---------- */
+  let fvStarted = false;
   function startFvVideo() {
-    if (!MOTION) return; // 動きを減らす設定では静止画のまま
+    if (!MOTION || fvStarted) return; // 動きを減らす設定では静止画のまま
+    fvStarted = true;
     let front = fvA;
     let back = fvB;
     const FADE = 0.4;
@@ -92,17 +238,16 @@
     requestAnimationFrame(watch);
   }
 
-  /* ---------- 1. FV：動画からこぼれるスパイス ---------- */
-  const fv = $('.fv');
+  /* ---------- 1. メイン画面：動画からこぼれるスパイス・マウスで傾く ---------- */
   const canvas = $('#fvSpice');
   if (MOTION && canvas) {
     const ctx = canvas.getContext('2d');
     const frame = $('.fv__frame');
     const COLORS = ['#ffa514', '#c8741e', '#d3121b', '#faf6ee', '#ffb52e'];
-    let W = 0, H = 0, dpr = 1;
+    let W = 0, H = 0;
     const parts = [];
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = fv.clientWidth; H = fv.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -115,26 +260,21 @@
       const x0 = fr.left - fvr.left + Math.random() * fr.width;
       const cx = fr.left - fvr.left + fr.width / 2;
       parts.push({
-        x: x0,
-        y: fr.top - fvr.top + Math.random() * fr.height * 0.45,
-        vx: (x0 - cx) / fr.width * 1.6 + (Math.random() - 0.5) * 0.6,
-        vy: 0.4 + Math.random() * 0.8,
-        r: 0.8 + Math.random() * 2.2,
-        c: COLORS[(Math.random() * COLORS.length) | 0],
-        a: 0.9,
-        life: 0,
+        x: x0, y: fr.top - fvr.top + Math.random() * fr.height * 0.45,
+        vx: (x0 - cx) / fr.width * 2 + (Math.random() - 0.5) * 0.8,
+        vy: 0.4 + Math.random() * 0.8, r: 0.8 + Math.random() * 2.4,
+        c: COLORS[(Math.random() * COLORS.length) | 0], a: 0.9, life: 0,
       });
     };
     const loop = () => {
       requestAnimationFrame(loop);
-      if (!visible || !root.classList.contains('is-open')) return;
+      if (!visible || !root.classList.contains('is-hero')) return;
       ctx.clearRect(0, 0, W, H);
       const front = $('.fv__video.is-front');
       const t = front ? front.currentTime : 0;
       const heavy = t > 1.5 && t < 5.5; // 動画の中でスパイスが降る時間
-      const max = isSP() ? 35 : 90;
-      const rate = heavy ? 0.9 : 0.15;
-      if (parts.length < max && Math.random() < rate) {
+      const max = isSP() ? 35 : 110;
+      if (parts.length < max && Math.random() < (heavy ? 0.95 : 0.2)) {
         const fr = frame.getBoundingClientRect();
         const fvr = fv.getBoundingClientRect();
         spawn(fr, fvr);
@@ -142,34 +282,29 @@
       }
       for (let i = parts.length - 1; i >= 0; i -= 1) {
         const p = parts[i];
-        p.life += 1;
-        p.vy += 0.025;
-        p.x += p.vx; p.y += p.vy;
-        p.vx *= 0.995;
+        p.life += 1; p.vy += 0.025; p.x += p.vx; p.y += p.vy; p.vx *= 0.995;
         if (p.life > 160) p.a -= 0.02;
         if (p.a <= 0 || p.y > H + 10) { parts.splice(i, 1); continue; }
-        ctx.globalAlpha = p.a;
-        ctx.fillStyle = p.c;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
     };
     requestAnimationFrame(loop);
 
-    /* マウスでフレームが傾き、後ろの英字が逆へずれる */
     const tilt = $('#fvTilt');
-    const words = $('#fvWords');
+    const wordsBack = $('.fv__words--back');
+    const wordsFront = $('.fv__words--front');
     fv.addEventListener('pointermove', (e) => {
-      if (isSP() || e.pointerType !== 'mouse') return;
+      if (isSP() || e.pointerType !== 'mouse' || cmRunning) return;
       const r = fv.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
-      tilt.style.transform = `perspective(900px) rotateY(${nx * 12}deg) rotateX(${-ny * 10}deg)`;
-      words.style.translate = `${-nx * 24}px ${-ny * 16}px`;
+      tilt.style.transform = `perspective(1000px) rotateY(${nx * 10}deg) rotateX(${-ny * 8}deg)`;
+      wordsBack.style.translate = `${-nx * 30}px ${-ny * 18}px`;
+      wordsFront.style.translate = `${nx * 40}px ${ny * 24}px`;
     });
-    fv.addEventListener('pointerleave', () => { tilt.style.transform = ''; words.style.translate = ''; });
+    fv.addEventListener('pointerleave', () => { tilt.style.transform = ''; wordsBack.style.translate = ''; wordsFront.style.translate = ''; });
   }
 
   /* ---------- ヘッダー・メニュー ---------- */
@@ -186,6 +321,28 @@
   $$('a', nav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); } });
 
+  /* ---------- 見出しを1文字ずつに分ける ---------- */
+  $$('[data-kinetic]').forEach((h) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...n.textContent].forEach((chr) => {
+            if (!chr.trim()) { frag.appendChild(document.createTextNode(chr)); return; }
+            const s = document.createElement('span');
+            s.className = 'ch'; s.textContent = chr; s.style.setProperty('--i', i); i += 1;
+            frag.appendChild(s);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    };
+    h.setAttribute('aria-label', h.textContent);
+    walk(h);
+    $$('.ch', h).forEach((c) => c.setAttribute('aria-hidden', 'true'));
+  });
+
   /* ---------- スクロールに連動する動き ---------- */
   const stage = $('#fvStage');
   const story = $('#story');
@@ -194,31 +351,39 @@
   const storyDots = $$('.story__dot');
   const storyBar = $('#storyBar');
   const storyTemp = $('#storyTemp');
-  const storySticky = $('.story__sticky');
+  const storyBig = $('#storyBig');
+  const storyFlash = $('#storyFlash');
+  const bands = $$('.band');
   const spOrder = $('#spOrder');
   const orderSec = $('#order');
   const TEMPS = ['', '160→180℃', '', ''];
   let scene = -1;
   const setScene = (i) => {
     if (i === scene) return;
+    const before = scene;
     scene = i;
     storyMedia.forEach((m, k) => {
+      m.classList.toggle('is-prev', k === before && k !== i);
       m.classList.toggle('is-active', k === i);
       const v = $('video', m);
       if (!v) return;
-      if (k === i && MOTION) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+      if (k === i && MOTION) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else if (k !== before) v.pause();
     });
+    setTimeout(() => storyMedia.forEach((m, k) => { if (k !== scene) { m.classList.remove('is-prev'); const v = $('video', m); if (v) v.pause(); } }), 800);
     storySteps.forEach((s, k) => s.classList.toggle('is-active', k === i));
     storyDots.forEach((d, k) => d.classList.toggle('is-active', k <= i));
     storyTemp.textContent = TEMPS[i];
-    storySticky.style.setProperty('--glow', String(i / 3));
+    storyBig.textContent = String(i + 1).padStart(2, '0');
+    if (MOTION && before !== -1) { restart(storyBig, 'is-swap'); restart(storyFlash, 'is-on'); }
   };
 
   let lastY = window.scrollY;
   let dir = 1;
+  let vel = 0;
   const onScroll = () => {
     const y = window.scrollY;
     dir = y >= lastY ? 1 : -1;
+    vel = Math.min(40, Math.abs(y - lastY));
     lastY = y;
     const vh = window.innerHeight;
     header.classList.toggle('is-scrolled', y > 40);
@@ -228,10 +393,18 @@
     const p = clamp(-r.top / (r.height - vh), 0, 1);
     storyBar.style.width = p * 100 + '%';
     if (r.top < vh && r.bottom > 0) setScene(Math.min(3, Math.floor(p * 4)));
-    else if (scene !== -1) { storyMedia.forEach((m) => { const v = $('video', m); if (v) v.pause(); }); scene = -1; }
+    else if (scene !== -1) { storyMedia.forEach((m) => { const v = $('video', m); if (v) v.pause(); }); }
+
+    if (MOTION) {
+      bands.forEach((b) => {
+        const br = b.getBoundingClientRect();
+        if (br.bottom < 0 || br.top > vh) return;
+        b.style.setProperty('--bp', clamp((vh - br.top) / (vh + br.height), 0, 1).toFixed(3));
+      });
+    }
 
     const or = orderSec.getBoundingClientRect();
-    spOrder.classList.toggle('is-show', y > vh * 0.8 && or.top > vh * 0.6);
+    spOrder.classList.toggle('is-show', y > vh * 0.8 && or.top > vh * 0.6 && root.classList.contains('is-hero'));
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
@@ -240,36 +413,37 @@
   /* 塩の粒（こだわり 04） */
   const saltFall = $('#saltFall');
   if (MOTION && saltFall) {
-    for (let i = 0; i < 28; i += 1) {
+    for (let i = 0; i < 40; i += 1) {
       const s = document.createElement('i');
       s.style.left = Math.random() * 100 + '%';
-      s.style.animationDuration = 1.6 + Math.random() * 2 + 's';
+      s.style.animationDuration = 1.4 + Math.random() * 2 + 's';
       s.style.animationDelay = -Math.random() * 3 + 's';
       s.style.opacity = 0.4 + Math.random() * 0.6;
       saltFall.appendChild(s);
     }
   }
 
-  /* ---------- 2. 流れる帯：スクロールの向きで流れも変わる ---------- */
-  const track = $('#marquee');
-  if (track) {
+  /* ---------- 2. 流れる帯：2本が逆向きに流れ、スクロールの速さで加速 ---------- */
+  $$('.marquee__track').forEach((track) => {
     const unit = track.firstElementChild;
     for (let i = 0; i < 5; i += 1) track.appendChild(unit.cloneNode(true));
-    if (MOTION) {
-      let x = 0;
-      let speed = 1;
-      const run = () => {
-        const w = unit.offsetWidth;
-        speed += (dir - speed) * 0.05;
-        x -= speed * (w / (20 * 60)); // 1周 約20秒
-        if (x <= -w) x += w;
-        if (x > 0) x -= w;
-        track.style.transform = `translate3d(${x}px,0,0)`;
-        requestAnimationFrame(run);
-      };
+    if (!MOTION) return;
+    const base = Number(track.dataset.dir) || 1;
+    let x = 0;
+    let speed = 1;
+    const run = () => {
+      const w = unit.offsetWidth;
+      const want = dir * (1 + vel * 0.25);
+      speed += (want - speed) * 0.08;
+      vel *= 0.94;
+      x -= base * speed * (w / (18 * 60)); // 1周 約18秒
+      if (x <= -w) x += w;
+      if (x > 0) x -= w;
+      track.style.transform = `translate3d(${x}px,0,0)`;
       requestAnimationFrame(run);
-    }
-  }
+    };
+    requestAnimationFrame(run);
+  });
 
   /* ---------- 画面に入ったら表示・動画を再生 ---------- */
   const io = new IntersectionObserver((entries) => {
@@ -277,7 +451,7 @@
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  $$('.reveal').forEach((el) => io.observe(el));
+  $$('.reveal, [data-kinetic]').forEach((el) => io.observe(el));
   new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { orderSec.classList.add('is-in'); obs.disconnect(); } }, { threshold: 0.3 }).observe(orderSec);
 
   if (MOTION) {
@@ -286,7 +460,7 @@
         const v = e.target;
         if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
       });
-    }, { threshold: 0.3 });
+    }, { threshold: 0.25 });
     $$('video[data-autoplay]').forEach((v) => vio.observe(v));
   }
 
