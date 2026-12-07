@@ -3,23 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#E8392B">
-<title>Big burger Diner</title>
+<meta name="theme-color" content="#141110">
+<title>Big burger Diner｜渋谷の鉄板グリル・バーガーダイナー</title>
+<meta name="description" content="注文を受けてから鉄板で焼く、粗挽きビーフ100%のハンバーガー。渋谷駅徒歩7分のアメリカンダイナー「Big burger Diner」。モバイルオーダーで待たずにテイクアウトも。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Big burger Diner">
+<meta property="og:title" content="Big burger Diner｜焼ける音まで、うまい。">
+<meta property="og:description" content="注文を受けてから鉄板で焼く。渋谷の夜に灯る、炎のダイナー。モバイルオーダー対応。">
+<meta property="og:url" content="https://kenkenta51-max.github.io/SAMPLE-site/sites/big-burger-diner/">
+<meta property="og:image" content="https://kenkenta51-max.github.io/SAMPLE-site/sites/big-burger-diner/assets/video/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23141110'/%3E%3Cpath d='M14 30c0-10 8-16 18-16s18 6 18 16z' fill='%23F2B33D'/%3E%3Crect x='12' y='33' width='40' height='7' rx='3.5' fill='%23FF5A1F'/%3E%3Cpath d='M14 43h36c0 5-4 8-9 8H23c-5 0-9-3-9-8z' fill='%23F2B33D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Yellowtail&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/video/fv-poster.webp" media="(min-width:768px)">
+<link rel="preload" as="image" href="assets/video/fv-poster-sp.webp" media="(max-width:767px)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.21/dist/lenis.css">
 <style>
 :root{
-  --red:#E8392B; --red-d:#B3221A; --mustard:#FFC53A; --orange:#FF8A2B; --cream:#FFF3DC; --paper:#FFF8EA;
-  --ink:#1E120D; --brown:#5b524c; --teal:#3FB3B0; --pink:#F07FAE; --green:#7BB342;
-  --display:'Bowlby One',sans-serif; --script:'Yellowtail',cursive; --jpd:'Dela Gothic One',sans-serif;
+  --red:#FF5A1F; --red-d:#C23E10; --mustard:#F2B33D; --orange:#FF8A2B; --cream:#F4EBDD; --paper:#FBF5EA;
+  --ink:#141110; --coal:#141110; --coal2:#1E1916; --line:rgba(244,235,221,.14); --mute:rgba(244,235,221,.66);
+  --brown:#5b524c; --teal:#3FB3B0; --pink:#F07FAE; --green:#7BB342;
+  --display:'Anton',sans-serif; --script:'Anton',sans-serif; --jpd:'Zen Kaku Gothic New',sans-serif;
   --jp:'Zen Kaku Gothic New',system-ui,sans-serif;
   --spring:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.16,1,.3,1);
   --pop:4px 4px 0 var(--ink); --pop-lg:7px 7px 0 var(--ink);
   --safe-b:env(safe-area-inset-bottom,0px);
-  --check:conic-gradient(var(--ink) 25%,var(--cream) 0 50%,var(--ink) 0 75%,var(--cream) 0) 0 0/28px 28px;
-  --dots:radial-gradient(rgba(30,18,13,.16) 1.3px,transparent 1.8px) 0 0/13px 13px;
+  --dots:radial-gradient(rgba(20,17,16,.12) 1.3px,transparent 1.8px) 0 0/13px 13px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:var(--jp);background:var(--cream);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -35,19 +46,6 @@ a{color:inherit}
 .btn svg{width:18px;height:18px}
 .reveal{opacity:0;transform:translateY(50px) rotate(var(--r,0deg));transition:opacity .9s var(--out) var(--d,0s),transform 1s var(--spring) var(--d,0s)}
 .reveal.in{opacity:1;transform:rotate(var(--r,0deg))}
-
-/* ---------- loader ---------- */
-.loader{position:fixed;inset:0;z-index:200;background:var(--red);display:grid;place-items:center;transition:clip-path 1s var(--out);clip-path:circle(150% at 50% 50%)}
-.loader.done{clip-path:circle(0% at 50% 50%);pointer-events:none}
-.loader::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:.5}
-.ld-in{position:relative;text-align:center;color:var(--cream)}
-.ld-burger{width:110px;margin:0 auto 18px;animation:ldb 1s var(--spring) infinite alternate}
-@keyframes ldb{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-14px) rotate(6deg)}}
-.ld-logo{font:400 46px/1 var(--script);text-shadow:3px 3px 0 var(--ink)}
-.ld-bar{width:220px;height:16px;border:3px solid var(--ink);border-radius:99px;background:var(--cream);margin:18px auto 8px;overflow:hidden;box-shadow:var(--pop)}
-.ld-bar i{display:block;height:100%;width:0;background:var(--mustard);transition:width .2s}
-.ld-pct{font:400 14px var(--display);letter-spacing:.2em}
-
 /* ---------- header ---------- */
 .hdr{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;transition:background .3s,box-shadow .3s,padding .3s}
 .hdr.solid{background:var(--red);box-shadow:0 4px 0 var(--ink);padding:8px 16px}
@@ -69,51 +67,6 @@ a{color:inherit}
 .mnav a{position:relative;font:400 44px/1.1 var(--display);color:var(--cream);text-decoration:none;text-shadow:4px 4px 0 var(--ink);text-align:center}
 .mnav a small{display:block;font:700 13px var(--jp);text-shadow:none;letter-spacing:.2em}
 .mnav .close-m{position:absolute;top:12px;right:16px}
-
-/* ---------- HERO (3D scroll) ---------- */
-.hero{position:relative;height:450vh}
-.hero-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--s2,#B3221A)}
-.sun{position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(from 0deg,var(--s1,#E8392B) 0 6deg,var(--s2,#B3221A) 6deg 12deg);will-change:transform}
-.hero-pin::after{content:"";position:absolute;inset:0;background:var(--dots);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 80%);mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 80%);pointer-events:none}
-.glow{position:absolute;left:50%;top:50%;width:80vmin;height:80vmin;margin:-40vmin 0 0 -40vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,243,220,.55),rgba(255,243,220,0) 65%);pointer-events:none}
-.bigtxt{position:absolute;left:0;white-space:nowrap;font:400 clamp(90px,20vw,280px)/1 var(--display);letter-spacing:-.01em;pointer-events:none;will-change:transform}
-.bigtxt.t1{top:10%;color:transparent;-webkit-text-stroke:3px var(--cream);opacity:.9}
-.bigtxt.t2{bottom:8%;color:var(--mustard);text-shadow:6px 6px 0 var(--ink)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3}
-.hero-intro{position:absolute;left:0;right:0;top:calc(80px + 3vh);z-index:4;text-align:center;color:var(--cream);padding:0 16px;will-change:opacity,transform}
-.kicker{display:inline-block;font:400 13px/1 var(--display);letter-spacing:.3em;padding:8px 14px 8px 18px;background:var(--ink);color:var(--mustard);border-radius:999px;transform:rotate(-3deg)}
-.hero-title{font:400 clamp(44px,12vw,150px)/.9 var(--script);white-space:nowrap;text-shadow:5px 5px 0 var(--ink);margin-top:10px}
-.hero-sub{font:900 14px var(--jp);letter-spacing:.12em;margin-top:6px;text-shadow:2px 2px 0 var(--ink)}
-.scroll-cue{position:absolute;left:50%;bottom:calc(22px + var(--safe-b));transform:translateX(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--cream);font:400 11px var(--display);letter-spacing:.3em}
-.scroll-cue i{width:26px;height:42px;border:3px solid var(--cream);border-radius:14px;position:relative}
-.scroll-cue i::after{content:"";position:absolute;left:50%;top:7px;width:5px;height:9px;margin-left:-2.5px;border-radius:3px;background:var(--mustard);animation:cue 1.5s infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
-.badge-rot{position:absolute;right:4%;bottom:20%;z-index:4;width:clamp(90px,14vw,150px);aspect-ratio:1;animation:spin 14s linear infinite}
-.badge-rot svg{width:100%;height:100%}
-@keyframes spin{to{transform:rotate(360deg)}}
-.anno{position:absolute;z-index:5;width:clamp(118px,22vw,250px);padding:10px 12px;background:var(--cream);border:3px solid var(--ink);border-radius:14px;box-shadow:var(--pop);opacity:0;transform:scale(.6) rotate(var(--rot));transition:opacity .35s,transform .55s var(--spring);pointer-events:none}
-.anno.on{opacity:1;transform:scale(1) rotate(var(--rot))}
-.anno.l{left:3vw}.anno.r{right:3vw}
-.anno b{display:flex;align-items:center;gap:6px;font:400 clamp(11px,1.5vw,16px)/1.1 var(--display);letter-spacing:.02em}
-.anno b em{font-style:normal;flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--red);color:var(--cream);display:grid;place-items:center;font-size:11px;border:2px solid var(--ink)}
-.anno p{font:700 clamp(10px,1.2vw,13px)/1.45 var(--jp);margin-top:4px}
-.anno::after{content:"";position:absolute;top:50%;width:clamp(16px,6vw,90px);border-top:3px dashed var(--ink)}
-.anno.l::after{left:100%}.anno.r::after{right:100%}
-.hero-outro{position:absolute;left:0;right:0;bottom:calc(9vh + var(--safe-b));z-index:6;text-align:center;opacity:0;transform:translateY(40px);pointer-events:none;will-change:opacity,transform}
-.hero-outro.on{pointer-events:auto}
-.hero-outro h2{font:400 clamp(34px,7vw,80px)/1 var(--display);color:var(--cream);text-shadow:5px 5px 0 var(--ink);margin-bottom:16px}
-.hero-outro h2 span{color:var(--mustard)}
-.hero-prog{position:absolute;right:14px;top:50%;height:30vh;margin-top:-15vh;width:6px;border-radius:3px;background:rgba(255,243,220,.3);z-index:6;overflow:hidden}
-.hero-prog i{position:absolute;left:0;right:0;top:0;height:0;background:var(--mustard)}
-
-/* ---------- marquee ---------- */
-.band{position:relative;z-index:2;background:var(--ink);color:var(--cream);overflow:hidden;padding:14px 0;transform:rotate(-2deg);margin:-28px -20px 0;border-top:6px solid var(--mustard);border-bottom:6px solid var(--mustard)}
-.band-track{display:flex;gap:30px;width:max-content;animation:marq 24s linear infinite;font:400 26px/1 var(--display);white-space:nowrap;align-items:center}
-.band-track b{font:400 34px/1 var(--script);color:var(--mustard)}
-.band-track i{font-style:normal;color:var(--red)}
-@keyframes marq{to{transform:translateX(-50%)}}
-.checker{height:28px;background:var(--check)}
-
 /* ---------- section common ---------- */
 .sec{position:relative;padding:100px 0}
 .eyebrow{display:inline-block;font:400 13px var(--display);letter-spacing:.24em;background:var(--ink);color:var(--mustard);padding:8px 14px;border-radius:999px}
@@ -121,37 +74,6 @@ a{color:inherit}
 .h2 .sc{display:block;font:400 .55em/1 var(--script);color:var(--red);transform:rotate(-5deg);transform-origin:left;margin-bottom:-.05em}
 .lead{font:700 15px/2 var(--jp);max-width:36em}
 .jp-h{font:400 clamp(22px,4vw,34px)/1.4 var(--jpd);margin:6px 0 14px}
-
-/* ABOUT */
-.about{background:var(--paper)}
-.about::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:.6;pointer-events:none}
-.about-grid{position:relative;display:grid;gap:50px;align-items:center}
-.polaroid{position:relative;background:#fff;padding:12px 12px 52px;border:3px solid var(--ink);box-shadow:var(--pop-lg)}
-.polaroid img{width:100%;aspect-ratio:3/2;object-fit:cover;border:2px solid var(--ink)}
-.polaroid figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 26px var(--script);color:var(--red)}
-.polaroid .tape{position:absolute;top:-16px;left:50%;width:120px;height:32px;margin-left:-60px;background:rgba(255,197,58,.85);border:2px solid var(--ink);transform:rotate(4deg)}
-.sticker{position:absolute;right:-12px;bottom:30px;width:116px;height:116px;border-radius:50%;background:var(--red);color:var(--cream);border:3px solid var(--ink);box-shadow:var(--pop);display:grid;place-items:center;text-align:center;font:400 14px/1.1 var(--display);transform:rotate(12deg)}
-.sticker b{display:block;font-size:34px;color:var(--mustard)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:28px}
-.stat{background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:14px 6px;text-align:center;box-shadow:var(--pop)}
-.stat b{display:block;font:400 clamp(24px,5vw,40px)/1 var(--display);color:var(--red)}
-.stat span{font:700 11px var(--jp)}
-
-/* TASTE */
-.taste{background:var(--red);color:var(--cream);overflow:hidden}
-.taste .sun-s{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 0%,rgba(255,255,255,.07) 0 5deg,transparent 5deg 10deg);pointer-events:none}
-.taste .h2{text-shadow:5px 5px 0 var(--ink)}
-.taste .h2 .sc{color:var(--mustard)}
-.taste .eyebrow{background:var(--cream);color:var(--red)}
-.points{position:relative;display:grid;gap:70px;margin-top:56px}
-.pt{display:grid;gap:22px;align-items:center}
-.pt-img{position:relative;border:4px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:var(--pop-lg);aspect-ratio:4/3}
-.pt-img img{width:100%;height:120%;object-fit:cover;will-change:transform}
-.pt-num{font:400 clamp(72px,14vw,150px)/.8 var(--display);color:var(--mustard);-webkit-text-stroke:3px var(--ink);text-shadow:6px 6px 0 var(--ink)}
-.pt h3{font:400 clamp(22px,3.6vw,32px)/1.45 var(--jpd);margin:10px 0 10px;text-shadow:2px 2px 0 var(--ink)}
-.pt p{font:700 14px/2 var(--jp)}
-.pt .chip-t{display:inline-block;margin-top:12px;font:400 12px var(--display);letter-spacing:.14em;background:var(--ink);color:var(--mustard);padding:7px 12px;border-radius:999px}
-
 /* ORDER */
 .order{background:var(--cream);padding-bottom:60px}
 .order::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:.35;pointer-events:none}
@@ -203,28 +125,6 @@ a{color:inherit}
 .seg button.on{color:var(--ink)}
 .seg .pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:999px;background:var(--teal);transition:transform .45s var(--spring),background .3s}
 .seg.hot .pill{transform:translateX(100%);background:var(--pink)}
-
-/* ACCESS */
-.access{background:var(--mustard)}
-.access::before{content:"";position:absolute;inset:0;background:var(--dots);opacity:.5;pointer-events:none}
-.acc-grid{position:relative;display:grid;gap:36px;margin-top:40px}
-.acc-photo{border:4px solid var(--ink);border-radius:26px;overflow:hidden;box-shadow:var(--pop-lg)}
-.acc-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.info{background:var(--paper);border:4px solid var(--ink);border-radius:26px;box-shadow:var(--pop-lg);padding:22px}
-.info dl{display:grid;grid-template-columns:6.5em 1fr;gap:14px 10px;font:700 14px/1.7 var(--jp)}
-.info dt{font:400 13px var(--display);letter-spacing:.06em;color:var(--red);padding-top:2px}
-.map{position:relative;margin-top:20px;border:3px solid var(--ink);border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#f4e3c1}
-.map svg{width:100%;height:100%;display:block}
-.map .pin{position:absolute;left:61%;top:44%;width:44px;height:auto;transform:translate(-50%,-100%);animation:pin 1.4s var(--spring) infinite alternate}
-@keyframes pin{to{transform:translate(-50%,-112%)}}
-.note-s{font:700 11px var(--jp);opacity:.7;margin-top:10px}
-
-/* footer */
-.foot{background:var(--ink);color:var(--cream);text-align:center;padding:70px 20px calc(120px + var(--safe-b));position:relative}
-.foot .logo{font-size:64px;display:inline-block;margin-bottom:10px;color:var(--mustard)}
-.foot p{font:700 12px/2 var(--jp);opacity:.8}
-.foot nav{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:16px 0;font:400 13px var(--display);letter-spacing:.08em}
-.foot nav a{text-decoration:none}
 
 /* floating bar */
 .bar{position:fixed;left:50%;bottom:calc(14px + var(--safe-b));z-index:45;transform:translate(-50%,160%);width:calc(100% - 28px);max-width:520px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:999px;background:var(--ink);color:var(--cream);box-shadow:0 0 0 3px var(--mustard),0 14px 40px rgba(0,0,0,.35);transition:transform .55s var(--spring)}
@@ -393,23 +293,209 @@ a{color:inherit}
 .toast{position:fixed;left:50%;top:84px;z-index:140;transform:translate(-50%,-30px);opacity:0;padding:10px 18px;border-radius:999px;background:var(--cream);border:3px solid var(--ink);box-shadow:var(--pop);font:900 13px var(--jp);transition:transform .5s var(--spring),opacity .3s;white-space:nowrap}
 .toast.on{transform:translate(-50%,0);opacity:1}
 
+
+/* ===== v2: dark grill diner ===== */
+body{background:var(--coal);color:var(--cream)}
+.bcard-name,.cz-name,.jp-h,.pt h3{font-weight:900}
+.btn{border:0;box-shadow:none;background:var(--red);color:#fff;font:400 17px/1 var(--display);letter-spacing:.06em;padding:18px 30px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,90,31,.35)}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(244,235,221,.6)}
+.btn.ghost:hover{background:rgba(244,235,221,.1);box-shadow:inset 0 0 0 1.5px var(--cream)}
+.hdr{padding:14px 20px}
+.hdr.solid{background:rgba(20,17,16,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:10px 20px}
+.logo{font:400 22px/1 var(--display);letter-spacing:.04em;color:var(--cream);text-shadow:none}
+.logo i{font-style:normal;color:var(--red)}
+.nav a{font:400 14px var(--display);letter-spacing:.1em;text-shadow:none;color:var(--cream)}
+.nav a:hover{background:rgba(244,235,221,.1)}
+.icon-btn{background:rgba(244,235,221,.08);color:var(--cream);border:1.5px solid rgba(244,235,221,.35);box-shadow:none;width:46px;height:46px}
+.cart-count{background:var(--red);color:#fff;border:0;line-height:24px}
+.mnav{background:var(--coal)}
+.mnav::before{display:none}
+.mnav a{font:400 46px/1.1 var(--display);text-shadow:none;letter-spacing:.02em}
+.mnav a small{color:var(--mustard);font-weight:700;margin-top:4px}
+.sec{padding:120px 0}
+.eyebrow{background:none;color:var(--red);padding:0;border-radius:0;font:400 14px var(--display);letter-spacing:.3em}
+.eyebrow::before{content:"";display:inline-block;width:28px;height:2px;background:currentColor;vertical-align:middle;margin-right:12px}
+.h2{font:400 clamp(46px,8vw,96px)/1 var(--display);letter-spacing:.01em;text-transform:uppercase}
+.h2 .sc{display:block;font:900 clamp(16px,2vw,20px)/1.6 var(--jp);color:var(--mustard);transform:none;margin:0 0 6px;letter-spacing:.08em;text-transform:none}
+.lead{font:500 15px/2.1 var(--jp);color:var(--mute)}
+.reveal{transform:translateY(40px)}
+.reveal.in{transform:none}
+
+/* FV */
+.fv{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#0b0908 url(assets/video/fv-poster.webp) center/cover}
+.fv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fv::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,9,8,.88) 0%,rgba(11,9,8,.55) 42%,rgba(11,9,8,0) 72%),linear-gradient(0deg,rgba(11,9,8,.9) 0%,rgba(11,9,8,0) 30%)}
+.fv-in{position:absolute;z-index:2;left:0;right:0;bottom:calc(12vh + var(--safe-b));padding:0 clamp(20px,6vw,90px);max-width:1300px;margin:0 auto}
+.fv-kicker{display:inline-flex;gap:10px;align-items:center;font:400 13px var(--display);letter-spacing:.32em;color:var(--mustard)}
+.fv-kicker::before{content:"";width:34px;height:2px;background:var(--red)}
+.fv h1{font:900 clamp(40px,7.2vw,104px)/1.15 var(--jp);letter-spacing:.02em;margin:18px 0 18px;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+.fv h1 .em{color:var(--red)}
+.fv-sub{font:700 clamp(14px,1.5vw,17px)/2 var(--jp);color:rgba(244,235,221,.85)}
+.fv-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.fv-cta .btn{white-space:nowrap}
+.fv-today{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:26px;font:700 13px var(--jp);color:var(--mute)}
+.fv-today b{display:inline-flex;align-items:center;gap:8px;color:var(--cream)}
+.fv-today b::before{content:"";width:8px;height:8px;border-radius:50%;background:#58d27a;box-shadow:0 0 0 4px rgba(88,210,122,.2)}
+.fv-today b.closed::before{background:#9a918a;box-shadow:none}
+.fv-ctl{position:absolute;z-index:3;right:clamp(16px,3vw,36px);bottom:calc(24px + var(--safe-b));display:flex;align-items:center;gap:12px;font:400 11px var(--display);letter-spacing:.3em;color:var(--mute)}
+.fv-ctl button{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(244,235,221,.4);display:grid;place-items:center;color:var(--cream)}
+.fv-ctl svg{width:14px;height:14px}
+.fv-prog{position:absolute;z-index:3;left:0;bottom:0;height:3px;width:100%;background:rgba(244,235,221,.12)}
+.fv-prog i{display:block;height:100%;width:0;background:var(--red)}
+
+/* marquee */
+.band{overflow:hidden;background:var(--red);color:var(--coal);padding:16px 0}
+.band-track{display:flex;gap:34px;width:max-content;animation:marq 30s linear infinite;font:400 30px/1 var(--display);white-space:nowrap;align-items:center;letter-spacing:.04em}
+.band-track b{font:400 30px/1 var(--display);color:var(--cream)}
+.band-track i{font-style:normal;color:var(--coal)}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* STORY */
+.story{background:var(--coal)}
+.story-grid{display:grid;gap:56px;align-items:center}
+.story-ph{position:relative}
+.story-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;filter:saturate(1.05) contrast(1.05)}
+.story-ph .since{position:absolute;right:-10px;bottom:-24px;background:var(--mustard);color:var(--coal);padding:18px 22px;border-radius:4px;font:400 14px/1.1 var(--display);letter-spacing:.2em;text-align:center}
+.story-ph .since b{display:block;font-size:44px;letter-spacing:.02em}
+.story .jp-h{font:900 clamp(24px,3.4vw,36px)/1.6 var(--jp);margin:18px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.stat{padding:20px 6px 0;text-align:left;border-right:1px solid var(--line);padding-left:16px}
+.stat:first-child{padding-left:0}.stat:last-child{border-right:0}
+.stat b{display:block;font:400 clamp(30px,4.6vw,48px)/1 var(--display);color:var(--cream)}
+.stat b small{font-size:.45em;color:var(--red);margin-left:4px}
+.stat>span{font:700 12px var(--jp);color:var(--mute)}
+
+/* CRAFT */
+.craft{background:var(--coal2)}
+.steps{display:grid;gap:18px;margin-top:56px;counter-reset:s}
+.step{position:relative;border-radius:6px;overflow:hidden;background:var(--coal)}
+.step img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1.2s var(--out)}
+.step:hover img{transform:scale(1.05)}
+.step-b{padding:20px 22px 26px}
+.step-n{font:400 13px var(--display);letter-spacing:.3em;color:var(--red)}
+.step h3{font:900 20px/1.5 var(--jp);margin:8px 0 8px}
+.step p{font:500 13px/1.95 var(--jp);color:var(--mute)}
+.step .t{position:absolute;top:14px;left:14px;background:rgba(20,17,16,.75);backdrop-filter:blur(6px);padding:6px 10px;border-radius:3px;font:400 12px var(--display);letter-spacing:.14em;color:var(--mustard)}
+.flow{display:flex;align-items:center;gap:10px;margin-top:40px;flex-wrap:wrap;font:700 13px var(--jp);color:var(--mute)}
+.flow span{padding:8px 14px;border:1px solid var(--line);border-radius:99px;color:var(--cream)}
+.flow i{font-style:normal;color:var(--red)}
+
+/* RANKING */
+.rank{background:var(--coal)}
+.rk-grid{display:grid;gap:22px;margin-top:56px}
+.rk{position:relative;display:block;text-align:left;width:100%;background:linear-gradient(160deg,#2a211c,#17120f);border-radius:8px;padding:28px 24px 24px;overflow:hidden;color:var(--cream);transition:transform .4s var(--out)}
+.rk:hover{transform:translateY(-6px)}
+.rk::before{content:"";position:absolute;right:-30%;top:-30%;width:90%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.35),transparent 65%)}
+.rk-no{position:relative;font:400 64px/1 var(--display);color:transparent;-webkit-text-stroke:1.5px var(--mustard)}
+.rk-no small{font-size:20px;-webkit-text-stroke:0;color:var(--mustard);margin-left:4px}
+.rk.r1 .rk-no{color:var(--mustard)}
+.rk img{position:relative;width:78%;margin:-10px auto 6px;filter:drop-shadow(0 24px 24px rgba(0,0,0,.55));transition:transform .6s var(--spring)}
+.rk:hover img{transform:scale(1.05) rotate(-3deg)}
+.rk h3{position:relative;font:900 20px var(--jp)}
+.rk p{position:relative;font:500 13px/1.8 var(--jp);color:var(--mute);margin-top:6px;min-height:3.6em}
+.rk-f{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.rk-f b{font:400 26px var(--display)}
+.rk-f span{font:700 13px var(--jp);color:var(--red)}
+
+/* ORDER (light "paper menu" section) */
+.order{background:var(--cream);color:var(--ink);border-radius:28px 28px 0 0}
+.order .eyebrow{color:var(--red-d)}
+.order .h2 .sc{color:var(--red-d)}
+.order .lead{color:#4b423c}
+.howto{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.howto div{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:14px 12px;font:700 12px/1.6 var(--jp)}
+.howto b{display:block;font:400 22px var(--display);color:var(--red-d);letter-spacing:.04em}
+.bcard-script{font:400 52px/1 var(--display);letter-spacing:.02em}
+.tabs{top:70px}
+
+/* VOICES */
+.voices{background:var(--coal)}
+.vc-grid{display:grid;gap:16px;margin-top:50px}
+.vc{background:var(--coal2);border:1px solid var(--line);border-radius:8px;padding:26px 24px}
+.vc .stars{color:var(--mustard);letter-spacing:.2em;font-size:15px}
+.vc q{display:block;font:700 15px/1.95 var(--jp);margin:12px 0 16px;quotes:none}
+.vc small{font:700 12px var(--jp);color:var(--mute)}
+.demo-tag{display:inline-block;margin-top:18px;font:700 11px var(--jp);color:var(--mute);border:1px dashed var(--line);padding:6px 10px;border-radius:4px}
+.ig-h{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-top:80px}
+.ig-h b{font:400 32px var(--display);letter-spacing:.02em}
+.ig-h a{font:700 13px var(--jp);color:var(--mustard)}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
+.ig a{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#2a211c}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--out)}
+.ig a:hover img{transform:scale(1.08)}
+.ig a.p img{object-fit:contain;padding:12%}
+
+/* TAKEOUT */
+.takeout{background:var(--coal2)}
+.to-grid{display:grid;gap:16px;margin-top:50px}
+.to{background:var(--coal);border-radius:8px;padding:26px 24px;border:1px solid var(--line)}
+.to svg{width:34px;height:34px;color:var(--red)}
+.to h3{font:900 18px var(--jp);margin:14px 0 8px}
+.to p{font:500 13px/1.9 var(--jp);color:var(--mute)}
+.pays{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pays span{font:700 11px var(--jp);padding:5px 9px;border-radius:4px;background:rgba(244,235,221,.08)}
+.allergy{margin-top:16px;width:100%;border-collapse:collapse;font:700 12px var(--jp)}
+.allergy th,.allergy td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:center}
+.allergy th:first-child,.allergy td:first-child{text-align:left}
+.allergy td{color:var(--mute)}
+.allergy td.y{color:var(--mustard)}
+.tbl-wrap{overflow-x:auto}
+
+/* ACCESS */
+.access{background:var(--coal)}
+.acc-grid{display:grid;gap:30px;margin-top:50px}
+.acc-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.info dl{display:grid;grid-template-columns:6em 1fr;gap:16px 12px;font:700 14px/1.75 var(--jp)}
+.info dt{font:400 13px var(--display);letter-spacing:.14em;color:var(--red);padding-top:2px}
+.map{margin-top:24px;border-radius:6px;overflow:hidden;aspect-ratio:16/10;background:#2a211c}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
+.note-s{font:700 11px var(--jp);color:var(--mute);margin-top:12px}
+
+/* footer */
+.foot{background:#0b0908;color:var(--cream);text-align:center;padding:80px 20px calc(120px + var(--safe-b))}
+.foot .logo{font-size:clamp(34px,8vw,72px);display:block;margin-bottom:14px;white-space:normal}
+.foot nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin:18px 0;font:400 14px var(--display);letter-spacing:.14em}
+.foot nav a{text-decoration:none;color:var(--mute)}
+.foot p{font:500 12px/2 var(--jp);color:var(--mute)}
+.panel,.toast,.ticket{color:var(--ink)}
+.close{color:var(--ink)}
+.bar{box-shadow:0 0 0 2px var(--red),0 14px 40px rgba(0,0,0,.45);background:var(--coal)}
+.bar button{background:var(--red);color:#fff}
+
 @media (min-width:768px){
   .nav{display:flex}
   #menuBtn{display:none}
-  .about-grid{grid-template-columns:1.05fr 1fr}
-  .pt{grid-template-columns:1fr 1fr;gap:56px}
-  .pt:nth-child(even) .pt-img{order:2}
+  .story-grid{grid-template-columns:.9fr 1fr;gap:80px}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .rk-grid{grid-template-columns:repeat(3,1fr)}
+  .rk.r1{transform:translateY(-16px)}
+  .rk.r1:hover{transform:translateY(-22px)}
   .pgrid{grid-template-columns:repeat(3,1fr);gap:80px 22px}
-  .acc-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .vc-grid{grid-template-columns:repeat(3,1fr)}
+  .ig{grid-template-columns:repeat(6,1fr)}
+  .to-grid{grid-template-columns:repeat(3,1fr)}
+  .acc-grid{grid-template-columns:1.1fr 1fr;align-items:start}
 }
 @media (min-width:1024px){.pgrid{grid-template-columns:repeat(5,1fr)}}
 @media (max-width:767px){
-  .hero{height:360vh}
-  .badge-rot{bottom:16%;right:3%;width:84px}
-  .anno{padding:7px 8px;border-width:2.5px;border-radius:11px;width:118px}
-  .anno p{display:none}
-  .anno.l{left:2vw}.anno.r{right:2vw}
-  .anno::after{width:14px}
+  .sec{padding:90px 0}
+  .fv::before{background:linear-gradient(0deg,rgba(11,9,8,.95) 0%,rgba(11,9,8,.6) 45%,rgba(11,9,8,.1) 75%)}
+  .fv{background-image:url(assets/video/fv-poster-sp.webp)}
+  .fv-in{bottom:calc(8vh + var(--safe-b))}
+  .fv-cta .btn{flex:1;padding:17px 14px;font-size:15px}
+  .fv-ctl span,.pc-only{display:none}
+  .steps{grid-template-columns:1fr 1fr;gap:10px}
+  .step-b{padding:14px 12px 18px}
+  .step h3{font-size:15px}
+  .step p{font-size:11.5px;line-height:1.8}
+  .allergy{font-size:11px}
+  .allergy td:first-child{white-space:nowrap}
+  .fv-ctl{bottom:auto;top:84px}
+  .story-ph{margin-right:10px}
+  .howto div{font-size:11px;padding:12px 8px}
+  .howto b{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -418,23 +504,10 @@ a{color:inherit}
 </head>
 <body>
 
-<div class="loader" id="loader">
-  <div class="ld-in">
-    <div class="ld-burger"><svg viewBox="0 0 120 100"><path d="M10 46 C10 14 40 4 60 4 C80 4 110 14 110 46Z" fill="#FFC53A" stroke="#1E120D" stroke-width="5"/><rect x="6" y="52" width="108" height="12" rx="6" fill="#7BB342" stroke="#1E120D" stroke-width="5"/><rect x="8" y="64" width="104" height="14" rx="7" fill="#6b3a1c" stroke="#1E120D" stroke-width="5"/><path d="M10 82 H110 Q108 96 90 96 H30 Q12 96 10 82Z" fill="#FFC53A" stroke="#1E120D" stroke-width="5"/></svg></div>
-    <div class="ld-logo">Big burger Diner</div>
-    <div class="ld-bar"><i id="ldBar"></i></div>
-    <div class="ld-pct" id="ldPct">LOADING 0%</div>
-  </div>
-</div>
 
 <header class="hdr" id="hdr">
-  <a href="#top" class="logo" data-go="top">Big burger Diner</a>
-  <nav class="nav">
-    <a href="#about" data-go="about">ABOUT</a>
-    <a href="#taste" data-go="taste">TASTE</a>
-    <a href="#order" data-go="order">ORDER</a>
-    <a href="#access" data-go="access">ACCESS</a>
-  </nav>
+  <a href="#top" class="logo" data-go="top">BIG BURGER <i>DINER</i></a>
+  <nav class="nav"><a href="#story" data-go="story">STORY</a><a href="#craft" data-go="craft">CRAFT</a><a href="#ranking" data-go="ranking">RANKING</a><a href="#order" data-go="order">ORDER</a><a href="#takeout" data-go="takeout">TAKEOUT</a><a href="#access" data-go="access">ACCESS</a></nav>
   <div class="hdr-r">
     <button class="icon-btn" id="cartBtn" aria-label="カートを開く">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
@@ -448,117 +521,86 @@ a{color:inherit}
 
 <div class="mnav" id="mnav">
   <button class="icon-btn close-m" id="menuClose" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <a href="#about" data-go="about">ABOUT<small>お店の紹介</small></a>
-  <a href="#taste" data-go="taste">TASTE<small>味のこだわり</small></a>
-  <a href="#order" data-go="order">ORDER<small>モバイルオーダー</small></a>
-  <a href="#access" data-go="access">ACCESS<small>店舗アクセス</small></a>
+  <a href="#story" data-go="story">STORY<small>お店の物語</small></a><a href="#craft" data-go="craft">CRAFT<small>焼き方のこだわり</small></a><a href="#ranking" data-go="ranking">RANKING<small>人気メニュー</small></a><a href="#order" data-go="order">ORDER<small>モバイルオーダー</small></a><a href="#takeout" data-go="takeout">TAKEOUT<small>持ち帰り・支払い</small></a><a href="#access" data-go="access">ACCESS<small>アクセス</small></a>
 </div>
 
 <main id="top">
-  <!-- HERO: sticky canvas frame sequence -->
-  <section class="hero" id="hero">
-    <div class="hero-pin" id="heroPin">
-      <div class="sun" id="sun"></div>
-      <div class="glow"></div>
-      <div class="bigtxt t1" id="bt1">BIG BURGER ★ BIG BURGER ★ BIG BURGER ★</div>
-      <div class="bigtxt t2" id="bt2">JUICY ★ DINER ★ JUICY ★ DINER ★ JUICY ★</div>
-      <canvas id="heroCanvas" aria-label="ハンバーガーがスクロールに合わせて分解・合体するアニメーション"></canvas>
-      <div class="hero-intro" id="heroIntro">
-        <span class="kicker">SINCE 1998 ・ TOKYO</span>
-        <h1 class="hero-title">Big burger Diner</h1>
-        <p class="hero-sub">スクロールでバーガーを分解してみよう</p>
+  <!-- FV: AI-generated grill film (copy is HTML, not burned in) -->
+  <section class="fv" id="fv" aria-label="ファーストビュー">
+    <video id="fvVideo" muted playsinline loop preload="none" aria-hidden="true"></video>
+    <div class="fv-in">
+      <span class="fv-kicker">SHIBUYA ・ GRILL &amp; DINER<span class="pc-only"> ・ SINCE 1998</span></span>
+      <h1>焼ける音まで、<br><span class="em">うまい。</span></h1>
+      <p class="fv-sub">注文を受けてから、鉄板で焼く。<br>渋谷の夜に灯る、炎のダイナー。</p>
+      <div class="fv-cta">
+        <a href="#order" class="btn" data-go="order">モバイルオーダー <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#ranking" class="btn ghost" data-go="ranking">人気メニュー<span class="pc-only">を見る</span></a>
       </div>
-      <div class="badge-rot" aria-hidden="true">
-        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="96" fill="#FFC53A" stroke="#1E120D" stroke-width="6"/><text font-family="Bowlby One" font-size="21" letter-spacing="3" fill="#1E120D"><textPath href="#circ">100% BEEF ★ HANDMADE ★ TAKE OUT OK ★</textPath></text><text x="100" y="116" text-anchor="middle" font-family="Yellowtail" font-size="46" fill="#E8392B">Yum!</text></svg>
-      </div>
-      <div id="annos"></div>
-      <div class="hero-outro" id="heroOutro">
-        <h2>BUILT FOR <span>YOU.</span></h2>
-        <a href="#order" class="btn red" data-go="order">ORDER NOW
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="scroll-cue" id="scrollCue"><i></i>SCROLL</div>
-      <div class="hero-prog"><i id="heroProg"></i></div>
+      <div class="fv-today"><b id="openNow">本日 11:00–22:00</b><span>L.O. 21:30</span><span>JR渋谷駅 徒歩7分</span></div>
     </div>
+    <div class="fv-ctl"><span>GRILLED TO ORDER</span><button id="fvToggle" aria-label="背景動画を一時停止"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
+    <div class="fv-prog" aria-hidden="true"><i id="fvProg"></i></div>
   </section>
 
   <div class="band" aria-hidden="true"><div class="band-track" id="band"></div></div>
 
-  <!-- ABOUT -->
-  <section class="sec about" id="about">
-    <div class="wrap about-grid">
-      <figure class="polaroid reveal" style="--r:-3deg">
-        <span class="tape"></span>
+  <!-- STORY -->
+  <section class="sec story" id="story">
+    <div class="wrap story-grid">
+      <figure class="story-ph reveal">
         <img src="assets/photo/interior.jpg" alt="赤いソファとチェッカーフロアのダイナー店内" loading="lazy">
-        <figcaption>Welcome to our diner!</figcaption>
-        <div class="sticker"><div><b>26</b>YEARS</div></div>
+        <div class="since">SINCE<b>1998</b></div>
       </figure>
       <div>
-        <span class="eyebrow reveal">ABOUT US</span>
-        <h2 class="h2 reveal" style="--d:.05s"><span class="sc">Our Story</span>HELLO,<br>BURGER LOVERS!</h2>
-        <p class="jp-h reveal" style="--d:.1s">50年代アメリカの<br>ダイナーを、東京に。</p>
-        <p class="lead reveal" style="--d:.15s">赤いソファ、白黒のチェッカーフロア、ネオンの灯り。Big burger Diner は「ハンバーガーを食べる時間そのものを楽しんでほしい」という想いから生まれた、アメリカンダイナースタイルのバーガーショップです。ひとりでも、仲間とでも。テイクアウトでも、もちろん大歓迎。</p>
+        <span class="eyebrow reveal">OUR STORY</span>
+        <h2 class="h2 reveal" style="--d:.05s"><span class="sc">お店の物語</span>BORN ON<br>THE GRILL.</h2>
+        <p class="jp-h reveal" style="--d:.1s">1台の鉄板から始まった、<br>渋谷のダイナー。</p>
+        <p class="lead reveal" style="--d:.15s">1998年、渋谷・神南の小さなカウンターで、1台の鉄板と共に始まりました。赤いソファにチェッカーフロア、ネオンの灯り。変わらないのは「注文を受けてから焼く」という約束だけ。ひとりでも、仲間とでも。焼ける音ごと、味わってください。</p>
         <div class="stats">
-          <div class="stat reveal" style="--d:.1s"><b data-count="1998">0</b><span>創業（年）</span></div>
-          <div class="stat reveal" style="--d:.2s"><b data-count="300">0</b><span>1日の販売数（個）</span></div>
-          <div class="stat reveal" style="--d:.3s"><b data-count="150">0</b><span>パティの重さ（g）</span></div>
+          <div class="stat reveal" style="--d:.1s"><b><span data-count="1998">0</span></b><span>創業年</span></div>
+          <div class="stat reveal" style="--d:.2s"><b><span data-count="300">0</span><small>個</small></b><span>1日に焼く数</span></div>
+          <div class="stat reveal" style="--d:.3s"><b><span data-count="150">0</span><small>g</small></b><span>パティの重さ</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="checker"></div>
-
-  <!-- TASTE -->
-  <section class="sec taste" id="taste">
-    <div class="sun-s"></div>
+  <!-- CRAFT -->
+  <section class="sec craft" id="craft">
     <div class="wrap">
-      <span class="eyebrow reveal">OUR PROMISE</span>
-      <h2 class="h2 reveal"><span class="sc">Taste</span>3 RULES OF<br>FLAVOR.</h2>
-      <div class="points">
-        <div class="pt">
-          <div class="pt-img reveal" style="--r:-2deg"><img src="assets/photo/grill.jpg" alt="鉄板で焼かれるパティ" loading="lazy" data-par></div>
-          <div>
-            <div class="pt-num reveal">01</div>
-            <h3 class="reveal">注文ごとに鉄板で焼く、<br>粗挽きビーフ100%パティ</h3>
-            <p class="reveal">つなぎを使わない牛肉100%を店内で毎朝粗挽きに。注文が入ってから高温の鉄板で一気に焼き上げ、表面は香ばしく、中は肉汁たっぷりに閉じ込めます。</p>
-            <span class="chip-t reveal">BEEF 100% / 150g</span>
-          </div>
-        </div>
-        <div class="pt">
-          <div class="pt-img reveal" style="--r:2deg"><img src="assets/photo/ingredients.jpg" alt="トマト、レタス、チーズなどの新鮮な食材" loading="lazy" data-par></div>
-          <div>
-            <div class="pt-num reveal">02</div>
-            <h3 class="reveal">野菜は毎朝届く<br>朝採れの新鮮素材だけ</h3>
-            <p class="reveal">シャキッとしたレタス、完熟トマト、甘みのあるレッドオニオン。契約農家から毎朝届く野菜を、その日のうちに使い切ります。</p>
-            <span class="chip-t reveal">FRESH EVERY MORNING</span>
-          </div>
-        </div>
-        <div class="pt">
-          <div class="pt-img reveal" style="--r:-1.5deg"><img src="assets/hero.jpg" alt="両手で持ったハンバーガー" loading="lazy" data-par></div>
-          <div>
-            <div class="pt-num reveal">03</div>
-            <h3 class="reveal">ふわっと香る、<br>毎朝焼き上げる自家製バンズ</h3>
-            <p class="reveal">バターをたっぷり練り込んだ自家製バンズを毎朝店内で焼き上げ。軽くトーストすることで、肉汁を受け止めながらも最後のひと口までふんわり。</p>
-            <span class="chip-t reveal">HOMEMADE BUNS</span>
-          </div>
-        </div>
+      <span class="eyebrow reveal">CRAFT</span>
+      <h2 class="h2 reveal"><span class="sc">焼き方のこだわり</span>4 STEPS TO<br>THE PERFECT BITE.</h2>
+      <p class="lead reveal" style="margin-top:14px">FVの映像は、私たちが毎日カウンターの向こうで繰り返している4つの工程そのものです。</p>
+      <div class="steps">
+        <article class="step reveal"><span class="t">GRILL</span><img src="assets/craft/grill.webp" alt="炎の上がる鉄板に置かれた生のパティ" loading="lazy"><div class="step-b"><div class="step-n">STEP 01</div><h3>注文ごとに鉄板へ</h3><p>つなぎなしの粗挽きビーフ100%・150g。注文が入ってから230℃の鉄板に乗せ、表面を一気に焼き固めます。</p></div></article>
+        <article class="step reveal" style="--d:.08s"><span class="t">MELT</span><img src="assets/craft/cheese.webp" alt="焼けたパティの上でとろけるチェダーチーズ" loading="lazy"><div class="step-b"><div class="step-n">STEP 02</div><h3>チェダーを溶かす</h3><p>焼き上がり直前にチェダーを乗せ、鉄板の余熱でとろりと。パティの肉汁とひとつになります。</p></div></article>
+        <article class="step reveal" style="--d:.16s"><span class="t">STACK</span><img src="assets/craft/stack.webp" alt="空中から積み重なっていくトマトとオニオン" loading="lazy"><div class="step-b"><div class="step-n">STEP 03</div><h3>朝採れ野菜を重ねる</h3><p>契約農家から毎朝届くレタス・完熟トマト・レッドオニオン。その日のうちに使い切ります。</p></div></article>
+        <article class="step reveal" style="--d:.24s"><span class="t">SERVE</span><img src="assets/craft/built.webp" alt="組み上がったチーズバーガー" loading="lazy"><div class="step-b"><div class="step-n">STEP 04</div><h3>自家製バンズで閉じる</h3><p>毎朝焼くバター香るバンズを軽くトースト。肉汁を受け止め、最後のひと口までふんわり。</p></div></article>
       </div>
+      <div class="flow reveal"><span>注文</span><i>→</i><span>焼き 約6分</span><i>→</i><span>仕上げ 約2分</span><i>→</i><span>提供（最短8分）</span></div>
     </div>
   </section>
 
-  <div class="band" aria-hidden="true" style="transform:rotate(1.5deg);margin-top:-14px"><div class="band-track" id="band2" style="animation-direction:reverse"></div></div>
+  <!-- RANKING -->
+  <section class="sec rank" id="ranking">
+    <div class="wrap">
+      <span class="eyebrow reveal">RANKING</span>
+      <h2 class="h2 reveal"><span class="sc">いちばん売れているバーガー</span>BEST 3 BURGERS.</h2>
+      <div class="rk-grid" id="rkGrid"></div>
+      <p class="note-s reveal" style="margin-top:22px">※ランキングはデモ用の仮データです。タップするとカスタマイズ注文に進めます。</p>
+    </div>
+  </section>
 
-  <!-- ORDER -->
   <section class="sec order" id="order">
     <div class="wrap">
       <div class="order-head">
         <div>
           <span class="eyebrow reveal">MOBILE ORDER</span>
-          <h2 class="h2 reveal"><span class="sc">Pick yours</span>ORDER NOW!</h2>
+          <h2 class="h2 reveal"><span class="sc">モバイルオーダー</span>ORDER AHEAD.</h2>
         </div>
         <p class="lead reveal" style="max-width:24em">スマホで選んで、待たずに受け取り。<br>サイズやトッピングも自由にカスタマイズできます。</p>
       </div>
+      <div class="howto reveal"><div><b>01 SELECT</b>メニューを選んでカスタマイズ</div><div><b>02 TIME</b>受け取り時間を指定</div><div><b>03 PICK UP</b>レジに並ばず受け取り</div></div>
       <div class="tabs" id="tabs">
         <button class="on" data-to="burgerSec">BURGER</button>
         <button data-to="sideSec">SIDE</button>
@@ -588,15 +630,45 @@ a{color:inherit}
     </div>
   </section>
 
-  <div class="checker"></div>
+  <!-- VOICES -->
+  <section class="sec voices" id="voices">
+    <div class="wrap">
+      <span class="eyebrow reveal">VOICES</span>
+      <h2 class="h2 reveal"><span class="sc">お客さまの声</span>WHAT THEY SAY.</h2>
+      <div class="vc-grid">
+        <figure class="vc reveal"><div class="stars">★★★★★</div><q>鉄板の音と匂いで、待っている時間からもう楽しい。パティの肉感がしっかりしていて、チーズとの相性が最高でした。</q><small>30代・会社員（サンプル）</small></figure>
+        <figure class="vc reveal" style="--d:.08s"><div class="stars">★★★★★</div><q>モバイルオーダーで時間指定して、昼休みにさっと受け取れるのが便利。冷めにくい包み方なのも嬉しい。</q><small>20代・渋谷勤務（サンプル）</small></figure>
+        <figure class="vc reveal" style="--d:.16s"><div class="stars">★★★★☆</div><q>ネオンの外観に惹かれて入店。アボカドバーガーが濃厚なのに重すぎず、ポテトもカリカリで満足です。</q><small>20代・学生（サンプル）</small></figure>
+      </div>
+      <span class="demo-tag">※掲載のレビューはデザイン確認用のサンプル文です。実在のお客さまの声ではありません。</span>
+      <div class="ig-h reveal"><b>@BIGBURGERDINER</b><a href="#" aria-label="Instagram（デモ・リンク先なし）">Instagramをフォロー →</a></div>
+      <div class="ig reveal"><a href="#" class="" aria-label="Instagram投稿（デモ）：鉄板で焼かれるパティ"><img src="assets/photo/grill.jpg" alt="鉄板で焼かれるパティ" loading="lazy"></a><a href="#" class="p" aria-label="Instagram投稿（デモ）：オリジナルバーガー"><img src="assets/p/original.webp" alt="オリジナルバーガー" loading="lazy"></a><a href="#" class="" aria-label="Instagram投稿（デモ）：店内の様子"><img src="assets/photo/interior.jpg" alt="店内の様子" loading="lazy"></a><a href="#" class="" aria-label="Instagram投稿（デモ）：とろけるチーズ"><img src="assets/craft/cheese.webp" alt="とろけるチーズ" loading="lazy"></a><a href="#" class="p" aria-label="Instagram投稿（デモ）：フライドポテト"><img src="assets/p/fries.webp" alt="フライドポテト" loading="lazy"></a><a href="#" class="" aria-label="Instagram投稿（デモ）：ネオンが灯る外観"><img src="assets/photo/storefront.jpg" alt="ネオンが灯る外観" loading="lazy"></a></div>
+    </div>
+  </section>
+
+  <!-- TAKEOUT -->
+  <section class="sec takeout" id="takeout">
+    <div class="wrap">
+      <span class="eyebrow reveal">TAKEOUT &amp; INFO</span>
+      <h2 class="h2 reveal"><span class="sc">持ち帰り・お支払い・アレルギー</span>GOOD TO KNOW.</h2>
+      <div class="to-grid">
+        <div class="to reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><h3>テイクアウト</h3><p>全メニュー持ち帰りOK。モバイルオーダーなら最短15分後から時間指定でき、店頭の専用カウンターで受け取れます。電話予約も承ります。</p></div>
+        <div class="to reveal" style="--d:.08s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>お支払い方法</h3><p>店頭・モバイルオーダーとも、以下がご利用いただけます。</p><div class="pays"><span>現金</span><span>クレジットカード</span><span>交通系IC</span><span>QRコード決済</span><span>電子マネー</span></div></div>
+        <div class="to reveal" style="--d:.16s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><h3>アレルギー表示（特定原材料）</h3><div class="tbl-wrap"><table class="allergy"><thead><tr><th>メニュー</th><th>小麦</th><th>卵</th><th>乳</th><th>えび</th><th>かに</th><th>そば</th><th>落花生</th></tr></thead><tbody><tr><td>オリジナル</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="">－</td><td class="">－</td><td class="">－</td><td class="">－</td></tr><tr><td>チーズ</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="">－</td><td class="">－</td><td class="">－</td><td class="">－</td></tr><tr><td>アボカド</td><td class="y">●</td><td class="y">●</td><td class="">－</td><td class="">－</td><td class="">－</td><td class="">－</td><td class="">－</td></tr><tr><td>ベジタブル</td><td class="y">●</td><td class="">－</td><td class="">－</td><td class="">－</td><td class="">－</td><td class="">－</td><td class="">－</td></tr></tbody></table></div><p style="margin-top:10px;font-size:11px">●＝含む。同じ鉄板・フライヤーを使用しています。※デモ用の仮表示です。</p></div>
+      </div>
+    </div>
+  </section>
 
   <!-- ACCESS -->
   <section class="sec access" id="access">
     <div class="wrap">
       <span class="eyebrow reveal">ACCESS</span>
-      <h2 class="h2 reveal"><span class="sc">Come visit</span>FIND US!</h2>
+      <h2 class="h2 reveal"><span class="sc">店舗情報</span>FIND THE FIRE.</h2>
       <div class="acc-grid">
-        <div class="acc-photo reveal" style="--r:2deg"><img src="assets/photo/storefront.jpg" alt="ネオンが灯るダイナーの外観" loading="lazy"></div>
+        <div class="reveal">
+          <div class="acc-photo"><img src="assets/photo/storefront.jpg" alt="ネオンが灯るダイナーの外観" loading="lazy"></div>
+
+        </div>
         <div class="info reveal" style="--d:.1s">
           <dl>
             <dt>ADDRESS</dt><dd>〒150-0041<br>東京都渋谷区神南1-2-3 ビッグビル1F</dd>
@@ -606,18 +678,9 @@ a{color:inherit}
             <dt>TEL</dt><dd>03-0000-0000</dd>
             <dt>SEATS</dt><dd>32席（カウンター8席・ボックス24席）</dd>
           </dl>
-          <div class="map" aria-label="店舗周辺の簡易マップ">
-            <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
-              <rect width="320" height="180" fill="#f4e3c1"/>
-              <g fill="#e8d2a6"><rect x="10" y="10" width="70" height="50" rx="6"/><rect x="100" y="10" width="80" height="50" rx="6"/><rect x="208" y="10" width="102" height="50" rx="6"/><rect x="10" y="90" width="70" height="80" rx="6"/><rect x="100" y="90" width="80" height="80" rx="6"/><rect x="208" y="90" width="102" height="80" rx="6"/></g>
-              <rect x="0" y="66" width="320" height="18" fill="#fff"/><rect x="186" y="0" width="16" height="180" fill="#fff"/><rect x="84" y="0" width="12" height="180" fill="#fff"/>
-              <path d="M0 75 H320 M194 0 V180" stroke="#FFC53A" stroke-width="2" stroke-dasharray="6 6"/>
-              <rect x="14" y="128" width="60" height="22" rx="11" fill="#1E120D"/><text x="44" y="143" font-size="10" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="700">渋谷駅</text>
-              <path d="M74 139 C120 139 150 100 196 80" stroke="#E8392B" stroke-width="3" fill="none" stroke-dasharray="4 5"/>
-            </svg>
-            <svg class="pin" viewBox="0 0 40 52"><path d="M20 50 C20 50 4 30 4 18 A16 16 0 0 1 36 18 C36 30 20 50 20 50Z" fill="#E8392B" stroke="#1E120D" stroke-width="3"/><circle cx="20" cy="18" r="6" fill="#FFC53A" stroke="#1E120D" stroke-width="2.5"/></svg>
-          </div>
-          <p class="note-s">※住所・電話番号・地図はデモ用の仮情報です。</p>
+          <div class="map"><iframe title="周辺地図（渋谷区神南1丁目付近）" src="https://maps.google.com/maps?q=%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%8D%971%E4%B8%81%E7%9B%AE&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <div class="fv-cta"><a href="#order" class="btn" data-go="order">モバイルオーダー <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          <p class="note-s">※住所・電話番号はデモ用の仮情報です。地図は神南1丁目付近を表示しています。</p>
         </div>
       </div>
     </div>
@@ -625,9 +688,9 @@ a{color:inherit}
 </main>
 
 <footer class="foot">
-  <a href="#top" class="logo" data-go="top">Big burger Diner</a>
-  <nav><a href="#about" data-go="about">ABOUT</a><a href="#taste" data-go="taste">TASTE</a><a href="#order" data-go="order">ORDER</a><a href="#access" data-go="access">ACCESS</a></nav>
-  <p>テイクアウトもできます。お気軽にご注文ください。<br>※本サイトはデモです。実際の注文・決済は行われません。</p>
+  <a href="#top" class="logo" data-go="top">BIG BURGER <i>DINER</i></a>
+  <nav><a href="#story" data-go="story">STORY</a><a href="#craft" data-go="craft">CRAFT</a><a href="#ranking" data-go="ranking">RANKING</a><a href="#order" data-go="order">ORDER</a><a href="#takeout" data-go="takeout">TAKEOUT</a><a href="#access" data-go="access">ACCESS</a></nav>
+  <p>焼ける音まで、うまい。テイクアウトもお気軽にどうぞ。<br>※本サイトはデモです。実際の注文・決済は行われません。</p>
 </footer>
 
 <div class="bar" id="bar">
@@ -782,125 +845,56 @@ function lockScroll(on){ document.body.classList.toggle('lock', on); if (lenis) 
 $('#menuBtn').onclick = ()=>$('#mnav').classList.add('open');
 $('#menuClose').onclick = ()=>$('#mnav').classList.remove('open');
 
+
 /* =========================================================
-   HERO — frame-sequence engine
-   (preload → sticky canvas → RAF + ticking → DPR-aware draw)
+   FV video (PC 16:9 / SP 9:16, poster first, reduced-motion = still)
    ========================================================= */
-const FRAME_COUNT = 120, STEP = isMobile ? 2 : 1;
-const frames = [];
-const hero = $('#hero'), canvas = $('#heroCanvas'), ctx = canvas.getContext('2d');
-let dpr = 1, frameRect = {x:0,y:0,w:0,h:0}, lastFrame = -1, heroP = 0;
-
-function preloadFrames(onProgress){
-  const idx = [];
-  for (let i=0;i<FRAME_COUNT;i+=STEP) idx.push(i);
-  if (idx[idx.length-1] !== FRAME_COUNT-1) idx.push(FRAME_COUNT-1);
-  let done = 0;
-  return Promise.all(idx.map(i => new Promise(res=>{
-    const im = new Image(); im.decoding = 'async';
-    im.onload = im.onerror = ()=>{ done++; onProgress(done/idx.length); res(); };
-    im.src = `assets/frames/f_${String(i).padStart(3,'0')}.webp`;
-    frames.push(im);
-  })));
+const fvv = $('#fvVideo'), fvBtn = $('#fvToggle'), fvProg = $('#fvProg'), hdr = $('#hdr');
+const PAUSE_I = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const PLAY_I = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>';
+fvv.poster = isMobile ? 'assets/video/fv-poster-sp.webp' : 'assets/video/fv-poster.webp';
+function fvSet(play){
+  if (play){ fvv.play().catch(()=>{}); fvBtn.innerHTML = PAUSE_I; fvBtn.setAttribute('aria-label','背景動画を一時停止'); }
+  else { fvv.pause(); fvBtn.innerHTML = PLAY_I; fvBtn.setAttribute('aria-label','背景動画を再生'); }
 }
-function sizeCanvas(){
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(innerWidth * dpr);
-  canvas.height = Math.round(innerHeight * dpr);
-  canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px';
-  lastFrame = -1; drawFrame(heroP);
-}
-function drawFrame(p){
-  if (!frames.length) return;
-  if (!Number.isFinite(p)) p = 0;
-  const i = clamp(Math.floor(p * frames.length), 0, frames.length-1);
-  if (i === lastFrame) return;
-  const im = frames[i]; if (!im || !im.complete || !im.naturalWidth) return;
-  lastFrame = i;
-  const cw = canvas.width, ch = canvas.height;
-  const k = isMobile ? 1.02 : 0.98;                      // a touch larger on phones
-  const s = Math.min(cw / im.naturalWidth, ch / im.naturalHeight) * k;
-  const w = im.naturalWidth * s, h = im.naturalHeight * s;
-  const x = (cw - w) / 2, y = (ch - h) / 2 + ch * (isMobile ? .06 : .03);
-  ctx.clearRect(0, 0, cw, ch);
-  ctx.drawImage(im, x, y, w, h);
-  frameRect = {x:x/dpr, y:y/dpr, w:w/dpr, h:h/dpr};
-}
+if (reduce){ fvBtn.innerHTML = PLAY_I; fvBtn.setAttribute('aria-label','背景動画を再生'); }
+const fvStart = ()=>{ if (fvv.src) return; fvv.src = isMobile ? 'assets/video/fv-sp.mp4' : 'assets/video/fv-pc.mp4'; fvv.preload = 'auto'; if (!reduce) fvSet(true); };
+if (reduce) fvBtn.onclick = ()=>{ fvStart(); fvSet(true); fvBtn.onclick = ()=>fvSet(fvv.paused); };
+else { fvStart(); fvBtn.onclick = ()=>fvSet(fvv.paused); }
+fvv.addEventListener('timeupdate', ()=>{ if (fvv.duration) fvProg.style.width = (fvv.currentTime/fvv.duration*100)+'%'; });
+new IntersectionObserver(([e])=>{ if (!fvv.src || reduce) return; if (e.isIntersecting){ if (fvBtn.getAttribute('aria-label').includes('一時停止')) fvv.play().catch(()=>{}); } else fvv.pause(); }).observe($('#fv'));
 
-/* annotation cards: positions are fractions of the drawn frame height (exploded layout) */
-const ANNOS = [
-  {id:'bun', side:'l', f:.17, n:1, t:'HOMEMADE BUN', d:'毎朝焼き上げるバター香る自家製バンズ', rot:'-4deg'},
-  {id:'let', side:'r', f:.29, n:2, t:'FRESH LETTUCE', d:'朝採れのシャキシャキレタス', rot:'3deg'},
-  {id:'tom', side:'l', f:.40, n:3, t:'RIPE TOMATO', d:'甘みたっぷりの完熟トマト', rot:'2deg'},
-  {id:'chs', side:'r', f:.49, n:4, t:'CHEDDAR', d:'とろけるチェダーチーズ', rot:'-3deg'},
-  {id:'pty', side:'l', f:.59, n:5, t:'100% BEEF', d:'粗挽き牛肉100%・150gのパティ', rot:'-2deg'},
-  {id:'oni', side:'r', f:.71, n:6, t:'RED ONION', d:'甘くて辛みの少ないレッドオニオン', rot:'4deg'},
-];
-$('#annos').innerHTML = ANNOS.map(a=>`<div class="anno ${a.side}" id="an-${a.id}" style="--rot:${a.rot}"><b><em>${a.n}</em>${a.t}</b><p>${a.d}</p></div>`).join('');
-const annoEls = ANNOS.map(a=>$('#an-'+a.id));
-let visibleKey = '';
+/* today's status (Tokyo time) */
+(function(){
+  const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'}));
+  const m = now.getHours()*60 + now.getMinutes(), open = m >= 660 && m < 1320, el = $('#openNow');
+  el.textContent = open ? `営業中 ・ 本日 22:00まで` : (m < 660 ? '本日 11:00 オープン' : '本日の営業は終了しました');
+  el.classList.toggle('closed', !open);
+})();
 
-/* background palette by progress: red → mustard → red */
-const PAL = [[0,'#E8392B','#B3221A'],[.45,'#FFC53A','#FF8A2B'],[.72,'#FFC53A','#FF8A2B'],[.9,'#E8392B','#B3221A'],[1,'#E8392B','#B3221A']];
-const hex = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const mix = (a,b,t) => { const A=hex(a),B=hex(b); return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`; };
-function palAt(p){ for (let i=0;i<PAL.length-1;i++){ const [p0,a1,a2]=PAL[i],[p1,b1,b2]=PAL[i+1]; if (p<=p1){ const t=(p-p0)/(p1-p0||1); return [mix(a1,b1,t),mix(a2,b2,t)]; } } return [PAL[0][1],PAL[0][2]]; }
-
-const heroPin = $('#heroPin'), sun = $('#sun'), bt1 = $('#bt1'), bt2 = $('#bt2'), intro = $('#heroIntro'), outro = $('#heroOutro'), cue = $('#scrollCue'), prog = $('#heroProg'), hdr = $('#hdr');
-function heroUpdate(){
-  const r = hero.getBoundingClientRect();
-  if (r.bottom < 0) return;
-  const span = hero.offsetHeight - innerHeight;
-  const p = span > 0 ? clamp(-r.top / span) : 0;
-  heroP = p;
-  drawFrame(p);
-  const [s1,s2] = palAt(p);
-  heroPin.style.setProperty('--s1', s1); heroPin.style.setProperty('--s2', s2);
-  sun.style.transform = `rotate(${p*220}deg) scale(${1 + Math.sin(p*Math.PI)*.15})`;
-  bt1.style.transform = `translateX(${-p*55}%)`;
-  bt2.style.transform = `translateX(${-45 + p*45}%)`;
-  const iv = 1 - clamp((p-.05)/.08);
-  intro.style.opacity = iv; intro.style.transform = `translateY(${(1-iv)*-60}px) scale(${1+(1-iv)*.2})`;
-  cue.style.opacity = 1 - clamp(p/.04);
-  const ov = clamp((p-.88)/.08);
-  outro.style.opacity = ov; outro.style.transform = `translateY(${(1-ov)*40}px)`; outro.classList.toggle('on', ov>.5);
-  prog.style.height = (p*100)+'%';
-  // annotation cards: only touch classes when the visible set actually changes
-  const vis = (p > .40 && p < .70) ? ANNOS.map(a=>a.id) : [];
-  const key = vis.join(',');
-  if (key !== visibleKey){ visibleKey = key; annoEls.forEach((el,i)=>{ el.style.transitionDelay = vis.length ? (i*0.07)+'s' : '0s'; el.classList.toggle('on', vis.length>0); }); }
-  if (vis.length && frameRect.h) annoEls.forEach((el,i)=>{ el.style.top = (frameRect.y + frameRect.h*ANNOS[i].f - el.offsetHeight/2) + 'px'; });
-}
+/* ranking */
+const RANK = [{i:0,d:'キャラメリゼオニオン×チェダー。迷ったらまずはコレ。'},{i:2,d:'チェダーが包み込む王道。ダブルにすると肉汁倍増。'},{i:1,d:'完熟アボカドで濃厚なのに軽やか。女性人気No.1。'}];
+$('#rkGrid').innerHTML = RANK.map((r,k)=>{ const b = BURGERS[r.i]; return `
+  <button class="rk r${k+1} reveal" style="--d:${k*.08}s" data-rk="${r.i}" aria-label="${b.name}をカスタマイズして注文">
+    <div class="rk-no">${k+1}<small>${['ST','ND','RD'][k]}</small></div>
+    <img src="${b.img}" alt="${b.name}" loading="lazy">
+    <h3>${b.name}</h3><p>${r.d}</p>
+    <div class="rk-f"><b>${yen(b.single)}</b><span>カスタマイズして注文 →</span></div>
+  </button>`; }).join('');
+$$('[data-rk]').forEach(el=>el.addEventListener('click', ()=>openCz(+el.dataset.rk, el.querySelector('img'))));
 
 /* =========================================================
-   SCROLL LOOP (RAF + ticking guard, passive listeners)
+   SCROLL LOOP
    ========================================================= */
 let ticking = false;
-const parImgs = $$('[data-par]');
 function onScroll(){
   if (ticking) return; ticking = true;
-  requestAnimationFrame(()=>{
-    heroUpdate();
-    hdr.classList.toggle('solid', scrollY > innerHeight * .5);
-    const vh = innerHeight;
-    parImgs.forEach(im=>{ const rr = im.parentElement.getBoundingClientRect(); if (rr.bottom < 0 || rr.top > vh) return; const t = (rr.top + rr.height/2 - vh/2) / vh; im.style.transform = `translateY(${-8 + t*-10}%)`; });
-    tabsSync();
-    ticking = false;
-  });
+  requestAnimationFrame(()=>{ hdr.classList.toggle('solid', scrollY > 60); tabsSync(); ticking = false; });
 }
 addEventListener('scroll', onScroll, {passive:true});
-addEventListener('resize', ()=>{ sizeCanvas(); onScroll(); });
 
-/* loader: real preload progress */
-const ldBar = $('#ldBar'), ldPct = $('#ldPct');
-preloadFrames(f=>{ ldBar.style.width = (f*100)+'%'; ldPct.textContent = `LOADING ${Math.round(f*100)}%`; }).then(()=>{
-  setTimeout(()=>$('#loader').classList.add('done'), 250);
-  sizeCanvas(); heroUpdate();
-});
-
-/* marquee bands */
-const bandHTML = '<span>FRESH</span><b>Juicy!</b><i>★</i><span>100% BEEF</span><b>Yummy</b><i>★</i><span>TAKE OUT OK</span><b>Big burger</b><i>★</i>';
-$('#band').innerHTML = bandHTML.repeat(4); $('#band2').innerHTML = bandHTML.repeat(4);
+/* marquee band */
+$('#band').innerHTML = '<span>GRILLED TO ORDER</span><i>●</i><b>100% BEEF</b><i>●</i><span>SHIBUYA SINCE 1998</span><i>●</i><b>TAKE OUT OK</b><i>●</i>'.repeat(4);
 
 /* reveal + counters */
 const io = new IntersectionObserver(es=>es.forEach(en=>{
@@ -909,7 +903,7 @@ const io = new IntersectionObserver(es=>es.forEach(en=>{
   $$('[data-count]', en.target).forEach(countUp);
 }),{threshold:.15, rootMargin:'0px 0px -60px 0px'});
 function countUp(el){
-  const to = +el.dataset.count, from = to > 1000 ? to - 60 : 0, t0 = performance.now();
+  const to = +el.dataset.count, from = to > 1000 ? to - 40 : 0, t0 = performance.now();
   (function step(t){ const k = clamp((t-t0)/1400); el.textContent = Math.round(from + (to-from)*(1-Math.pow(1-k,3))); if (k<1) requestAnimationFrame(step); })(t0);
 }
 
