@@ -57,12 +57,11 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
 
 <!-- 1. FV -->
 <section class="fv" id="top" aria-label="揚げたては、音でわかる。">
+  <!-- 1-a. メイン画面 -->
+  <div class="fv__fill" aria-hidden="true"><img src="assets/img/fv-blur.webp" alt=""></div>
   <canvas class="fv__spice" id="fvSpice" aria-hidden="true"></canvas>
-  <div class="fv__bars" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="fv__flash" aria-hidden="true"></div>
-
   <div class="fv__stage" id="fvStage">
-    <p class="fv__words" id="fvWords" aria-hidden="true"><span><b>GOLDEN</b></span><span><b>STICKS</b></span></p>
+    <p class="fv__words fv__words--back" id="fvWords" aria-hidden="true"><span><b>GOLDEN</b></span></p>
     <div class="fv__tilt" id="fvTilt">
       <div class="fv__frame">
         <img class="fv__poster" src="assets/img/poster-fv.webp" alt="" width="720" height="1280">
@@ -71,61 +70,82 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
       </div>
       <p class="badge fv__badge"><span>FRIED<br>TO<br>ORDER</span></p>
     </div>
+    <p class="fv__words fv__words--front" aria-hidden="true"><span><b>STICKS</b></span></p>
   </div>
 
   <div class="fv__copy">
     <p class="script fv__script">Freshly Fried</p>
     <div class="fv__ring" aria-hidden="true"></div>
-    <h1 class="fv__title">揚げたては、<br>音でわかる。</h1>
+    <h1 class="fv__title"><span class="tape tape--red"><span>揚げたては、</span></span><span class="tape tape--gold"><span>音でわかる。</span></span></h1>
     <p class="fv__lead">注文を受けてから、2度揚げ。<br>ふりたての塩で、いちばんおいしい3分間を。</p>
     <div class="fv__btns">
       <a class="btn btn--red" href="#order">モバイルオーダー</a>
       <a class="btn btn--line" href="#menu">メニューを見る</a>
     </div>
-    <p class="fv__open">OPEN 11:00–23:00</p>
+  </div>
+  <div class="fv__tools">
+    <button class="fv__tool" id="cmReplay" type="button"><span aria-hidden="true">▶</span> CMをもう一度</button>
+    <button class="fv__tool" id="cmSound" type="button" aria-pressed="false">🔈 効果音：OFF</button>
   </div>
   <a class="fv__scroll" href="#story"><span>SCROLL</span></a>
+
+  <!-- 1-b. CM（読み込み後に約5秒） -->
+  <div class="cm" id="cm" aria-hidden="true">
+    <div class="cm__shake" id="cmShake">
+      <video class="cm__video" id="cmVideo" muted playsinline preload="auto" data-pc="assets/video/cm-pc.mp4" data-sp="assets/video/cm-sp.mp4"></video>
+    </div>
+    <div class="cm__lines"></div>
+    <p class="cm__word" id="cmWord"></p>
+    <p class="cm__cap" id="cmCap"></p>
+    <p class="cm__count"><b id="cmNo">01</b> / 05</p>
+    <p class="cm__logo">SALT <span>&amp;</span> GOLD</p>
+    <button class="cm__skip" id="cmSkip" type="button" tabindex="-1">SKIP ▶▶</button>
+    <i class="cm__bar"><b id="cmBar"></b></i>
+  </div>
+  <div class="fv__bars" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="fv__flash" id="fvFlash" aria-hidden="true"></div>
 </section>
 
-<!-- 2. 流れる帯 -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track" id="marquee">
-    <span>CRISPY OUTSIDE <i>✦</i> FLUFFY INSIDE <i>✦</i> FRIED TO ORDER <i>✦</i> SALT &amp; GOLD <i>✦</i>&nbsp;</span>
-  </div>
+<!-- 2. 流れる帯（2本が交差） -->
+<div class="marquees" aria-hidden="true">
+  <div class="marquee marquee--red"><div class="marquee__track" data-dir="1"><span>揚げたて ✦ 2度揚げ ✦ ふりたての塩 ✦ 注文を受けてから ✦&nbsp;</span></div></div>
+  <div class="marquee marquee--gold"><div class="marquee__track" data-dir="-1"><span>CRISPY OUTSIDE <i>✦</i> FLUFFY INSIDE <i>✦</i> FRIED TO ORDER <i>✦</i> SALT &amp; GOLD <i>✦</i>&nbsp;</span></div></div>
 </div>
 
 <!-- 3. こだわり -->
 <section class="story" id="story" aria-labelledby="storyTitle">
   <div class="story__sticky">
+    <div class="story__media" aria-hidden="true">
+      <div class="story__m is-active" data-i="0"><video src="assets/video/story-cut.mp4" poster="assets/img/poster-story-cut.webp" muted playsinline loop preload="none"></video></div>
+      <div class="story__m" data-i="1"><video src="assets/video/story-fry-h.mp4" poster="assets/img/poster-story-fry-h.webp" muted playsinline loop preload="none"></video></div>
+      <div class="story__m story__m--v" data-i="2"><img class="story__blur" src="assets/img/poster-story-toss.webp" alt=""><video src="assets/video/story-toss.mp4" poster="assets/img/poster-story-toss.webp" muted playsinline loop preload="none"></video></div>
+      <div class="story__m story__m--v" data-i="3"><img class="story__blur" src="assets/img/poster-story-salt.webp" alt=""><video src="assets/video/story-salt.mp4" poster="assets/img/poster-story-salt.webp" muted playsinline loop preload="none"></video><div class="salt-fall" id="saltFall"></div></div>
+    </div>
+    <div class="story__shade" aria-hidden="true"></div>
+    <div class="story__flash" id="storyFlash" aria-hidden="true"></div>
+    <p class="story__big" id="storyBig" aria-hidden="true">01</p>
+    <p class="story__temp" id="storyTemp" aria-hidden="true"></p>
+
     <div class="story__head">
       <p class="eyebrow">STORY</p>
-      <h2 class="story__title" id="storyTitle">黄金色が<br>できるまで。</h2>
-      <p class="story__intro">ただのポテトに、4つの手間をかけています。</p>
-    </div>
-
-    <div class="story__media" aria-hidden="true">
-      <div class="story__m is-active" data-i="0"><img src="assets/img/story-cut.webp" alt="" loading="lazy" width="768" height="1152"></div>
-      <div class="story__m" data-i="1"><video src="assets/video/story-fry.mp4" poster="assets/img/poster-story-fry.webp" muted playsinline loop preload="none"></video></div>
-      <div class="story__m" data-i="2"><video src="assets/video/story-toss.mp4" poster="assets/img/poster-story-toss.webp" muted playsinline loop preload="none"></video></div>
-      <div class="story__m" data-i="3"><video src="assets/video/story-salt.mp4" poster="assets/img/poster-story-salt.webp" muted playsinline loop preload="none"></video><div class="salt-fall" id="saltFall"></div></div>
-      <p class="story__temp" id="storyTemp"></p>
+      <h2 data-kinetic class="story__title" id="storyTitle">黄金色ができるまで。</h2>
     </div>
 
     <ol class="story__list">
       <li class="story__s is-active" data-i="0">
-        <p class="story__no">01</p><h3>手で切る</h3>
+        <p class="story__no">01 / CUT</p><h3>手で切る</h3>
         <p>北海道産の男爵とメークインを、季節ごとに配合。毎朝、店で皮付きのままカットします。断面が粗いほど、塩がよく絡みます。</p>
       </li>
       <li class="story__s" data-i="1">
-        <p class="story__no">02</p><h3>2度揚げる</h3>
+        <p class="story__no">02 / FRY</p><h3>2度揚げる</h3>
         <p>160℃でじっくり、180℃で一気に。外はガリッと、中はほくほくに。</p>
       </li>
       <li class="story__s" data-i="2">
-        <p class="story__no">03</p><h3>熱いうちに和える</h3>
+        <p class="story__no">03 / TOSS</p><h3>熱いうちに和える</h3>
         <p>揚げたてをボウルに移して、すぐに大きく和えます。油を切りながら、空気を含ませます。</p>
       </li>
       <li class="story__s" data-i="3">
-        <p class="story__no">04</p><h3>塩をふる</h3>
+        <p class="story__no">04 / SALT</p><h3>塩をふる</h3>
         <p>3種類の塩をブレンドして、高い位置から。熱いうちにしか、塩はなじみません。</p>
       </li>
     </ol>
@@ -142,7 +162,7 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
   <div class="sound__inner">
     <div class="sound__text reveal">
       <p class="eyebrow">SOUND</p>
-      <h2 id="soundTitle">この音が、<br>聞こえたら。</h2>
+      <h2 data-kinetic id="soundTitle">この音が、<br>聞こえたら。</h2>
       <p>揚げたてのポテトは、折るとサクッと鳴ります。<br>画面のポテトを、タップしてみてください。</p>
       <p class="sound__note">🔈 音が出ます（タップしたときだけ）</p>
       <button class="sound__mute" id="soundMute" type="button" aria-pressed="false">音：ON</button>
@@ -164,7 +184,7 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
   <div class="cut__inner">
     <div class="cut__text reveal">
       <p class="eyebrow">CUT</p>
-      <h2 id="cutTitle">同じ芋でも、<br>切り方で<br>別の食べもの。</h2>
+      <h2 data-kinetic id="cutTitle">同じ芋でも、<br>切り方で<br>別の食べもの。</h2>
       <div class="cut__tabs" role="tablist" aria-label="カットを選ぶ">
         <button role="tab" aria-selected="true" data-cut="0">細切り</button>
         <button role="tab" aria-selected="false" data-cut="1">定番</button>
@@ -185,6 +205,13 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
       <i class="cut__shadow" aria-hidden="true"></i>
     </div>
   </div>
+</section>
+
+<!-- 5.5 映像の帯：DIP IT. -->
+<section class="band band--dip" aria-label="ソースにつけて">
+  <div class="band__media"><video data-autoplay src="assets/video/band-dip.mp4" poster="assets/img/poster-band-dip.webp" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+  <p class="band__word" aria-hidden="true"><span>DIP IT.</span><span>DIP IT.</span><span>DIP IT.</span></p>
+  <p class="band__jp">ソースに、たっぷりつけて。</p>
 </section>
 
 <!-- 6. 味とソース -->
@@ -225,13 +252,20 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
   </div>
 </section>
 
+<!-- 6.4 映像の帯：FIRE IT UP. -->
+<section class="band band--fire" aria-label="炎で焼いてのせる">
+  <div class="band__media"><video data-autoplay src="assets/video/band-fire.mp4" poster="assets/img/poster-band-fire.webp" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+  <p class="band__word" aria-hidden="true"><span>FIRE IT UP.</span><span>FIRE IT UP.</span><span>FIRE IT UP.</span></p>
+  <p class="band__jp">炎で焼いて、ポテトにのせる。</p>
+</section>
+
 <!-- 6.5 LOADED -->
 <section class="loaded" id="loaded" aria-labelledby="loadedTitle">
   <svg class="loaded__drip" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V34C1400 34 1392 70 1370 70S1342 34 1300 34 1240 40 1228 88 1190 104 1180 70 1150 34 1100 34 1010 36 1000 58 975 62 966 40 930 34 860 34 790 38 780 96 742 116 732 70 700 34 640 34 560 36 550 60 520 66 512 42 480 34 420 34 340 36 330 84 296 100 286 62 260 34 200 34 120 38 110 64 82 68 74 44 40 34 0 34Z"/></svg>
   <div class="loaded__inner">
     <div class="loaded__head reveal">
       <p class="eyebrow eyebrow--cheese">LOADED FRIES</p>
-      <h2 id="loadedTitle">ポテトは、<br class="sp">まだ盛れる。</h2>
+      <h2 data-kinetic id="loadedTitle">ポテトは、<br class="sp">まだ盛れる。</h2>
       <p>とろけるチェダー、炎で焼いた牛肉、刻んだハラペーニョ。<br>揚げたての上に、全部のせ。</p>
     </div>
     <ul class="loaded__list">
@@ -255,7 +289,7 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
 <section class="menu slant" id="menu" aria-labelledby="menuTitle">
   <div class="menu__inner">
     <div class="menu__head reveal">
-      <h2 class="menu__title" id="menuTitle">MENU</h2>
+      <h2 data-kinetic class="menu__title" id="menuTitle">MENU</h2>
       <p>価格はすべて税込です。ソースは1つ80円、味の変更は無料。</p>
     </div>
     <ul class="menu__grid">
@@ -314,7 +348,7 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
   <div class="shops__inner">
     <div class="shops__head reveal">
       <p class="eyebrow eyebrow--dark">SHOPS</p>
-      <h2 id="shopsTitle">揚げたてに、<br class="sp">会いに来て。</h2>
+      <h2 data-kinetic id="shopsTitle">揚げたてに、<br class="sp">会いに来て。</h2>
     </div>
     <ul class="shops__list">
       <li class="shop reveal" style="--d:0s">
@@ -366,7 +400,7 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
     <li><button class="js-demo" type="button">TikTok</button></li>
     <li><button class="js-demo" type="button">X</button></li>
   </ul>
-  <p class="footer__note">このサイトは制作サンプルです。実在の店舗・商品ではありません。<br>店舗の住所・価格・キャンペーンはすべて架空のものです。</p>
+  <p class="footer__note">このサイトは制作サンプルです。実在の店舗・商品ではありません。<br>店舗の住所・価格・キャンペーンはすべて架空のものです。<br>一部の映像：Mixkit（無料素材）</p>
   <p class="footer__copy">© SALT &amp; GOLD（サンプル）</p>
 </footer>
 
