@@ -210,6 +210,15 @@
     root.classList.add('is-hero');
     if (withFlash) setTimeout(flash, 900);
     startFvVideo();
+    startFvBg();
+  }
+
+  /* PCだけ：FVの背景いっぱいに流す映像 */
+  function startFvBg() {
+    const bg = $('#fvBg');
+    if (!bg || !MOTION || isSP() || bg.src) return;
+    bg.src = bg.dataset.src;
+    bg.play().catch(() => {});
   }
 
   /* ---------- 1. メイン画面の動画：2本を重ねて継ぎ目を溶かす ---------- */
