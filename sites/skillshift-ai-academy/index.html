@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="src/styles.css?v=23">
-<script src="src/script.js?v=23" defer></script>
+<link rel="preload" as="image" href="assets/images/fv-bg.webp" media="(min-width:761px)">
+<link rel="stylesheet" href="src/styles.css?v=24">
+<script src="src/script.js?v=24" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -27,10 +28,11 @@
 <main id="main">
 
 <!-- ================= FV ================= -->
-<section class="fv" id="top" aria-labelledby="fvTitle">
- <div class="fv-bg" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span><span class="big-arrow ba-blue" data-par="-.12"></span></div>
+<section class="fv fv4" id="top" aria-labelledby="fvTitle">
+ <div class="fv-bg" aria-hidden="true"><span class="fv-light"></span><span class="fv-beam b1"></span><span class="fv-beam b2"></span><span class="fv-beam b3"></span></div>
  <div class="wrap fv-grid">
   <div class="fv-copy">
+   <img class="fv-key-sp" src="assets/images/fv-key.webp" alt="" width="900" height="900" aria-hidden="true">
    <p class="eyebrow fv-in" style="--i:0"><span class="pulse" aria-hidden="true"></span>会社員のための 生成AI実務スクール</p>
    <h1 class="fv-title" id="fvTitle" aria-label="AIを、使える人に。">
     <span class="ln fv-in" style="--i:1" aria-hidden="true">AIを、</span>
@@ -48,7 +50,8 @@
   <div class="fv-visual">
    <div class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="stk" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/></defs><text><textPath href="#stk">NO CODE ・ FOR BUSINESS ・ AI SKILL ・ </textPath></text></svg><b>未経験<br>から</b></div>
    <ul class="fchips" aria-hidden="true"><li class="fc1"><i></i>ChatGPT</li><li class="fc2"><i></i>Claude</li><li class="fc3"><i></i>Excel</li><li class="fc4"><i></i>Codex</li></ul>
-   <figure class="fv-photo"><img src="assets/images/hero.webp" alt="ノートパソコンで仕事を進める会社員の女性（イメージ）" width="1024" height="1536" fetchpriority="high"></figure>
+   <figure class="fv-photo"><img src="assets/images/fv-worker.webp" alt="夜のオフィスでAIを使って仕事を進める会社員の女性（イメージ）" width="880" height="1100" fetchpriority="high"></figure>
+   <img class="fv-key3d" src="assets/images/fv-key.webp" alt="" width="900" height="900" aria-hidden="true" data-par="-.08">
    <div class="demo" aria-hidden="true">
     <div class="demo-bar"><i></i><i></i><i></i><span id="demoTag">提案資料</span></div>
     <div class="demo-body">
