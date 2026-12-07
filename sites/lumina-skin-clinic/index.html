@@ -1,219 +1,398 @@
 <!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="LUMINA SKIN CLINICのフォトフェイシャルM22紹介ページ" />
-    <title>LUMINA SKIN CLINIC | フォトフェイシャルM22</title>
-    <link rel="preload" as="image" href="assets/images/hero-woman.png" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero__bg" aria-hidden="true">
-          <img class="hero__image" src="assets/images/hero-woman.png" alt="" width="1122" height="1402" />
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="シミ・くすみ・赤み・毛穴・ハリ。重なる肌悩みに、顔全体へ光をあてるフォトフェイシャルM22。医師の診察のもと、肌に合わせた設定で照射します。初回限定 顔全体1回 8,900円（税込）。" />
+<meta name="theme-color" content="#070718" />
+<title>LUMINA SKIN CLINIC | フォトフェイシャルM22 ― 重なる肌悩みに、ひと筋の光を。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" />
+<link rel="preload" as="image" href="assets/images/hero.webp" />
+<link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+<a class="skip" href="#concern">本文へ移動</a>
+
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="logo" href="#top" aria-label="LUMINA SKIN CLINIC トップへ">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a9b8"/><stop offset=".35" stop-color="#e8c98f"/><stop offset=".65" stop-color="#9fd3cf"/><stop offset="1" stop-color="#b7a5e6"/></linearGradient></defs><path d="M20 2 23 17 38 20 23 23 20 38 17 23 2 20 17 17Z" fill="url(#lg)"/><circle cx="20" cy="20" r="2.6" fill="#fff"/></svg>
+      <span class="logo-t"><b>LUMINA</b><small>SKIN CLINIC</small></span>
+    </a>
+    <nav class="gnav" aria-label="ページ内メニュー">
+      <a href="#concern">お悩み</a><a href="#ipl">IPLとは</a><a href="#feature">特徴</a><a href="#price">料金</a><a href="#flow">流れ</a><a href="#faq">よくある質問</a>
+    </nav>
+    <a class="hd-cta" href="#reserve"><span>無料カウンセリング</span><i aria-hidden="true"></i></a>
+  </div>
+</header>
+
+<main>
+<!-- ============ FV ============ -->
+<section class="fv" id="top" aria-labelledby="fv-title">
+  <div class="fv-bg" aria-hidden="true"><canvas class="fv-dust" id="dust"></canvas></div>
+  <div class="fv-in">
+    <div class="fv-copy">
+      <p class="fv-eyebrow"><span class="prism-dot"></span>PHOTOFACIAL M22 <em>/</em> IPL光治療</p>
+      <h1 id="fv-title" class="fv-title">
+        <span class="ln"><span>重なる肌悩みに、</span></span>
+        <span class="ln"><span>ひと筋の<b class="hi">光</b>を。</span></span>
+      </h1>
+      <p class="fv-lead">シミ・くすみ・赤み・毛穴・ハリ。<br class="pc">いくつもの悩みに、顔全体へ光をあてる<br class="pc">フォトフェイシャルM22で。</p>
+      <div class="fv-offer">
+        <div class="fv-price">
+          <p class="fv-price-tag"><span>初回限定</span>顔全体1回</p>
+          <p class="fv-price-num"><strong data-count="8900">8,900</strong><span>円</span><small>（税込）</small></p>
         </div>
+        <a class="btn btn-main" href="#reserve"><span>無料カウンセリングを予約</span><i aria-hidden="true"></i></a>
+      </div>
+      <ul class="fv-assure"><li>医師が診察してからご案内</li><li>相談だけでもOK・無理な勧誘なし</li></ul>
+    </div>
 
-        <div class="hero__inner">
-          <header class="hero__header">
-            <img class="hero__logo" src="assets/images/logo-lumina.png" alt="LUMINA SKIN CLINIC ルミナスキンクリニック" width="2508" height="627" />
-            <a class="hero__top-cta" href="#reservation" aria-label="無料カウンセリングを予約する">
-              <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
-              <span class="hero__top-cta-text"><small>24時間受付・簡単予約</small><strong>無料カウンセリングを予約する</strong></span>
-              <span class="arrow" aria-hidden="true">›</span>
-            </a>
-          </header>
+    <div class="fv-visual">
+      <div class="orb" aria-hidden="true">
+        <span class="orb-glow"></span>
+        <span class="orb-orbit"></span>
+        <span class="orb-ring"></span>
+        <span class="orb-dot"></span>
+      </div>
+      <div class="fv-photo">
+        <img src="assets/images/hero.webp" alt="光を浴びて透明感のある素肌の女性" width="900" height="1125" fetchpriority="high" />
+        <span class="fv-beam" aria-hidden="true"></span>
+        <span class="fv-flare" aria-hidden="true"></span>
+      </div>
+      <ul class="fv-chips" aria-hidden="true">
+        <li class="c1" style="--c:#ffd27a">シミ</li><li class="c2" style="--c:#b99bff">くすみ</li><li class="c3" style="--c:#ff7bc0">赤み</li><li class="c4" style="--c:#7fb6ff">毛穴</li><li class="c5" style="--c:#7cf0d0">ハリ</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fv-big" aria-hidden="true">Luminous</p>
+  <div class="sparks" id="sparks" aria-hidden="true"></div>
+  <a class="fv-scroll" href="#concern" aria-label="下へスクロール"><span>Scroll</span><i></i></a>
+</section>
 
-          <div class="hero__copy">
-            <h1 id="hero-title"><span>肌悩みは、</span><span class="accent">ひとつじゃない。</span><span>光でまとめて、</span><span>透明感のある</span><span>素肌へ。</span></h1>
-            <p class="hero__lead">シミ・そばかす・くすみ・赤み・毛穴・ハリ不足に。</p>
-            <p class="hero__sublead">美容皮膚科のIPL光治療</p>
-            <p class="hero__treatment">フォトフェイシャルM22</p>
-          </div>
+<div class="marq" aria-hidden="true"><div class="marq-t"><span>Clear <i>✦</i> Bright <i>✦</i> Even tone <i>✦</i> Smooth <i>✦</i> Firm <i>✦</i> Radiant <i>✦</i>&nbsp;</span><span>Clear <i>✦</i> Bright <i>✦</i> Even tone <i>✦</i> Smooth <i>✦</i> Firm <i>✦</i> Radiant <i>✦</i>&nbsp;</span></div></div>
 
-          <ul class="hero__benefits" aria-label="期待できる肌悩みへのアプローチ">
-            <li class="benefit benefit--spot"><svg class="benefit__icon" viewBox="0 0 32 28" aria-hidden="true"><circle cx="16" cy="14" r="3"/><circle cx="7" cy="8" r="1.5"/><circle cx="25" cy="9" r="1.5"/><circle cx="9" cy="21" r="1.5"/><path d="M16 2v5M16 21v5M4 14h5M23 14h5"/></svg><span>シミ・<br />そばかすに</span></li>
-            <li class="benefit benefit--glow"><svg class="benefit__icon" viewBox="0 0 32 28" aria-hidden="true"><path d="m9 3 1.8 5.2L16 10l-5.2 1.8L9 17l-1.8-5.2L2 10l5.2-1.8L9 3ZM23 11l1.5 4.5L29 17l-4.5 1.5L23 23l-1.5-4.5L17 17l4.5-1.5L23 11Z"/></svg><span>くすみ・<br />透明感に</span></li>
-            <li class="benefit benefit--firm"><svg class="benefit__icon" viewBox="0 0 32 28" aria-hidden="true"><path d="M16 3c4.4 5.7 6.5 9.1 6.5 13.1a6.5 6.5 0 0 1-13 0C9.5 12.1 11.6 8.7 16 3Z"/><path d="M4 21h7M21 21h7M3 25h9M20 25h9"/></svg><span>ハリ・<br />毛穴ケアに</span></li>
-          </ul>
+<!-- ============ 01 CONCERN ============ -->
+<section class="sec concern" id="concern" aria-labelledby="concern-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-no"><em>01</em> Concern</p>
+      <h2 id="concern-title" class="sec-title">その悩み、<br class="sp">ひとつだけですか？</h2>
+      <p class="sec-lead">気になるものを、いくつでもタップしてください。</p>
+    </div>
 
-          <div class="hero__offer" id="reservation">
-            <div class="hero__offer-top">
-              <div class="hero__price">
-                <div class="hero__price-labels"><span>初回限定</span><span>顔全体1回</span></div>
-                <p><strong>8,900</strong><span>円</span><small>（税込）</small></p>
-              </div>
-              <div class="hero__note"><p>医師の診察のもと、</p><p>肌状態を確認してから施術をご案内します。</p><p>はじめての美容医療でも<br />安心してご相談ください。</p></div>
-            </div>
-            <a class="hero__main-cta" href="#reservation">まずは無料カウンセリングへ <span aria-hidden="true">›</span></a>
-            <ul class="hero__assurance"><li>無理な契約はありません</li><li>肌状態の確認だけでもOK</li></ul>
-          </div>
+    <div class="concern-grid">
+      <div class="concern-pick rv" role="group" aria-label="気になる肌悩みを選ぶ">
+        <button type="button" class="pick" data-c="シミ・そばかす" aria-pressed="false"><span class="pick-ic ic-spot"></span><b>シミ・そばかす</b><small>頬や目元の茶色い点</small></button>
+        <button type="button" class="pick" data-c="くすみ" aria-pressed="false"><span class="pick-ic ic-dull"></span><b>くすみ</b><small>顔色が暗く、疲れて見える</small></button>
+        <button type="button" class="pick" data-c="赤み" aria-pressed="false"><span class="pick-ic ic-red"></span><b>赤み・色ムラ</b><small>頬や小鼻まわりの赤さ</small></button>
+        <button type="button" class="pick" data-c="毛穴" aria-pressed="false"><span class="pick-ic ic-pore"></span><b>毛穴の目立ち</b><small>ファンデで隠しきれない</small></button>
+        <button type="button" class="pick" data-c="ハリ不足" aria-pressed="false"><span class="pick-ic ic-firm"></span><b>ハリ・ツヤ不足</b><small>夕方になると肌がしぼむ</small></button>
+        <button type="button" class="pick" data-c="キメ" aria-pressed="false"><span class="pick-ic ic-tex"></span><b>キメの乱れ</b><small>化粧ノリが悪い日が増えた</small></button>
+      </div>
+
+      <div class="concern-result rv" aria-live="polite">
+        <div class="cr-ring" aria-hidden="true">
+          <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" class="cr-track"/><circle cx="100" cy="100" r="86" class="cr-bar" id="crBar"/></svg>
+          <p class="cr-num"><b id="crNum">0</b><span>/ 6</span></p>
         </div>
-      </section>
+        <p class="cr-msg" id="crMsg">まずは、気になる悩みを<br>選んでみてください。</p>
+        <p class="cr-sub">年齢・紫外線・生活習慣の影響で、肌悩みはいくつも重なって現れます。だからこそ、<strong>顔全体にアプローチできる治療</strong>を選ぶことが大切です。</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <section class="offer-section" id="offer" aria-labelledby="offer-title">
-        <div class="section-card">
-          <div class="section-number" aria-hidden="true">02</div>
-          <h2 id="offer-title" class="section-title">初回限定価格・ご案内</h2>
+<!-- ============ 02 IPL ============ -->
+<section class="sec ipl" id="ipl" aria-labelledby="ipl-title">
+  <div class="ipl-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-no"><em>02</em> What is IPL</p>
+      <h2 id="ipl-title" class="sec-title">ひとつの光に、<br class="sp">いくつもの色。</h2>
+      <p class="sec-lead">IPL（Intense Pulsed Light）は、幅広い波長をもつ光。<br class="pc">波長ごとに届く深さや反応するものが違うため、複数の肌悩みに一度にアプローチできます。</p>
+    </div>
 
-          <div class="offer-box">
-            <div class="offer-box__content">
-              <p class="offer-box__label">初回限定</p>
-              <p class="offer-box__menu">顔全体 1回</p>
-              <p class="offer-box__price"><strong>8,900</strong><span>円</span><small>（税込）</small></p>
-              <p class="offer-box__text">医師の診察のもと、肌状態を確認してから施術をご案内します。<br />はじめての美容医療でも相談しやすいよう、初回価格をご用意しました。</p>
-            </div>
-            <div class="offer-box__image-wrap" aria-hidden="true"><img src="assets/images/offer-woman.png" alt="" class="offer-box__image" width="1122" height="1402" loading="lazy" decoding="async" /></div>
-          </div>
+    <div class="spec rv">
+      <div class="spec-tabs" role="tablist" aria-label="IPLの光が反応するもの">
+        <button role="tab" class="spec-tab is-on" aria-selected="true" aria-controls="sp1" id="st1" data-pos="18"><span>メラニン</span><small>シミ・そばかす・くすみ</small></button>
+        <button role="tab" class="spec-tab" aria-selected="false" aria-controls="sp2" id="st2" data-pos="42" tabindex="-1"><span>ヘモグロビン</span><small>赤み・色ムラ</small></button>
+        <button role="tab" class="spec-tab" aria-selected="false" aria-controls="sp3" id="st3" data-pos="74" tabindex="-1"><span>真皮層</span><small>ハリ・毛穴・キメ</small></button>
+      </div>
+      <div class="spec-bar" aria-hidden="true">
+        <div class="spec-grad"></div>
+        <span class="spec-pin" id="specPin"></span>
+        <div class="spec-scale"><span>500nm</span><span>700nm</span><span>900nm</span><span>1200nm</span></div>
+      </div>
+      <div class="spec-skin" aria-hidden="true">
+        <div class="layer l1"><span>表皮</span></div><div class="layer l2"><span>真皮</span></div><div class="layer l3"><span>皮下組織</span></div>
+        <span class="ray" id="specRay"></span>
+      </div>
+      <div class="spec-panels">
+        <div class="spec-panel is-on" role="tabpanel" id="sp1" aria-labelledby="st1"><h3>メラニンに反応して、<br class="sp">シミ・そばかすへ</h3><p>表皮にあるメラニン（茶色い色素）に光が反応。シミ・そばかすが浮き上がり、数日〜1週間ほどかけて、かさぶたのように少しずつはがれていきます。肌全体のトーンも明るい印象に。</p></div>
+        <div class="spec-panel" role="tabpanel" id="sp2" aria-labelledby="st2" hidden><h3>ヘモグロビンに反応して、<br class="sp">赤みへ</h3><p>赤みの原因となる毛細血管のヘモグロビンに光が反応。頬や小鼻まわりの赤み・色ムラにアプローチし、均一な肌色を目指します。</p></div>
+        <div class="spec-panel" role="tabpanel" id="sp3" aria-labelledby="st3" hidden><h3>真皮に届いて、<br class="sp">ハリ・毛穴・キメへ</h3><p>長めの波長は真皮層まで届き、肌のハリを支える働きをサポート。毛穴の目立ちやキメの乱れなど、肌質そのものの印象を整えます。</p></div>
+      </div>
+    </div>
 
-          <a href="#reservation" class="section-main-cta">まずは無料カウンセリングへ <span aria-hidden="true">›</span></a>
-          <ul class="section-assurance"><li>無理な契約はありません</li><li>肌状態の確認だけでもOK</li></ul>
+    <div class="vs rv">
+      <h3 class="vs-title">レーザーとのちがい</h3>
+      <table class="vs-table">
+        <thead><tr><th scope="col"></th><th scope="col" class="is-me">IPL（フォトフェイシャルM22）</th><th scope="col">一般的なレーザー治療</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">照射のしかた</th><td class="is-me">顔全体に、面で照射</td><td>気になる一点に集中</td></tr>
+          <tr><th scope="row">得意なこと</th><td class="is-me">複数の悩み・肌全体の色ムラ</td><td>濃いシミを狙って取る</td></tr>
+          <tr><th scope="row">ダウンタイム</th><td class="is-me">比較的少なめ</td><td>テープ保護が必要な場合も</td></tr>
+        </tbody>
+      </table>
+      <p class="note">※シミの種類によっては、レーザーなど別の治療が適している場合があります。診察時にご案内します。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 FEATURE ============ -->
+<section class="sec feature" id="feature" aria-labelledby="feature-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-no"><em>03</em> Our care</p>
+      <h2 id="feature-title" class="sec-title t-long">LUMINAの<br class="sp">フォトフェイシャルM22、<br>3つのこだわり。</h2>
+    </div>
+
+    <article class="ft rv">
+      <figure class="ft-img"><img src="assets/images/consult.webp" alt="医師が拡大スコープで患者の頬の肌状態を確認している様子" width="800" height="1000" loading="lazy" decoding="async" /></figure>
+      <div class="ft-body">
+        <p class="ft-no">Point <em>01</em></p>
+        <h3>医師が肌を診てから、<br>照射します。</h3>
+        <p>シミにはいくつかの種類があり、なかにはIPLが向かないものもあります。当院では施術の前に必ず医師が肌を診察。いまの肌に本当に合う治療かどうかを判断してからご案内します。</p>
+        <ul class="ft-tags"><li>医師の診察つき</li><li>肌状態をチェック</li><li>美容医療がはじめてでも</li></ul>
+      </div>
+    </article>
+
+    <article class="ft ft-rev rv">
+      <figure class="ft-img"><img src="assets/images/device.webp" alt="柔らかく発光するIPL光治療機器のハンドピース（イメージ）" width="900" height="900" loading="lazy" decoding="async" /></figure>
+      <div class="ft-body">
+        <p class="ft-no">Point <em>02</em></p>
+        <h3>悩みごとに、<br>光の設定を変えます。</h3>
+        <p>M22は、照射する波長を切り替えるフィルターや出力、照射の間隔を細かく調整できる機器です。シミを優先したい日、赤みを抑えたい日。同じ「顔全体」でも、肌と目的に合わせて設定を組み立てます。</p>
+        <ol class="ft-steps"><li><b>診る</b>肌状態とお悩みを確認</li><li><b>選ぶ</b>波長・出力を調整</li><li><b>照らす</b>顔全体に照射</li></ol>
+      </div>
+    </article>
+
+    <article class="ft rv">
+      <figure class="ft-img"><img src="assets/images/care.webp" alt="冷却ジェルを塗った頬にIPLを照射している施術風景" width="1200" height="800" loading="lazy" decoding="async" /></figure>
+      <div class="ft-body">
+        <p class="ft-no">Point <em>03</em></p>
+        <h3>その日のうちに、<br>いつもの毎日へ。</h3>
+        <p>照射時間は顔全体で約15〜20分が目安。施術後に赤みやほてりが出ることがありますが、多くは時間とともに落ち着きます。肌状態に問題がなければ、施術後すぐにメイクをしてお帰りいただけます。</p>
+        <dl class="ft-stats"><div><dt>照射時間</dt><dd><b>15〜20</b>分</dd></div><div><dt>施術後のメイク</dt><dd><b>当日</b>OK<sup>※</sup></dd></div><div><dt>ダウンタイム</dt><dd><b>少なめ</b></dd></div></dl>
+        <p class="note">※肌状態により異なります。痛みやダウンタイムの感じ方には個人差があります。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ MOVIE ============ -->
+<section class="movie" aria-label="施術室の様子">
+  <video class="movie-v" src="assets/video/room.mp4" poster="assets/images/room.webp" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="movie-cap rv">
+    <p class="movie-en">Private treatment room</p>
+    <p class="movie-jp">ホテルのような<br class="sp">完全個室で、<br>ひとりの時間を。</p>
+  </div>
+</section>
+
+<!-- ============ 04 COURSE ============ -->
+<section class="sec course" id="course" aria-labelledby="course-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-no"><em>04</em> Process</p>
+      <h2 id="course-title" class="sec-title">1回で感じて、<br class="sp">重ねて育てる。</h2>
+      <p class="sec-lead">フォトフェイシャルは、回数を重ねるほど肌全体の印象が整っていく治療です。<br class="pc">3〜4週間に1回、5回程度がひとつの目安です。</p>
+    </div>
+    <ol class="tl">
+      <li class="rv"><span class="tl-dot" aria-hidden="true"></span><p class="tl-when">1回目</p><h3>肌のトーンが<br>明るい印象に</h3><p>くすみが晴れたような明るさを感じる方が多い時期。シミ・そばかすが一時的に濃く浮き、少しずつはがれていきます。</p></li>
+      <li class="rv"><span class="tl-dot" aria-hidden="true"></span><p class="tl-when">2〜3回目</p><h3>色ムラ・赤みが<br>なじんでくる</h3><p>点在するシミ・そばかすや赤みが目立ちにくくなり、ファンデーションの量が減ったと感じる方も。</p></li>
+      <li class="rv"><span class="tl-dot" aria-hidden="true"></span><p class="tl-when">5回目〜</p><h3>素肌そのものに<br>自信を</h3><p>肌全体の均一感やハリ・キメの整いを目指す段階。以降は肌状態に合わせたメンテナンスをご提案します。</p></li>
+    </ol>
+    <p class="note center">※上記は一般的な経過の一例です。効果の感じ方・必要な回数や間隔には個人差があり、診察時にご案内します。</p>
+  </div>
+</section>
+
+<!-- ============ 05 PRICE ============ -->
+<section class="sec price" id="price" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-no"><em>05</em> Price</p>
+      <h2 id="price-title" class="sec-title">はじめての方へ、<br class="sp">初回限定価格。</h2>
+    </div>
+    <div class="pc-card rv">
+      <div class="pc-shine" aria-hidden="true"></div>
+      <div class="pc-left">
+        <p class="pc-label">FIRST TRIAL</p>
+        <h3>フォトフェイシャルM22<span>顔全体 1回</span></h3>
+        <p class="pc-num"><strong>8,900</strong><span>円</span><small>（税込）</small></p>
+        <p class="pc-sub">はじめての美容医療でも試しやすいよう、初回価格をご用意しました。</p>
+      </div>
+      <div class="pc-right">
+        <p class="pc-in-title">初回に含まれるもの</p>
+        <ul class="pc-in"><li><b>カウンセリング</b>お悩み・ご希望・施術歴の確認</li><li><b>医師の診察</b>施術できる肌かどうかを判断</li><li><b>顔全体の照射 1回</b>肌に合わせた設定で照射</li></ul>
+        <a class="btn btn-main w100" href="#reserve"><span>無料カウンセリングを予約</span><i aria-hidden="true"></i></a>
+        <p class="note">※自由診療（保険適用外）です。2回目以降の料金・回数プランは診察時にご案内します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 FLOW ============ -->
+<section class="sec flow" id="flow" aria-labelledby="flow-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="sec-no"><em>06</em> Flow</p>
+      <h2 id="flow-title" class="sec-title">ご予約から、<br class="sp">施術後まで。</h2>
+      <p class="sec-lead">当日は、ご来院からお帰りまで約60〜90分が目安です。</p>
+    </div>
+    <div class="flow-grid">
+      <div class="day rv" aria-label="当日の所要時間の目安">
+        <p class="day-en">Your visit</p>
+        <p class="day-total"><b>60–90</b>分<small>ご来院からお帰りまで（目安）</small></p>
+        <ol class="day-bar">
+          <li style="--w:20"><span>カウンセリング</span><em>約15分</em></li>
+          <li style="--w:14"><span>医師の診察</span><em>約10分</em></li>
+          <li style="--w:14"><span>洗顔・準備</span><em>約10分</em></li>
+          <li style="--w:26" class="is-key"><span>照射</span><em>約15〜20分</em></li>
+          <li style="--w:14"><span>アフターケア・メイク</span><em>約10分</em></li>
+        </ol>
+        <p class="note">※初回は問診票のご記入があるため、少しお時間をいただきます。</p>
+      </div>
+      <ol class="flow-list">
+        <li class="rv"><span class="fl-n">01</span><div><h3>WEB予約</h3><p>このページのフォームから、ご希望の日時をお選びください。24時間受け付けています。</p></div></li>
+        <li class="rv"><span class="fl-n">02</span><div><h3>カウンセリング</h3><p>肌のお悩み、ご希望、これまでの施術歴などをお伺いします。</p></div></li>
+        <li class="rv"><span class="fl-n">03</span><div><h3>医師の診察</h3><p>医師が肌状態を確認し、施術ができるか、どんな設定が合うかをご説明します。</p></div></li>
+        <li class="rv"><span class="fl-n">04</span><div><h3>洗顔・照射</h3><p>メイクを落とし、冷却ジェルを塗って顔全体に照射します。照射時間は約15〜20分です。</p></div></li>
+        <li class="rv"><span class="fl-n">05</span><div><h3>アフターケア</h3><p>保湿と紫外線対策をご案内します。肌状態に問題がなければ、メイクをしてお帰りいただけます。</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 DOCTOR ============ -->
+<section class="sec doctor" id="doctor" aria-labelledby="doctor-title">
+  <div class="wrap doctor-in">
+    <div class="doctor-txt rv">
+      <p class="sec-no"><em>07</em> Message</p>
+      <h2 id="doctor-title" class="doctor-q">「隠す」肌から、<br>「見せたくなる」肌へ。</h2>
+      <p>ファンデーションを重ねるほど、素肌に自信がなくなっていく。そんなお声を、診察室でたくさん伺ってきました。</p>
+      <p>肌悩みはひとつではなく、そのぶん治療の選び方も人それぞれです。だからこそ、まずは肌をしっかり診て、無理のない治療をご提案したいと考えています。気になることがあれば、どんな小さなことでもご相談ください。</p>
+      <p class="doctor-sign">LUMINA SKIN CLINIC 院長<b>白石 綾</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 FAQ ============ -->
+<section class="sec faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <div class="sec-head rv">
+      <p class="sec-no"><em>08</em> Q&amp;A</p>
+      <h2 id="faq-title" class="sec-title">よくあるご質問</h2>
+    </div>
+    <div class="faq-list rv">
+      <details><summary><span class="q">Q</span>痛みはありますか？</summary><div class="a"><p>輪ゴムで軽くはじかれるような刺激や、温かさを感じる場合があります。冷却ジェルを使い、出力も肌に合わせて調整します。感じ方には個人差があります。</p></div></details>
+      <details><summary><span class="q">Q</span>何回くらい受ける必要がありますか？</summary><div class="a"><p>3〜4週間に1回、5回程度がひとつの目安ですが、肌状態やお悩みによって異なります。診察時に目安をご案内します。</p></div></details>
+      <details><summary><span class="q">Q</span>ダウンタイムはありますか？</summary><div class="a"><p>赤みやほてりが出る場合がありますが、多くは時間の経過とともに落ち着きます。シミ・そばかすは一時的に濃くなり、数日〜1週間ほどでかさぶたのようにはがれていきます。</p></div></details>
+      <details><summary><span class="q">Q</span>施術後すぐにメイクはできますか？</summary><div class="a"><p>肌状態に問題がなければ、施術後すぐにメイクが可能です。施術後の状態を確認し、スタッフよりご案内します。</p></div></details>
+      <details><summary><span class="q">Q</span>シミは完全に消えますか？</summary><div class="a"><p>効果には個人差があります。シミの種類によっては、IPLよりレーザーなど別の治療が適している場合もあり、その際は診察時にご提案します。</p></div></details>
+      <details><summary><span class="q">Q</span>相談だけでも大丈夫ですか？</summary><div class="a"><p>はい。肌状態の確認や治療内容のご相談だけでも可能です。無理な勧誘や、その場での契約のお願いはいたしません。</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 RISK ============ -->
+<section class="sec risk" id="risk" aria-labelledby="risk-title">
+  <div class="wrap narrow">
+    <h2 id="risk-title" class="risk-title">リスク・副作用・注意事項</h2>
+    <dl class="risk-list">
+      <div><dt>治療内容</dt><dd>IPL（光治療機器 フォトフェイシャルM22）を顔全体に照射する自由診療（保険適用外）です。</dd></div>
+      <div><dt>費用</dt><dd>初回限定 顔全体1回 8,900円（税込）。2回目以降は診察時にご案内します。</dd></div>
+      <div><dt>回数・期間の目安</dt><dd>3〜4週間に1回、5回程度。肌状態により異なります。</dd></div>
+      <div><dt>主なリスク・副作用</dt><dd>赤み、ほてり、ひりつき、乾燥、かさぶた、色素沈着、炎症、まれにやけど・水ぶくれが生じる場合があります。</dd></div>
+      <div><dt>施術を受けられない方</dt><dd>妊娠中・授乳中の方、強い日焼けがある方、光過敏症の方、施術部位に治療中の皮膚疾患がある方などは、施術を受けられない場合があります。</dd></div>
+    </dl>
+    <p class="note">※効果の感じ方や必要な回数には個人差があります。詳しくは医師の診察時にご説明します。</p>
+  </div>
+</section>
+
+<!-- ============ RESERVE ============ -->
+<section class="reserve" id="reserve" aria-labelledby="reserve-title">
+  <div class="reserve-img" aria-hidden="true"><img src="assets/images/smile.webp" alt="" width="900" height="1125" loading="lazy" decoding="async" /></div>
+  <div class="reserve-in">
+    <div class="reserve-head rv">
+      <p class="sec-no light"><em>Reserve</em> 24時間WEB予約</p>
+      <h2 id="reserve-title" class="reserve-title">鏡を見るのが、<br>少し楽しみになる。</h2>
+      <p class="reserve-lead">まずは無料カウンセリングで、いまの肌を一緒に見てみませんか。</p>
+      <p class="reserve-price"><span>初回限定・顔全体1回</span><strong>8,900</strong>円<small>（税込）</small></p>
+    </div>
+
+    <form class="rf rv" id="rf" novalidate>
+      <fieldset>
+        <legend>ご希望日</legend>
+        <div class="rf-days" id="rfDays" role="radiogroup" aria-label="ご希望日"></div>
+      </fieldset>
+      <fieldset>
+        <legend>時間帯</legend>
+        <div class="rf-chips" role="radiogroup" aria-label="時間帯">
+          <label><input type="radio" name="time" value="10:00〜13:00" required /><span>10–13時</span></label>
+          <label><input type="radio" name="time" value="13:00〜16:00" /><span>13–16時</span></label>
+          <label><input type="radio" name="time" value="16:00〜20:00" /><span>16–20時</span></label>
         </div>
-      </section>
-
-      <section class="recommend-section" id="recommend" aria-labelledby="recommend-title">
-        <div class="section-card">
-          <div class="section-number" aria-hidden="true">03</div>
-          <h2 id="recommend-title" class="section-title section-title--recommend"><span>こんなお悩みの方に</span><span>おすすめです</span></h2>
-
-          <div class="recommend-box">
-            <ul class="recommend-list">
-              <li>シミ・そばかすが気になる</li>
-              <li>肌全体のくすみを改善したい</li>
-              <li>ファンデーションで隠すメイクから卒業したい</li>
-              <li>赤みや色ムラが気になる</li>
-              <li>毛穴の開きが目立ってきた</li>
-              <li>肌にハリやツヤがほしい</li>
-              <li>エステや化粧品では物足りない</li>
-              <li>何から始めればいいかわからない</li>
-            </ul>
-            <div class="recommend-box__image-wrap" aria-hidden="true"><span class="question-mark">？</span><img src="assets/images/recommend-woman.png" alt="" class="recommend-box__image" width="1122" height="1402" loading="lazy" decoding="async" /></div>
-          </div>
-
-          <p class="recommend-message"><span>その肌悩み、</span><span>ひとつだけではありません。</span></p>
+      </fieldset>
+      <fieldset>
+        <legend>気になるお悩み<small>（複数可）</small></legend>
+        <div class="rf-chips" id="rfConcern">
+          <label><input type="checkbox" name="c" value="シミ・そばかす" /><span>シミ・そばかす</span></label>
+          <label><input type="checkbox" name="c" value="くすみ" /><span>くすみ</span></label>
+          <label><input type="checkbox" name="c" value="赤み" /><span>赤み</span></label>
+          <label><input type="checkbox" name="c" value="毛穴" /><span>毛穴</span></label>
+          <label><input type="checkbox" name="c" value="ハリ不足" /><span>ハリ</span></label>
+          <label><input type="checkbox" name="c" value="キメ" /><span>キメ</span></label>
         </div>
-      </section>
+      </fieldset>
+      <div class="rf-row">
+        <label class="rf-f"><span>お名前</span><input type="text" name="name" autocomplete="name" placeholder="例）山田 花子" required /></label>
+        <label class="rf-f"><span>電話番号</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-1234-5678" required /></label>
+      </div>
+      <p class="rf-err" id="rfErr" role="alert"></p>
+      <button class="btn btn-main w100" type="submit"><span>この内容で予約を申し込む</span><i aria-hidden="true"></i></button>
+      <p class="rf-note">無理な勧誘はありません。カウンセリングだけでも大丈夫です。<br />※デモサイトのため、実際には送信されません。</p>
+    </form>
+  </div>
+</section>
+</main>
 
-      <section class="problem-section" id="problem" aria-labelledby="problem-title">
-        <div class="section-card problem-card">
-          <div class="section-number" aria-hidden="true">04</div>
-          <h2 id="problem-title" class="section-title section-title--problem"><span>肌の悩みは、</span><span>ひとつではありません</span></h2>
+<footer class="ft-foot">
+  <div class="wrap">
+    <p class="logo-t big"><b>LUMINA</b><small>SKIN CLINIC</small></p>
+    <p>診療時間 10:00–20:00（不定休）／完全予約制</p>
+    <p class="demo">※本サイトは架空のクリニックの制作サンプルです。医療機関・施術・人物は実在しません。画像はイメージです。</p>
+    <p class="copy">© LUMINA SKIN CLINIC</p>
+  </div>
+</footer>
 
-          <div class="problem-content">
-            <div class="problem-copy">
-              <p class="problem-copy__lead">シミを薄くしたい。</p>
-              <p class="problem-copy__lead">でも、くすみも気になる。</p>
-              <p class="problem-copy__lead">毛穴も、赤みも、ハリ不足も気になる。</p>
-              <p class="problem-copy__text">年齢や紫外線、生活習慣によって、肌悩みは複数重なって現れます。</p>
-              <p class="problem-copy__text">だからこそ、顔全体の印象にアプローチできる治療選びが大切です。</p>
-            </div>
-            <div class="problem-visual" aria-hidden="true">
-              <img src="assets/images/problem-woman.png" alt="" class="problem-visual__image" width="1122" height="1402" loading="lazy" decoding="async" />
-              <span class="problem-tag problem-tag--spot">シミ</span><span class="problem-tag problem-tag--dull">くすみ</span><span class="problem-tag problem-tag--redness">赤み</span><span class="problem-tag problem-tag--pore">毛穴</span><span class="problem-tag problem-tag--firmness">ハリ</span>
-            </div>
-          </div>
-          <p class="problem-transition">そこで選ばれているのが、IPL光治療です。</p>
-        </div>
-      </section>
+<div class="mcta" id="mcta" aria-hidden="true">
+  <p><small>初回限定 顔全体1回</small><b>8,900円</b></p>
+  <a href="#reserve" tabindex="-1">無料カウンセリング予約</a>
+</div>
 
-      <section class="ipl-section" id="ipl" aria-labelledby="ipl-title">
-        <div class="section-card ipl-card">
-          <div class="section-number" aria-hidden="true">05</div>
-          <h2 id="ipl-title" class="section-title">IPL光治療とは</h2>
-          <p class="ipl-subtitle">肌に眠る色素や赤みに光でアプローチする美肌治療</p>
-          <figure class="ipl-visual"><img src="assets/images/ipl-treatment-diagram.png" alt="IPLの光が肌へ照射され、シミ、くすみ、赤み、毛穴、ハリなど複数の肌悩みにアプローチするイメージ" width="1122" height="1402" loading="lazy" decoding="async" /></figure>
-          <ul class="ipl-targets">
-            <li class="ipl-target ipl-target--melanin"><strong>メラニン</strong><span>シミ・そばかす</span></li>
-            <li class="ipl-target ipl-target--dull"><strong>くすみ</strong><span>肌全体のトーンにアプローチ</span></li>
-            <li class="ipl-target ipl-target--redness"><strong>赤み</strong><span>赤みの原因となる血管にアプローチ</span></li>
-            <li class="ipl-target ipl-target--pore"><strong>毛穴</strong><span>皮脂や毛穴の目立ちにアプローチ</span></li>
-            <li class="ipl-target ipl-target--firmness"><strong>ハリ</strong><span>肌全体のハリ感をサポート</span></li>
-          </ul>
-          <div class="ipl-description"><p>IPLは、幅広い波長の光を肌に照射する治療です。</p><p>シミ・そばかすの原因となるメラニン、赤みの原因となる血管、肌全体のくすみやハリ不足など、複数の肌悩みにアプローチします。</p><p>レーザーのように一点に強く作用する治療とは異なり、顔全体の肌質改善を目指しやすいことが特徴です。</p></div>
-          <p class="ipl-note">※効果の感じ方や必要回数には個人差があります。</p>
-        </div>
-      </section>
+<div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="done-title" hidden>
+  <div class="done-box">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="m14 25 7 7 13-15"/></svg>
+    <h3 id="done-title">ご予約を受け付けました</h3>
+    <p id="doneTxt"></p>
+    <p class="note">※デモサイトのため、実際の予約・送信は行われていません。</p>
+    <button type="button" class="btn btn-ghost" id="doneClose">閉じる</button>
+  </div>
+</div>
 
-      <section class="m22-section" id="m22" aria-labelledby="m22-title">
-        <div class="section-card m22-card">
-          <div class="section-number" aria-hidden="true">06</div>
-          <h2 id="m22-title" class="section-title section-title--m22">フォトフェイシャルM22とは</h2>
-          <p class="m22-subtitle">肌悩みに合わせて照射設定を調整できるIPL光治療機器</p>
-          <div class="m22-visual">
-            <figure class="m22-machine"><img src="assets/images/m22-machine.png" alt="フォトフェイシャルM22をイメージしたIPL光治療機器" width="1122" height="1402" loading="lazy" decoding="async" /></figure>
-            <ul class="m22-concerns" aria-label="対応する肌悩み"><li class="m22-concern m22-concern--spot">シミ・<br />そばかす</li><li class="m22-concern m22-concern--dull">くすみ</li><li class="m22-concern m22-concern--redness">赤み</li><li class="m22-concern m22-concern--pore">毛穴</li><li class="m22-concern m22-concern--firmness">ハリ不足</li></ul>
-          </div>
-          <p class="m22-image-note">※画像は施術機器のイメージです。</p>
-          <div class="m22-description"><p>フォトフェイシャルM22は、IPL（光エネルギー）を肌に照射し、シミ・そばかす・くすみ・赤み・毛穴・ハリ不足など、さまざまな肌悩みにアプローチする光治療機器です。</p><p>波長や出力などを細かく調整できるため、<strong>一人ひとりの肌状態や目的に合わせた治療プラン</strong>をご提案することが可能です。</p></div>
-        </div>
-      </section>
-
-      <section class="feature-section feature-section--01" id="feature01" aria-labelledby="feature01-title">
-        <div class="section-card feature-card">
-          <div class="section-number" aria-hidden="true">07</div>
-          <h2 id="feature01-title" class="section-title">ステラM22の特徴 1</h2>
-          <p class="feature-subtitle">医師の診察のもと、肌状態に合わせて施術</p>
-          <figure class="feature-consultation"><img src="assets/images/doctor-consultation.png" alt="美容クリニックで医師が患者の肌状態を確認している様子" width="1122" height="1402" loading="lazy" decoding="async" /></figure>
-          <ul class="feature-points"><li class="feature-point feature-point--doctor"><span class="feature-point__icon" aria-hidden="true">⌁</span><strong>医師の診察あり</strong></li><li class="feature-point feature-point--check"><span class="feature-point__icon" aria-hidden="true">⌕</span><strong>肌状態を確認</strong></li><li class="feature-point feature-point--beginner"><span class="feature-point__icon" aria-hidden="true">◌</span><strong>美容医療初心者でも相談しやすい</strong></li></ul>
-          <div class="feature-description"><p>当院では、施術前に医師が肌状態を確認します。</p><p>シミの種類や赤み、肌質によって適した治療は異なるため、<strong>カウンセリングと診察</strong>を行ったうえで施術をご案内します。</p><p>美容医療が初めての方でも安心してご相談いただけるよう、わかりやすく丁寧にご説明いたします。</p></div>
-        </div>
-      </section>
-      <section class="feature-section feature-section--02" id="feature02" aria-labelledby="feature02-title"><div class="section-card feature02-card"><div class="section-number" aria-hidden="true">08</div><h2 id="feature02-title" class="section-title">ステラM22の特徴 <span class="title-accent">2</span></h2><p class="feature-subtitle">さまざまな肌トラブルをまとめてケア</p><figure class="feature02-visual"><img src="assets/images/feature02-multi-concerns.png" alt="シミ、そばかす、くすみ、赤み、毛穴、ハリ、キメなど複数の肌悩みをまとめてケアするイメージ" width="1122" height="1402" loading="lazy" decoding="async" /></figure><ul class="feature02-concerns"><li>シミ・そばかす</li><li>くすみ</li><li>赤み</li><li>毛穴</li><li>ハリ</li><li>キメ</li></ul><div class="feature-description"><p>肌悩みは、ひとつだけではありません。</p><p>フォトフェイシャルM22は、顔全体に光を照射することで、シミ・そばかす・くすみ・赤み・毛穴・ハリ・キメなど、<strong>複数の肌悩みにまとめてアプローチ</strong>します。</p><p>一部分だけではなく、肌全体の印象を整えながら、明るく透明感のある素肌を目指します。</p></div></div></section>
-      <section class="feature-section feature-section--03" id="feature03" aria-labelledby="feature03-title"><div class="section-card feature03-card"><div class="section-number" aria-hidden="true">09</div><h2 id="feature03-title" class="section-title">ステラM22の特徴 <span class="title-accent">3</span></h2><p class="feature-subtitle">肌悩みに合わせたカスタマイズ照射</p><figure class="feature03-visual"><img src="assets/images/feature03-custom-treatment.png" alt="肌状態を確認し、シミ、赤み、毛穴、ハリなどの悩みに合わせてIPLの照射設定を調整するイメージ" width="1122" height="1402" loading="lazy" decoding="async" /></figure><ol class="feature03-flow"><li><span>01</span><div><strong>肌状態を確認</strong><p>シミ・赤み・毛穴・ハリなどのお悩みを確認</p></div></li><li><span>02</span><div><strong>照射設定を調整</strong><p>肌状態や目的に合わせて出力や設定を調整</p></div></li><li><span>03</span><div><strong>一人ひとりに合わせて施術</strong><p>肌状態に応じた治療プランをご提案</p></div></li></ol><div class="feature-description"><p>シミが気になる方、赤みが気になる方、毛穴やハリ不足が気になる方では、適した照射設定が異なります。</p><p>当院では肌状態を確認し、<strong>一人ひとりに合わせて照射設定を調整</strong>します。</p><p>全員に同じ施術を行うのではなく、肌状態や目的に合わせた治療プランをご提案します。</p></div><p class="feature03-message">肌悩みに合わせて、あなたのための治療プランへ。</p></div></section>
-      <section class="feature-section feature-section--04" id="feature04" aria-labelledby="feature04-title"><div class="section-card feature04-card"><div class="section-number" aria-hidden="true">10</div><h2 id="feature04-title" class="section-title">ステラM22の特徴 <span class="title-accent">4</span></h2><p class="feature-subtitle">ダウンタイムが少なく、<br>日常生活に取り入れやすい</p><div class="feature04-visual"><img src="assets/images/treatment-flow.png" alt="" aria-hidden="true" width="1122" height="1402" loading="lazy" decoding="async"></div><ul class="feature04-points"><li>ダウンタイムが少ない</li><li>施術後メイク可</li><li>忙しい方でも受けやすい</li></ul><div class="feature-description"><p>施術後に赤みやほてりが出る場合がありますが、多くの場合は時間の経過とともに落ち着きます。</p><p>ダウンタイムが比較的少ないため、日常生活に取り入れやすい治療です。</p><p>施術後は紫外線対策と保湿ケアを行ってください。</p></div><p class="feature-note">※痛みやダウンタイムの感じ方には個人差があります。</p></div></section>
-      <section class="cases-section" id="cases" aria-labelledby="cases-title"><div class="section-card cases-card"><div class="section-number" aria-hidden="true">11</div><h2 id="cases-title" class="section-title">美肌改善症例</h2><figure class="cases-main-visual"><img src="assets/images/cases-before-after.png" alt="赤み、シミ・そばかす、くすみ、毛穴・ハリのBefore Afterイメージ" width="1122" height="1402" loading="lazy" decoding="async"></figure><div class="case-list"><article class="case-item"><span>Case 1</span><h3>赤み</h3><p>赤みの目立ちが気になる方のイメージ</p></article><article class="case-item"><span>Case 2</span><h3>シミ・そばかす</h3><p>シミ・そばかすが気になる方のイメージ</p></article><article class="case-item"><span>Case 3</span><h3>くすみ・透明感</h3><p>肌全体のくすみが気になる方のイメージ</p></article><article class="case-item"><span>Case 4</span><h3>毛穴・ハリ</h3><p>毛穴やハリ不足が気になる方のイメージ</p></article></div><div class="cases-note">※掲載画像は施術イメージです。実在の患者様の症例写真ではありません。<br>※効果の感じ方には個人差があります。</div></div></section>
-      <section class="flow-section" id="flow" aria-labelledby="flow-title"><div class="section-card flow-card"><div class="section-number" aria-hidden="true">12</div><h2 id="flow-title" class="section-title">予約〜施術までの流れ</h2><p class="flow-lead">はじめての方も安心してご来院<br />いただけるよう、<br />丁寧にサポートいたします。</p><figure class="flow-visual"><img src="assets/images/doctor-consultation.png" alt="美容クリニックでカウンセリングを受ける女性" width="1122" height="1402" loading="lazy" decoding="async"></figure><ol class="flow-list"><li><span>01</span><div><h3>WEB予約</h3><p>予約フォームからご希望日時をお選びください。空き状況を確認後、当院よりご連絡いたします。</p></div></li><li><span>02</span><div><h3>カウンセリング</h3><p>肌悩みやご希望、過去の施術歴などを丁寧に確認します。</p></div></li><li><span>03</span><div><h3>医師の診察</h3><p>医師が肌状態を確認し、施術可否や適した治療方法をご案内します。</p></div></li><li><span>04</span><div><h3>施術</h3><p>肌状態に合わせて設定を調整し、IPLを照射します。</p></div></li><li><span>05</span><div><h3>アフターケア</h3><p>施術後の注意事項、保湿、紫外線対策についてご案内します。</p></div></li></ol><p class="flow-message">ご予約から施術後まで、丁寧にサポートいたします。</p></div></section>
-
-      <section class="faq-section" id="faq" aria-labelledby="faq-title">
-        <div class="section-card faq-card">
-          <div class="section-number" aria-hidden="true">13</div>
-          <h2 id="faq-title" class="section-title">よくあるご質問</h2>
-          <p class="section-intro">気になる点を事前に解消してから<br />ご相談いただけます。</p>
-          <div class="faq-list">
-            <details open><summary><span class="faq-mark">Q</span><span>痛みはありますか？</span></summary><p><b>A</b>輪ゴムではじかれるような刺激を感じる場合があります。痛みの感じ方には個人差があります。</p></details>
-            <details><summary><span class="faq-mark">Q</span><span>何回くらい受ける必要がありますか？</span></summary><p><b>A</b>肌状態やお悩みによって異なります。診察時に目安をご案内します。</p></details>
-            <details><summary><span class="faq-mark">Q</span><span>ダウンタイムはありますか？</span></summary><p><b>A</b>赤みやほてりが出る場合がありますが、多くの場合は時間の経過とともに落ち着きます。</p></details>
-            <details><summary><span class="faq-mark">Q</span><span>施術後にメイクはできますか？</span></summary><p><b>A</b>肌状態によって異なります。施術後の状態を確認し、スタッフよりご案内します。</p></details>
-            <details><summary><span class="faq-mark">Q</span><span>シミは完全に消えますか？</span></summary><p><b>A</b>効果には個人差があります。シミの種類によっては別の治療が適している場合もあります。</p></details>
-            <details><summary><span class="faq-mark">Q</span><span>初回だけでも相談できますか？</span></summary><p><b>A</b>はい。肌状態の確認や治療内容のご相談だけでも可能です。無理な契約はありません。</p></details>
-          </div>
-        </div>
-      </section>
-
-      <section class="risk-section" id="risk" aria-labelledby="risk-title">
-        <div class="section-card risk-card">
-          <div class="section-number" aria-hidden="true">14</div>
-          <h2 id="risk-title" class="section-title">リスク・副作用・注意事項</h2>
-          <p class="section-intro">安心してご相談いただくために、<br />事前にご確認ください。</p>
-          <div class="risk-body">
-            <img class="risk-doctor" src="assets/images/risk-doctor.png" alt="施術について説明する美容クリニックの医師" width="1122" height="1402" loading="lazy" decoding="async" />
-            <ol class="risk-list">
-              <li><span>1</span><div><strong>自由診療です</strong><p>保険適用外の施術です。</p></div></li>
-              <li><span>2</span><div><strong>起こりうる症状</strong><p>赤み、ほてり、ひりつき、乾燥、かさぶた、色素沈着、炎症などが生じる場合があります。</p></div></li>
-              <li><span>3</span><div><strong>施術を受けられない場合</strong><p>妊娠中の方、強い日焼けがある方、光過敏症の方などは施術を受けられない場合があります。</p></div></li>
-              <li><span>4</span><div><strong>効果には個人差があります</strong><p>効果の感じ方や必要回数には個人差があります。詳しくは医師の診察時にご説明します。</p></div></li>
-            </ol>
-          </div>
-          <p class="risk-price"><span>初回限定</span><span>顔全体1回</span><strong>8,900<small>円（税込）</small></strong></p>
-          <p class="risk-notes">※フォトフェイシャルM22は自由診療です。<br />※記載内容は一例です。詳しくは医師の診察時にご確認ください。</p>
-        </div>
-      </section>
-
-      <section class="final-cta-section" id="consultation" aria-labelledby="consultation-title">
-        <div class="section-card final-cta-card">
-          <div class="section-number" aria-hidden="true">15</div>
-          <h2 id="consultation-title" class="section-title">まずは無料カウンセリングへ</h2>
-          <div class="final-cta-visual">
-            <img src="assets/images/final-cta-woman.png" alt="" aria-hidden="true" width="1122" height="1402" loading="lazy" decoding="async" />
-            <div class="final-cta-copy"><p class="final-cta-copy__lead">肌悩みを、<br /><strong>ひとりで抱え込まないでください</strong></p><p>シミ、そばかす、くすみ、赤み、毛穴、ハリ不足など、気になることをまずはお気軽にご相談ください。<br />あなたの肌状態に合わせて、適した治療方法をご案内します。</p></div>
-          </div>
-          <a class="final-cta-button" href="#reservation"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg><span>無料カウンセリングを予約する</span><i aria-hidden="true">›</i></a>
-          <p class="final-price">初回限定　顔全体1回　<strong>8,900円</strong><small>（税込）</small></p>
-          <ul class="final-assurances"><li>無理な契約はありません</li><li>肌状態の確認だけでもOK</li></ul>
-          <p class="final-hours">24時間WEB予約受付中</p>
-        </div>
-      </section>
-    </main>
-  </body>
+<script src="script.js?v=3"></script>
+</body>
 </html>
