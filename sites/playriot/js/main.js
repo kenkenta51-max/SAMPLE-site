@@ -242,7 +242,7 @@
       const u = Math.max(2, Math.round(w / 12)), cx = w / 2 - u * 1.5, cy = 1.5 + w * .275 - u * 1.5;
       [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [0, 2], [2, 2]].forEach(([a, b], i) => { if ((s.seed >> i) & 1 || i === 2) o.fillRect(cx + a * u, cy + b * u, u, u); });
       // タイトル（縦組み）
-      const chars = [...s.game.title.replace('10', '①')], avail = h - w * .55 - w * .62 - 10;
+      const chars = [...s.game.title.replace('10', '①')], avail = h - w * .55 - (mobile ? 6 : w * .62 + 10);
       const fs = Math.floor(Math.min(w * (mobile ? .46 : .42), avail / (chars.length * 1.08 + .3)));
       o.fillStyle = s.t; o.textAlign = 'center'; o.textBaseline = 'middle';
       o.font = `${fs}px "DotGothic16","Zen Kaku Gothic New",sans-serif`;
@@ -253,9 +253,11 @@
         y += fs * 1.08;
       });
       // 下の番号帯
+      if (!mobile) {
       o.fillStyle = '#201e1a'; o.fillRect(1.5, h - w * .62, w - 3, 1.5);
       o.font = `${Math.round(w * .24)}px "DotGothic16",monospace`; o.fillStyle = s.t;
       o.fillText(String(s.no).padStart(3, '0'), w / 2, h - w * .32);
+      }
     } else {
       // 名前のない在庫（細い帯だけ）
       o.fillStyle = 'rgba(32,30,26,.28)';
@@ -395,7 +397,7 @@
     for (let k = 0; k < n; k++) {
       const src = pts[(k * 13) % pts.length], xx = k % GW, yy = (k / GW) | 0;
       const sx = s.x + src[0] + (Math.random() - .5) * 2, sy = top + src[1];
-      const ang = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 7;
+      const ang = Math.random() * Math.PI * 2, sp = (2 + Math.random() * 7) * (mobile ? .55 : 1);
       parts.push({ x: sx, y: sy, vx: Math.cos(ang) * sp * .8, vy: Math.sin(ang) * sp - 4,
         tx: S.x + xx * cell, ty: S.y + yy * cell, c: src[2], c2: gridStr[k], k, flip: false, sz: Math.max(2, s.w / 10),
         d: 180 + Math.random() * 260 + (Math.abs(xx - GW / 2) / GW) * 200, done: false, d0: 0 });
@@ -538,6 +540,7 @@
     const dt = Math.min(40, now - lastNow); lastNow = now;
     scrollP = lerp(scrollP, scrollPT, reduce ? 1 : .18);
     ctx.clearRect(0, 0, W, H);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, hd.offsetHeight + 2, W, H); ctx.clip();
     // 棚が傾いていく（スクロール）
     spines.forEach((s, i) => { s.lean = reduce ? 0 : Math.min(.32, easeO(clamp(scrollP * 2.4 - (i / spines.length) * .9)) * .32); });
     drawShelf(now);
@@ -561,6 +564,7 @@
     stepBack(now, dt);
     // 画面の写りこみ
     if (phase !== 'idle' && phase !== 'resolve') { ctx.fillStyle = 'rgba(243,238,227,.03)'; ctx.fillRect(S.x, S.y, S.w, S.h); }
+    ctx.restore();
   }
   // 現在の画面を、戻すときのために色で覚えておく
   function cacheCur() { if (cur) cur.cache = gridStr.slice(); }
