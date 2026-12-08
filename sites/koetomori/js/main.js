@@ -135,8 +135,8 @@
   const bubble = $('#fvBubble'), pickBtns = $$('.fv-pick button');
 
   // 生地（焼く前）→ 焼き色。tone: 0 中央 / 1 ふち / 2 型押しの線 / 3 ことばの刻印 / 4 穴
-  const RAW = [[250, 236, 206], [246, 226, 190], [240, 214, 170], [240, 214, 170], [236, 208, 160]];
-  const BAKED = [[228, 170, 94], [184, 114, 44], [140, 84, 34], [122, 70, 26], [110, 62, 22]];
+  const RAW = [[248, 232, 196], [240, 216, 172], [236, 208, 160], [234, 204, 154], [232, 200, 150], [252, 242, 216]];
+  const BAKED = [[226, 166, 88], [178, 106, 38], [136, 78, 30], [120, 68, 24], [126, 74, 30], [240, 194, 122]];
   const STEPS = 12;
   const PAL = RAW.map((r, k) => Array.from({ length: STEPS + 1 }, (_, s) => {
     const t = s / STEPS, b = BAKED[k];
@@ -156,6 +156,7 @@
     const sym = document.getElementById(id);
     let style = '';
     if (mode === 'sil') style = '<style>*{fill:#000 !important;stroke:#000 !important;stroke-width:20px !important;stroke-linejoin:round;stroke-linecap:round}</style>';
+    else style = '<style>*{stroke-width:3.2px}</style>';
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="480" height="480">${style}${sym.innerHTML}</svg>`;
   }
   function loadImg(src) {
@@ -193,6 +194,12 @@
     } else {
       o.beginPath(); o.arc(s / 2, s / 2, s * .44, 0, Math.PI * 2); o.fill(); sil = o.getImageData(0, 0, s, s).data;
     }
+    // ふくらみ（ぼかしたシルエットで深さを出す）
+    const bl = document.createElement('canvas'); bl.width = bl.height = s;
+    const bo = bl.getContext('2d', { willReadFrequently: true });
+    bo.filter = `blur(${Math.max(2, s * .03)}px)`; bo.drawImage(off, 0, 0);
+    const dep = bo.getImageData(0, 0, s, s).data;
+    const D = (x, y) => (x < 0 || y < 0 || x >= s || y >= s) ? 0 : dep[(y * s + x) * 4 + 3] / 255;
     // 影用のシルエット
     const sh = document.createElement('canvas'); sh.width = sh.height = s;
     const so = sh.getContext('2d');
@@ -205,19 +212,22 @@
     o.fillText(f.word, s / 2, s * .83);
     stp = o.getImageData(0, 0, s, s).data;
     const A = (x, y) => (x < 0 || y < 0 || x >= s || y >= s) ? 0 : sil[(y * s + x) * 4 + 3];
-    const e = Math.max(3, Math.round(s * .028)), hs = s * .095, hr = s * .011;
+    const e = Math.max(3, Math.round(s * .022)), hs = s * .15, hr = s * .0095, dd = Math.round(s * .03);
     const pts = [], tones = [];
     for (let y = 0; y < s; y += step) for (let x = 0; x < s; x += step) {
       const xi = Math.round(x + (Math.random() - .5) * step * .8), yi = Math.round(y + (Math.random() - .5) * step * .8);
       if (A(xi, yi) < 128) continue;
       const k = (yi * s + xi) * 4;
       let t = 0;
-      if (A(xi - e, yi) < 128 || A(xi + e, yi) < 128 || A(xi, yi - e) < 128 || A(xi, yi + e) < 128 || A(xi + e, yi + e) < 128) t = 1;
+      const dp = D(xi, yi);
+      if (A(xi - e, yi) < 128 || A(xi + e, yi) < 128 || A(xi, yi - e) < 128 || A(xi, yi + e) < 128 || A(xi + e, yi + e) < 128 || dp < .5) t = 1;
       else if (stp[k + 3] > 110) t = 3;
       else if (org && org[k + 3] > 128 && org[k] < 90 && org[k + 1] < 80) t = 2;
       else {
         const gx = ((xi % hs) + hs) % hs - hs / 2, gy = ((yi + hs / 2) % hs) - hs / 2;
         if (gx * gx + gy * gy < hr * hr * 2.2) t = 4;
+        else if (D(xi - dd, yi - dd) - D(xi + dd, yi + dd) > .12 || (dp > .97 && Math.random() < .18)) t = 5;
+        else if (D(xi + dd, yi + dd) < .62) t = 1;
       }
       pts.push(xi - s / 2, yi - s / 2); tones.push(t);
     }
@@ -255,7 +265,7 @@
     CX = left + wr.width / 2; CY = (areaTop + areaBot) / 2;
     S = Math.max(160, Math.min(wr.width * (mobile ? .86 : .8), (areaBot - areaTop) * 1.02));
     // 粒子数：画面サイズとdprで調整
-    const base = mobile ? 3400 : 7200;
+    const base = mobile ? 4200 : 7200;
     N = Math.round(base * clamp((S * S) / (mobile ? 300 * 300 : 560 * 560), .55, 1.25));
   }
 
@@ -270,7 +280,7 @@
       P = [];
       for (let i = 0; i < N; i++) {
         P.push({ x: CX + (Math.random() - .5) * W * .9, y: -30 - Math.random() * H * .8, vx: 0, vy: 0,
-          sz: step * (.95 + Math.random() * .7) * (Math.random() < .06 ? 1.6 : 1), a: Math.random() * 6.283,
+          sz: step * (1.05 + Math.random() * .35) * (Math.random() < .04 ? 1.5 : 1), a: Math.random() * 6.283,
           pile: 0, delay: 0 });
       }
     }
@@ -304,7 +314,8 @@
     setPicker(cur); hideBubble();
     lastAct = performance.now();
     if (reduce) { placeAt(shapes[cur]); bake = 1; draw(performance.now()); showBubble(cur); return; }
-    state = 'word'; stateT = performance.now(); bakeTarget = 0; dinged = false;
+    state = 'word'; stateT = performance.now(); bakeTarget = 1; dinged = false;
+    if (opts.intro) bake = 1;
     // はじける
     const kick = opts.intro ? 0 : 7;
     P.forEach(q => { const a = Math.random() * 6.283, s = Math.random() * kick; q.vx += Math.cos(a) * s; q.vy += Math.sin(a) * s - kick * .3; });
@@ -318,7 +329,7 @@
     let tgt = null, k = .06, damp = .82, grav = 0;
     if (state === 'word') {
       tgt = words[cur]; k = t < 700 ? lerp(.012, .07, t / 700) : .08; damp = .8;
-      if (t > 1500) { state = 'crumble'; stateT = now; Sound.crunch(); P.forEach(q => { q.vx += (Math.random() - .5) * 3; q.vy -= Math.random() * 2.5; }); }
+      if (t > 1500) { state = 'crumble'; stateT = now; bakeTarget = 0; Sound.crunch(); P.forEach(q => { q.vx += (Math.random() - .5) * 3; q.vy -= Math.random() * 2.5; }); }
     } else if (state === 'crumble') {
       grav = .42; damp = .97;
       if (t > 320) { state = 'form'; stateT = now; }
@@ -331,7 +342,8 @@
       if (state === 'baked' && p < .04 && now - lastAct > 7200 && !pActive) go(cur + 1);
     }
     // 焼き
-    if (bakeTarget > bake) bake = Math.min(1, bake + .0135); else bake = Math.max(0, bake - .06);
+    if (state === 'word') bake = Math.min(1, bake + .05);
+    else if (bakeTarget > bake) bake = Math.min(1, bake + .0135); else bake = Math.max(0, bake - .05);
 
     const e = easeIO(seg(p, .04, .75));
     const R = Math.max(50, S * .13), R2 = R * R;
@@ -367,17 +379,17 @@
     }
     // 影
     if (fa > .05 && shadows[cur]) {
-      ctx.globalAlpha = .9 * fa * fa;
+      ctx.globalAlpha = .9 * fa * fa * (1 - e) * (1 - e);
       const off = S * .022;
       ctx.drawImage(shadows[cur], CX - S / 2 + off, CY - S / 2 + off * 1.25, S, S);
       ctx.globalAlpha = 1;
     }
     // 粒子（色ごとにまとめて描く）
     const st = Math.round(clamp(bake) * STEPS);
-    const buckets = [[], [], [], [], []];
+    const buckets = [[], [], [], [], [], []];
     const tones = (state === 'word' || state === 'crumble') && !reduce ? words[cur].tone : shapes[cur].tone;
     for (let i = 0; i < N; i++) buckets[tones[i]].push(P[i]);
-    for (let b = 0; b < 5; b++) {
+    for (let b = 0; b < 6; b++) {
       ctx.fillStyle = PAL[b][st];
       const arr = buckets[b];
       for (let i = 0; i < arr.length; i++) { const q = arr[i], z = q.sz; ctx.fillRect(q.x - z / 2, q.y - z / 2, z, z); }
@@ -408,8 +420,8 @@
     else if (!should && running) { running = false; cancelAnimationFrame(raf); }
   }
   function onScroll() {
-    const r = fv.getBoundingClientRect(), total = Math.max(1, r.height - innerHeight);
-    pT = clamp(-r.top / total);
+    const r = fv.getBoundingClientRect();
+    pT = clamp(-r.top / Math.max(1, r.height * .55));
   }
 
   // 操作

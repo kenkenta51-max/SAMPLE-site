@@ -601,8 +601,10 @@
         fctx.restore();
       } else if (p.type === 'ring') {
         const f = p.age / p.life;
+        fctx.save(); fctx.beginPath(); fctx.rect(0, 0, W, cup.top + cup.y - 6); fctx.clip();
         fctx.globalAlpha = 1 - f; fctx.strokeStyle = p.col; fctx.lineWidth = 5 * (1 - f) + 1;
         fctx.beginPath(); fctx.arc(p.x, p.y, p.r + f * 110, 0, Math.PI * 2); fctx.stroke(); fctx.globalAlpha = 1;
+        fctx.restore();
       } else if (p.type === 'text' && fontReady) {
         const f = p.age / p.life, sc = f < .15 ? .6 + f / .15 * .5 : 1.1 - (f - .15) * .12;
         fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.rot); fctx.scale(sc, sc); fctx.globalAlpha = clamp((1 - f) * 3);
@@ -690,7 +692,7 @@
   const ROWS = [
     { k: 'm', n: 4, label: 'ラ' }, { k: 'm', n: 3, label: 'ソ' }, { k: 'm', n: 2, label: 'ミ' },
     { k: 'm', n: 1, label: 'レ' }, { k: 'm', n: 0, label: 'ド' },
-    { k: 't', label: 'たいこ', col: '#e8442f' }, { k: 's', label: 'シェイカー', col: '#ffffff' }
+    { k: 't', label: 'たいこ', short: 'とん', col: '#e8442f' }, { k: 's', label: 'シェイカー', short: 'しゃか', col: '#ffffff' }
   ];
   const PRESETS = {
     walk: ['........', '....x...', '..x...x.', '........', 'x.......', 'x...x...', '..x...x.'],
@@ -713,7 +715,8 @@
     const lab = document.createElement('div'); lab.className = 'rl' + sep; lab.setAttribute('role', 'rowheader');
     lab.style.setProperty('--r', r + 2);
     const col = row.k === 'm' ? NOTE_COLORS[row.n] : row.col;
-    lab.innerHTML = `<i style="background:${col}"></i><b>${row.k === 'm' ? 'もっきん ' + row.label : row.label}</b>`;
+    lab.innerHTML = `<i style="background:${col}"></i><b>${row.k === 'm' ? 'もっきん ' + row.label : row.label}</b><small aria-hidden="true">${row.short || row.label}</small>`;
+    if (r === 5) { const dv = document.createElement('span'); dv.className = 'divider'; dv.setAttribute('aria-hidden', 'true'); board.appendChild(dv); }
     lab.setAttribute('aria-label', row.k === 'm' ? 'もっきん ' + row.label : row.label);
     board.appendChild(lab);
     cells[r] = [];

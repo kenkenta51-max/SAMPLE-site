@@ -39,7 +39,7 @@ ol,ul{list-style:none}
 .logo-txt i{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.08em;color:var(--ai)}
 .gnav{display:flex;align-items:center;gap:26px}
 .gnav ul{display:flex;gap:clamp(12px,1.6vw,24px)}
-.gnav ul a{font-size:13.5px;font-weight:500;letter-spacing:.1em;text-decoration:none;padding:6px 0;background:linear-gradient(var(--ai),var(--ai)) 0 100%/0 1.5px no-repeat;transition:background-size .3s}
+.gnav ul a{display:inline-block;font-size:13.5px;font-weight:500;letter-spacing:.1em;text-decoration:none;padding:12px 0;background:linear-gradient(var(--ai),var(--ai)) 0 calc(100% - 8px)/0 1.5px no-repeat;transition:background-size .3s}
 .gnav ul a:hover,.gnav ul a.is-cur{background-size:100% 1.5px}
 .btn-entry{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;font-size:13.5px;letter-spacing:.14em;padding:12px 22px;border-radius:2px;transition:background .25s}
 .btn-entry::after{content:"";width:16px;height:1px;background:currentColor;box-shadow:0 0 0 0}
@@ -242,7 +242,8 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
 .ot-bar i{position:absolute;left:0;right:0;top:-28px;text-align:center;font-style:normal;font-family:var(--min);font-weight:800;font-size:16px}
 .ot-bar span{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-size:12.5px;color:var(--muted)}
 .ot-avg{position:absolute;left:0;right:0;bottom:calc(var(--v) / 25 * 100%);border-top:1.5px dashed var(--shu);z-index:1;pointer-events:none}
-.ot-avg span{position:absolute;right:4px;top:5px;font-size:12px;font-weight:700;color:var(--shu);background:var(--paper);padding:0 6px;letter-spacing:.08em}
+.ot-legend{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--shu);letter-spacing:.08em}
+.ot-legend i{width:26px;border-top:1.5px dashed var(--shu)}
 .ot-chart:not(.is-in) .ot-bar{transform:scaleY(0)}
 .env-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start;margin-top:60px}
 .env-ph img{width:100%;aspect-ratio:16/10;object-fit:cover}
@@ -321,7 +322,7 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
 .ft-logo{display:flex;gap:14px;align-items:center;font-family:var(--min);font-size:20px;color:#fff;letter-spacing:.1em;flex-wrap:wrap}
 .ft-logo small{display:block;width:100%;font-family:var(--sans);font-size:12px;color:#aab1c8;letter-spacing:.06em;margin-left:48px;margin-top:-8px}
 .ft-nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-self:center}
-.ft-nav a{font-size:13px;text-decoration:none;letter-spacing:.08em}
+.ft-nav a{display:inline-block;padding:12px 0;min-height:44px;font-size:13px;text-decoration:none;letter-spacing:.08em}
 .ft-nav a:hover{color:#fff;text-decoration:underline}
 .ft-note{grid-column:1/-1;font-size:12px;color:#aab1c8;border-top:1px solid #343e60;padding-top:22px}
 .ft-copy{grid-column:1/-1;font-size:12px;color:#8d95b0}
@@ -364,7 +365,7 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
   .logo-txt small{font-size:9px;letter-spacing:.1em}
   .btn-entry{padding:10px 12px;font-size:12px;letter-spacing:.06em;white-space:nowrap}
   .btn-entry::after{display:none}
-  .menu-btn{width:40px;height:40px}
+  .menu-btn{width:44px;height:44px}
   .fv{height:auto;min-height:0;max-height:none}
   .fv-canvas{height:450px;bottom:auto}
   .fv-inner{position:relative;left:auto;top:auto;transform:none;width:auto;padding:458px 22px 0}
@@ -482,4 +483,47 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
   .fv-title em::after{animation:none;transform:none}
   .rv{opacity:1;transform:none}
   .ot-chart:not(.is-in) .ot-bar{transform:none}
+}
+.thread-branch{fill:none;stroke:var(--ai);stroke-width:1.5;stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.2,1)}
+.thread-branch-end{fill:var(--ai);opacity:0;transition:opacity .3s 1.2s}
+.thread-branch-end.is-on{opacity:1}
+@media (prefers-reduced-motion:reduce){.thread-branch{transition:none}.thread-branch-end{opacity:1}}
+
+/* ---- 改行の調整（行末の1〜2文字落ちを防ぐ） ---- */
+.flow-step h3,.day-list b,.people-tabs small,.people-tabs b,.ft-logo small,.ft-note,.sec-title,.person-q,.steps h3,.sel h3,.support-list dt,.env-list dt,.jobs-table tbody th,.guide-table th,.lr dt,.fv-jobs small,.sec-label,.jobs-table td{word-break:keep-all;overflow-wrap:anywhere}
+
+/* ---- 見出しの型：数字（明細書の表題欄） ---- */
+.sec-hd--form{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:12px 48px;align-items:end;margin-bottom:46px}
+.sec-hd--form .sec-title{font-size:clamp(28px,3vw,42px);white-space:nowrap}
+.sec-hd--form .sec-lead{margin-top:0;font-size:13.5px;line-height:1.95;color:var(--muted)}
+.numbers .ledger{box-shadow:6px 6px 0 rgba(23,32,61,.06)}
+
+/* ---- 見出しの型：FAQ（縦書き） ---- */
+.sec-hd--tate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 36px;align-items:start;margin-bottom:0}
+.sec-hd--tate .sec-label{grid-column:1/-1}
+.sec-hd--tate .sec-title{writing-mode:vertical-rl;font-size:clamp(30px,3vw,42px);line-height:1.7;letter-spacing:.14em;height:auto}
+.sec-hd--tate .sec-lead{margin-top:0;padding-top:6px}
+
+/* ---- 見出しの型：選考フロー（数字が主役） ---- */
+.sec-title--num{display:flex;align-items:flex-end;gap:18px}
+.sec-title--num .num{white-space:nowrap;font-size:clamp(84px,8.4vw,124px);font-weight:800;line-height:.82;letter-spacing:-.02em;color:var(--ai)}
+.sec-title--num .txt{white-space:nowrap;font-size:clamp(22px,2.2vw,30px);line-height:1.55;padding-bottom:4px}
+
+/* ---- エントリー：左列の余白をなくす ---- */
+.entry-wrap{align-items:stretch}
+.entry .sec-hd{display:flex;flex-direction:column;margin-bottom:0;max-width:none}
+.entry-ph{flex:1;display:flex;min-height:240px}
+.entry-ph img{height:100%;aspect-ratio:auto;object-fit:cover}
+
+@media (max-width:760px){
+  .sec-hd--form{grid-template-columns:1fr;margin-bottom:30px}
+  .sec-hd--form .sec-title{white-space:normal;font-size:clamp(24px,6.6vw,28px)}
+  .sec-hd--tate{grid-template-columns:auto minmax(0,1fr);gap:0 20px;margin-bottom:28px}
+  .sec-hd--tate .sec-title{font-size:26px}
+  .sec-title--num .num{font-size:84px}
+  .sec-title--num .txt{font-size:22px}
+  .ot-cap{flex-wrap:wrap}
+  .ot-legend{margin-left:0}
+  .entry-ph{min-height:0}
+  .entry-ph img{aspect-ratio:3/2;height:auto}
 }

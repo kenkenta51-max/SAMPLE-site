@@ -367,7 +367,7 @@
     if (t > .97) { hair.ptr.on = false; mirror.classList.remove('is-combing', 'is-auto'); }
   }
   glass.addEventListener('pointerdown', () => { hair.userTouched = true; mirror.classList.remove('is-auto'); });
-  glass.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || hair.frames > 10) hair.userTouched = hair.userTouched || (performance.now() - hair.t0 > 3200); });
+  glass.addEventListener('pointermove', () => { if (performance.now() - hair.t0 > 600) hair.userTouched = true; });
 
   // スクロール：長さを切る
   const ruler = $$('#ruler li');
@@ -470,7 +470,7 @@
   instances.push(mini);
   mini.visible = false;
   io.observe(miniCanvas);
-  if (!reduce) glass && miniCanvas.parentElement.addEventListener('pointermove', e => { const [x, y] = local(e, miniCanvas.parentElement); mini.combAt(x, y); });
+  if (!reduce) miniCanvas.parentElement.addEventListener('pointermove', e => { const [x, y] = local(e, miniCanvas.parentElement); mini.combAt(x, y); });
   if (!reduce) miniCanvas.parentElement.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) { const [x, y] = local(t, miniCanvas.parentElement); mini.combAt(x, y); } }, { passive: true });
   miniCanvas.parentElement.addEventListener('pointerleave', () => { mini.ptr.on = false; });
 
@@ -508,8 +508,8 @@
     $('#kEnd').textContent = `10:00に始めると、${hh}:${mm}ごろ仕上がります。` + (end > 18 * 60 ? '（平日は18時までに入店を）' : '');
     syncReserve();
   }
-  function syncKarteLen() { const r = $(`input[name=klen][value="${state.len}"]`); if (r) r.checked = true; updateKarte && $('#kPrice') && updateKarteSafe(); }
-  let karteReady = false; const updateKarteSafe = () => { if (karteReady) updateKarte(); };
+  let karteReady = false;
+  function syncKarteLen() { const r = $(`input[name=klen][value="${state.len}"]`); if (r) r.checked = true; if (karteReady) updateKarte(); }
   $('#karte').addEventListener('change', e => {
     const t = e.target;
     if (t.name === 'kmenu') state.menu = Number(t.value);

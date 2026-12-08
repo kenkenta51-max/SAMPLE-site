@@ -46,7 +46,8 @@
   let t0 = performance.now(), started = false, running = false, inView = true, raf = 0, acc = 0, last = 0;
   let mouse = { x: -999, y: -999, px: -999, py: -999, vx: 0, vy: 0, on: false }, grab = null, hoverKey = null;
   let scrollP = 0, scrollT = 0, lay = 0;
-  const STITCH_START = 350, STITCH_DUR = 2300, DROP_AT = 2750;
+  const STITCH_START = 120, STITCH_DUR = 2000, DROP_AT = 2350;
+  let box = { bx: 0, by: 0, bw: 0, bh: 0 }, whipped = false, labelBoxes = [], reachT = {}, unr = 0;
 
   function pt(x, y, pinned) { const p = { x, y, ox: x, oy: y, hx: x, hy: y, inv: pinned ? 0 : 1, vx: 0, vy: 0 }; P.push(p); return p; }
 
@@ -60,10 +61,13 @@
     let bx, by, bw, bh;
     if (mobile) { bx = 44; bw = W - 88; by = 128; bh = H - 128 - 52; }
     else { bx = Math.max(W * 0.5, W - 760); bw = W - bx - Math.max(48, W * 0.05); by = 178; bh = H - 178 - 120; }
+    box = { bx, by, bw, bh };
     const B = (u, v) => [bx + u * bw, by + v * bh];
     const N = (k, u, v) => { const [x, y] = B(u, v); nodes[k] = pt(x, y, true); nodes[k].key = k; return nodes[k]; };
     // 相続関係図
     N('F', .16, 0); N('M', .84, 0);
+    // 画面の外から入ってくる糸の端
+    nodes.O = pt(mobile ? -30 : bx + .16 * bw - 270, mobile ? by + 40 : -40, true); nodes.O.key = 'O';
     const jv0 = mobile ? .26 : .3;
     const mid = N('mid', .5, 0), J = N('J', .5, jv0), L = N('L', .08, jv0), R = N('R', .92, jv0);
     const kv = mobile ? .4 : .46, jv = mobile ? .26 : .3;
@@ -74,16 +78,16 @@
     const S1 = pt(s1[0], s1[1], false); S1.key = 'S1'; S1.r = rS1; S1.inv = .12; nodes.S1 = S1;
     const S2 = pt(s2[0], s2[1] - (mobile ? 4 : 10), false); S2.key = 'S2'; S2.r = rS2; S2.inv = .2; nodes.S2 = S2;
     const order = [
-      ['F', 'mid', 'marry'], ['mid', 'M', 'marry'], ['mid', 'J'], ['J', 'L'], ['L', 'C1'], ['J', 'C2'], ['J', 'R'], ['R', 'C3']
+      ['O', 'F', 'lead'], ['F', 'mid', 'marry'], ['mid', 'M', 'marry'], ['mid', 'J'], ['J', 'L'], ['L', 'C1'], ['J', 'C2'], ['J', 'R'], ['R', 'C3']
     ];
     let total = 0;
     order.forEach(([a, b, kind]) => {
       const A = nodes[a], Bn = nodes[b];
       const len = Math.hypot(Bn.x - A.x, Bn.y - A.y);
-      ropes.push(makeRope(A, Bn, len, 'tree', kind)); total += len;
+      const rp = makeRope(A, Bn, len, 'tree', kind); rp.bKey = b; ropes.push(rp); total += len;
     });
     let accLen = 0;
-    ropes.forEach(rp => { rp.t0 = accLen / total; accLen += rp.len; rp.t1 = accLen / total; });
+    ropes.forEach(rp => { rp.t0 = accLen / total; accLen += rp.len; rp.t1 = accLen / total; reachT[rp.bKey] = rp.t1; });
     // 吊り糸：子どもたち → 主担当 → 補助
     ['C1', 'C2', 'C3'].forEach(k => {
       const A = nodes[k];
@@ -108,7 +112,7 @@
     for (let i = 1; i < n; i++) { const t = i / n; pts.push(pt(lerp(A.x, Bn.x, t), lerp(A.y, Bn.y, t), false)); }
     pts.push(Bn);
     const seg = len / n * (type === 'tree' ? 1.0 : 1.0);
-    for (let i = 0; i < n; i++) C.push({ a: pts[i], b: pts[i + 1], len: seg });
+    for (let i = 0; i < n; i++) C.push({ a: pts[i], b: pts[i + 1], len: seg, slack: type === 'hang' });
     return { pts, len, type, kind };
   }
 
@@ -183,7 +187,7 @@
     if (mouse.on && !grab) {
       const R = mobile ? 44 : 64, R2 = R * R;
       for (const p of P) {
-        if (p.inv === 0 && p.key && p.key !== 'mid' && p.key !== 'J' && p.key !== 'L' && p.key !== 'R') {
+        if (p.inv === 0 && p.key && p.key !== 'mid' && p.key !== 'J' && p.key !== 'L' && p.key !== 'R' && p.key !== 'O') {
           const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
           if (d2 < R2 * .5) { const d = Math.sqrt(d2) || 1, f = (R * .7 - d) / R * .9; p.vx += dx / d * f + mouse.vx * .05; p.vy += dy / d * f + mouse.vy * .05; }
           continue;
@@ -218,7 +222,12 @@
     if (S1 && S2 && !S1.frozen) {
       const dx = S2.x - S1.x, dy = S2.y - S1.y, d = Math.hypot(dx, dy) || 1, m = S1.r + S2.r + 4;
       if (d < m) { const k = (m - d) / d * .5; S1.x -= dx * k; S1.y -= dy * k; S2.x += dx * k; S2.y += dy * k; }
-      for (const S of [S1, S2]) { S.x = clamp(S.x, S.r + 4, W - S.r - 4); S.y = Math.min(S.y, H - S.r - 6); }
+      for (const S of [S1, S2]) {
+        S.x = clamp(S.x, S.r + 4, W - S.r - 4); S.y = Math.min(S.y, H - S.r - 6);
+        // 写真は家族の結び目より上へは行かない（糸が写真の裏で折れないように）
+        const minY = nodes.C2.y + S.r + 14 + (S === S2 ? S1.r * .6 : 0);
+        if (S.y < minY) { S.y = minY; if (S.oy < S.y) S.oy = lerp(S.oy, S.y, .5); }
+      }
     }
     // 繊維
     for (const f of fibers) {
@@ -275,12 +284,34 @@
       const c = Math.cos(s.a) * s.l, sn = Math.sin(s.a) * s.l;
       ctx.beginPath(); ctx.moveTo(s.x - c, s.y - sn); ctx.quadraticCurveTo(s.x + sn * .5, s.y - c * .5, s.x + c, s.y + sn); ctx.stroke();
     }
+    // 方眼と下書き（縫う前から図の輪郭が見えている）
+    labelBoxes = [];
+    unr = reduce ? 0 : clamp((scrollP - .03) / .55);
+    const layD = lay * (1 - unr);
+    if (!reduce) {
+      const ga = .55 * (1 - unr);
+      ctx.save(); ctx.globalAlpha = ga;
+      ctx.strokeStyle = 'rgba(43,63,146,.07)'; ctx.lineWidth = 1;
+      const g = mobile ? 18 : 24, x0 = box.bx - g * 2, x1 = box.bx + box.bw + g * 2, y0 = box.by - g * 3, y1 = box.by + box.bh + g;
+      ctx.beginPath();
+      for (let x = x0; x <= x1; x += g) { ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
+      for (let y = y0; y <= y1; y += g) { ctx.moveTo(x0, y); ctx.lineTo(x1, y); }
+      ctx.stroke();
+      ctx.setLineDash([3, 6]); ctx.strokeStyle = 'rgba(43,63,146,.45)'; ctx.lineWidth = 1;
+      for (const rp of ropes) {
+        if (rp.type !== 'tree' || rp.kind === 'lead') continue;
+        const A = rp.pts[0], Bn = rp.pts[rp.pts.length - 1];
+        ctx.beginPath(); ctx.moveTo(A.hx, A.hy); ctx.lineTo(Bn.hx, Bn.hy); ctx.stroke();
+      }
+      for (const k of ['F', 'M', 'C1', 'C2', 'C3']) { const n = nodes[k]; ctx.beginPath(); ctx.arc(n.hx, n.hy, mobile ? 6 : 8, 0, 6.283); ctx.stroke(); }
+      ctx.restore();
+    }
     // 家系図の糸
     ctx.lineJoin = 'round';
     let needle = null;
     for (const rp of ropes) {
       if (rp.type !== 'tree') continue;
-      const f = clamp((lay - rp.t0) / (rp.t1 - rp.t0));
+      const f = clamp((layD - rp.t0) / (rp.t1 - rp.t0));
       if (f <= 0) continue;
       ctx.strokeStyle = AI; ctx.lineWidth = mobile ? 1.4 : 1.7;
       if (rp.kind === 'marry') {
@@ -289,19 +320,22 @@
       } else { const e = pathRope(rp.pts, f); ctx.stroke(); if (f < 1) needle = e; }
     }
     // 吊り糸
+    const hangA = clamp(1 - unr * 1.5);
     for (const rp of ropes) {
       if (rp.type === 'tree') continue;
       if (rp.pts.some(p => p.frozen)) continue;
+      ctx.globalAlpha = rp.type === 'tail' ? 1 : hangA;
       ctx.strokeStyle = rp.type === 'tail' ? 'rgba(43,63,146,.9)' : AI;
       ctx.lineWidth = rp.type === 'tail' ? 1.6 : 1.2;
       if (rp.type === 'hang' && rp.pts[0].key && rp.pts[0].key !== 'S1') ctx.setLineDash([]);
       pathRope(rp.pts, 1); ctx.stroke();
     }
+    ctx.globalAlpha = 1;
     // 結び目（家族）
     const fontS = mobile ? 11.5 : 13;
     for (const k of ['F', 'M', 'C1', 'C2', 'C3']) {
       const n = nodes[k], info = NODE_INFO[k];
-      const appear = nodeAppear(k);
+      const appear = nodeAppear(k) * clamp((layD - (reachT[k] || 0)) / .03 + 1);
       if (appear <= 0) continue;
       const e = easeBack(appear), hov = hoverKey === k;
       const r = (mobile ? 6 : 8) * e * (hov ? 1.35 : 1);
@@ -316,9 +350,15 @@
         const side = k === 'C1' ? -1 : 1; ctx.textAlign = side < 0 ? 'right' : 'left';
         lx = n.x + side * (mobile ? 11 : 16); ly = n.y + (mobile ? 3 : 4);
       }
-      if (k === 'F') { // 被相続人は枠で囲む（相続関係図の慣習）
-        const tw = ctx.measureText(info.label).width + 16;
-        ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.strokeRect(lx - tw / 2, ly - fontS - 2, tw, fontS + 10);
+      { // 名札（被相続人は黒枠＝相続関係図の慣習、ほかは紙の札）
+        const tw = ctx.measureText(info.label).width + 14, th = fontS + 10;
+        const rx = ctx.textAlign === 'center' ? lx - tw / 2 : ctx.textAlign === 'right' ? lx - tw + 7 : lx - 7;
+        const sc = easeBack(clamp(appear * 1.2));
+        ctx.save(); ctx.translate(rx + tw / 2, ly - fontS - 2 + th / 2); ctx.scale(sc, sc); ctx.translate(-(rx + tw / 2), -(ly - fontS - 2 + th / 2));
+        ctx.fillStyle = '#fffdf8'; ctx.fillRect(rx, ly - fontS - 2, tw, th);
+        ctx.strokeStyle = k === 'F' ? INK : '#cdc3ad'; ctx.lineWidth = 1; ctx.strokeRect(rx, ly - fontS - 2, tw, th);
+        ctx.restore(); ctx.fillStyle = INK;
+        labelBoxes.push({ x: rx, y: ly - fontS - 2 - (above ? fontS + 4 : 0), w: tw + (k === 'M' && !mobile ? 0 : 0), h: th + fontS * (above ? 1 : 2.4) });
       }
       ctx.fillText(info.label, lx, ly + 2);
       ctx.font = `500 ${fontS - 2}px "Zen Kaku Gothic New", sans-serif`; ctx.fillStyle = MUTED;
@@ -328,18 +368,19 @@
         const fr = k === 'M' ? '1/2' : '1/6';
         ctx.globalAlpha = clamp((lay - .98) * 50) * clamp(appear * 1.5);
         ctx.fillStyle = SHU; ctx.font = `italic 500 ${mobile ? 11 : 13}px "Shippori Mincho B1", serif`;
-        if (above) { ctx.textAlign = mobile ? 'center' : 'left'; ctx.fillText(mobile ? fr : '法定相続分 ' + fr, mobile ? lx : lx + 22, n.y + (mobile ? 22 : 26)); }
+        if (above) { ctx.textAlign = mobile ? 'center' : 'left'; ctx.fillText(mobile ? fr : '法定相続分 ' + fr, mobile ? lx : lx + 22, n.y + (mobile ? 22 : 26)); if (!mobile) labelBoxes.push({ x: lx + 20, y: n.y + 10, w: 100, h: 22 }); }
         else ctx.fillText(fr, lx, ly + fontS * 2 + (mobile ? 6 : 9));
       }
       ctx.globalAlpha = 1;
     }
     // 結び目（分岐点）
     for (const k of ['mid', 'J', 'L', 'R']) {
-      const n = nodes[k]; if (lay < .05) continue;
+      const n = nodes[k]; if (layD < .12) continue;
       ctx.beginPath(); ctx.arc(n.x, n.y, 2.2, 0, 6.283); ctx.fillStyle = AI; ctx.fill();
     }
     // 針
-    if (needle && lay < 1) {
+    if (needle && layD < 1 && layD > 0) {
+      if (unr > 0 && Math.random() < .35) burst(needle[0], needle[1], 1, 1.2);
       const [x, y] = needle;
       ctx.save(); ctx.translate(x, y); ctx.rotate(-.7);
       ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -30); ctx.stroke();
@@ -348,7 +389,8 @@
     }
     // 担当者（重り）
     for (const k of ['S1', 'S2']) {
-      const S = nodes[k]; if (!S || S.frozen) continue;
+      const S = nodes[k]; if (!S || S.frozen || hangA <= 0) continue;
+      ctx.globalAlpha = hangA;
       const im = photos[k], hov = hoverKey === k;
       const appear = reduce ? 1 : clamp((t - DROP_AT) / 500), r = S.r * (reduce ? 1 : easeBack(appear));
       if (r <= 0) continue;
@@ -360,7 +402,7 @@
       else { ctx.fillStyle = '#dfe3f0'; ctx.fill(); }
       ctx.restore();
       // 名札
-      ctx.globalAlpha = clamp(appear * 1.4);
+      ctx.globalAlpha = clamp(appear * 1.4) * hangA;
       const info = NODE_INFO[k], tx = S.x + r + (mobile ? 10 : 16), ty = S.y + (mobile ? -2 : -4);
       const left = tx + 120 > W;
       ctx.textAlign = left ? 'right' : 'left';
@@ -369,6 +411,8 @@
       ctx.fillText(info.sub, x, ty);
       ctx.fillStyle = INK; ctx.font = `700 ${mobile ? 13 : 16}px "Shippori Mincho B1", serif`;
       ctx.fillText(info.label, x, ty + (mobile ? 16 : 21));
+      labelBoxes.push({ x: left ? x - 110 : x, y: ty - 14, w: 110, h: mobile ? 34 : 42 });
+      labelBoxes.push({ x: S.x - r - 6, y: S.y - r - 6, w: r * 2 + 12, h: r * 2 + 12 });
       ctx.globalAlpha = 1;
     }
     ctx.restore();
@@ -386,9 +430,8 @@
     lay = reduce ? 1 : clamp((t - STITCH_START) / STITCH_DUR);
     lay = lay < 1 ? 1 - Math.pow(1 - lay, 1.6) * (1 - lay * 0) : 1;
     // 各ノードに糸が届いたら開く
-    const reach = { F: 0, M: ropes[1] ? ropes[1].t1 : 0, C1: ropes[4] ? ropes[4].t1 : 0, C2: ropes[5] ? ropes[5].t1 : 0, C3: ropes[7] ? ropes[7].t1 : 0 };
-    for (const k in reach) {
-      if (appearAt[k] == null && lay >= reach[k] - .001) { appearAt[k] = performance.now(); const n = nodes[k]; if (!reduce && t < 6000) burst(n.x, n.y, mobile ? 8 : 14, 1.6); }
+    for (const k of ['F', 'M', 'C1', 'C2', 'C3']) {
+      if (appearAt[k] == null && lay >= (reachT[k] || 0) - .001) { appearAt[k] = performance.now(); const n = nodes[k]; if (!reduce && t < 6000) burst(n.x, n.y, mobile ? 8 : 14, 1.6); }
     }
   }
 
@@ -399,6 +442,13 @@
     const t = now - t0;
     updateLay(t);
     if (t >= DROP_AT && nodes.S1 && nodes.S1.frozen) { releaseHang(); }
+    // 写真が落ちきった瞬間、糸がしなって繊維が散る
+    if (!whipped && t >= DROP_AT + 330) {
+      whipped = true;
+      const S1 = nodes.S1; burst(S1.x, S1.y - S1.r, mobile ? 18 : 36, 2.6);
+      for (const k of ['C1', 'C2', 'C3']) { const c = nodes[k]; c.vy += mobile ? 5 : 8; burst(c.x, c.y, mobile ? 5 : 10, 1.8); }
+      for (const rp of ropes) if (rp.type === 'tree' && rp.kind !== 'lead') rp.pts.forEach((p, i) => { if (p.inv > 0) p.y += Math.sin(i / rp.pts.length * Math.PI) * (mobile ? 6 : 10); });
+    }
     // 固定ステップ
     const dt = Math.min(64, now - (last || now)); last = now; acc += dt;
     let n = 0; while (acc >= 16.67 && n < 4) { step(); acc -= 16.67; n++; }
@@ -416,7 +466,7 @@
     let best = null, bd = rad * rad;
     for (const k of ['S1', 'S2']) { const S = nodes[k]; if (S && !S.frozen) { const d = (S.x - x) ** 2 + (S.y - y) ** 2; if (d < (S.r + 6) ** 2) return S; } }
     for (const p of P) {
-      if (p.frozen || p.key === 'mid' || p.key === 'J' || p.key === 'L' || p.key === 'R') continue;
+      if (p.frozen || p.key === 'mid' || p.key === 'J' || p.key === 'L' || p.key === 'R' || p.key === 'O') continue;
       const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = p; }
     }
     return best;
@@ -434,11 +484,13 @@
     tip.innerHTML = fam ? `<b>${info.label}（${info.sub}）に向き合うとき</b>「${info.text}」<small>${info.who}</small>`
       : `<b>${info.label}　${info.sub}</b>「${info.text}」<small>${info.who}</small>`;
     const tw = Math.min(mobile ? 230 : 270, W - 24);
-    let x = n.x + (n.r || 10) + 14, y = n.y + (-scrollP * (mobile ? 0 : 60)) - 20;
-    if (x + tw > W - 12) x = n.x - (n.r || 10) - 14 - tw;
-    x = clamp(x, 12, W - tw - 12);
-    if (k === 'F' || k === 'M') y = n.y + 24;
-    tip.style.left = x + 'px'; tip.style.top = Math.max(70, y) + 'px';
+    tip.style.width = tw + 'px';
+    const th = tip.offsetHeight || 90, sy = -scrollP * (mobile ? 0 : 60), rr = (n.r || 10) + 14;
+    const cands = [[n.x + rr, n.y - 20], [n.x - rr - tw, n.y - 20], [n.x - tw / 2, n.y + rr + 8], [n.x - tw / 2, n.y - rr - th - 8], [n.x + rr, n.y + 18], [n.x - rr - tw, n.y + 18], [n.x + rr, n.y - th + 10], [n.x - rr - tw, n.y - th + 10]];
+    const hit = (x, y) => labelBoxes.some(l => x < l.x + l.w && x + tw > l.x && y < l.y + l.h && y + th > l.y);
+    const fit = (x, y) => x >= 8 && x + tw <= W - 8 && y + sy >= 66 && y + th + sy <= fv.offsetHeight - 8;
+    let best = cands.find(([x, y]) => fit(x, y) && !hit(x, y)) || cands.find(([x, y]) => fit(x, y)) || cands[0];
+    tip.style.left = clamp(best[0], 8, W - tw - 8) + 'px'; tip.style.top = Math.max(66, best[1] + sy) + 'px';
     tip.classList.add('is-on');
   }
   let downAt = null;
@@ -535,7 +587,31 @@
       const c = document.createElementNS(ns, 'circle');
       const end = k.el.hasAttribute('data-knot-end');
       c.setAttribute('cx', k.x); c.setAttribute('cy', k.y); c.setAttribute('r', end ? 6 : 4); c.setAttribute('class', 'knot' + (end ? ' knot-end' : ''));
-      gKn.append(st, c); knotEls.push(c);
+      gKn.append(st);
+      // 本文側へひと針：見出しの下線、または表の罫線になる
+      const sel = k.el.getAttribute('data-rule');
+      const tg = sel ? $(sel, k.el.closest('.sec')) : $('.sec-title', k.el);
+      if (tg) {
+        let rr = tg.getBoundingClientRect(), rx = rr.left, rw = rr.width, ry;
+        if (!sel) { const rg = document.createRange(); rg.selectNodeContents(tg); const tr = rg.getBoundingClientRect(); rx = tr.left; rw = Math.min(tr.width + 24, rr.width); ry = tr.bottom + 14; }
+        else ry = rr.top + .75;
+        ry = ry + scrollY - top;
+        const br = document.createElementNS(ns, 'path');
+        const vert = tg.classList.contains('sec-title') && getComputedStyle(tg).writingMode.startsWith('vertical');
+        if (vert) { rx = rr.left - 14; ry = rr.top + scrollY - top; }
+        const bd = vert
+          ? `M${k.x} ${k.y} C${k.x} ${ry} ${k.x} ${ry} ${rx} ${ry} L${rx} ${ry + rr.height}`
+          : `M${k.x} ${k.y} C${k.x} ${ry} ${k.x} ${ry} ${Math.min(rx, k.x + 30)} ${ry} L${rx + rw} ${ry}`;
+        br.setAttribute('d', bd); br.setAttribute('class', 'thread-branch');
+        gKn.append(br);
+        const bl = br.getTotalLength(); br.style.strokeDasharray = `${bl} ${bl}`; br.style.strokeDashoffset = reduce ? 0 : bl;
+        const ek = document.createElementNS(ns, 'circle');
+        ek.setAttribute('cx', vert ? rx : rx + rw); ek.setAttribute('cy', vert ? ry + rr.height : ry); ek.setAttribute('r', 2.6); ek.setAttribute('class', 'thread-branch-end');
+        gKn.append(ek);
+        c.branch = br; c.branchEnd = ek;
+      }
+      gKn.append(c);
+      knotEls.push(c);
       knotLens.push(lenAtY(k.y));
     });
     base.style.strokeDasharray = ''; path.style.strokeDasharray = `${L} ${L}`;
@@ -565,7 +641,11 @@
   }
   function renderThread() {
     path.style.strokeDashoffset = (L - curLen).toFixed(1);
-    knotEls.forEach((c, i) => c.classList.toggle('is-on', curLen >= knotLens[i] - 2));
+    knotEls.forEach((c, i) => {
+      const on = curLen >= knotLens[i] - 2;
+      c.classList.toggle('is-on', on);
+      if (c.branch && on && !c.sewn) { c.sewn = true; c.branch.style.strokeDashoffset = 0; c.branchEnd.classList.add('is-on'); }
+    });
     if (curLen > 1 && curLen < L - 1) {
       const p = path.getPointAtLength(curLen), q = path.getPointAtLength(Math.max(0, curLen - 4));
       const ang = Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI - 90;

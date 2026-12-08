@@ -116,7 +116,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cubby-in img{width:100%;height:100%;object-fit:cover;opacity:.25;transform:scale(1.12);transition:opacity .5s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .cubby.open .cubby-in img{opacity:1;transform:scale(1)}
 .cubby-in svg{position:absolute;left:50%;bottom:10%;width:66%;transform:translateX(-50%)}
-.cubby-cap{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(255,253,246,.94);color:var(--ink);font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .3s .25s,transform .3s .25s;white-space:nowrap}
+.cubby-cap{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(255,253,246,.94);color:var(--ink);font-size:12px;font-weight:900;padding:2px 9px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .3s .25s,transform .3s .25s;white-space:nowrap}
 .cubby-cap b{color:var(--red);margin-right:4px;font-variant-numeric:tabular-nums}
 .cubby.open .cubby-cap{opacity:1;transform:none}
 .door{position:absolute;inset:0;border-radius:7px;transform-origin:0 50%;transform:rotateY(0);transition:transform .75s cubic-bezier(.34,1.3,.5,1);transform-style:preserve-3d;z-index:3;
@@ -134,7 +134,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nametag{position:absolute;z-index:5;left:50%;top:-8px;transform:translateX(-50%) rotate(var(--r,0deg));background:#fff;color:#333;font-family:var(--hand);font-size:13px;line-height:1.5;padding:1px 12px;border-radius:3px;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .cubby.kimi .cubby-in{background:repeating-linear-gradient(135deg,#fffdf6 0 12px,#fbf1d7 12px 24px);box-shadow:inset 0 0 0 3px var(--ink)}
 .cubby.kimi .door{--dc:#f3c33c;--dc2:#e6ae1f}
-.kimi-say{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;color:var(--ink);font-weight:900;font-size:14px;line-height:1.5}
+.kimi-say{position:absolute;inset:0 0 0 14%;display:grid;place-content:center;text-align:center;gap:6px;color:var(--ink);font-weight:900;font-size:14px;line-height:1.5}
 .kimi-say span{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:4px 14px;font-size:13px;margin:0 auto}
 .cubby:focus-visible{outline-offset:4px}
 
@@ -164,7 +164,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 @media (max-width:759px){
   .fv{height:150vh}
-  .geta{left:10px;right:10px;top:68px;bottom:86px;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1.15fr 1.15fr 1.15fr 1fr;gap:9px;padding:9px;border-radius:10px}
+  .geta{left:10px;right:10px;top:68px;bottom:86px;grid-template-columns:repeat(3,1fr);grid-template-rows:1.25fr 1fr 1fr 1fr 1.25fr;gap:9px;padding:9px;border-radius:10px}
   .geta::after{left:-6px;right:-6px;bottom:-14px;height:10px}
   .board{grid-column:1/4;grid-row:2/5;padding:18px 20px}
   .board::before,.board::after{width:60px;height:18px;left:-18px;top:2px}
@@ -179,7 +179,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .board-bye{font-size:20px;right:14px;bottom:12px}
   .cubby.pc-only{display:none}
   .nametag{font-size:11px;padding:0 8px;top:-7px}
-  .cubby-cap{font-size:10.5px;left:5px;bottom:5px;padding:1px 7px}
+  .cubby-cap{font-size:10.5px;right:5px;bottom:5px;padding:1px 7px}
   .door::after{width:11px;height:11px;margin-top:-5px}
   .kimi-say{font-size:12px}.kimi-say span{font-size:11.5px;padding:3px 10px}
   .strip{left:12px;right:12px;bottom:10px;height:64px;gap:12px}
@@ -481,7 +481,11 @@ button,input,select,textarea{font:inherit;color:inherit}
   .tt td:nth-child(2){width:auto;padding-bottom:2px}
   .tt td:last-child{padding-top:4px;font-size:13px}
   .tt td:last-child::before{content:"おとな｜";color:var(--ink);font-weight:900}
-  .day-photos{grid-template-columns:1fr;gap:36px}
+  .day-photos{grid-template-columns:1fr 1fr;gap:16px}
+  .day-photos figcaption{font-size:12px}
+  .route-map text{font-size:21px}
+  .route-map .mins text{font-size:18px}
+  .route-map .home text{font-size:15px}
   .week-row{grid-template-columns:56px 1fr}
   .week-row>span:nth-child(3){grid-column:2;padding-top:0;font-size:14px}
   .week-row>span:nth-child(2){padding-bottom:4px}

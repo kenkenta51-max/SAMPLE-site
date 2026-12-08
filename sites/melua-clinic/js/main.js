@@ -69,6 +69,11 @@
         const mc = m.getContext('2d'); mc.imageSmoothingQuality = 'high'; mc.drawImage(a, 0, 0, m.width, m.height);
         tctx.imageSmoothingQuality = 'high';
         tctx.drawImage(m, 0, 0, W, H);
+        if (b.y > 4) {   // photo box starts below the top (SP): feather its upper edge into the fog
+          const fg = tctx.createLinearGradient(0, b.y, 0, b.y + 110);
+          fg.addColorStop(0, '#e8f2f2'); fg.addColorStop(1, 'rgba(232,242,242,0)');
+          tctx.fillStyle = fg; tctx.fillRect(0, b.y - 2, W, 112);
+        }
       }
       // milky condensation, a touch denser toward the bottom (steam gathers low)
       let lg = tctx.createLinearGradient(0, 0, 0, H);

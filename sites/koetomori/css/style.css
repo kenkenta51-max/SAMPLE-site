@@ -46,8 +46,8 @@ ul,ol{list-style:none}
 .hd-menu{display:none}
 
 /* ---------- FV ---------- */
-.fv{position:relative;height:175vh;padding-top:var(--hd)}
-.fv-pin{position:sticky;top:var(--hd);height:calc(100vh - var(--hd));height:calc(100svh - var(--hd));min-height:600px}
+.fv{position:relative;padding-top:var(--hd)}
+.fv-pin{position:relative;height:calc(100vh - var(--hd));height:calc(100svh - var(--hd));min-height:620px;max-height:1000px}
 .fv-box{position:absolute;inset:6px 24px 0;border:4px solid var(--ink);border-bottom:0;border-radius:32px 32px 0 0;overflow:hidden;
   background:var(--pink) radial-gradient(#f57aa6 2.3px,transparent 2.6px) 0 0/22px 22px;
   transform-origin:50% 100%;transform:rotate(calc(var(--p,0) * -2.5deg)) translateY(calc(var(--p,0) * 18px))}
@@ -68,12 +68,12 @@ ul,ol{list-style:none}
 .fv-win-label{position:absolute;top:-21px;left:50%;transform:translateX(-50%);padding:7px 22px;border-radius:999px;background:var(--ink);color:var(--yellow);font-weight:900;font-size:13px;letter-spacing:.2em;white-space:nowrap}
 .fv-hit{position:absolute;inset:30px 20px 100px;border:0;background:none;border-radius:50%;cursor:pointer}
 .fv-pick{position:absolute;z-index:5;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:10px}
-.fv-pick button{display:flex;align-items:center;gap:6px;padding:4px 14px 4px 4px;border:3px solid var(--ink);border-radius:999px;background:var(--bis) radial-gradient(var(--bis-d) 1.4px,transparent 1.8px) 3px 3px/12px 12px;box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:14px;cursor:pointer;transition:transform .15s}
-.fv-pick button svg{width:40px;height:40px;background:var(--cream);border-radius:50%;border:2px solid var(--ink)}
+.fv-pick button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:6px;padding:4px 14px 4px 4px;border:3px solid var(--ink);border-radius:999px;background:var(--bis) radial-gradient(var(--bis-d) 1.4px,transparent 1.8px) 3px 3px/12px 12px;box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:14px;cursor:pointer;transition:transform .15s}
+.fv-pick button svg{flex:none;width:40px;height:40px;background:var(--cream);border-radius:50%;border:2px solid var(--ink)}
 .fv-pick button[aria-pressed="true"]{background-color:var(--yellow);transform:translateY(-4px)}
 .fv-pick button:hover{transform:translateY(-4px)}
 .fv-canvas{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none}
-.fv-bubble{position:absolute;z-index:6;left:0;top:0;max-width:300px;padding:10px 18px;border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:4px 4px 0 var(--ink);font-weight:900;font-size:17px;line-height:1.5;opacity:0;transform:scale(.6);transform-origin:20px 100%;transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.fv-bubble{position:absolute;z-index:6;left:0;top:0;white-space:nowrap;padding:10px 18px;border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:4px 4px 0 var(--ink);font-weight:900;font-size:17px;line-height:1.5;opacity:0;transform:scale(.6);transform-origin:20px 100%;transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
 .fv-bubble::after{content:"";position:absolute;left:24px;bottom:-11px;width:16px;height:16px;background:inherit;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
 .fv-bubble.show{opacity:1;transform:none}
 .fv-sound{position:absolute;z-index:6;top:18px;right:22px;display:flex;align-items:center;gap:6px;padding:6px 14px 6px 10px;border:3px solid var(--ink);border-radius:999px;background:var(--cream);font-weight:900;font-size:13px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
@@ -222,6 +222,8 @@ ul,ol{list-style:none}
 
 /* ---------- 価格と同梱物 ---------- */
 .pack{padding:120px 0;background:var(--paper);border-top:4px solid var(--ink)}
+.pack .h2{font-size:clamp(26px,2.9vw,42px)}
+.pack .h2 span{display:block;white-space:nowrap}
 .pack-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center}
 .price{display:flex;align-items:baseline;gap:6px;margin:34px 0 10px;font-family:var(--disp)}
 .price-n{font-size:clamp(64px,7vw,104px);line-height:1;color:var(--pink);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
@@ -301,7 +303,8 @@ ul,ol{list-style:none}
   .hd-menu i{display:block;width:18px;height:3px;border-radius:2px;background:var(--ink);transition:transform .2s}
   .hd-menu[aria-expanded="true"] i:first-child{transform:translateY(4.5px) rotate(45deg)}
   .hd-menu[aria-expanded="true"] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
-  .hd-buy{margin-left:0}
+  .hd-buy{margin-left:auto}
+  .hd-menu{margin-left:0}
   .hd-nav.open{display:grid;position:fixed;top:var(--hd);left:12px;right:12px;padding:14px;background:var(--cream);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink)}
   .hd-nav.open a{padding:12px 14px;font-size:16px}
   .voices-grid{grid-template-columns:1fr;grid-template-areas:"head" "tray" "prof"}
@@ -331,8 +334,7 @@ ul,ol{list-style:none}
   .hd-buy{padding:8px 14px;font-size:12px}
   .hd-buy span{display:none}
   .hd-menu{width:42px;height:42px}
-  .fv{height:150vh}
-  .fv-pin{min-height:560px}
+  .fv-pin{min-height:660px;max-height:none}
   .fv-box{inset:4px 8px 0;border-width:3px;border-radius:24px 24px 0 0}
   .fv-box::before{width:16px;border-right-width:3px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 8px,var(--pink) 8px 16px)}
   .fv-side{display:none}
@@ -341,14 +343,14 @@ ul,ol{list-style:none}
   .fv-title{margin:12px 0 8px;font-size:min(10.4vw,44px);-webkit-text-stroke:2.5px var(--ink);text-shadow:4px 4px 0 var(--ink)}
   .fv-lead{font-size:12.5px;line-height:1.75}
   .fv-cta{position:fixed;display:none}
-  .fv-window{left:30px;right:14px;width:auto;top:auto;bottom:78px;height:calc(100% - 286px);min-height:300px;border-width:3px;border-radius:999px 999px 26px 26px / 170px 170px 26px 26px}
+  .fv-window{left:30px;right:14px;width:auto;top:322px;bottom:78px;border-width:3px;border-radius:999px 999px 26px 26px / 170px 170px 26px 26px}
   .fv-win-label{font-size:10.5px;padding:5px 14px;top:-16px;letter-spacing:.12em}
   .fv-hit{inset:24px 10px 70px}
   .fv-pick{bottom:12px;gap:8px}
   .fv-pick button{padding:3px;font-size:0;gap:0}
   .fv-pick button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .fv-pick button svg{width:40px;height:40px}
-  .fv-bubble{font-size:13px;padding:7px 12px;max-width:230px;border-radius:16px}
+  .fv-pick button svg{flex:none;width:40px;height:40px}
+  .fv-bubble{font-size:13px;padding:7px 12px;border-radius:16px}
   .fv-sound{top:12px;right:10px;padding:5px 9px;font-size:11px}
   .fv-sound svg{width:18px;height:18px}
   .fv-facts{display:none}
