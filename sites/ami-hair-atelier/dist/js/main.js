@@ -231,8 +231,14 @@
       ctx.beginPath();
       for (let i = -3; i <= 3; i++) { ctx.moveTo(hx + i * rx * .55, sy + ry * .5); ctx.lineTo(hx + i * rx * .9, H); }
       ctx.stroke();
-      ctx.beginPath(); ctx.ellipse(hx, hy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fillStyle = `rgb(${a[0] * .62 | 0},${a[1] * .62 | 0},${a[2] * .62 | 0})`; ctx.fill();
+      // 頭：縁をぼかして、細い毛の間から硬い輪郭が見えないようにする
+      {
+        const hc = `${a[0] * .62 | 0},${a[1] * .62 | 0},${a[2] * .62 | 0}`;
+        ctx.save(); ctx.translate(hx, hy); ctx.scale(1, ry / rx);
+        const hg = ctx.createRadialGradient(0, 0, rx * .55, 0, 0, rx * 1.04);
+        hg.addColorStop(0, `rgba(${hc},1)`); hg.addColorStop(.7, `rgba(${hc},.85)`); hg.addColorStop(1, `rgba(${hc},0)`);
+        ctx.beginPath(); ctx.arc(0, 0, rx * 1.04, 0, Math.PI * 2); ctx.fillStyle = hg; ctx.fill(); ctx.restore();
+      }
 
       // 髪の量感（すき間から下地が透けないよう、毛の輪郭で塗る）
       {

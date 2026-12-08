@@ -28,7 +28,7 @@
     constructor(canvas, o) {
       this.c = canvas; this.o = o; this.t = 0; this.wind = 1; this.gust = 0; this.open = 0; this.dye = 0;
       this.ptr = { x: -9999, y: -9999, vx: 0, vy: 0, on: false, hold: 0 };
-      const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true });
+      const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
       if (!gl) throw new Error('no webgl');
       this.gl = gl;
       const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
@@ -52,7 +52,7 @@
       const c = this.c, o = this.o, r = { width: c.clientWidth, height: c.clientHeight };
       const W = Math.max(50, Math.round(r.width)), H = Math.max(50, Math.round(r.height));
       const mobile = innerWidth < 760;
-      this.dpr = Math.min(devicePixelRatio || 1, 1.5);
+      this.dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.25);
       c.width = W * this.dpr; c.height = H * this.dpr; this.W = W; this.H = H;
       const n = o.labels.length, x0 = W * o.inset, x1 = W * (1 - o.inset);
       const gap = Math.max(4, (x1 - x0) * 0.012);
@@ -234,7 +234,7 @@
     constructor(canvas, o) { this.c = canvas; this.g = canvas.getContext('2d'); this.o = o; this.ps = []; this.t = 0; this.ptr = { x: -9999, y: -9999, vx: 0, vy: 0, on: false }; this.rate = 1; this.resize(); }
     resize() {
       const r = this.c.getBoundingClientRect(); const mobile = innerWidth < 760;
-      this.dpr = 1;
+      this.dpr = .5; // 湯気はやわらかいので半分の解像度で十分
       this.W = Math.max(10, r.width); this.H = Math.max(10, r.height);
       this.c.width = Math.round(this.W * this.dpr); this.c.height = Math.round(this.H * this.dpr);
       this.max = Math.round(this.o.count * (mobile ? .5 : 1));
@@ -304,7 +304,6 @@
   const nCv = $('#fvNoren'), sCv = $('#fvSteam'), tags = $$('#fvTags li'), hint = $('#fvHint');
   let cloth = null, steam = null, prog = 0, interacted = false, bowlK = 1;
   const bootT = performance.now();
-  window.__iz = { get cloth() { return cloth; }, get steam() { return steam; } };
 
   // 写真（object-fit:cover）上の位置 → .door-in 内の座標
   function imgPt(fx, fy) {
@@ -340,7 +339,7 @@
   }
   if (reduce) { steam.prewarm(4); steam.draw(1.2); }
   else steam.prewarm(2.5);
-  setTimeout(() => $('.chochin')?.classList.add('is-lit'), reduce ? 0 : 420);
+  setTimeout(() => { $('.chochin')?.classList.add('is-lit'); $('.chochin-glow')?.classList.add('is-lit'); }, reduce ? 0 : 420);
 
   // 操作
   function toLocal(e) {
