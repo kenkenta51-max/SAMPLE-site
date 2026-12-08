@@ -242,7 +242,7 @@
       u = use('vorticity'); gl.uniform2f(u.texel, vel.tx, vel.ty);
       gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uCurl, curlT.attach(1));
       gl.uniform1f(u.curl, 3.5); gl.uniform1f(u.dt, dt); gl.uniform2f(u.swirlC, swirlC[0], swirlC[1]);
-      gl.uniform1f(u.swirl, swirlAmt); gl.uniform1f(u.aspect, aspect); gl.uniform1f(u.melt, melt); gl.uniform1f(u.time, time);
+      gl.uniform1f(u.swirl, swirlAmt * (aspect < 1 ? .45 : 1)); gl.uniform1f(u.aspect, aspect); gl.uniform1f(u.melt, melt); gl.uniform1f(u.time, time);
       blit(vel.write); vel.swap();
       u = use('divergence'); gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform1i(u.uVelocity, vel.read.attach(0)); blit(divg);
       u = use('scale'); gl.uniform2f(u.texel, pres.tx, pres.ty); gl.uniform1i(u.uTarget, pres.read.attach(0)); gl.uniform1f(u.value, .8); blit(pres.write); pres.swap();
