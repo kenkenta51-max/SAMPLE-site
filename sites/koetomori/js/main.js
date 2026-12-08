@@ -188,6 +188,7 @@
     const fs = s * (len <= 3 ? .155 : len <= 4 ? .13 : .1);
     o.font = `400 ${fs}px ${FONT}`; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#000';
     o.fillText(f.word, c, s * .79);
+    o.lineWidth = fs * .09; o.strokeStyle = '#000'; o.lineJoin = 'round'; o.strokeText(f.word, c, s * .79);
     const stp = o.getImageData(0, 0, s, s).data;
     const ring = [1, 2, 3, 4, 8, 9, 10, 11].map(k => [c + R * .85 * Math.sin(k * Math.PI / 6), c - R * .85 * Math.cos(k * Math.PI / 6)]);
     const hr2 = (s * .016) ** 2;

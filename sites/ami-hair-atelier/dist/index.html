@@ -8,7 +8,7 @@
 <meta property="og:title" content="美容室 アミ｜髪から、わたしらしく。">
 <meta property="og:description" content="鏡の中の髪を、とかして、染めて、切ってみる。表参道の4席の美容室アミ。似合う色の診断と、料金の見積もりつき。">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/medium.webp">
+<meta property="og:image" content="https://kenkenta51-max.github.io/SAMPLE-site/sites/ami-hair-atelier/assets/img/medium.webp">
 <meta name="theme-color" content="#f1ebe0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +57,7 @@
 
     <p class="fv-hint" id="fvHint" aria-hidden="true"><i></i><span class="is-fine">カーソルで、髪をとかす</span><span class="is-touch">指でなぞって、髪をとかす</span></p>
 
+    <div class="fv-side">
     <div class="fv-color" role="group" aria-labelledby="fvColorTitle">
       <p class="fv-color-title" id="fvColorTitle">鏡の中で、色をためす</p>
       <ul class="chips" id="chips"></ul>
@@ -75,6 +76,7 @@
     <div class="fv-cta">
       <a class="btn btn--olive" href="#reserve" id="fvReserve">この色と長さで相談する</a>
       <a class="fv-sub-link" href="#diagnosis">似合う色を3問で診断</a>
+    </div>
     </div>
   </div>
 </section>
@@ -95,6 +97,7 @@
         </div>
         <span class="mirror-frame" aria-hidden="true"></span>
       </div>
+      <div class="res-wait" id="resWait"></div>
       <div class="result" id="result" hidden>
         <p class="result-kicker">あなたに似合いそうな色</p>
         <p class="result-name"><span id="resName"></span><em id="resLatin"></em></p>
@@ -121,36 +124,51 @@
       <p>カットの目安は「切った日」ではなく「2か月後」。<br>毛先が肩に当たってはねる位置、えり足の伸びる速さまで見て、長さを決めます。</p>
     </div>
     <div class="len-board">
-      <article class="len-item len-item--bob">
+      <div class="len-ruler" aria-hidden="true">
+        <span class="len-crown">つむじ</span>
+        <span class="len-mark" style="--y:22%">あご</span>
+        <span class="len-mark" style="--y:48%">鎖骨</span>
+        <span class="len-mark" style="--y:86%">肩甲骨</span>
+        <svg class="len-sil" viewBox="0 0 120 400" preserveAspectRatio="none"><path d="M60 8c-26 0-40 22-40 50 0 20 6 34 14 44l-2 14c-14 4-28 10-30 24v266h116V140c-2-14-16-20-30-24l-2-14c8-10 14-24 14-44 0-28-14-50-40-50z" fill="#e3d8c5"/><path d="M60 6c-30 0-44 24-44 54v20c-4 30-6 56-6 70 0 0 6 0 12-6v-74 74c8 6 18 8 38 8s30-2 38-8v-74 74c6 6 12 6 12 6 0-14-2-40-6-70V60c0-30-14-54-44-54z" fill="#8c6a52" opacity=".55"/></svg>
+      </div>
+      <ol class="len-rows">
+      <li class="len-item len-item--bob" style="--y:22%">
         <figure><img src="assets/img/short.webp" alt="あご下で内側に丸くおさまる、ベージュブラウンのボブの後ろ姿" width="1100" height="1375" loading="lazy"></figure>
-        <h3>ボブ<span>あごの下〜首のつけ根</span></h3>
-        <dl>
-          <div><dt>次のカット</dt><dd>6〜8週</dd></div>
-          <div><dt>朝の手入れ</dt><dd>乾かすだけ、約5分</dd></div>
-          <div><dt>担当の得意</dt><dd>蓮見</dd></div>
-        </dl>
-        <p>えり足を短く締めて、表面を長めに残す。伸びても重さが下に落ちるので、はねずに丸く戻ります。</p>
-      </article>
-      <article class="len-item len-item--mid">
+        <div class="len-text">
+          <h3>ボブ<span>あごの下〜首のつけ根</span></h3>
+          <dl>
+            <div><dt>次のカット</dt><dd>6〜8週</dd></div>
+            <div><dt>朝の手入れ</dt><dd>乾かすだけ、約5分</dd></div>
+            <div><dt>得意な担当</dt><dd>蓮見</dd></div>
+          </dl>
+          <p>えり足を短く締めて、表面を長めに残す。伸びても重さが下に落ちるので、はねずに丸く戻ります。</p>
+        </div>
+      </li>
+      <li class="len-item len-item--mid" style="--y:48%">
         <figure><img src="assets/img/medium.webp" alt="鎖骨にかかるチェスナットブラウンのミディアムヘア、毛先に軽い動きのある後ろ姿" width="1100" height="1375" loading="lazy"></figure>
-        <h3>ミディアム<span>鎖骨〜肩下5cm</span></h3>
-        <dl>
-          <div><dt>次のカット</dt><dd>8〜10週</dd></div>
-          <div><dt>朝の手入れ</dt><dd>アイロン1回、約8分</dd></div>
-          <div><dt>担当の得意</dt><dd>青井・小野</dd></div>
-        </dl>
-        <p>いちばん「はねる」長さ。肩に当たる毛先だけ段を入れて、外はねを“くせ”ではなく“動き”に見せます。</p>
-      </article>
-      <article class="len-item len-item--long">
+        <div class="len-text">
+          <h3>ミディアム<span>鎖骨〜肩下5cm</span></h3>
+          <dl>
+            <div><dt>次のカット</dt><dd>8〜10週</dd></div>
+            <div><dt>朝の手入れ</dt><dd>アイロン1回、約8分</dd></div>
+            <div><dt>得意な担当</dt><dd>青井・小野</dd></div>
+          </dl>
+          <p>いちばん「はねる」長さ。肩に当たる毛先だけ段を入れて、外はねを「くせ」ではなく「動き」に見せます。</p>
+        </div>
+      </li>
+      <li class="len-item len-item--long" style="--y:86%">
         <figure><img src="assets/img/long.webp" alt="背中の中ほどまでのローズブラウンのロングヘア、ゆるいウェーブの後ろ姿" width="1100" height="1375" loading="lazy"></figure>
-        <h3>ロング<span>肩甲骨より下</span></h3>
-        <dl>
-          <div><dt>次のカット</dt><dd>10〜12週</dd></div>
-          <div><dt>朝の手入れ</dt><dd>オイルとブラシ、約10分</dd></div>
-          <div><dt>担当の得意</dt><dd>小野</dd></div>
-        </dl>
-        <p>長さは残し、傷んだ毛先の2〜3cmだけを。顔まわりに一本、細い段を入れると、結んでも下ろしても決まります。</p>
-      </article>
+        <div class="len-text">
+          <h3>ロング<span>肩甲骨より下</span></h3>
+          <dl>
+            <div><dt>次のカット</dt><dd>10〜12週</dd></div>
+            <div><dt>朝の手入れ</dt><dd>オイルとブラシ、約10分</dd></div>
+            <div><dt>得意な担当</dt><dd>小野</dd></div>
+          </dl>
+          <p>長さは残し、傷んだ毛先の2〜3cmだけを。顔まわりに一本、細い段を入れると、結んでも下ろしても決まります。</p>
+        </div>
+      </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -159,12 +177,12 @@
 <section class="palette" id="palette" aria-labelledby="palTitle">
   <div class="wrap pal-grid">
     <div class="pal-visual">
-      <figure class="pal-photo"><img src="assets/img/swatch.webp" alt="リネンの上に並べた、ベージュからブラウン、ローズ、オリーブまでの髪色見本の毛束" width="1400" height="933" loading="lazy"></figure>
+      <figure class="pal-photo"><img src="assets/img/swatch.webp" alt="リネンの上に並べた、栗色・ベージュ・ローズ・オリーブ・ココアの5本の髪色見本の毛束" width="1400" height="933" loading="lazy"></figure>
       <figure class="pal-photo pal-photo--small"><img src="assets/img/color.webp" alt="美容師の手が刷毛で、ひと束の髪にブラウンのカラー剤を塗っている手元" width="1400" height="933" loading="lazy"></figure>
     </div>
     <div class="pal-body">
       <h2 class="h2" id="palTitle">8週間後の色まで、<br>先に決める。</h2>
-      <p class="pal-lead">カラーは、入れた日がいちばん濃く、そこから少しずつ明るくなります。アミでは毛束見本で「8週後の色」まで見てから決めます。いまの季節によく選ばれている6色です。</p>
+      <p class="pal-lead">カラーは、入れた日がいちばん濃く、そこから少しずつ明るくなります。アミでは毛束見本で「8週後の色」まで見てから決めます。いまの季節によく選ばれている5色です。</p>
       <table class="pal-table">
         <caption class="sr-only">季節のカラー見本（色名、明るさ、色の抜け方、似合う印象）</caption>
         <thead><tr><th scope="col">色名</th><th scope="col">明るさ</th><th scope="col">抜け方<small>入れた日→8週</small></th><th scope="col">似合う印象</th></tr></thead>
@@ -215,7 +233,7 @@
             <div><dt>ヘッドスパ</dt><dd><span class="t">30分</span>¥4,950</dd></div>
           </dl>
         </section>
-        <p class="price-foot">ミディアム（鎖骨〜肩下）は＋¥1,100、ロング（肩甲骨より下）は＋¥2,200。指名料は担当ごとに異なります。</p>
+        <p class="price-foot">ミディアム（鎖骨〜肩下）は＋¥1,100、ロング（肩甲骨より下）は＋¥2,200。根元のリタッチは長さの追加料金がかかりません。指名料は担当ごとに異なります。</p>
       </div>
 
       <form class="karte" id="karte" aria-labelledby="karteTitle">
@@ -262,7 +280,7 @@
       <li><span class="tl-time">0分</span><h3>鏡の前で、話を聞く</h3><p>約15分。髪の悩み、家での乾かし方、次の美容室までの期間。毛束見本を髪に当てて、色を決めます。</p></li>
       <li><span class="tl-time">15分</span><h3>カット</h3><p>乾いた状態で全体の量を見てから、濡らして形を切ります。長さは途中でもう一度確認します。</p></li>
       <li><span class="tl-time">50分</span><h3>カラーを塗る・置く</h3><p>根元と毛先で薬の強さを分けて塗り、20〜25分置きます。その間はお茶と雑誌、またはそのまま休憩を。</p></li>
-      <li><span class="tl-time">90分</span><h3>流して、ケア</h3><p>シャンプー台は個室風の奥の席です。トリートメントを追加した方は、ここで20分延びます。</p></li>
+      <li><span class="tl-time">90分</span><h3>流して、ケア</h3><p>シャンプー台は2台、うち1台は半個室です。トリートメントを追加した方は、ここで20分延びます。</p></li>
       <li><span class="tl-time">100分</span><h3>乾かし方まで、仕上げ</h3><p>家で再現できるよう、ドライヤーの当て方を一緒に。次のカットの目安日をお伝えして終わりです。</p></li>
     </ol>
     <ul class="first-notes">
@@ -341,7 +359,7 @@
         <footer>30代・看護師／カット／担当 蓮見</footer>
       </blockquote>
       <blockquote>
-        <p>伸ばしかけを相談したら「今日は切らない日」にしてくれた。毛先2cmだけで、ちゃんとまとまった。</p>
+        <p>伸ばしかけを相談したら「長さは切らない日」にしてくれた。毛先2cmだけで、ちゃんとまとまった。</p>
         <footer>20代・大学院生／カット＋トリートメント／担当 小野</footer>
       </blockquote>
       <blockquote>
