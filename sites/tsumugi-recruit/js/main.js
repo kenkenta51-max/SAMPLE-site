@@ -511,7 +511,7 @@
   cv.addEventListener('touchstart', e => {
     if (reduce || !e.touches[0]) return;
     const r = cv.getBoundingClientRect(), x = e.touches[0].clientX - r.left, y = e.touches[0].clientY - r.top - (-scrollP * (mobile ? 0 : 60));
-    if (pick(x, y, 30)) e.preventDefault();
+    if (e.cancelable && pick(x, y, 30)) e.preventDefault();
   }, { passive: false });
   cv.addEventListener('pointerdown', e => {
     const [x, y] = local(e); mouse.x = mouse.px = x; mouse.y = mouse.py = y; mouse.on = true;

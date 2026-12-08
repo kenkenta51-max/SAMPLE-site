@@ -78,7 +78,7 @@
       this.cv.style.width = W + 'px'; this.cv.style.height = H + 'px';
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       // 頭の位置（鏡の上から3割）
-      const rx = this.rx = Math.min(W * .21, H * .135), ry = this.ry = rx * 1.16;
+      const rx = this.rx = Math.min(W * .21, H * .135), ry = this.ry = rx * 1.06;
       this.hx = W * .5; this.hy = Math.max(ry * 1.35, H * .3);
       this.scale = rx / 105;
       const N = this.N = small ? 10 : 12;
