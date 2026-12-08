@@ -42,6 +42,8 @@
   <div class="fv-pin" id="fvPin">
     <div class="geta" id="geta">
       <div class="board" id="board">
+        <div class="board-sheet">
+        <i class="tack tack-a" aria-hidden="true"></i><i class="tack tack-b" aria-hidden="true"></i>
         <p class="board-now"><b id="nowClock">15:40</b><span id="nowLabel">おやつの時間</span></p>
         <h1 class="board-ttl"><span class="l1">ただいま。</span><span class="l2">きょうは なにする？</span></h1>
         <p class="board-lead">学校までおむかえに行って、19時まで。<br>宿題も、おやつも、そとあそびも。<br>決めるのは、こどもです。</p>
@@ -50,6 +52,7 @@
           <a class="btn btn-line" href="#day">一日の流れを見る</a>
         </div>
         <p class="board-meta">みどり野市桜台｜小学1〜6年生｜平日 下校〜19:00</p>
+        </div>
         <p class="board-bye" id="boardBye" aria-hidden="true">またあした。</p>
       </div>
     </div>
@@ -57,15 +60,15 @@
     <div class="strip" id="strip">
       <label class="strip-lbl" for="clock">時間割<small>つまみを動かすと、時間がすすみます</small></label>
       <div class="strip-track">
-        <input type="range" id="clock" min="840" max="1140" step="5" value="940" aria-valuetext="15時40分 おやつの時間">
+        <input type="range" id="clock" min="850" max="1140" step="5" value="940" aria-valuetext="15時40分 おやつの時間">
         <ol class="strip-ticks" aria-hidden="true">
-          <li style="--at:0">14:00<span>げこう</span></li>
-          <li style="--at:.1">14:30<span>ただいま</span></li>
-          <li style="--at:.2">15:00<span>しゅくだい</span></li>
-          <li style="--at:.333">15:40<span>おやつ</span></li>
-          <li style="--at:.433">16:10<span>そとあそび</span></li>
-          <li style="--at:.6">17:00<span>じゆう</span></li>
-          <li style="--at:.8">18:00<span>おむかえ</span></li>
+          <li style="--at:0">14:10<span>げこう</span></li>
+          <li style="--at:.069">14:30<span>ただいま</span></li>
+          <li style="--at:.172">15:00<span>しゅくだい</span></li>
+          <li style="--at:.31">15:40<span>おやつ</span></li>
+          <li style="--at:.414">16:10<span>そとあそび</span></li>
+          <li style="--at:.586">17:00<span>じゆう</span></li>
+          <li style="--at:.793">18:00<span>おむかえ</span></li>
           <li style="--at:1">19:00<span>またね</span></li>
         </ol>
       </div>
@@ -77,7 +80,7 @@
 <section class="sec about" id="about">
   <div class="wrap about-grid">
     <div class="about-txt">
-      <p class="tag"><b>14:20</b>げこうのチャイム</p>
+      <p class="tag"><b>14:10</b>げこう</p>
       <h2 class="h2">ランドセルの重さを、<br>いったん下ろせる場所。</h2>
       <p>ポッケは、小学生のための民間の放課後クラブです。学校が終わる時間にスタッフが校門までむかえに行き、みんなでポッケに帰ってきます。</p>
       <p>名前は「ポケット」から。拾ったどんぐり、できなかった逆上がり、きょう友だちに言えたひとこと。放課後に見つけたものを、ポケットに入れて持ち帰れるような場所にしたい、と思ってつけました。</p>
@@ -89,7 +92,7 @@
     </figure>
     <dl class="facts">
       <div><dt>対象</dt><dd>小学1〜6年生（年度途中の入会もできます）</dd></div>
-      <div><dt>定員</dt><dd>1日 40名（スタッフ 常時4〜6名）</dd></div>
+      <div><dt>定員</dt><dd>1日 40名（スタッフ 常時7〜8名）</dd></div>
       <div><dt>開所</dt><dd>平日 下校時刻〜19:00／学校休業日 8:00〜19:00</dd></div>
       <div><dt>おむかえ</dt><dd>桜台小・東町小・みどり野小の3校（徒歩）</dd></div>
       <div><dt>休み</dt><dd>日曜・祝日・年末年始（12/29〜1/3）・お盆の3日間</dd></div>
@@ -105,7 +108,7 @@
     <p class="sec-lead">左は子どもの時間、右はそのあいだに大人がしていること。保護者の方に知っておいてほしいことを、時間割のかたちで並べました。</p>
     <div class="day-tabs" role="tablist" aria-label="一日の流れの切り替え">
       <button role="tab" id="tab-w" aria-selected="true" aria-controls="tt-w" type="button">学校がある日</button>
-      <button role="tab" id="tab-h" aria-selected="false" aria-controls="tt-h" type="button" tabindex="-1">夏休み・冬休み・土曜</button>
+      <button role="tab" id="tab-h" aria-selected="false" aria-controls="tt-h" type="button" tabindex="-1">長期休み・土曜</button>
     </div>
     <div class="day-body">
       <div class="tt" id="tt-w" role="tabpanel" aria-labelledby="tab-w">
@@ -113,7 +116,7 @@
           <caption class="sr-only">学校がある日の一日の流れ</caption>
           <thead><tr><th scope="col">時刻</th><th scope="col">こどもの時間</th><th scope="col">おとなが見ていること</th></tr></thead>
           <tbody>
-            <tr><th scope="row">14:10</th><td><b>げこう・おむかえ</b>校門でスタッフと合流。黄色い帽子で、列になって歩きます。</td><td>学校ごとにスタッフ2名で出発。人数を確認し、欠席連絡と照らし合わせます。</td></tr>
+            <tr><th scope="row">14:10</th><td><b>げこう・おむかえ</b>校門でスタッフと合流。黄色い帽子で、列になって歩きます。</td><td>3校へ2名ずつ、計6名が同時に出発。ポッケには2名が残ります。人数は欠席連絡と照らし合わせます。</td></tr>
             <tr><th scope="row">14:30</th><td><b>ただいま</b>手洗い・うがい。ランドセルを棚へ。カードをピッとタッチ。</td><td>入室時刻がアプリで保護者に届きます。顔色や元気さを、ひとりずつ見ています。</td></tr>
             <tr><th scope="row">15:00</th><td><b>しゅくだい</b>しゅくだい部屋で、約40分。早く終わった子は読書へ。</td><td>わからないところは一緒に考えます。答えを教えたり、丸つけをしたりはしません。</td></tr>
             <tr><th scope="row">15:40</th><td><b>おやつ</b>おにぎり・果物・蒸しパンなど。週1回はみんなで作ります。</td><td>アレルギー表を毎日確認。成分表は前月末にお渡しします。</td></tr>
@@ -126,15 +129,15 @@
       </div>
       <div class="tt" id="tt-h" role="tabpanel" aria-labelledby="tab-h" hidden>
         <table>
-          <caption class="sr-only">夏休み・冬休み・土曜の一日の流れ</caption>
+          <caption class="sr-only">長期休み・土曜の一日の流れ</caption>
           <thead><tr><th scope="col">時刻</th><th scope="col">こどもの時間</th><th scope="col">おとなが見ていること</th></tr></thead>
           <tbody>
             <tr><th scope="row">8:00</th><td><b>おはよう</b>保護者の方と来所。9:00までに来てね。</td><td>体温と体調を聞き取り、連絡事項を確認します。</td></tr>
-            <tr><th scope="row">9:00</th><td><b>あさの学習</b>夏休みの宿題・ドリルを約60分。</td><td>計画表を一緒に作り、進みぐあいを毎週お知らせします。</td></tr>
-            <tr><th scope="row">10:30</th><td><b>おでかけ・プログラム</b>公園、図書館、科学館、プール（夏季）。</td><td>外出は前週にお知らせ。行き先ごとに下見をしています。</td></tr>
+            <tr><th scope="row">9:00</th><td><b>あさの学習</b>休みの宿題・ドリルを約60分。</td><td>休みに入る前に計画表を一緒に作り、進みぐあいを毎週お知らせします。</td></tr>
+            <tr><th scope="row">10:30</th><td><b>おでかけ・プログラム</b>公園、図書館、科学館。季節ごとに行き先を変えます。</td><td>外出は前週にお知らせ。行き先ごとに下見をしています。</td></tr>
             <tr><th scope="row">12:00</th><td><b>おひるごはん</b>お弁当持参、またはお弁当の注文（1食500円）。</td><td>注文弁当は地元の仕出し店から。アレルギー対応は事前にご相談ください。</td></tr>
-            <tr><th scope="row">13:00</th><td><b>おひるね・しずかな時間</b>本や塗り絵で、からだを休めます。</td><td>熱中症対策として、この時間は室内で過ごします。</td></tr>
-            <tr><th scope="row">15:00</th><td><b>おやつ・じゆうな時間</b>平日と同じように過ごします。</td><td>長い一日なので、疲れている子には静養室を用意しています。</td></tr>
+            <tr><th scope="row">13:00</th><td><b>しずかな時間</b>本、塗り絵、ボードゲームで、ひと休み。</td><td>長い一日なので、午後のはじめは室内で落ち着いて過ごします。</td></tr>
+            <tr><th scope="row">15:00</th><td><b>おやつ・じゆうな時間</b>平日と同じように過ごします。</td><td>疲れている子には、静養室で横になれるようにしています。</td></tr>
             <tr><th scope="row">18:00</th><td><b>おむかえ</b>19:00まで。延長は19:30まで。</td><td>一日のようすを写真つきでアプリに投稿します。</td></tr>
           </tbody>
         </table>
@@ -162,8 +165,8 @@
       <div class="week-row" role="row"><span role="cell" class="wd c-pink">金</span><span role="cell"><b>じぶん研究</b></span><span role="cell">昆虫、電車、折り紙。好きなことを調べて、壁新聞に。</span></div>
     </div>
     <div class="pinboard">
-      <figure class="pin p1 photo"><img src="assets/img/craft.webp" alt="色画用紙と段ボールで工作をする子どもの手元" width="1400" height="933" loading="lazy"><figcaption>月｜ロケットの羽、3回つくり直した。</figcaption></figure>
-      <figure class="pin p2 photo"><img src="assets/img/outside.webp" alt="校庭でボールを追いかけて走っていく子どもたちの後ろ姿" width="1400" height="933" loading="lazy"><figcaption>火｜おにが、なかなか交代しない。</figcaption></figure>
+      <figure class="pin p1 photo"><img src="assets/img/craft.webp" alt="段ボールの家に色紙を貼る子どもの手元" width="1400" height="933" loading="lazy"><figcaption>月｜段ボールの家に、窓をもう1つ。</figcaption></figure>
+      <figure class="pin p2 photo"><img src="assets/img/outside.webp" alt="落ち葉の校庭でボールを追いかけて走っていく子どもたちの後ろ姿" width="1400" height="933" loading="lazy"><figcaption>火｜おにが、なかなか交代しない。</figcaption></figure>
       <figure class="pin p3 photo"><img src="assets/img/reading.webp" alt="窓辺のクッションに寝そべって絵本を読む子ども" width="1400" height="933" loading="lazy"><figcaption>いつでも｜ごろごろ本棚は、約800冊。</figcaption></figure>
       <p class="pin-note">「なにもしない」も、<br>立派なすごし方です。</p>
     </div>
@@ -173,7 +176,7 @@
 <!-- ============ 送迎と安全 ============ -->
 <section class="sec safety" id="safety">
   <div class="wrap">
-    <p class="tag"><b>18:00</b>おむかえ</p>
+    <p class="tag"><b>16:40</b>みまもり</p>
     <h2 class="h2">送迎と、安全のこと。</h2>
     <p class="sec-lead">ここからは、保護者の方に向けて少していねいに書きます。できることと、まだできないことの両方をお伝えします。</p>
     <div class="route">
@@ -183,14 +186,14 @@
         <rect x="0" y="0" width="640" height="400" rx="18" fill="#f6ecd4"/>
         <g fill="url(#blk)"><rect x="30" y="30" width="150" height="90" rx="8"/><rect x="220" y="30" width="170" height="70" rx="8"/><rect x="440" y="40" width="170" height="110" rx="8"/><rect x="30" y="170" width="120" height="190" rx="8"/><rect x="200" y="260" width="200" height="110" rx="8"/><rect x="450" y="210" width="160" height="160" rx="8"/></g>
         <path class="road" d="M0 140H640M190 0V400M420 0V400M150 230H640" stroke="#fffaf0" stroke-width="22" fill="none"/>
-        <path class="walk w1" d="M105 75 V140 H190 V200" />
-        <path class="walk w2" d="M305 65 V140 H420 V230 H330 V215" />
-        <path class="walk w3" d="M525 95 V230 H420 V230 H330" />
+        <path class="walk w1" d="M105 92 V140 H190 V230 H268" />
+        <path class="walk w2" d="M305 87 V140 H300 V198" />
+        <path class="walk w3" d="M525 102 V230 H332" />
         <g class="school"><rect x="80" y="50" width="50" height="40" rx="6" fill="#1f3a9e"/><text x="105" y="112">桜台小</text></g>
         <g class="school"><rect x="280" y="45" width="50" height="40" rx="6" fill="#1f3a9e"/><text x="305" y="104">東町小</text></g>
         <g class="school"><rect x="500" y="60" width="50" height="40" rx="6" fill="#1f3a9e"/><text x="525" y="122">みどり野小</text></g>
-        <g class="home"><circle cx="300" cy="190" r="30" fill="#e0533b"/><text x="300" y="196" fill="#fff">ポッケ</text></g>
-        <g class="mins"><text x="198" y="174">徒歩6分</text><text x="352" y="128">徒歩9分</text><text x="470" y="258">徒歩12分</text></g>
+        <g class="home"><circle cx="300" cy="230" r="32" fill="#e0533b" stroke="#fff" stroke-width="4"/><text x="300" y="236">ポッケ</text></g>
+        <g class="mins"><text x="236" y="186">徒歩6分</text><text x="356" y="178">徒歩9分</text><text x="470" y="266">徒歩12分</text></g>
       </svg>
       <ul class="route-list">
         <li><b>3校</b><span>おむかえ先の小学校</span></li>
@@ -200,9 +203,9 @@
     </div>
     <ol class="ledger">
       <li><h3>入退室は、アプリでお知らせ</h3><p>来たとき・帰るときに子どもがカードをタッチすると、時刻が保護者のスマートフォンに届きます。欠席・お迎えの変更もアプリから送れます（電話でも受け付けます）。</p></li>
-      <li><h3>学校からは、歩いておむかえ</h3><p>下校時刻に合わせて、学校ごとにスタッフ2名で校門まで行きます。道路の横断は同じ場所を使い、雨の日も歩きます。行事で下校時刻が変わる日は、学校の予定表をもとに調整します。</p></li>
+      <li><h3>学校からは、歩いておむかえ</h3><p>下校時刻（14:10）に合わせて、3校へ2名ずつ、計6名が同時に校門まで行きます。そのあいだ、ポッケには2名が残って早く来た子を迎えます。道路の横断は同じ場所を使い、雨の日も歩きます。行事で下校時刻が変わる日は、学校の予定表をもとに調整します。</p></li>
       <li><h3>帰りは、保護者の方へ手わたし</h3><p>おむかえは事前に登録した方のみ。いつもと違う方が来るときは、アプリでご連絡ください。18:30発の車での送り（徒歩圏外・月3,000円）は、定員6名です。</p></li>
-      <li><h3>スタッフの人数</h3><p>常時4〜6名。うち2名以上は保育士・教員・放課後児童支援員のいずれかの資格を持っています。全員が年1回、救命講習を受けています。</p></li>
+      <li><h3>スタッフの人数</h3><p>常時7〜8名。子ども5〜6人にスタッフ1人の割合です。うち3名以上は保育士・教員・放課後児童支援員のいずれかの資格を持っています。全員が年1回、救命講習を受けています。</p></li>
       <li><h3>アレルギーとけが</h3><p>おやつの成分表を前月末にお渡しし、除去が必要な食品は個別に対応します。けがをしたときは応急手当のあと、すぐにご連絡します。傷害保険に加入しています。</p></li>
       <li><h3>災害・不審者への備え</h3><p>毎月1回、避難・引き渡しの訓練をしています。AED・3日分の水と非常食を備えています。災害時の引き渡し場所は入会時にお渡しする書類に記載します。</p></li>
     </ol>
@@ -210,12 +213,12 @@
     <div class="honest">
       <h3>正直にお伝えしたいこと</h3>
       <ul>
-        <li>医療的ケアが必要なお子さんの受け入れは、看護師が不在のため現在できません。体制が整うまでの間も、まずはご相談ください。</li>
+        <li>医療的ケアが必要なお子さんの受け入れは、看護師が不在のため現在できません。受け入れの可否も含めて、まずはご相談ください。</li>
         <li>宿題の丸つけや、苦手な教科の個別指導はしていません。学習塾のかわりにはならないと考えています。</li>
         <li>夏休みは定員いっぱいになりやすく、新規のお申し込みを5月末で締め切ることがあります。</li>
       </ul>
     </div>
-    <figure class="safety-photo photo"><img src="assets/img/pickup.webp" alt="エプロン姿のスタッフが黄色い帽子の子どもたちを連れて歩道を歩く後ろ姿" width="1400" height="933" loading="lazy"><figcaption>14:10 桜台小からの帰り道。</figcaption></figure>
+    <figure class="safety-photo photo"><img src="assets/img/pickup.webp" alt="エプロン姿のスタッフ2人が、黄色い帽子の子どもたちを前後からはさんで歩道を歩く後ろ姿" width="1400" height="933" loading="lazy"><figcaption>14:10 桜台小からの帰り道。</figcaption></figure>
     </div>
   </div>
 </section>
@@ -226,7 +229,7 @@
     <div class="staff-head">
       <p class="tag"><b>17:00</b>じゆうな時間</p>
       <h2 class="h2">いっしょに過ごす、<br>おとなたち。</h2>
-      <p>子どもの「見て見て」に、ちゃんと振り向ける人数でいたいと考えています。スタッフは12名、うち常勤6名。毎日同じ顔がいることを大切にしています。</p>
+      <p>子どもの「見て見て」に、ちゃんと振り向ける人数でいたいと考えています。スタッフは14名、うち常勤7名。毎日同じ顔がいることを大切にしています。</p>
       <figure class="photo staff-photo"><img src="assets/img/staff.webp" alt="しゃがんで子どもと同じ目線で話を聞くスタッフ" width="1400" height="933" loading="lazy"></figure>
     </div>
     <ul class="staff-list">
@@ -267,7 +270,7 @@
         </dl>
       </div>
       <figure class="photo place-a"><img src="assets/img/room.webp" alt="木の床と低い本棚、窓辺の黄色いベンチがあるポッケの室内" width="1400" height="700" loading="lazy"><figcaption>窓辺のベンチは、取り合いになりがち。奥がこうさく台。</figcaption></figure>
-      <figure class="photo place-b"><img src="assets/img/shoes.webp" alt="げんかんの木の靴箱に入った子どもの運動靴" width="1400" height="933" loading="lazy"><figcaption>靴箱の名札は、入会の日に自分で書きます。</figcaption></figure>
+      <figure class="photo place-b"><img src="assets/img/shoes.webp" alt="名札が貼られた、げんかんの木の靴箱と子どもの運動靴" width="1400" height="933" loading="lazy"><figcaption>靴箱の名札は、入会の日に自分で書きます。</figcaption></figure>
     </div>
   </div>
 </section>
@@ -275,7 +278,7 @@
 <!-- ============ 料金と入会 ============ -->
 <section class="sec price" id="price">
   <div class="wrap">
-    <p class="tag"><b>18:30</b>おかえり</p>
+    <p class="tag"><b>18:00</b>おむかえ</p>
     <h2 class="h2">料金と、入会のながれ。</h2>
     <p class="sec-lead">月額には、学校からのおむかえ・おやつ・保険料がふくまれています。ほかにかかるものも、ぜんぶここに書きました。（金額はすべて税込）</p>
     <div class="price-grid">
@@ -284,10 +287,10 @@
           <caption>月額の利用料（平日）</caption>
           <thead><tr><th scope="col">コース</th><th scope="col">月額</th><th scope="col">1回あたり</th></tr></thead>
           <tbody>
-            <tr><th scope="row">週5日</th><td><b>34,000</b>円</td><td>約1,570円</td></tr>
-            <tr><th scope="row">週3日</th><td><b>25,000</b>円</td><td>約1,920円</td></tr>
-            <tr><th scope="row">週2日</th><td><b>19,000</b>円</td><td>約2,190円</td></tr>
-            <tr><th scope="row">スポット</th><td><b>2,900</b>円／回</td><td>前日17時まで予約</td></tr>
+            <tr><th scope="row">週5日</th><td class="nw"><b>34,000</b>円</td><td>約1,570円</td></tr>
+            <tr><th scope="row">週3日</th><td class="nw"><b>25,000</b>円</td><td>約1,920円</td></tr>
+            <tr><th scope="row">週2日</th><td class="nw"><b>19,000</b>円</td><td>約2,190円</td></tr>
+            <tr><th scope="row">スポット</th><td class="nw"><b>2,900</b>円／回</td><td>前日17時まで予約</td></tr>
           </tbody>
         </table>
         <table class="ptable sub">
@@ -313,7 +316,7 @@
             <label><input type="radio" name="course" value="19000"><span>週2日</span></label>
           </div>
         </fieldset>
-        <label class="row">延長する回数（月）<span class="num"><button type="button" data-step="-1" aria-label="延長の回数を減らす">−</button><output id="extN">0</output>回<button type="button" data-step="1" aria-label="延長の回数を増やす">＋</button></span></label>
+        <div class="row" role="group" aria-labelledby="extLbl"><span id="extLbl">延長する回数（月）</span><span class="num"><button type="button" data-step="-1" aria-label="延長の回数を減らす">−</button><output id="extN">0</output>回<button type="button" data-step="1" aria-label="延長の回数を増やす">＋</button></span></div>
         <label class="chk"><input type="checkbox" name="car"> 車での送りを使う（月3,000円）</label>
         <label class="chk"><input type="checkbox" name="sib"> きょうだいの2人目として申し込む</label>
         <p class="calc-out" aria-live="polite">ひと月 <b id="calcTotal">34,000</b>円<small>入会金・お弁当代はふくみません</small></p>
@@ -342,12 +345,22 @@
 <section class="sec news" id="news">
   <div class="wrap news-grid">
     <div>
-      <p class="tag"><b>18:45</b>れんらくちょう</p>
+      <p class="tag"><b>18:30</b>れんらくちょう</p>
       <h2 class="h2">ポッケだより。</h2>
       <p>毎月1日に、紙のおたよりも配っています。</p>
+      <div class="month">
+        <p class="month-ttl">12月のよてい</p>
+        <ul>
+          <li><b>12/9 水</b>おやつ当番「白玉ぜんざい」</li>
+          <li><b>12/14 月</b>つくる日「段ボールのクリスマスツリー」</li>
+          <li><b>12/18 金</b>じぶん研究の壁新聞、はりだし</li>
+          <li><b>12/23 水</b>みんなで大そうじ</li>
+          <li><b>12/24 木</b>冬休みの一日利用、はじまり</li>
+        </ul>
+      </div>
     </div>
     <ul class="notebook">
-      <li><time datetime="2026-12-05">12.05</time><p><b>冬休みの一日利用、受付をはじめました。</b>12/24〜1/7のうち、開所日は9日間です。締め切りは12/15。</p></li>
+      <li><time datetime="2026-12-05">12.05</time><p><b>冬休みの一日利用、受付をはじめました。</b>12/24〜1/7のうち、開所日は8日間です。締め切りは12/15。</p></li>
       <li><time datetime="2026-11-20">11.20</time><p><b>水曜のおやつ当番で、さつまいも蒸しパン。</b>1年生が計量カップの目盛りを読むのに、15分かかりました。待ちました。</p></li>
       <li><time datetime="2026-11-02">11.02</time><p><b>消防署の方と、避難訓練をしました。</b>引き渡し訓練には、保護者の方31名にご協力いただきました。</p></li>
       <li><time datetime="2026-10-14">10.14</time><p><b>本棚に、新しい本が42冊ふえました。</b>リクエスト箱でいちばん多かったのは、昆虫の図鑑でした。</p></li>
@@ -358,7 +371,7 @@
 <!-- ============ FAQ ============ -->
 <section class="sec faq" id="faq">
   <div class="wrap">
-    <p class="tag"><b>18:50</b>きになること</p>
+    <p class="tag"><b>18:45</b>きになること</p>
     <h2 class="h2">よくある質問。</h2>
     <div class="faq-list">
       <details><summary>公立の学童とは、なにがちがいますか？</summary><p>いちばん大きいのは、19時までの開所と、学校からのおむかえです。人数も1日40名までにしています。そのぶん料金は公立より高くなります。両方を見学して、合う方を選んでいただくのがいいと思っています。</p></details>
@@ -381,7 +394,7 @@
       <h2 class="h2">まずは、<br>見学にきてください。</h2>
       <p>おすすめは、子どもたちがいる16:00〜17:30。静かなうちに話を聞きたい方は、10:00〜13:00もどうぞ。所要時間は約30分です。</p>
       <dl class="access">
-        <div><dt>住所</dt><dd>みどり野市桜台2丁目14-3（架空）</dd></div>
+        <div><dt>住所</dt><dd>みどり野市桜台2丁目14-3</dd></div>
         <div><dt>電話</dt><dd>0000-00-0000（平日 10:00〜19:00）</dd></div>
         <div><dt>駐車場</dt><dd>2台（おむかえ時は10分まで）</dd></div>
         <div><dt>最寄り</dt><dd>みどり野線「桜台」駅から徒歩7分</dd></div>

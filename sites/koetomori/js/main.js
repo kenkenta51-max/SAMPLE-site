@@ -266,7 +266,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const mobile = W < 760;
     const top = wr.top - br.top, left = wr.left - br.left;
-    const areaTop = top + (mobile ? 26 : 34), areaBot = top + wr.height - (mobile ? 66 : 92);
+    const areaTop = top + (mobile ? 40 : 66), areaBot = top + wr.height - (mobile ? 66 : 92);
     CX = left + wr.width / 2; CY = (areaTop + areaBot) / 2;
     S = Math.max(160, Math.min(wr.width * (mobile ? .86 : .8), (areaBot - areaTop) * 1.02));
     // 粒子数：画面サイズとdprで調整
@@ -305,9 +305,10 @@
     bubble.textContent = `「${f.say}」`;
     const mobile = W < 760;
     const bw = Math.min(bubble.offsetWidth || 240, mobile ? 230 : 300);
+    const wr = win.getBoundingClientRect(), br = box.getBoundingClientRect(), wTop = wr.top - br.top;
     let x = CX - S * (mobile ? .46 : .5), y = CY - S * .5 - (mobile ? 18 : 30);
     x = clamp(x, mobile ? 24 : 70, W - bw - 16);
-    y = Math.max(mobile ? 210 : 40, y);
+    y = Math.max(wTop + (mobile ? 26 : 30), y);
     bubble.style.left = x + 'px'; bubble.style.top = y + 'px';
     bubble.classList.add('show');
   }

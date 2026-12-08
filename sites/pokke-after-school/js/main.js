@@ -24,7 +24,7 @@
   /* ---------- 日本時間 ---------- */
   const jst = () => { const d = new Date(Date.now() + (9 * 60 + new Date().getTimezoneOffset()) * 60000); return d.getHours() * 60 + d.getMinutes(); };
   const nowM = jst();
-  const live = nowM >= 840 && nowM < 1140;
+  const live = nowM >= 850 && nowM < 1140;
 
   /* ================= FV ================= */
   const fv = $('#top'), pin = $('#fvPin'), geta = $('#geta'), board = $('#board');
@@ -39,24 +39,25 @@
     bag: '<svg viewBox="0 0 120 110" aria-hidden="true"><rect x="22" y="10" width="76" height="92" rx="16" fill="#c2412f"/><path d="M22 30c0-12 8-20 20-20h36c12 0 20 8 20 20v30H22z" fill="#d9573f"/><rect x="52" y="54" width="16" height="12" rx="3" fill="#e9c56b"/><path d="M30 18h60" stroke="#ad3526" stroke-width="3"/></svg>',
     hat: '<svg viewBox="0 0 120 90" aria-hidden="true"><ellipse cx="60" cy="70" rx="52" ry="12" fill="#e9b520"/><path d="M24 68c0-30 14-48 36-48s36 18 36 48z" fill="#f6c933"/><path d="M26 58h68" stroke="#d29c12" stroke-width="5"/></svg>'
   };
+  // 靴箱のマス＝ページの目次。開いたマスの札から各セクションへ飛べる
   const KIDS = [
-    { n: 'はると', img: 'randoseru', cap: 'ただいま', t: [870, 1050], say: 'ただいまー！' },
-    { n: 'ゆい', img: 'homework', cap: 'しゅくだい', t: [900, 1080], say: 'さんすう、あと2ページ' },
-    { n: 'そうた', img: 'snack', cap: 'おやつ', t: [940, 1110], say: 'きょうのおやつ、なに？' },
-    { n: 'めい', img: 'outside', cap: 'そとあそび', t: [970, 1065], say: 'おにごっこ、まぜて！' },
-    { n: 'りく', img: 'craft', cap: 'つくる', t: [1000, 1125], say: 'ロケットの羽、できた' },
-    { n: 'こはる', img: 'reading', cap: 'ごろごろ', t: [1030, 1095], say: 'この本、つづきはあした', pc: 1 },
-    { n: 'あおい', img: 'pickup', cap: 'おむかえ', t: [850, 1020], say: '黄色いぼうし、かぶった？', pc: 1 },
-    { n: 'つむぎ', svg: 'uwabaki', cap: 'うわばき', t: [880, 1040], say: 'なわとび、30回とべた', pc: 1 },
-    { n: 'いつき', img: 'shoes', cap: 'くつばこ', t: [890, 1100], say: 'けんばんハーモニカ、もってきた', pc: 1 },
+    { n: 'はると', img: 'randoseru', cap: 'ただいま', t: [870, 1050], say: 'ただいまー！', to: '#about', go: 'ポッケのこと' },
+    { n: 'ゆい', img: 'homework', cap: 'しゅくだい', t: [900, 1080], say: 'さんすう、あと2ページ', to: '#day', go: '一日の流れ' },
+    { n: 'あおい', img: 'pickup', cap: 'おむかえ', t: [850, 1020], say: '黄色いぼうし、かぶった？', to: '#safety', go: '送迎と安全' },
+    { n: 'めい', img: 'outside', cap: 'そとあそび', t: [970, 1065], say: 'おにごっこ、まぜて！', to: '#play', go: 'あそび' },
+    { n: 'りく', img: 'craft', cap: 'つくる日', t: [1000, 1125], say: '段ボールの家、窓つけた', to: '#staff', go: 'スタッフ' },
+    { n: 'そうた', img: 'snack', cap: 'おやつ', t: [940, 1110], say: 'きょうのおやつ、なに？', to: '#faq', go: 'よくある質問', pc: 1 },
+    { n: 'こはる', img: 'reading', cap: 'ごろごろ', t: [1030, 1095], say: 'この本、つづきはあした', to: '#place', go: 'ポッケのなか', pc: 1 },
+    { n: 'つむぎ', svg: 'uwabaki', cap: 'うわばきに', t: [880, 1040], say: 'なわとび、30回とべた', to: '#day', go: '一日の流れ', pc: 1 },
+    { n: 'いつき', img: 'shoes', cap: '名札の靴箱', t: [890, 1100], say: '名札、じぶんで書いたよ', to: '#price', go: '料金・入会', pc: 1 },
     { kimi: 1 },
-    { n: 'ひなた', svg: 'bag', cap: 'ランドセル', t: [910, 1085], say: 'あしたも、くるね', pc: 1 },
-    { n: 'れん', svg: 'hat', cap: 'ぼうし', t: [920, 1070], say: 'どんぐり、ポケットに入れた', pc: 1 }
+    { n: 'ひなた', svg: 'bag', cap: 'かえりじたく', t: [1060, 1125], say: 'あしたも、くるね', to: '#news', go: 'ポッケだより', pc: 1 },
+    { n: 'れん', svg: 'hat', cap: 'ぼうしで校庭へ', t: [970, 1070], say: 'どんぐり、ポケットに入れた', to: '#play', go: 'あそび', pc: 1 }
   ];
   const DOORS = ['#e7bb78', '#ecc589', '#e2b06c', '#e9c07e'];
   const cubbies = [];
   KIDS.forEach((k, i) => {
-    const el = document.createElement(k.kimi ? 'a' : 'button');
+    const el = document.createElement(k.kimi ? 'a' : 'div');
     el.className = 'cubby' + (k.pc ? ' pc-only' : '') + (k.kimi ? ' kimi' : '');
     const r = ((i * 37) % 7 - 3) * .8;
     if (k.kimi) {
@@ -65,23 +66,19 @@
       el.innerHTML = `<span class="cubby-in"><span class="kimi-say">きみの靴箱、<br>あいてるよ<span>見学にくる？</span></span></span><span class="door" aria-hidden="true"><i></i></span><span class="nametag" style="--r:${r}deg">きみの名前</span>`;
       k.t = [860, 9999];
     } else {
-      el.type = 'button';
-      el.setAttribute('aria-label', `${k.n}の靴箱（${hhmm(k.t[0])} ${k.cap}）をあける`);
       const inner = k.img ? `<img src="assets/img/${k.img}-s.webp" alt="" width="480" height="320" decoding="async">` : SVG[k.svg];
-      el.innerHTML = `<span class="cubby-in">${inner}<span class="cubby-cap"><b>${hhmm(k.t[0])}</b>${k.cap}</span></span><span class="door" aria-hidden="true"><i></i></span><span class="nametag" style="--r:${r}deg">${k.n}</span>`;
+      el.innerHTML = `<span class="cubby-in">${inner}</span><button class="cubby-btn" type="button" aria-pressed="false" aria-label="${k.n}の靴箱（${hhmm(k.t[0])} ${k.cap}）"></button><span class="door" aria-hidden="true"><i></i></span><a class="cubby-cap" href="${k.to}" tabindex="-1"><span><b>${hhmm(k.t[0])}</b>${k.cap}</span><em>${k.go} →</em></a><span class="nametag" style="--r:${r}deg" aria-hidden="true">${k.n}</span>`;
       el.querySelector('.door').style.setProperty('--dc', DOORS[i % 4]);
     }
-    el.setAttribute('aria-pressed', 'false');
-    if (k.kimi) el.removeAttribute('aria-pressed');
     geta.appendChild(el);
-    cubbies.push({ el, k, auto: false, open: false });
+    cubbies.push({ el, k, auto: false, open: false, btn: el.querySelector('.cubby-btn'), cap: el.querySelector('.cubby-cap') });
   });
 
   const setOpen = (c, open, burst) => {
     if (c.open === open) return;
     c.open = open;
     c.el.classList.toggle('open', open);
-    if (!c.k.kimi) c.el.setAttribute('aria-pressed', open);
+    if (c.btn) { c.btn.setAttribute('aria-pressed', open); c.cap.tabIndex = open ? 0 : -1; }
     if (burst && visibleCubby(c)) {
       const p = centerOf(c.el);
       if (open) puff(p.x, p.y, W < 760 ? 14 : 22, 1);
@@ -101,7 +98,7 @@
     clockEl.textContent = hhmm(Math.min(m, 1140));
     labelEl.textContent = (t >= 1140 ? 'またあした' : slotOf(t)) + (live || t !== base ? '' : '（16時ごろのようす）');
     range.value = t;
-    range.style.setProperty('--fill', ((t - 840) / 300 * 100) + '%');
+    range.style.setProperty('--fill', ((t - 850) / 290 * 100) + '%');
     range.setAttribute('aria-valuetext', `${hhmm(m)} ${slotOf(t)}`);
     bye.classList.toggle('on', t >= 1130);
     cubbies.forEach(c => {
@@ -113,7 +110,7 @@
   /* ---------- 紙の切れはし（物理） ---------- */
   let W = 0, H = 0, dpr = 1, floorY = 0, MAX = 260;
   const P = [];
-  const COLS = ['#f3c33c', '#e0533b', '#2f53c6', '#3f8f62', '#f2a2a6', '#fffdf4', '#7fb5e6'];
+  const COLS = ['#f3c33c', '#e0533b', '#2f53c6'];
   const resize = () => {
     const r = pin.getBoundingClientRect();
     W = r.width; H = r.height;
@@ -124,14 +121,17 @@
     floorY = g.bottom - r.top + (W < 760 ? 4 : 6);
     MAX = Math.round(clamp(W * H / 4200, 110, 300) * (dpr > 1.8 && W < 760 ? .8 : 1));
   };
+  // ちぎったノートの切れはしが主役。色紙は黄・赤・青の3色だけ
   const make = (x, y, vx, vy) => {
     const k = Math.random();
-    const type = k < .45 ? 0 : k < .63 ? 1 : k < .8 ? 2 : k < .92 ? 3 : 4;
-    const s = W < 760 ? .8 : 1;
-    const w = (type === 1 ? rnd(20, 30) : type === 4 ? rnd(4, 6) : rnd(8, 15)) * s;
-    const h = (type === 1 ? rnd(10, 14) : type === 4 ? rnd(18, 26) : w * rnd(.7, 1.1)) * s;
-    return { x, y, vx, vy, a: rnd(0, 6.28), va: rnd(-5, 5), f: rnd(0, 6.28), fv: rnd(5, 11), w, h, type,
-      c: type === 1 ? '#fffdf4' : COLS[(Math.random() * (type === 3 ? 3 : COLS.length)) | 0], rest: false, born: performance.now(), sway: rnd(30, 70) };
+    const type = k < .72 ? 1 : k < .92 ? 0 : 3;
+    const s = W < 760 ? .82 : 1;
+    const w = (type === 1 ? rnd(22, 36) : rnd(8, 13)) * s;
+    const h = (type === 1 ? rnd(12, 19) : w * rnd(.75, 1.05)) * s;
+    const teeth = [];
+    for (let j = 0; j <= 6; j++) teeth.push(rnd(0, 3.2));
+    return { x, y, vx, vy, a: rnd(0, 6.28), va: rnd(-5, 5), f: rnd(0, 6.28), fv: rnd(5, 11), w, h, type, teeth,
+      c: type === 1 ? (Math.random() < .85 ? '#fffdf4' : '#fdf1c4') : COLS[(Math.random() * COLS.length) | 0], rest: false, born: performance.now(), sway: rnd(30, 70) };
   };
   const trim = () => {
     while (P.length > MAX) {
@@ -196,12 +196,18 @@
       ctx.fillStyle = p.c;
       if (p.type === 0) { ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); if (back) { ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); } }
       else if (p.type === 1) {
-        ctx.beginPath(); ctx.moveTo(-p.w / 2, -p.h / 2); ctx.lineTo(p.w / 2, -p.h / 2);
-        for (let j = 0; j <= 4; j++) ctx.lineTo(p.w / 2 - (p.w / 4) * j, p.h / 2 - (j % 2 ? 2.5 : 0));
+        const hw = p.w / 2, hh = p.h / 2, n = p.teeth.length - 1;
+        ctx.beginPath(); ctx.moveTo(-hw + p.teeth[0], -hh);
+        ctx.lineTo(hw - p.teeth[n], -hh);
+        for (let j = 0; j <= n; j++) ctx.lineTo(hw - p.teeth[j], -hh + (p.h / n) * j);
+        for (let j = n; j >= 0; j--) ctx.lineTo(-hw + p.teeth[j] * .8, -hh + (p.h / n) * j);
         ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = 'rgba(47,83,198,.55)'; ctx.lineWidth = .9;
-        ctx.beginPath(); ctx.moveTo(-p.w / 2, -p.h / 6); ctx.lineTo(p.w / 2, -p.h / 6); ctx.moveTo(-p.w / 2, p.h / 5); ctx.lineTo(p.w / 2, p.h / 5); ctx.stroke();
-        ctx.strokeStyle = 'rgba(224,83,59,.6)'; ctx.beginPath(); ctx.moveTo(-p.w / 2 + 4, -p.h / 2); ctx.lineTo(-p.w / 2 + 4, p.h / 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(70,40,10,.18)'; ctx.lineWidth = .6; ctx.stroke();
+        ctx.strokeStyle = 'rgba(47,83,198,.5)'; ctx.lineWidth = .9;
+        ctx.beginPath();
+        for (let yy = -hh + 4; yy < hh - 1; yy += 5) { ctx.moveTo(-hw + 3, yy); ctx.lineTo(hw - 3, yy); }
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(224,83,59,.6)'; ctx.beginPath(); ctx.moveTo(-hw + 7, -hh); ctx.lineTo(-hw + 7, hh); ctx.stroke();
       } else if (p.type === 2) { ctx.beginPath(); ctx.moveTo(0, -p.h / 2); ctx.lineTo(p.w / 2, p.h / 2); ctx.lineTo(-p.w / 2, p.h / 2); ctx.closePath(); ctx.fill(); }
       else if (p.type === 3) { ctx.beginPath(); ctx.arc(0, 0, p.w * .42, 0, 6.283); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(-p.w * .12, -p.w * .12, p.w * .12, 0, 6.283); ctx.fill(); }
       else { ctx.globalAlpha = .7; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); }
@@ -249,7 +255,7 @@
       c.el.addEventListener('pointerleave', () => c.el.classList.remove('peek'));
     }
     if (c.k.kimi) { c.el.addEventListener('click', () => { const p = centerOf(c.el); puff(p.x, p.y, 26, 1); }); return; }
-    c.el.addEventListener('click', () => {
+    c.btn.addEventListener('click', () => {
       const open = !c.open;
       setOpen(c, open, true);
       if (open) memo(c, c.k.say);
@@ -294,14 +300,14 @@
       onScroll();
       return;
     }
-    setTime(840, false);
-    setTimeout(() => document.body.classList.add('is-ready'), 120);
-    const t0 = performance.now() + 450, dur = 2600;
+    setTime(850, false);
+    document.body.classList.add('is-ready');
+    const t0 = performance.now() + 250, dur = 2500;
     for (let i = 0; i < 26; i++) P.push(make(rnd(0, W), rnd(-H * .6, -20), rnd(-30, 30), rnd(10, 60)));
     wake();
     const run = now => {
       const k = clamp((now - t0) / dur), e = 1 - Math.pow(1 - k, 2.2);
-      if (now >= t0) setTime(840 + (base - 840) * e, true);
+      if (now >= t0) setTime(850 + (base - 850) * e, true);
       if (k < 1) requestAnimationFrame(run);
       else { opened = true; setTime(base, false); onScroll(); }
     };
@@ -317,7 +323,8 @@
       if (innerWidth !== lastW) { lastW = innerWidth; }
     }, 150);
   });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+  start();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { const o = floorY; resize(); P.forEach(p => { if (p.rest) p.y += floorY - o; }); });
 
   /* ================= 一日の流れ タブ ================= */
   const tabs = $$('.day-tabs [role=tab]');

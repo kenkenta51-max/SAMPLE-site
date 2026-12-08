@@ -304,7 +304,10 @@ ul,ol{list-style:none}
 @media (max-width:1180px){
   .hd-nav a{padding:8px 8px;font-size:13px}
   .fv-copy{width:min(560px,46%)}
-  .fv-window{width:44%}
+  .fv-title{font-size:clamp(40px,4.7vw,60px)}
+  .fv-window{width:44%;right:40px}
+  .fv-pick button{padding:3px;font-size:0;gap:0}
+  .fv-pick button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media (max-width:1020px){
   .hd-nav{display:none}

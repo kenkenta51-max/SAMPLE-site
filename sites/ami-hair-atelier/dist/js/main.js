@@ -337,7 +337,7 @@
     state.color = i;
     $$('.chip').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.i) === i)));
     const c = COLORS[i];
-    $('#fvColorNote').innerHTML = `<b>${c.ja}</b>　${c.tone}<br>${c.mood}`;
+    $('#fvColorNote').innerHTML = `<b>${c.ja}</b><span>${c.tone}</span><span>${c.mood}</span>`;
     if (from !== 'init') hair.dye(c.hex, performance.now(), reduce);
     if (reduce && from !== 'init') hair.draw(performance.now());
     syncReserve();
@@ -385,7 +385,7 @@
     fvP = clamp(-r.top / span);
     const k = easeIO(seg(fvP, .06, .86));
     const start = hair.ry0[0] !== undefined ? hair.hy - hair.ry + hair.Lmax + 30 : hair.H;
-    hair.cutY = k <= 0 ? 1e9 : lerp(Math.min(hair.H + 10, start), hair.bobY, k);
+    hair.cutY = (k <= 0 || reduce) ? 1e9 : lerp(Math.min(hair.H + 10, start), hair.bobY, k);
     const shown = k > 0 && k < 1.01;
     cutline.style.transform = `translateY(${Math.min(hair.H - 2, hair.cutY)}px)`;
     cutline.classList.toggle('is-on', shown && fvP < .995);
@@ -398,6 +398,7 @@
       syncKarteLen(); syncReserve();
     }
     const v = scrollY - lastScroll; lastScroll = scrollY;
+    if (Math.abs(v) > 2) { mirror.classList.remove('is-combing'); hair.ptr.on = false; }
     hair.wind = clamp(v * .004, -.25, .25);
     stage.style.setProperty('--p', fvP.toFixed(3));
   }
@@ -462,7 +463,7 @@
     let best = 0, bv = -1;
     COLORS.forEach((c, i) => { const v = score[c.id] || 0; if (v > bv) { bv = v; best = i; } });
     const c = COLORS[best];
-    quiz.innerHTML = `<p class="quiz-done">診断が終わりました。<br>右の鏡で、<b>${c.ja}</b>に染めています。</p>`;
+    quiz.innerHTML = `<p class="quiz-done">診断が終わりました。<br>鏡の中の髪を、<b>${c.ja}</b>に染めています。</p>`;
     $('#resName').textContent = c.ja; $('#resLatin').textContent = c.la;
     $('#resTone').textContent = c.tone; $('#resMood').textContent = c.mood; $('#resText').textContent = c.text;
     $('#resFade').style.background = `linear-gradient(90deg,${fadeOf(c).join(',')})`;
