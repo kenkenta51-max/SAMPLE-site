@@ -44,7 +44,7 @@
     ctx.fillRect(x + s * .22, y + 1, s * .3, t * .8); // 凸の光
   }
   function coin(ctx, x, y, s, t) {
-    const w = s * .42 * Math.abs(Math.cos(t * 3)) + s * .08, h = s * .42;
+    const w = reduce ? s * .42 : s * .42 * Math.abs(Math.cos(t * 3)) + s * .08, h = s * .42;
     const cx = x + s / 2, cy = y + s / 2 + Math.sin(t * 4) * s * .05;
     ctx.fillStyle = INK; ctx.fillRect(cx - w / 2 - 2, cy - h / 2 - 2, w + 4, h + 4);
     ctx.fillStyle = '#ffd23a'; ctx.fillRect(cx - w / 2, cy - h / 2, w, h);
@@ -84,6 +84,7 @@
   const mouth = $('#mouth');
   const blocks = $$('.stack .b').map(el => ({ el, idx: +el.dataset.b, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, mode: 'wait', landed: false, sx: 0, sy: 0, sr: 0 }));
   const B = i => blocks.find(b => b.idx === i);
+  const G = 5600;
   let dpr = 1, FW = 0, FH = 0, parts = [], fvVisible = true, introDone = false, last = 0, raf = 0;
 
   function sizeFx() {
@@ -105,9 +106,9 @@
     const r = b.el.getBoundingClientRect(), f = fvRect();
     const y = r.top - f.top + 4, x0 = r.left - f.left;
     const col = getComputedStyle(b.el).backgroundColor;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < (FW < 640 ? 24 : 38); i++) {
       const left = i % 2 === 0;
-      parts.push({ x: x0 + (left ? 10 : Math.min(r.width, 420) * Math.random()), y, vx: (left ? -1 : 1) * (60 + Math.random() * 240), vy: -120 - Math.random() * 260, s: 3 + Math.random() * 4 | 0, c: i % 3 ? col : '#ffffff', life: 1, d: .5 + Math.random() * .4 });
+      parts.push({ x: x0 + (left ? 10 : Math.min(r.width, 420) * Math.random()), y, vx: (left ? -1 : 1) * (60 + Math.random() * 240), vy: -160 - Math.random() * 380, s: 4 + Math.random() * 7 | 0, c: i % 3 ? col : '#ffffff', life: 1, d: .5 + Math.random() * .4 });
     }
     b.el.classList.remove('is-snap'); void b.el.offsetWidth; b.el.classList.add('is-snap');
   }
@@ -128,7 +129,7 @@
       b.y = -(r.bottom + 60 + Math.random() * 120);
       b.x = (Math.random() - .5) * (FW < 640 ? 120 : 320);
       b.r = (Math.random() - .5) * 50;
-      const t = Math.sqrt(2 * -b.y / 4200);
+      const t = Math.sqrt(2 * -b.y / G);
       b.vx = -b.x / t; b.vr = -b.r / t; b.vy = 0;
       b.mode = 'fall'; b.el.style.visibility = '';
     }, delay);
@@ -138,9 +139,9 @@
     if (reduce) { fv.classList.add('is-ready'); introDone = true; blocks.forEach(b => b.landed = true); return; }
     blocks.forEach(b => { b.el.style.visibility = 'hidden'; });
     setMouth(0);
-    [0, 1, 2, 3].forEach((i, k) => startFall(B(i), 180 + k * 420));
-    setTimeout(() => fv.classList.add('is-ready'), 1500);
-    setTimeout(() => { introDone = true; run(true); }, 2300);
+    [0, 1, 2, 3].forEach((i, k) => startFall(B(i), [40, 190, 380, 560][k]));
+    setTimeout(() => fv.classList.add('is-ready'), 1150);
+    setTimeout(() => { introDone = true; run(true); }, 1900);
   }
 
   function landed(b) {
@@ -151,7 +152,6 @@
     }
     snapFx(b);
   }
-  const G = 4200;
   function stepBlocks(dt) {
     for (const b of blocks) {
       if (b.mode === 'fall') {
@@ -188,6 +188,7 @@
       const sy = q * q * 900, sx = q * sgn * 90, sr = q * sgn * 26;
       const x = b.x + sx, y = b.y + sy, r = b.r + sr;
       b.el.style.transform = (x || y || r) ? `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg)` : '';
+      b.el.style.opacity = q > 0 && b.idx !== 2 && b.idx !== 3 ? (1 - q * .9).toFixed(3) : (q > 0 ? (1 - q * .6).toFixed(3) : '');
     }
     stageEl.style.transform = p > 0 ? `translateY(${(-p * 70).toFixed(1)}px) rotate(${(p * 2.5).toFixed(2)}deg)` : '';
   }
@@ -214,7 +215,7 @@
     if (drag.moved) { b.mode = 'spring'; b.el.classList.remove('is-drag'); }
     else if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 10) {
       if (b.idx === 0) run();
-      else if (!reduce) { b.mode = 'fall'; b.vy = -900 - Math.random() * 300; b.vx = (Math.random() - .5) * 60; b.vr = (Math.random() - .5) * 500; b.bounced = false; }
+      else if (!reduce) { b.mode = 'fall'; b.vy = -560 - Math.random() * 140; b.vx = (Math.random() - .5) * 60; b.vr = (Math.random() - .5) * 500; b.bounced = false; }
     }
     drag = null; kick();
   }
@@ -268,17 +269,21 @@
     return g ? out.concat(g) : null;
   }
   const hint = $('#stageHint'), coinNum = $('#coinNum');
+  const touch = matchMedia('(hover: none)').matches;
+  const W_ = s => touch ? s.replace(/クリック/g, 'タップ') : s;
+  const setHint = s => { hint.textContent = W_(s); };
+  setHint(hint.textContent);
   function say(s, t = 1.6) { robot.said = s; robot.sayT = t; }
   function run(auto) {
     if (!introDone) return;
     coins = new Set(coinsAll); [...coins].forEach(c => { if (walls.has(c)) coins.delete(c); });
     setRobotCell(START); robot.trail = []; coinNum.textContent = 0;
     const p = plan(START);
-    if (!p) { say('みちがない！'); hint.textContent = 'ゴールへの道がふさがっているよ。かべをクリックしてどけてね'; kick(); return; }
+    if (!p) { say('みちがない！'); setHint('ゴールへの道がふさがっているよ。かべをクリックしてどけてね'); kick(); return; }
     B(0).el.classList.remove('is-run'); void B(0).el.offsetWidth; B(0).el.classList.add('is-run');
-    if (reduce) { coinNum.textContent = coinsAll.size; setRobotCell(GOAL); say('ゴール！'); hint.textContent = 'コインを全部集めて、ゴールに着いたよ'; draw(0); return; }
+    if (reduce) { coinNum.textContent = coinsAll.size; setRobotCell(GOAL); say('ゴール！'); setHint('コインを全部集めて、ゴールに着いたよ'); draw(0); return; }
     robot.path = p; robot.t = 0; robot.running = true; robot.step = 0;
-    if (!auto) hint.textContent = 'じっこう中…マスをクリックして、かべを置いてじゃましてみて';
+    if (!auto) setHint('じっこう中…マスをクリックして、かべを置いてじゃましてみて');
     kick();
   }
   function stop() { robot.running = false; robot.path = []; say('ストップ'); kick(); }
@@ -297,9 +302,9 @@
     if (robot.running) {
       // 走っている途中でも道を考え直す
       const p = plan(robot.c);
-      if (p) { robot.path = p; robot.t = 0; hint.textContent = 'かべを置いた！ミラが別の道を考えたよ'; }
-      else { robot.running = false; robot.path = []; say('みちがない！'); hint.textContent = 'ゴールへの道がふさがったよ。かべをクリックしてどけてね'; }
-    } else hint.textContent = walls.has(i) ? 'かべを置いたよ。▶ じっこう で動かしてみよう' : 'かべをどけたよ';
+      if (p) { robot.path = p; robot.t = 0; setHint('かべを置いた！ミラが別の道を考えたよ'); }
+      else { robot.running = false; robot.path = []; say('みちがない！'); setHint('ゴールへの道がふさがったよ。かべをクリックしてどけてね'); }
+    } else setHint(walls.has(i) ? 'かべを置いたよ。▶ じっこう で動かしてみよう' : 'かべをどけたよ');
     kick();
   });
   maze.addEventListener('pointermove', e => {
@@ -339,7 +344,7 @@
         const r = maze.getBoundingClientRect(), f = fvRect(), [x, y] = cxy(n);
         burst(r.left - f.left + (x + .5) * cell, r.top - f.top + (y + .5) * cell, 60, COLORS, 1.1, 1);
         say('ゴール！', 2.4);
-        hint.textContent = 'ゴール！かべを置いて、もう一度 ▶ じっこう してみよう';
+        setHint('ゴール！かべを置いて、もう一度 ▶ じっこう してみよう');
       }
     }
     if (!robot.path.length) robot.t = 0;

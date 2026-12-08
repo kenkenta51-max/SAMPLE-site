@@ -129,7 +129,7 @@
   const parts = [];
   let maxParts = 500;
   const ptr = { x: -999, y: -999, inside: false, down: false, last: -1, swing: 0, vx: 0, vy: 0, t: 0 };
-  let lastInteract = 0, lastHint = -1e9, lastTick = 0, fontReady = false;
+  let lastInteract = 0, lastHint = -1, lastTick = 0, fontReady = false;
 
   for (let i = 0; i < 6; i++) {
     sticks.push({ i, rise: 0, vr: 0, ang: 0, va: 0, target: 0, flash: 0, hits: [], flight: null, hover: 0,
@@ -340,6 +340,17 @@
     shaker: ['しゃかっ', 'しゃら', 'しゃか', 'しゃっ', 'しゃかしゃか', 'しゃら']
   };
   function onomatopoeia(txt, x, y, col, size) {
+    const half = txt.length * size * .5, hh = size * .7;
+    const sr = stage.getBoundingClientRect();
+    let minY = header.getBoundingClientRect().bottom - sr.top + hh + 12;
+    const lead = $('.fv-lead').getBoundingClientRect();
+    if (mobile) minY = Math.max(minY, $('.fv-modes').getBoundingClientRect().bottom - sr.top + hh + 6);
+    y = Math.max(y, minY);
+    x = clamp(x, half + 8, W - half - 8);
+    if (!mobile) {
+      const lr = lead.right - sr.left, lt = lead.top - sr.top, lb = lead.bottom - sr.top;
+      if (x - half < lr + 10 && y + hh > lt && y - hh < lb) x = lr + 10 + half;
+    }
     spawn('text', x, y, { txt, vx: rnd(-30, 30), vy: -150, life: 1.15, col, size, rot: rnd(-.25, .25), vrot: 0 });
   }
 
@@ -351,8 +362,9 @@
     lastInteract = now;
     if (!opts.demo) {
       play[mode](i, .45 + vel * .55);
-      if (!S.on && now - lastHint > 9000) {
-        lastHint = now; toast('いまは音がオフです。右上の「音」で鳴らせます');
+      if (!S.on && now - lastHint > 4000) {
+        if (lastHint < 0) toast('いまは音がオフです。右上の「音」で鳴らせます');
+        lastHint = now;
         toggles.forEach(b => { b.classList.remove('nudge'); void b.offsetWidth; b.classList.add('nudge'); });
       }
     }
@@ -472,11 +484,11 @@
   /* --- 開幕 --- */
   function intro() {
     stage.classList.add('is-ready');
-    setTimeout(() => stage.classList.add('is-live'), 2600);
+    setTimeout(() => stage.classList.add('is-live'), 3200);
     if (reduce) { sticks.forEach(s => { s.rise = 0; s.target = 0; }); renderStatic(); return; }
     sticks.forEach(s => { s.rise = s.hidden; s.target = s.hidden; });
     sticks.forEach((s, i) => setTimeout(() => {
-      s.target = 0; s.vr = 880 + i * 30; s.va = rnd(-1.4, 1.4);
+      s.target = 0; s.vr = 980 + i * 30; s.va = rnd(-1.6, 1.6); s.flash = 1;
       play[mode](i, .35);
       const [x, y] = fromCup(s.bx, cup.top);
       for (let k = 0; k < 7; k++) {
@@ -484,8 +496,8 @@
         spawn(k % 2 ? 'chip' : 'dot', x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: rnd(3, 6), col: k % 2 ? '#c58a4a' : (NOTE_COLORS[i] === '#fbf1dc' ? '#f4c430' : NOTE_COLORS[i]), life: rnd(3, 5) });
       }
       if (i === 5) onomatopoeia('ぽこぽこぽんっ', cup.x + W * .02, cup.top - sticks[0].L - 40, '#e8442f', mobile ? 26 : 38);
-    }, 450 + i * 150));
-    lastInteract = performance.now() + 2500;
+    }, 420 + i * 270));
+    lastInteract = performance.now() + 3500;
   }
 
   /* --- 物理ステップ --- */
@@ -688,15 +700,17 @@
   const board = $('#board');
   const grid = ROWS.map(() => Array(8).fill(false));
   const cells = [];
-  board.appendChild(Object.assign(document.createElement('span'), { className: 'beat' }));
+  board.appendChild(Object.assign(document.createElement('span'), { className: 'beat corner' }));
   const beats = [];
   for (let c = 0; c < 8; c++) {
     const b = document.createElement('span'); b.className = 'beat'; b.textContent = c + 1; b.setAttribute('aria-hidden', 'true');
+    b.style.setProperty('--c', c + 2);
     board.appendChild(b); beats.push(b);
   }
   ROWS.forEach((row, r) => {
     const sep = r === 5 ? ' sep' : '';
     const lab = document.createElement('div'); lab.className = 'rl' + sep; lab.setAttribute('role', 'rowheader');
+    lab.style.setProperty('--r', r + 2);
     const col = row.k === 'm' ? NOTE_COLORS[row.n] : row.col;
     lab.innerHTML = `<i style="background:${col}"></i><b>${row.k === 'm' ? 'もっきん ' + row.label : row.label}</b>`;
     lab.setAttribute('aria-label', row.k === 'm' ? 'もっきん ' + row.label : row.label);
@@ -705,6 +719,7 @@
     for (let c = 0; c < 8; c++) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'cell' + sep; b.style.setProperty('--cc', col);
+      b.style.setProperty('--r', r + 2); b.style.setProperty('--c', c + 2);
       b.setAttribute('aria-label', `${row.k === 'm' ? 'もっきん' + row.label : row.label} ${c + 1}拍目`);
       b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', () => {
