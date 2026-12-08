@@ -72,13 +72,11 @@
     const HEAD = 'precision highp float;precision highp sampler2D;varying vec2 vUv;varying vec2 vL;varying vec2 vR;varying vec2 vT;varying vec2 vB;';
     const FS = {
       init: `${HEAD}uniform vec3 cut;uniform float aspect;uniform vec2 center;
-        void main(){vec2 p=vUv-center;p.x*=aspect;float r=length(p);
-          float a=fract(atan(p.x,p.y)/6.2831853+.5+.035*sin(r*18.)+.02*sin(r*41.+1.));
-          vec3 c=a<cut.x?vec3(1,0,0):(a<cut.y?vec3(0,1,0):vec3(0,0,1));
-          float e=min(min(abs(a-cut.x),abs(a-cut.y)),min(a,1.-a))*6.2831853*r;
-          float line=1.-smoothstep(.004,.011,e);
-          float ring=0.;for(int i=0;i<3;i++){float rr=.2+float(i)*.27;ring+=1.-smoothstep(.003,.009,abs(r-rr-.01*sin(a*37.)));}
-          c*=1.-clamp(line+ring*.85,0.,1.)*.95;gl_FragColor=vec4(c,1.);}`,
+        float h(float n){return fract(sin(n*127.1)*43758.5453);}
+        void main(){float x=vUv.x+.018*sin(vUv.y*9.+1.3)+.01*sin(vUv.y*23.);
+          vec3 c=x<cut.x?vec3(1,0,0):(x<cut.y?vec3(0,1,0):vec3(0,0,1));
+          float s=0.;for(int i=0;i<5;i++){float p=.08+float(i)*.21+.04*h(float(i));s+=1.-smoothstep(.003,.009,abs(x-p-.012*sin(vUv.y*14.+float(i))));}
+          c*=1.-clamp(s,0.,1.)*.92;gl_FragColor=vec4(c,1.);}`,
       splat: `${HEAD}uniform sampler2D uTarget;uniform float aspect;uniform vec3 color;uniform vec2 point;uniform float radius;
         void main(){vec2 p=vUv-point;p.x*=aspect;vec3 s=exp(-dot(p,p)/radius)*color;gl_FragColor=vec4(texture2D(uTarget,vUv).xyz+s,1.);}`,
       splatDye: `${HEAD}uniform sampler2D uTarget;uniform float aspect;uniform vec3 color;uniform vec2 point;uniform float radius;uniform float amount;
@@ -103,7 +101,7 @@
         void main(){float L=texture2D(uCurl,vL).x;float R=texture2D(uCurl,vR).x;float T=texture2D(uCurl,vT).x;float B=texture2D(uCurl,vB).x;float C=texture2D(uCurl,vUv).x;
           vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=curl*C;f.y*=-1.;
           vec2 v=texture2D(uVelocity,vUv).xy+f*dt;
-          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*3.)*240.;
+          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*3.)*150.;
           float col=.55+.45*sin(vUv.x*31.+sin(vUv.x*7.+time*.4)*2.);v.y-=melt*dt*col*(1.-smoothstep(.75,1.,vUv.y))*120.;
           gl_FragColor=vec4(clamp(v,-1000.,1000.),0.,1.);}`,
       pressure: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uDivergence;
