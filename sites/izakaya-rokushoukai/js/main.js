@@ -169,7 +169,7 @@
           const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
           if (d2 < R2) {
             const d = Math.sqrt(d2) || 1, q = 1 - d / R;
-            ax += (dx / d) * q * 2600; az -= q * 380;
+            ax += (dx / d) * q * 2800; az -= q * 300;
             p.x += clamp(ptr.vx, -30, 30) * q * .25; p.y += clamp(ptr.vy, -30, 30) * q * .08;
           }
         }
@@ -190,7 +190,7 @@
         }
       }
       // めくれ量の上限：裾が元の高さの6割より上へ行かない（文字が裏返らない）
-      for (const p of P) if (!p.pin) { const lim = p.hy * .6; if (p.y < lim) { p.y = lim; p.oy = Math.min(p.oy, lim + 1); } if (p.z < -60) p.z = -60; if (p.z > 60) p.z = 60; }
+      for (const p of P) if (!p.pin) { const lim = p.hy * .62, mx = this.pw * (.62 + .9 * this.open) * (p.j / this.rows) + 6; if (p.x > p.hx + mx) p.x = p.hx + mx; else if (p.x < p.hx - mx) p.x = p.hx - mx; if (p.y < lim) { p.y = lim; p.oy = Math.min(p.oy, lim + 1); } if (p.z < -60) p.z = -60; if (p.z > 60) p.z = 60; }
     }
     render(glow = 1) {
       const { P, gl, cols, rows, n } = this; const pos = this.pos, nor = this.nor, row = cols + 1;
@@ -259,7 +259,7 @@
           const dx = p.x - P.x, dy = p.y - P.y, d2 = dx * dx + dy * dy;
           if (d2 < R2) {
             const d = Math.sqrt(d2) || 1, q = 1 - d / R;
-            p.vx += (-dy / d * 340 + dx / d * 60) * q * dt * 3; p.vy += (dx / d * 340 + dy / d * 60) * q * dt * 3;
+            p.vx += (-dy / d * 300 + dx / d * 220) * q * dt * 3; p.vy += (dx / d * 300 + dy / d * 220) * q * dt * 3;
             p.vx += P.vx * q * 2.2; p.vy += P.vy * q * 2.2;
           }
         }
@@ -269,12 +269,14 @@
     }
     draw(alpha = 1) {
       const g = this.g; g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, this.W, this.H);
-      g.globalCompositeOperation = 'lighter';
+      g.globalCompositeOperation = 'source-over'; const P = this.ptr, R = Math.max(110, this.W * .16);
       for (const p of this.ps) {
         const k = p.age / p.life; const a = Math.min(.06, Math.sin(Math.PI * k) * this.o.alpha * alpha);
-        if (a <= .002) continue;
+        let aa = a;
+        if (P.on) { const d = Math.hypot(p.x - P.x, p.y - P.y); if (d < R) aa *= .45 + .55 * d / R; }
+        if (aa <= .002) continue;
         const s = p.s * (1 + k * 1.8);
-        g.globalAlpha = a; g.drawImage(puff, p.x - s / 2, p.y - s / 2, s, s);
+        g.globalAlpha = aa; g.drawImage(puff, p.x - s / 2, p.y - s / 2, s, s);
       }
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     }
@@ -316,7 +318,7 @@
 
   const LABELS = [{ ch: '緑' }, { ch: '青' }, { ch: '海' }, { ch: '麺', mon: true }];
   try {
-    cloth = new Cloth(nCv, { labels: LABELS, inset: .03 / 1.06, len: .56, lenSp: .5 });
+    cloth = new Cloth(nCv, { labels: LABELS, inset: .03 / 1.06 + .014, len: .56, lenSp: .5 });
   } catch (e) { door.classList.add('no-gl'); }
   steam = new Steam(sCv, {
     count: 90, size: 120, alpha: .06,

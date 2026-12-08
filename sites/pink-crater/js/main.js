@@ -60,6 +60,9 @@
       const { W, H, o } = this, cw = o.cw;
       this.surf = new Float32Array(this.cols);
       this.bnd = new Float32Array(this.cols);
+      this.floor = new Float32Array(this.cols);
+      // 大きな円すいの足元は掘らない
+      this.guard = null;
       for (let i = 0; i < this.cols; i++) this.surf[i] = o.ground(i * cw, W, H);
       // 境目：円すいの稜線のようなギザギザ
       const crust = o.crust(W, H);
@@ -71,6 +74,7 @@
         while (k < pts.length - 2 && pts[k + 1][0] < xx) k++;
         const a = pts[k], b = pts[k + 1], f = (xx - a[0]) / (b[0] - a[0]);
         this.bnd[i] = this.surf[i] + crust + a[1] + (b[1] - a[1]) * f;
+        this.floor[i] = Math.min(H - 8, this.surf[i] + crust * (this.o.floorK || 1.9));
       }
       const t = this.tx;
       t.clearRect(0, 0, W, H);
@@ -165,7 +169,8 @@
       const pw = (silent ? .7 : .55 + power * .09) * o.splash;
       for (let i = i0; i <= i1; i++) {
         const dx = (i * cw + cw / 2 - cx) / R; if (Math.abs(dx) >= 1) continue;
-        const b = s0 + D * (1 - dx * dx);
+        const b = Math.min(s0 + D * (1 - dx * dx), this.floor[i]);
+        if (this.guard && this.guard(i * cw)) continue;
         if (this.surf[i] >= b) continue;
         for (let y = this.surf[i]; y < b; y += 3) {
           if (Math.random() > prob) continue;
@@ -234,7 +239,7 @@
     pop(i, vx, vy) {
       if (i < 0 || i >= this.cols || this.parts.length > this.o.maxParts) return;
       const cw = this.o.cw, y = this.surf[i];
-      if (y > this.H - 4) return;
+      if (y > this.H - 4 || y > this.floor[i] || (this.guard && this.guard(i * cw))) return;
       const ci = y + 2 < this.bnd[i] ? (Math.random() < .7 ? 0 : 1) : (Math.random() < .7 ? 4 : 6);
       this.tx.clearRect(i * cw, y - 1, cw, 3.2);
       this.surf[i] += 2.2;
@@ -288,11 +293,20 @@
         if (p.vy > 0 && p.y >= this.surfAt(p.x)) { this.deposit(p); P.splice(k, 1); }
       }
       this.shake *= Math.pow(.86, dt);
+      // 崖はくずれて、なだらかな斜面に戻る（砂のように）
+      if (this.o.relax !== false) {
+        const S = this.surf;
+        for (let i = 1; i < this.cols - 1; i++) {
+          if (Math.random() > .5 * dt) continue;
+          if (S[i + 1] - S[i] > 6) this.pop(i, rnd(.3, .9), -rnd(.2, .8));
+          else if (S[i - 1] - S[i] > 6) this.pop(i, -rnd(.3, .9), -rnd(.2, .8));
+        }
+      }
       // 大きな円すい：足元が掘れたら、地面に沿って沈む
-      for (const k of this.stuck) if (k.keep) {
-        const hw = 18 * k.s; let sum = 0, n = 0;
+      for (const k of this.stuck) {
+        const hw = 14 * k.s; let sum = 0, n = 0;
         for (let x = k.x - hw; x <= k.x + hw; x += this.o.cw * 2) { sum += this.surfAt(x); n++; }
-        const target = sum / n + 12 * k.s;
+        const target = sum / n + (k.keep ? 12 : 8) * k.s;
         if (target > k.y) k.y += Math.min(target - k.y, 3 * dt);
       }
       // 何もしていない間は、ときどき空から落ちてくる
@@ -463,6 +477,7 @@
       crust: (W, H) => (W < 700 ? 64 : Math.max(80, H * .11)),
       zig: mobile ? [18, 30, 6, 12] : [24, 44, 8, 16],
       ghost: (x, y) => { const fb = fv.getBoundingClientRect(), cb = copy.getBoundingClientRect(); return !(x < cb.right - fb.left + 30 && y < cb.bottom - fb.top + 40); },
+      floorK: 1.15,
       halftone: (W, H) => {
         if (W >= 700) return { cx: W * .98, cy: H * .12, R: Math.min(W * .6, H), y0: 92, y1: H * .75 };
         const cb = copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top;

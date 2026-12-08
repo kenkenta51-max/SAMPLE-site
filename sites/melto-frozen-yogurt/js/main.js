@@ -82,17 +82,20 @@
       splat: `${HEAD}uniform sampler2D uTarget;uniform float aspect;uniform vec3 color;uniform vec2 point;uniform float radius;
         void main(){vec2 p=vUv-point;p.x*=aspect;vec3 s=exp(-dot(p,p)/radius)*color;gl_FragColor=vec4(texture2D(uTarget,vUv).xyz+s,1.);}`,
       splatDye: `${HEAD}uniform sampler2D uTarget;uniform float aspect;uniform vec3 color;uniform vec2 point;uniform float radius;uniform float amount;
-        void main(){vec2 p=vUv-point;p.x*=aspect;float a=exp(-dot(p,p)/radius)*amount;vec3 d=texture2D(uTarget,vUv).xyz;gl_FragColor=vec4(mix(d,color,clamp(a,0.,1.)),1.);}`,
+        void main(){vec2 p=vUv-point;p.x*=aspect;float q=dot(p,p)/radius;float a=(1.-smoothstep(.55,1.,q))*amount;vec3 d=texture2D(uTarget,vUv).xyz;gl_FragColor=vec4(mix(d,color,clamp(a,0.,1.)),1.);}`,
       advect: `${HEAD}uniform sampler2D uVelocity;uniform sampler2D uSource;uniform vec2 texel;uniform vec2 dyeTexel;uniform float dt;uniform float dissipation;uniform float manual;
         vec4 bil(sampler2D s,vec2 uv,vec2 ts){vec2 st=uv/ts-.5;vec2 i=floor(st);vec2 f=fract(st);
           vec4 a=texture2D(s,(i+vec2(.5,.5))*ts);vec4 b=texture2D(s,(i+vec2(1.5,.5))*ts);vec4 c=texture2D(s,(i+vec2(.5,1.5))*ts);vec4 d=texture2D(s,(i+vec2(1.5,1.5))*ts);
           return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
         void main(){vec2 v=manual>.5?bil(uVelocity,vUv,texel).xy:texture2D(uVelocity,vUv).xy;vec2 c=vUv-dt*v*texel;
           vec4 r=manual>.5?bil(uSource,c,dyeTexel):texture2D(uSource,c);gl_FragColor=r/(1.+dissipation*dt);}`,
-      sharpen: `${HEAD}uniform sampler2D uTarget;uniform float k;
+      sharpen: `${HEAD}uniform sampler2D uTarget;uniform float k;uniform vec4 bias;
         void main(){vec3 d=clamp(texture2D(uTarget,vUv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);vec4 v=vec4(d,cr);
-          vec4 p=v*v*v;float sp=p.x+p.y+p.z+p.w+1e-5;vec4 s=p/sp;vec3 o=mix(d,s.xyz,k);
+          vec4 p=v*v*v*bias;float sp=p.x+p.y+p.z+p.w+1e-5;vec4 s=p/sp;vec3 o=mix(d,s.xyz,k);
           float sum=o.x+o.y+o.z;if(sum>1.)o/=sum;gl_FragColor=vec4(o,1.);}`,
+      stats: `${HEAD}uniform sampler2D uDye;uniform float top;
+        void main(){vec2 uv=vec2(vUv.x,mix(top,1.,vUv.y));vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);
+          float m=max(max(d.x,d.y),max(d.z,cr));gl_FragColor=vec4(step(m,d.x),step(m,d.y),step(m,d.z),1.);}`,
       divergence: `${HEAD}uniform sampler2D uVelocity;
         void main(){float L=texture2D(uVelocity,vL).x;float R=texture2D(uVelocity,vR).x;float T=texture2D(uVelocity,vT).y;float B=texture2D(uVelocity,vB).y;vec2 C=texture2D(uVelocity,vUv).xy;
           if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}`,
@@ -103,7 +106,7 @@
         void main(){float L=texture2D(uCurl,vL).x;float R=texture2D(uCurl,vR).x;float T=texture2D(uCurl,vT).x;float B=texture2D(uCurl,vB).x;float C=texture2D(uCurl,vUv).x;
           vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=curl*C;f.y*=-1.;
           vec2 v=texture2D(uVelocity,vUv).xy+f*dt;
-          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*3.)*300.;
+          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*8.)*130.;
           float col=.55+.45*sin(vUv.x*31.+sin(vUv.x*7.+time*.4)*2.);v.y-=melt*dt*col*(1.-smoothstep(.75,1.,vUv.y))*120.;
           float m=length(v);if(m>220.)v*=220./m;gl_FragColor=vec4(v,0.,1.);}`,
       pressure: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uDivergence;
@@ -193,7 +196,7 @@
     function resize(keep) {
       const r = fv.getBoundingClientRect();
       if (r.width < 20 || r.height < 20) return;
-      dpr = lowQ ? .6 : Math.min(window.devicePixelRatio || 1, mobile() ? 1.5 : 1.75);
+      dpr = lowQ ? .75 : Math.min(window.devicePixelRatio || 1, mobile() ? 1.5 : 1.75);
       FVH = r.height; DRIP = mobile() ? 120 : 190;
       W = r.width; H = FVH + DRIP;
       canvas.style.height = H + 'px';
@@ -249,7 +252,7 @@
       gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform2f(u.dyeTexel, dye.tx, dye.ty);
       gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, 0);
       blit(dye.write); dye.swap();
-      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, 0.); blit(dye.write); dye.swap();
+      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .045); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
     }
 
     let dripAmt = 0;
@@ -267,20 +270,55 @@
     /* ---- 画面に見えている色の割合 ---- */
     const nums = $$('.mixcard-rows .num'), bars = $$('.mixcard-rows .bar i'), word = $('#mixWord');
     let shown = todayMix.slice(), current = todayMix.slice();
-    // 描いた画面を小さく縮めて、色ごとの面積を数える（GPUからの直接の読み出しはしない）
-    const sc = document.createElement('canvas'); sc.width = SN; sc.height = SN;
-    const sctx = sc.getContext('2d', { willReadFrequently: true });
-    const PAL = [[15, 90, 58], [226, 56, 43], [255, 210, 63], [255, 251, 232]];
-    function readStats() {
-      sctx.clearRect(0, 0, SN, SN);
-      sctx.drawImage(canvas, 0, 0, canvas.width, Math.round(FVH * dpr), 0, 0, SN, SN);
-      const d = sctx.getImageData(0, 0, SN, SN).data;
-      for (let i = 0; i < d.length; i += 4) {
-        let best = 3, bd = 1e9;
-        for (let k = 0; k < 4; k++) { const dr = d[i] - PAL[k][0], dg = d[i + 1] - PAL[k][1], db = d[i + 2] - PAL[k][2], dd = dr * dr + dg * dg + db * db; if (dd < bd) { bd = dd; best = k; } }
-        statBuf[i] = best === 0 ? 255 : 0; statBuf[i + 1] = best === 1 ? 255 : 0; statBuf[i + 2] = best === 2 ? 255 : 0;
+    // 小さなFBOで色ごとの面積を集計。WebGL2 は PBO とフェンスで非同期に読む（1秒ごと）
+    const statTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, statTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SN, SN, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    const statFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, statFb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, statTex, 0);
+    const stat = { fb: statFb, w: SN, h: SN };
+    let pbo = null, fence = null;
+    if (isGL2) {
+      pbo = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
+      gl.bufferData(gl.PIXEL_PACK_BUFFER, statBuf.byteLength, gl.STREAM_READ);
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+    }
+    function drawStats() {
+      const u = use('stats'); gl.uniform2f(u.texel, 1 / SN, 1 / SN);
+      gl.uniform1i(u.uDye, dye.read.attach(0)); gl.uniform1f(u.top, DRIP / H);
+      blit(stat);
+    }
+    function pollStats() {
+      if (!fence) return;
+      const st = gl.clientWaitSync(fence, 0, 0);
+      if (st !== gl.ALREADY_SIGNALED && st !== gl.CONDITION_SATISFIED) return;
+      gl.deleteSync(fence); fence = null;
+      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, statBuf); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+      tally(); rebalance();
+    }
+    function readStats(sync) {
+      if (fence) return;
+      drawStats();
+      if (pbo && !sync) {
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
+        return;
       }
-      tally();
+      gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, statBuf);
+      tally(); rebalance();
+    }
+    // 目標の比率（はじめは日付の配合）。なぞった色は少しずつ目標に取り込むが、どの色も15%は残す
+    let target = todayMix.slice(), bias = [1, 1, 1], touched = 0;
+    function rebalance() {
+      if (touched > 0) {
+        target = target.map((t, i) => t + (current[i] - t) * .25);
+        target = target.map(t => Math.max(18, t)); const ts = target.reduce((a, b) => a + b, 0); target = target.map(t => t / ts * 100);
+        touched--;
+      }
+      bias = bias.map((b, i) => {
+        const want = Math.pow(target[i] / Math.max(current[i], 2), 1.3);
+        return Math.min(5, Math.max(.35, b * .4 + want * .6));
+      });
     }
     function tally() {
       const s = [0, 0, 0];
@@ -318,7 +356,7 @@
         const r = mobile() ? .0016 : .0011;
         const f = Math.min(1, .03 / (Math.hypot(dx, dy) + 1e-6)); splatVel(x, y, dx * 3400 * f, dy * 3400 * f, r * 1.8);
         if (pointer.moved > .02) splatDye(x, y, selected, r * 1.5, .85);
-        pointer.x = x; pointer.y = y; lastInput = time;
+        pointer.x = x; pointer.y = y; lastInput = time; touched = 3;
       } else if (e.pointerType === 'mouse' && e.target.closest('.fv') && !blocked(e.target) && y > DRIP / H) {
         // ホバーだけでも、わずかに揺れる
         const dx = x - pointer.hx, dy = y - pointer.hy;
@@ -376,12 +414,13 @@
       dripAmt += ((.3 + scrollP * .7) - dripAmt) * .06;
       for (let i = 0; i < subs; i++) step(dt);
       render();
-      statClock += dt;
-      if (statClock > .3) { statClock = 0; readStats(); }
+      statClock += dt * subs;
+      pollStats();
+      if (statClock > 1) { statClock = 0; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);
     }
-    function staticFrame() { dripAmt = .32; render(); readStats(); shown = current.slice(); updateCard(); }
+    function staticFrame() { dripAmt = .32; render(); readStats(true); shown = current.slice(); updateCard(); }
     function setRun() {
       const should = visible && !document.hidden && !reduce;
       if (should && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
@@ -463,7 +502,7 @@
     if (used.length === 1) return `${n[used[0]]}だけの、まっすぐな一色`;
     if (r[0] === r[1] && r[1] === r[2]) return '3色ほぼ均等の、欲ばり配合';
     const ord = [0, 1, 2].sort((a, b) => r[b] - r[a]);
-    if (r[ord[0]] === r[ord[1]]) return `${n[ord[0]]}と${n[ord[1]]}が半分ずつの、${taste(ord[0], ord[1])}配合`;
+    if (r[ord[0]] === r[ord[1]]) return r[ord[2]] ? `${n[ord[0]]}と${n[ord[1]]}を同じだけ、${n[ord[2]]}を少し。${taste(ord[0], ord[1])}配合` : `${n[ord[0]]}と${n[ord[1]]}が半分ずつの、${taste(ord[0], ord[1])}配合`;
     return `${n[ord[0]]}多めに、${n[ord[1]]}を少し。${taste(ord[0], ord[1])}配合`;
   }
   function taste(a, b) {
