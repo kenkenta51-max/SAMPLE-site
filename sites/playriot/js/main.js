@@ -290,7 +290,7 @@
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const sr = scrEl.getBoundingClientRect();
     S = { x: sr.left - r.left, y: sr.top - r.top, w: sr.width, h: sr.height };
-    GW = mobile ? 60 : W < 1200 ? 72 : 84; GH = Math.round(GW * S.h / S.w); cell = S.w / GW;
+    GW = mobile ? 50 : W < 1200 ? 72 : 84; GH = Math.round(GW * S.h / S.w); cell = S.w / GW;
     const n = GW * GH;
     gx = new Float32Array(n); gy = new Float32Array(n); gvx = new Float32Array(n); gvy = new Float32Array(n);
 

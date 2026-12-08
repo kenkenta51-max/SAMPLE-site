@@ -470,3 +470,8 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
   .about-left { grid-template-columns: 1fr; }
 }
 .about-left .about-photo--out { grid-column: auto; } .about-left .about-photo--out img { aspect-ratio: 4 / 5; }
+@media (min-width: 760px) {
+  .about-left { align-items: stretch; }
+  .about-left .about-photo--out { position: relative; min-height: 320px; }
+  .about-left .about-photo--out img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+}

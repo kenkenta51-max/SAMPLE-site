@@ -195,6 +195,11 @@
     drop(x, y, s = 1, vy = 2) {
       if (this.cones.length > 12) return;
       const sc = s * this.o.coneScale;
+      // 大きな円すいの上には落とさず、すぐ横にずらす
+      for (const k of this.stuck) if (k.keep) {
+        const half = 22 * k.s + 22 * sc;
+        if (Math.abs(x - k.x) < half) x = k.x + (x < k.x ? -1 : 1) * (half + 4);
+      }
       this.cones.push({ x, y: y == null ? (this.o.spawnY ? this.o.spawnY() : -4) : y, age: 0, vy, vx: rnd(-.25, .25), rot: rnd(-.35, .35), vr: rnd(-.015, .015), s: sc });
       this.wake();
     }
@@ -283,6 +288,13 @@
         if (p.vy > 0 && p.y >= this.surfAt(p.x)) { this.deposit(p); P.splice(k, 1); }
       }
       this.shake *= Math.pow(.86, dt);
+      // 大きな円すい：足元が掘れたら、地面に沿って沈む
+      for (const k of this.stuck) if (k.keep) {
+        const hw = 18 * k.s; let sum = 0, n = 0;
+        for (let x = k.x - hw; x <= k.x + hw; x += this.o.cw * 2) { sum += this.surfAt(x); n++; }
+        const target = sum / n + 12 * k.s;
+        if (target > k.y) k.y += Math.min(target - k.y, 3 * dt);
+      }
       // 何もしていない間は、ときどき空から落ちてくる
       if (this.o.auto && now > this.nextAuto) {
         if (now - this.lastUser > 5000 && this.cones.length < 2) {
@@ -333,7 +345,8 @@
       const sx = this.shake > .2 ? rnd(-1, 1) * this.shake : 0, sy = this.shake > .2 ? rnd(-1, 1) * this.shake * .6 : 0;
       ctx.drawImage(this.sky, 0, 0, W, H);
       ctx.translate(sx, sy);
-      for (const st of this.stuck) this.drawCone(ctx, st.x, st.y, st.s, st.rot);
+      for (const st of this.stuck) if (st.keep) this.drawCone(ctx, st.x, st.y, st.s, st.rot);
+      for (const st of this.stuck) if (!st.keep) this.drawCone(ctx, st.x, st.y, st.s, st.rot);
       ctx.drawImage(this.t, 0, 0, W, H);
       // 波紋
       ctx.lineWidth = 2;
