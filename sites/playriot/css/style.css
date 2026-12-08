@@ -144,7 +144,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .price-tag b::before { content: ""; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; border: 1.5px solid var(--ink); }
 .price-tag b { font-family: var(--f-dot); font-weight: 400; font-size: 26px; line-height: 1.1; color: var(--tomato); }
 .price-tag small { font-size: 11px; font-weight: 700; }
-.price-tag span { font-size: 12px; color: var(--ink2); margin-left: 10px; }
+.price-tag > span { font-size: 12px; color: var(--ink2); margin-left: 10px; }
 .keep-btn { min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); background: var(--paper); font-weight: 700; font-size: 14px; text-align: left; }
 .keep-btn::before { content: "＋"; margin-right: 6px; }
 .keep-btn[aria-pressed="true"] { background: var(--mustard); }
@@ -179,7 +179,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .sp-body h4 small { font-size: 12px; color: var(--ink2); font-weight: 500; }
 .sp-body p { font-size: 14px; line-height: 1.7; margin-top: 2px; }
 .sp-meta { text-align: right; font-size: 12px; line-height: 1.5; }
-.sp-meta span { display: block; color: var(--ink2); }
+.sp-meta > span { display: block; color: var(--ink2); }
 .sp-meta b { font-family: var(--f-dot); font-weight: 400; font-size: 20px; color: var(--tomato); }
 
 /* ---------------- 気分で探す ---------------- */
@@ -205,7 +205,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .hit-list li { display: grid; grid-template-columns: 12px 1fr auto; grid-template-areas: "i b e" "i s n"; gap: 0 12px; padding: 12px 0; border-bottom: 1px dashed rgba(32, 30, 26, .4); align-items: baseline; }
 .hit-list i { grid-area: i; align-self: stretch; border: 1.5px solid var(--ink); }
 .hit-list b { grid-area: b; font-size: 16px; }
-.hit-list span { grid-area: s; font-size: 12px; color: var(--ink2); }
+.hit-list li > span { grid-area: s; font-size: 12px; color: var(--ink2); }
 .hit-list em { grid-area: e; font-style: normal; font-family: var(--f-dot); font-size: 17px; }
 .hit-list .hl-new { grid-area: n; font-size: 12px; font-weight: 700; color: var(--tomato); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0; }
 .hit-list .hl-none { display: block; grid-column: 1 / -1; font-weight: 700; }
@@ -393,7 +393,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
   .case { --w: calc(100vw - 52px); scroll-snap-align: center; border-left-width: 9px; }
   .case-body { grid-template-columns: 1fr; padding: 14px; }
   .case-pop { grid-column: 1; grid-row: auto; transform: rotate(.8deg); margin-top: 6px; }
-  .price-tag span { margin-left: 0; width: 100%; }
+  .price-tag > span { margin-left: 0; width: 100%; }
   .case-title { font-size: 23px; }
 
   .staff { padding: 64px 0 80px; }
@@ -453,7 +453,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 @media (max-width: 759px) { .fv-key { display: none; } }
 .plate-title { grid-column: 1; grid-row: 1 / span 2; } .plate-date, .plate-sub { grid-column: 2; } @media (max-width: 759px) { .plate-title, .plate-date, .plate-sub { grid-column: 1; grid-row: auto; } .plate-title { order: -1; } }
 @media (max-width: 759px) { .pc-title { font-size: 23px; } .postcard > * { min-width: 0; } .postcard { grid-template-columns: minmax(0, 1fr); } }
-.cm { font-family: var(--f-body); font-size: .62em; margin: 0 .02em 0 -.08em; vertical-align: .05em; }
+.cm { font-family: var(--f-body); font-weight: 700; font-size: .7em; margin: 0 .04em 0 -.02em; display: inline !important; }
 /* about（再構成） */
 .about-grid { align-items: start; }
 .about-left { grid-column: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
