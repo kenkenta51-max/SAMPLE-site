@@ -459,6 +459,7 @@ h1,h2,h3,.lede,p{word-break:auto-phrase;text-wrap:pretty}
   -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
   -webkit-mask:linear-gradient(100deg,transparent calc(var(--w,0%) - 14%),#000 var(--w,0%));
   mask:linear-gradient(100deg,transparent calc(var(--w,0%) - 14%),#000 var(--w,0%))}
+.fogwipe.done .fogwipe-glass{display:none}
 .fogwipe.go .fogwipe-glass{animation:fogwipe 1.5s cubic-bezier(.55,.05,.25,1) forwards}
 @property --w{syntax:"<percentage>";inherits:false;initial-value:0%}
 @keyframes fogwipe{from{--w:0%}to{--w:130%}}

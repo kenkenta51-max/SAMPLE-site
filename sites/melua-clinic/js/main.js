@@ -25,6 +25,7 @@
     const mask = mk(), mctx = mask.getContext('2d');
     const regrow = mk(), rctx = regrow.getContext('2d');
     const brush = mk(), bctx = brush.getContext('2d');
+    const trail = mk(), trctx = trail.getContext('2d');
     const steamSp = mk(), sctx = steamSp.getContext('2d');
     const MS = .5;                       // mask scale
     const FING = [-.86, -.5, -.12, .3, .7];
@@ -116,17 +117,17 @@
       dirty = true;
     }
 
-    function newDrop(x, y, r) { return { x, y, r, vy: 0, stick: rand(.1, .6), wob: rand(0, 6) }; }
+    function newDrop(x, y, r) { return { x, y, y0: y, r, vy: 0, stick: rand(.1, .6), wob: rand(0, 6), max: rand(36, small ? 90 : 130) }; }
 
     function size() {
       const w = fv.clientWidth, h = fv.clientHeight;
       if (w === W && Math.abs(h - H) < 2) return false;
       W = w; H = h; small = W < 700;
       dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.25);
-      R = small ? 40 : clamp(W / 22, 48, 72);
+      R = small ? 58 : clamp(W / 20, 56, 82);
       fv.style.setProperty('--r', R * 2 + 'px');
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-      mask.width = regrow.width = Math.ceil(W * MS); mask.height = regrow.height = Math.ceil(H * MS);
+      mask.width = regrow.width = trail.width = Math.ceil(W * MS); mask.height = regrow.height = trail.height = Math.ceil(H * MS);
       mctx.fillStyle = '#000'; mctx.fillRect(0, 0, mask.width, mask.height);
       rctx.clearRect(0, 0, regrow.width, regrow.height);
       buildTexture();
@@ -139,7 +140,14 @@
       return { x: rand(-.1, 1.1) * W, y: init ? rand(.3, 1.1) * H : H + rand(40, 160), s: rand(.6, 1.4) * (small ? 160 : 260), vy: rand(10, 26), vx: rand(-6, 6), a: rand(.12, .28), ph: rand(0, 6) };
     }
 
-    // headline area → boustrophedon wipe path (like clearing a mirror with your palm)
+    // opening wipe = two passes:
+    //  A) headline area, boustrophedon like clearing a mirror with your palm (guarded: never re-fogs)
+    //  B) a broad sweep over the skin in the photo, so the subject shows from the first seconds
+    function mkPath(pts, r, guard) {
+      const seg = []; let L = 0;
+      for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+      return { pts, seg, L, r, guard, done: 0, prev: pts[0] };
+    }
     function introPath() {
       const c = canvas.getBoundingClientRect(), hb = head.getBoundingClientRect();
       const sx = W / c.width;
@@ -152,37 +160,36 @@
         const l = x - r * .3 + rand(-8, 8), rr = x + w + r * .2 + rand(-20, 30);
         if (i % 2 === 0) { pts.push([l, yy - 6], [rr, yy + 8]); } else { pts.push([rr, yy - 4], [l, yy + 6]); }
       }
-      // total length for even speed
-      const seg = []; let L = 0;
-      for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
-      return { pts, seg, L, r, done: 0, prev: pts[0] };
+      const B = small
+        ? [[W * .08, H * .42], [W * .92, H * .47], [W * .12, H * .56], [W * .9, H * .63]]
+        : [[W * .56, H * .2], [W * .93, H * .3], [W * .58, H * .46], [W * .96, H * .58], [W * .62, H * .74], [W * .9, H * .86]];
+      return [mkPath(pts, r, true), mkPath(B, R * (small ? 1.25 : 1.55), false)];
     }
     function pointAt(p, dist) {
       let acc = 0;
       for (let i = 0; i < p.seg.length; i++) {
         if (acc + p.seg[i] >= dist) {
           const t = (dist - acc) / p.seg[i], a = p.pts[i], b = p.pts[i + 1];
-          // slight arc between turns
           return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + Math.sin(t * Math.PI) * 10];
         }
         acc += p.seg[i];
       }
       return p.pts[p.pts.length - 1];
     }
-    function runIntro(prog) {
-      const p = intro, target = p.L * prog;
+    function runIntro(p, prog) {
+      const target = p.L * prog;
       if (target <= p.done) return;
       let pt = p.prev;
       for (let d = Math.min(target, p.done + p.r * .6); ; d = Math.min(target, d + p.r * .6)) {
         pt = pointAt(p, d);
-        wipeLine(p.prev[0], p.prev[1], pt[0], pt[1], p.r, true);
+        wipeLine(p.prev[0], p.prev[1], pt[0], pt[1], p.r, p.guard);
         p.prev = pt; p.done = d;
         if (d >= target) break;
       }
       if (!reduce) { finger.style.transform = `translate(${pt[0]}px,${pt[1]}px)`; }
     }
     function finishIntro() {
-      if (intro && intro.done < intro.L) runIntro(1);
+      if (intro) intro.forEach(p => { if (p.done < p.L) runIntro(p, 1); });
       introDone = true;
       // regrow layer = full fog minus the guarded headline stroke
       const tmp = mk(); tmp.width = regrow.width; tmp.height = regrow.height;
@@ -192,7 +199,7 @@
       rctx.clearRect(0, 0, regrow.width, regrow.height); rctx.drawImage(tmp, 0, 0);
       fv.classList.add('is-ready');
       finger.classList.remove('on');
-      setTimeout(() => { if (!hintShown && wiped < 600) { hint.classList.add('on'); hintShown = true; } }, reduce ? 0 : 700);
+      setTimeout(() => { if (!hintShown && wiped < 600) { hint.classList.add('on'); hintShown = true; } }, reduce ? 0 : 500);
     }
 
     function render(fogAlpha) {
@@ -206,6 +213,8 @@
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(mask, 0, 0, canvas.width, canvas.height);
       ctx.globalCompositeOperation = 'source-over';
+      // bright, short water streaks (drawn white, never cut through to the skin)
+      ctx.save(); ctx.globalAlpha = .9; ctx.drawImage(trailW(), 0, 0, canvas.width, canvas.height); ctx.restore();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // beads left at the edge of a wipe
       for (const b of beads) drawDrop(b.x, b.y, b.r, clamp(b.life / 3, 0, 1));
@@ -216,6 +225,15 @@
         ctx.drawImage(steamSp, s.x - s.s / 2, s.y - s.s / 2, s.s, s.s * 1.15);
       }
       ctx.globalAlpha = 1;
+    }
+    const tw = mk(), twc = tw.getContext('2d');
+    function trailW() {
+      // tint the (black) trail alpha map to white
+      if (tw.width !== trail.width || tw.height !== trail.height) { tw.width = trail.width; tw.height = trail.height; }
+      twc.globalCompositeOperation = 'source-over'; twc.clearRect(0, 0, tw.width, tw.height);
+      twc.drawImage(trail, 0, 0);
+      twc.globalCompositeOperation = 'source-in'; twc.fillStyle = 'rgba(255,255,255,.95)'; twc.fillRect(0, 0, tw.width, tw.height);
+      return tw;
     }
     function drawDrop(x, y, r, a) {
       ctx.globalAlpha = a;
@@ -237,9 +255,11 @@
       // ---- opening: steam fogs the glass (0–0.9s), then a palm wipes the headline (0.9–2.6s)
       if (!introDone) {
         fogA = .45 + .55 * ease(clamp(t / .9, 0, 1));
-        if (t > .9) runIntro(easeIO(clamp((t - .9) / 1.7, 0, 1)));
-        if (t > .9 && t < 2.7) finger.classList.add('on');
-        if (t >= 2.6) finishIntro();
+        if (t > .8) runIntro(intro[0], easeIO(clamp((t - .8) / 1.5, 0, 1)));
+        if (t > 2.3) runIntro(intro[1], easeIO(clamp((t - 2.3) / 1.2, 0, 1)));
+        if (t > .8 && t < 3.5) finger.classList.add('on');
+        if (t > 2.3 && !fv.classList.contains('is-ready')) fv.classList.add('is-ready');
+        if (t >= 3.5) finishIntro();
       }
       // ---- slow re-condensation (8-bit friendly: chunky steps every 10 frames)
       if (introDone && frame % 10 === 0 && scrollP < .05) {
@@ -247,21 +267,25 @@
       }
       // ---- drips: stick-slip motion, each leaves a clear trail
       if (drops.length) {
-        mctx.globalCompositeOperation = 'destination-out';
+        trctx.globalAlpha = .5;
         for (let i = drops.length - 1; i >= 0; i--) {
           const d = drops[i];
-          if (d.r > 2.4) {
+          if (d.r > 2.4 && d.y - d.y0 < d.max) {
             if (Math.random() < d.stick * dt * 2) d.vy = 0;
-            d.vy = Math.min(d.vy + 260 * dt * (d.r / 4), 90 + d.r * 14);
+            d.vy = Math.min(d.vy + 220 * dt * (d.r / 4), 70 + d.r * 12);
             if (Math.random() < .02) d.vy *= .2;
             const oy = d.y;
-            d.y += d.vy * dt; d.x += Math.sin((d.y + d.wob * 40) / 38) * .25;
-            d.r -= dt * .12;
-            if (d.y - oy > .3) stamp(mctx, d.x * MS, d.y * MS, d.r * .9 * MS);
-          } else d.r -= dt * .05;
+            d.y += d.vy * dt; d.x += Math.sin((d.y + d.wob * 40) / 38) * .2;
+            if (d.y - oy > .3) stamp(trctx, d.x * MS, d.y * MS, d.r * .45 * MS);
+          } else d.r -= dt * 1.4;
           if (d.y > H + 10 || d.r < 1) drops.splice(i, 1);
         }
-        mctx.globalCompositeOperation = 'source-over';
+        trctx.globalAlpha = 1;
+      }
+      if (frame % 8 === 0) {   // streaks dry out
+        trctx.globalCompositeOperation = 'destination-out'; trctx.globalAlpha = .06;
+        trctx.fillRect(0, 0, trail.width, trail.height);
+        trctx.globalCompositeOperation = 'source-over'; trctx.globalAlpha = 1;
       }
       for (let i = beads.length - 1; i >= 0; i--) { beads[i].life -= dt; if (beads[i].life <= 0) beads.splice(i, 1); }
       // ---- ambient: an occasional drop runs down by itself
@@ -339,6 +363,7 @@
       booted = true;
       setRunning(true);
     };
+    photo.addEventListener('load', () => { if (booted) { buildTexture(); render(1); } });
     const go = () => (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(boot);
     if (photo.complete && photo.naturalWidth) go();
     else { photo.addEventListener('load', go, { once: true }); photo.addEventListener('error', go, { once: true }); }
@@ -381,20 +406,23 @@
 
   function plans() {
     const P = {
-      body: { label: '全身（顔・VIOを除く）5回', total: 79800, list: '腕・ワキ・胸・お腹・背中・うなじ・ヒップ・脚（手足の甲・指を含む）', add: [] },
-      vio: { label: '全身＋VIO（顔を除く）5回', total: 109800, list: '全身の範囲に加えて、VIO（ビキニライン・Iライン・Oライン）', add: ['z-vio'] },
-      all: { label: '全身＋顔＋VIO 5回', total: 139800, list: '全身の範囲に加えて、VIOと顔（額・頬・鼻下・あご・もみあげ）', add: ['z-vio', 'z-face'] }
+      body: { label: '全身（顔・VIOを除く）5回', total: 79800, list: '腕・ワキ・胸・お腹・背中・うなじ・ヒップ・脚（手足の甲・指を含む）' },
+      vio: { label: '全身＋VIO（顔を除く）5回', total: 109800, list: '全身の範囲に加えて、VIO（ビキニライン・Iライン・Oライン）' },
+      all: { label: '全身＋顔＋VIO 5回', total: 139800, list: '全身の範囲に加えて、VIOと顔（額・頬・鼻下・あご・もみあげ）' }
     };
-    const map = $('#bodymap'), tot = $('#prTotal'), per = $('#prPer'), lab = $('#prLabel'), list = $('#bmList');
+    const plan = $('#plan'), tot = $('#prTotal'), per = $('#prPer'), lab = $('#prLabel'), list = $('#bmList'), fog = $('#fogwipe');
     let cur = 79800, anim = 0;
     const fmt = n => Math.round(n).toLocaleString('ja-JP');
+    // the total is wiped out of a fogged pane when it scrolls into view
+    if (reduce) fog.classList.add('done');
+    else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { fog.classList.add('go'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(fog);
     $$('input[name="plan"]').forEach(r => r.addEventListener('change', () => {
       const p = P[r.value]; if (!p) return;
-      map.dataset.plan = r.value; lab.textContent = p.label; list.textContent = p.list;
-      p.add.forEach(c => $$('.' + c, map).forEach(z => { z.classList.remove('flash'); void z.getBBox; requestAnimationFrame(() => z.classList.add('flash')); }));
+      plan.dataset.plan = r.value; lab.textContent = p.label; list.textContent = p.list;
       const from = cur, to = p.total, t0 = performance.now(); cancelAnimationFrame(anim);
       const tick = now => {
         const k = reduce ? 1 : clamp((now - t0) / 600, 0, 1), v = from + (to - from) * ease(k);
+        cur = v;                                   // keep the live value: a mid-animation switch starts from here
         tot.textContent = fmt(v); per.textContent = fmt(v / 5);
         if (k < 1) anim = requestAnimationFrame(tick); else cur = to;
       };
