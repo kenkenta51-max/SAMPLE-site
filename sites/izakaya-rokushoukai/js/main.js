@@ -58,7 +58,7 @@
       const gap = Math.max(4, (x1 - x0) * 0.012);
       const pw = ((x1 - x0) - gap * (n - 1)) / n;
       const L = H * (mobile ? (o.lenSp || o.len) : o.len);
-      const cols = mobile ? 7 : 10, rows = mobile ? 12 : 16;
+      const cols = mobile ? 7 : 8, rows = mobile ? 12 : 14;
       Object.assign(this, { n, x0, gap, pw, L, cols, rows });
       // points
       const P = []; const uv = []; const idx = [];
@@ -231,7 +231,7 @@
     g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c;
   })();
   class Steam {
-    constructor(canvas, o) { this.c = canvas; this.g = canvas.getContext('2d'); this.o = o; this.ps = []; this.t = 0; this.ptr = { x: -9999, y: -9999, vx: 0, vy: 0, on: false }; this.rate = 1; this.resize(); }
+    constructor(canvas, o) { this.c = canvas; this.g = canvas.getContext('2d'); this.o = o; this.ps = []; this.cap = 1; this.t = 0; this.ptr = { x: -9999, y: -9999, vx: 0, vy: 0, on: false }; this.rate = 1; this.resize(); }
     resize() {
       const r = this.c.getBoundingClientRect(); const mobile = innerWidth < 760;
       this.dpr = .5; // 湯気はやわらかいので半分の解像度で十分
@@ -271,7 +271,7 @@
       const g = this.g; g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, this.W, this.H);
       g.globalCompositeOperation = 'source-over'; const P = this.ptr, R = Math.max(110, this.W * .16);
       for (const p of this.ps) {
-        const k = p.age / p.life; const a = Math.min(.06, Math.sin(Math.PI * k) * this.o.alpha * alpha);
+        const k = p.age / p.life; const a = Math.min(.06 * this.cap, Math.sin(Math.PI * k) * this.o.alpha * alpha);
         let aa = a;
         if (P.on) { const d = Math.hypot(p.x - P.x, p.y - P.y); if (d < R) aa *= .45 + .55 * d / R; }
         if (aa <= .002) continue;
@@ -398,12 +398,17 @@
     addLoop(fv, dt => {
       if (cloth) {
         cloth.wind = .55 + Math.sin(cloth.t * .23) * .25;
-        cloth.step(dt); cloth.render(1 - prog * .5);
+        // 手も突風もないときは布の計算を30fpsに間引く
+        const idle = !cloth.ptr.on && cloth.gust < .05 && !reduce;
+        cloth.skip = idle ? !cloth.skip : false;
+        if (!cloth.skip) { cloth.step(idle ? dt * 2 : dt); cloth.render(1 - prog * .5); }
       }
       // 読み込み直後の数秒は多めに立て、スクロール後半は霞にならないよう抑える
       const boot = clamp(1 - (performance.now() - bootT) / 4000);
-      steam.rate = Math.min(1.25, 1 + boot * .5 + sstep(.3, .85, prog) * .15);
-      steam.step(dt); steam.draw((1 + boot * .5) * (1 - sstep(.45, 1, prog) * .45));
+      const late = sstep(.3, 1, prog);
+      steam.rate = Math.min(1.25 + boot * .55, 1 + boot * .8 + late * .15);
+      steam.cap = 1 + boot * 1.6 * (1 - late);
+      steam.step(dt); steam.draw((1.15 + boot * 1.4) * (1 - sstep(.45, 1, prog) * .5));
     });
   }
 
