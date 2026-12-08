@@ -111,7 +111,7 @@
   const shelfSec = $('#shelf'), shelfView = $('#shelfView'), shelfBar = $('#shelfBar'), shelfNow = $('#shelfNow');
   let pinMode = false, maxX = 0;
   function layoutShelf() {
-    pinMode = innerWidth >= 900 && !reduce;
+    pinMode = innerWidth >= 900 && !reduce && !/[?&]flat/.test(location.search);
     document.body.classList.toggle('shelf-pin-on', pinMode);
     track.style.transform = '';
     if (pinMode) {

@@ -49,7 +49,7 @@
       this.resize();
     }
     resize() {
-      const c = this.c, o = this.o, r = c.getBoundingClientRect();
+      const c = this.c, o = this.o, r = { width: c.clientWidth, height: c.clientHeight };
       const W = Math.max(50, Math.round(r.width)), H = Math.max(50, Math.round(r.height));
       const mobile = innerWidth < 760;
       this.dpr = Math.min(devicePixelRatio || 1, mobile ? 1.75 : 2);
@@ -202,7 +202,7 @@
           const u = P[base + Math.max(0, j - 1) * row + i], d = P[base + Math.min(rows, j + 1) * row + i];
           const tx = r.x - l.x, ty = r.y - l.y, tz = r.z - l.z, bx = d.x - u.x, by = d.y - u.y, bz = d.z - u.z;
           let nx = ty * bz - tz * by, ny = tz * bx - tx * bz, nz = tx * by - ty * bx;
-          const m = Math.hypot(nx, ny, nz) || 1; nor[a * 3] = nx / m; nor[a * 3 + 1] = -ny / m; nor[a * 3 + 2] = nz / m;
+          const m = Math.hypot(nx, ny, nz) || 1; nor[a * 3] = nx / m; nor[a * 3 + 1] = ny / m; nor[a * 3 + 2] = nz / m;
         }
       }
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
