@@ -100,7 +100,13 @@
         do { th = Math.random() * Math.PI * 2; r = Math.sqrt(Math.random()); x0 = this.hx + Math.cos(th) * rx * r; y0 = this.hy + Math.sin(th) * ry * r; } while (y0 > this.hy + ry * .55 && Math.random() < .8);
         // つむじから外へ、そして下へ
         const ccx = this.hx, ccy = this.hy - ry * .45;
-        let ddx = (x0 - ccx) / rx * .55, ddy = (y0 - ccy) / ry * .35 + .55; const dl = Math.hypot(ddx, ddy) || 1; ddx /= dl; ddy /= dl;
+        let ddx = (x0 - ccx) / rx * .55, ddy = (y0 - ccy) / ry * .35 + .55;
+        if (s % 10 < 3) {
+          // 輪郭の毛：頭の丸みの縁から、接線に沿って下へ
+          th = -Math.PI + Math.random() * Math.PI; x0 = this.hx + Math.cos(th) * rx * 1.01; y0 = this.hy + Math.sin(th) * ry * 1.01;
+          const sg = Math.cos(th) >= 0 ? 1 : -1; ddx = -rx * Math.sin(th) * sg; ddy = ry * Math.cos(th) * sg + ry * .25;
+        }
+        const dl = Math.hypot(ddx, ddy) || 1; ddx /= dl; ddy /= dl;
         this.rx0[s] = x0; this.ry0[s] = y0; this.dx[s] = ddx; this.dy[s] = ddy;
         this.sl[s] = this.Lmax / (N - 1) * (.9 + Math.random() * .16);
         this.len[s] = N; this.messy[s] = .25 + Math.random() * .35; this.ph[s] = Math.random() * 6.28;
@@ -184,7 +190,6 @@
           x = X[k - 1] + ex / d * L; y = Y[k - 1] + ey * L / d;
           // 頭との衝突
           // 頭の上半分は丸みに沿わせる
-          if (y < hy + ry * .15) { const qx = (x - hx) * irx, qy = (y - hy) * iry, q = qx * qx + qy * qy; if (q < 1) { const sq = 1 / Math.sqrt(q || 1e-4); x = hx + (x - hx) * sq; y = hy + (y - hy) * sq; } }
           X[k] = x; Y[k] = y;
           // 染まる（根元から毛先へ）
           if (dyeActive && now > this.dyeT[s] + i * 70) {
