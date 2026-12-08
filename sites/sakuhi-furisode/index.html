@@ -70,7 +70,7 @@ body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:n
 .ticker-track{font-style:normal}
 /* 5. motion: nothing loops, hovers stay small */
 .scroll-line,.ticker-track,.intro .small-flower,.final-print,.gold-spark,.floral-orbit .flower,.style-orbit{animation:none!important}
-.ticker-track{justify-content:center;width:auto}
+.ticker-track{width:max-content;white-space:nowrap}.ticker-track>span{white-space:nowrap}
 .friends-bloom,.prologue-flower .flower,.final-flower{rotate:0deg!important}
 .wish:hover{transform:scale(1.04)}
 .mood button:hover,.mood button[aria-pressed=true]{transform:scale(1.08)}
