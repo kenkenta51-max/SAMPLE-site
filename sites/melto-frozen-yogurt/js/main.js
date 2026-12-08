@@ -106,7 +106,7 @@
         void main(){float L=texture2D(uCurl,vL).x;float R=texture2D(uCurl,vR).x;float T=texture2D(uCurl,vT).x;float B=texture2D(uCurl,vB).x;float C=texture2D(uCurl,vUv).x;
           vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=curl*C;f.y*=-1.;
           vec2 v=texture2D(uVelocity,vUv).xy+f*dt;
-          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*8.)*130.;
+          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(p.y,-p.x)/(r+.08)*exp(-r*r*8.)*130.;
           float col=.55+.45*sin(vUv.x*31.+sin(vUv.x*7.+time*.4)*2.);v.y-=melt*dt*col*(1.-smoothstep(.75,1.,vUv.y))*120.;
           float m=length(v);if(m>220.)v*=220./m;gl_FragColor=vec4(v,0.,1.);}`,
       pressure: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uDivergence;
@@ -252,7 +252,7 @@
       gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform2f(u.dyeTexel, dye.tx, dye.ty);
       gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, 0);
       blit(dye.write); dye.swap();
-      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .08); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
+      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .06); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
     }
 
     let dripAmt = 0;
@@ -305,7 +305,7 @@
         touched--;
       }
       // 積分的に効かせる：足りない色ほど境目で勝ちやすくなり、目標の面積へ戻っていく
-      bias = bias.map((b, i) => Math.min(8, Math.max(.25, b * Math.pow(target[i] / Math.max(current[i], 1), .6))));
+      bias = bias.map((b, i) => Math.min(4, Math.max(.4, b * Math.pow(target[i] / Math.max(current[i], 1), .5))));
     }
     function tally() {
       const s = [0, 0, 0];
@@ -403,7 +403,7 @@
       for (let i = 0; i < subs; i++) step(dt);
       render();
       statClock += dt * subs;
-      if (statClock > .5 && !statPending) { statClock = 0; readStats(); }
+      if (statClock > .35 && !statPending) { statClock = 0; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);
     }
