@@ -161,7 +161,7 @@
         ax += wa * .35 * f * Math.sin(t * .8 + p.k * 1.7 + p.y * .004);
         if (open > 0) {
           const side = this.n === 3 ? (p.k - 1) : (p.k < n / 2 ? -1 : 1);
-          const tx = p.hx + side * open * pw * 1.15 * Math.pow(f, .75);
+          const tx = p.hx + side * open * pw * .85 * Math.pow(f, .75);
           ax += (tx - p.x) * 60 * open; az += 30 * open * f;
           if (side === 0) ay -= open * 900 * f;
         }
@@ -169,8 +169,8 @@
           const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
           if (d2 < R2) {
             const d = Math.sqrt(d2) || 1, q = 1 - d / R;
-            ax += (dx / d) * q * 9000; az -= q * 2600;
-            p.x += ptr.vx * q * .35; p.y += ptr.vy * q * .15;
+            ax += (dx / d) * q * 4200; az -= q * 900;
+            p.x += clamp(ptr.vx, -30, 30) * q * .25; p.y += clamp(ptr.vy, -30, 30) * q * .08;
           }
         }
         const vx = (p.x - p.ox) * damp, vy = (p.y - p.oy) * damp, vz = (p.z - p.oz) * damp;
@@ -253,7 +253,7 @@
         const p = this.ps[i]; p.age += dt;
         if (p.age > p.life || p.y < -p.s * 2) { this.ps.splice(i, 1); continue; }
         const sway = Math.sin(this.t * .9 + p.seed + p.y * .012) * 16 + Math.sin(this.t * .37 + p.seed * 2) * 8;
-        p.vx += (sway - p.vx) * dt * 1.1; p.vy += (-34 - p.vy) * dt * .4;
+        p.vx += (sway - p.vx) * dt * 1.1; p.vy += (-52 - p.vy) * dt * .5;
         if (P.on) {
           const dx = p.x - P.x, dy = p.y - P.y, d2 = dx * dx + dy * dy;
           if (d2 < R2) {
@@ -268,7 +268,7 @@
     }
     draw(alpha = 1) {
       const g = this.g; g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, this.W, this.H);
-      g.globalCompositeOperation = 'lighter';
+      g.globalCompositeOperation = 'screen';
       for (const p of this.ps) {
         const k = p.age / p.life; const a = Math.sin(Math.PI * k) * this.o.alpha * alpha;
         if (a <= .002) continue;
@@ -314,11 +314,11 @@
 
   const LABELS = [{ ch: '緑' }, { ch: '青' }, { ch: '海' }, { ch: '麺', mon: true }];
   try {
-    cloth = new Cloth(nCv, { labels: LABELS, inset: .08 / 1.16, len: .56, lenSp: .5 });
+    cloth = new Cloth(nCv, { labels: LABELS, inset: .03 / 1.06, len: .56, lenSp: .5 });
   } catch (e) { door.classList.add('no-gl'); }
   steam = new Steam(sCv, {
-    count: 150, size: 120, alpha: .085,
-    src: () => { const [x, y, dw] = imgPt(.495, .49); return { cx: x, cy: y, rx: dw * .17, ry: dw * .05 }; }
+    count: 110, size: 110, alpha: .05,
+    src: () => { const [x, y, dw] = imgPt(.495, .49); return { cx: x, cy: y, rx: dw * .2, ry: dw * .06 }; }
   });
 
   fontsReady.then(() => {
@@ -344,7 +344,7 @@
     const r = doorIn.getBoundingClientRect();
     return [e.clientX - r.left, e.clientY - r.top];
   }
-  const noOff = () => nCv.offsetLeft; // canvas は扉より左にはみ出している
+  const noOff = () => nCv.parentElement.offsetLeft; // のれんは扉より少し外までかかる
   function feed(e, on) {
     const [x, y] = toLocal(e);
     if (cloth) cloth.setPointer(x - noOff(), y, on);
@@ -365,7 +365,9 @@
   function placeTags(show) {
     tags.forEach((li, i) => {
       const [x, y] = imgPt(+li.dataset.x, +li.dataset.y);
-      li.style.transform = `translate(${x}px,${y}px)`;
+      const flip = x > doorIn.clientWidth * .55;
+      li.classList.toggle('flip', flip);
+      li.style.transform = `translate(${x}px,${y}px)` + (flip ? ' translateX(-100%)' : '');
       const on = show > i * .18 + .05;
       li.classList.toggle('on', on);
       li.style.opacity = on ? 1 : 0;
@@ -415,7 +417,7 @@
 
   /* ---------- 寸胴の湯気 ---------- */
   const potCv = $('#potSteam');
-  const pot = new Steam(potCv, { count: 70, size: 150, alpha: .09, src: () => ({ cx: pot.W * .5, cy: pot.H * .62, rx: pot.W * .34, ry: pot.H * .06 }) });
+  const pot = new Steam(potCv, { count: 70, size: 150, alpha: .06, src: () => ({ cx: pot.W * .5, cy: pot.H * .62, rx: pot.W * .34, ry: pot.H * .06 }) });
   const potBox = potCv.parentElement;
   potBox.addEventListener('pointermove', e => { const r = potCv.getBoundingClientRect(); pot.setPointer(e.clientX - r.left, e.clientY - r.top, true); }, { passive: true });
   potBox.addEventListener('pointerleave', () => pot.setPointer(-9999, -9999, false));

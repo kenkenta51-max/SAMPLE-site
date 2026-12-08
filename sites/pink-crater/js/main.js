@@ -118,8 +118,9 @@
       if (o.sky) { s.fillStyle = o.sky; s.fillRect(0, 0, W, H); }
       if (o.halftone) {
         s.fillStyle = 'rgba(242,114,159,.5)';
-        const cx = W * .98, cy = H * .12, R = Math.min(W * .6, H * 1.0), g = W < 700 ? 13 : 16, y0 = W < 700 ? 74 : 92;
-        for (let y = y0; y < H * .75; y += g) for (let x = (y / g % 2) * g / 2; x < W; x += g) {
+        const hz = typeof o.halftone === 'function' ? o.halftone(W, H) : { cx: W * .98, cy: H * .12, R: Math.min(W * .6, H), y0: 92, y1: H * .75 };
+        const { cx, cy, R } = hz, g = W < 700 ? 13 : 16;
+        for (let y = hz.y0; y < hz.y1; y += g) for (let x = (y / g % 2) * g / 2; x < W; x += g) {
           const d = Math.hypot(x - cx, y - cy) / R; if (d > 1) continue;
           const r = (1 - d) * g * .3; if (r < .5) continue;
           s.beginPath(); s.arc(x, y, r, 0, 7); s.fill();
@@ -193,7 +194,7 @@
     drop(x, y, s = 1, vy = 2) {
       if (this.cones.length > 7) return;
       const sc = s * this.o.coneScale;
-      this.cones.push({ x, y: y == null ? -4 : y, vy, vx: rnd(-.25, .25), rot: rnd(-.35, .35), vr: rnd(-.015, .015), s: sc });
+      this.cones.push({ x, y: y == null ? (this.o.spawnY ? this.o.spawnY() : -4) : y, age: 0, vy, vx: rnd(-.25, .25), rot: rnd(-.35, .35), vr: rnd(-.015, .015), s: sc });
       this.wake();
     }
 
@@ -239,7 +240,7 @@
       // 落下中のコーン
       for (let k = this.cones.length - 1; k >= 0; k--) {
         const c = this.cones[k];
-        c.vy += g * 1.1; c.y += c.vy * dt; c.x += c.vx * dt; c.rot += c.vr * dt;
+        c.age += dt; c.vy += g * 1.1; c.y += c.vy * dt; c.x += c.vx * dt; c.rot += c.vr * dt;
         const ground = this.surfAt(c.x);
         if (c.y >= ground) {
           const R = clamp((20 + c.vy * 2.1) * c.s, 16, W < 700 ? 64 : 96) * (this.o.craterK || 1);
@@ -351,8 +352,9 @@
       }
       // 落ちてくるコーン（残像つき）
       for (const c of this.cones) {
-        for (let k = 3; k >= 1; k--) this.drawCone(ctx, c.x - c.vx * k * 2.2, c.y - c.vy * k * 2.2, c.s, c.rot, .12 * (4 - k) / 3);
-        this.drawCone(ctx, c.x, c.y, c.s, c.rot);
+        const fa = Math.min(1, c.age / 7);
+        for (let k = 3; k >= 1; k--) this.drawCone(ctx, c.x - c.vx * k * 2.2, c.y - c.vy * k * 2.2, c.s, c.rot, .12 * (4 - k) / 3 * fa);
+        this.drawCone(ctx, c.x, c.y, c.s, c.rot, fa);
       }
       // ポインターの位置に、落とす前のコーン
       if (this.o.ghost && this.ptr.inside && fine) {
@@ -435,7 +437,7 @@
       const cb = copy.getBoundingClientRect(), fb = fv.getBoundingClientRect();
       const copyBottom = cb.bottom - fb.top;
       let base;
-      if (mobile) base = clamp(Math.max(H * .66, copyBottom + 150), H * .5, H - 150);
+      if (mobile) base = clamp(Math.max(H * .6, copyBottom + 120), H * .5, H - 170);
       else base = clamp(Math.max(H * .7, copyBottom + 70), H * .55, H - 120);
       const f = x / W;
       const tilt = mobile ? 0 : (f - .5) * -H * .05;
@@ -446,7 +448,12 @@
       ground: groundFn,
       crust: (W, H) => (W < 700 ? 64 : Math.max(80, H * .11)),
       zig: mobile ? [18, 30, 6, 12] : [24, 44, 8, 16],
-      halftone: true, ghost: true,
+      ghost: true, spawnY: () => 120,
+      halftone: (W, H) => {
+        if (W >= 700) return { cx: W * .98, cy: H * .12, R: Math.min(W * .6, H), y0: 92, y1: H * .75 };
+        const cb = copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top;
+        return { cx: W * .92, cy: cb + 70, R: W * .8, y0: cb + 44, y1: H * .8 };
+      },
       maxParts: mobile ? 1100 : 2400, maxStuck: mobile ? 4 : 7,
       coneScale: mobile ? .78 : 1.05,
       splash: mobile ? .8 : 1,
@@ -455,14 +462,14 @@
       pre: mobile ? [{ x: .2, R: 46 }, { x: .82, R: 40 }] : [{ x: .27, R: 52 }, { x: .62, R: 36 }, { x: .93, R: 44 }],
       preStuck: mobile ? [{ x: .82, s: .9, rot: .28 }] : [{ x: .93, s: 1, rot: .3 }],
       intro: mobile
-        ? [{ t: 120, x: .55, s: 1.45, vy: 9, y: 330 }, { t: 1300, x: .26, s: .95, vy: 4, y: 360 }, { t: 2000, x: .78, s: .85, vy: 4, y: 360 }]
-        : [{ t: 100, x: .7, s: 1.7, vy: 12 }, { t: 1250, x: .86, s: 1, vy: 4 }, { t: 1900, x: .56, s: .9, vy: 4 }],
+        ? [{ t: 80, x: .55, s: 1.45, vy: 7 }, { t: 1300, x: .26, s: .95, vy: 4 }, { t: 2000, x: .78, s: .85, vy: 4 }]
+        : [{ t: 80, x: .7, s: 1.7, vy: 9 }, { t: 1250, x: .86, s: 1, vy: 7 }, { t: 1900, x: .56, s: .9, vy: 7 }],
       onImpact: () => { title.classList.remove('hit'); void title.offsetWidth; title.classList.add('hit'); }
     });
     if (mobile) {
       // スマホ：見出しの下から落とす
       const origDrop = fvMoon.drop.bind(fvMoon);
-      fvMoon.drop = (x, y, s, vy) => origDrop(x, y == null ? (copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 30) : Math.max(y, copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 30), s, vy);
+      fvMoon.drop = (x, y, s, vy) => origDrop(x, Math.max(y == null ? 0 : y, copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 96), s, vy);
     }
     const placeHint = () => { if (innerWidth < 700) hint.style.top = (copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 14) + 'px'; else hint.style.top = ''; };
     const startFV = () => { placeHint(); fvMoon.start(); fvMoon.bindPointer(() => hint.classList.add('is-off')); };
