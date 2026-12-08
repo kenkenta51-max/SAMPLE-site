@@ -314,7 +314,7 @@ h3{font-family:var(--mincho);font-weight:600;letter-spacing:.04em}
 
 /* ---------- tablet ---------- */
 @media (max-width:1180px){
-  .plan{grid-template-columns:300px 1fr}
+  .plan{grid-template-columns:300px minmax(0,1fr)}
   .bodymap{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
   .bodymap svg{max-height:300px}
   .note-a{right:36%}
@@ -394,7 +394,7 @@ h3{font-family:var(--mincho);font-weight:600;letter-spacing:.04em}
   .pain-table tr{display:grid;grid-template-columns:1fr auto;padding:14px 0;border-bottom:1px solid var(--line)}
   .pain-table th,.pain-table td{border:0;padding:2px 0}
   .pain-table td:last-child{grid-column:1/-1;font-size:13.5px}
-  .plan{grid-template-columns:1fr}
+  .plan{grid-template-columns:minmax(0,1fr)}
   .plan-pick{border-right:0;border-bottom:1px solid var(--line);padding:20px}
   .plan-result{padding:28px 20px}
   .pr-total b{font-size:64px}
@@ -509,7 +509,9 @@ h1,h2,h3,.lede,p{word-break:auto-phrase;text-wrap:pretty}
   .pr-total-wrap{gap:8px;justify-content:space-between}
   .mini-map{display:block;width:96px;flex:none}
   .pr-total{flex-wrap:wrap;gap:4px 8px}
-  .pr-total b{font-size:56px}
+  .pr-total b{font-size:50px}
+  .pr-total-wrap>.fogwipe{min-width:0;flex:1}
+  .fogwipe{width:auto}
   .clock-tag{font-size:19px}
   .sheet-label{flex-direction:column;gap:2px}
 }
