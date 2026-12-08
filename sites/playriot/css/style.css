@@ -432,3 +432,4 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 }
 .genre-grid > *, .event-grid > *, .buy-grid > *, .about-grid > * { min-width: 0; }
 @media (max-width: 1180px) { .genre-grid { grid-template-columns: minmax(0, 1fr); } }
+.nw { white-space: nowrap; }

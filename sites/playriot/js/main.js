@@ -242,7 +242,8 @@
       const u = Math.max(2, Math.round(w / 12)), cx = w / 2 - u * 1.5, cy = 1.5 + w * .275 - u * 1.5;
       [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2], [0, 2], [2, 2]].forEach(([a, b], i) => { if ((s.seed >> i) & 1 || i === 2) o.fillRect(cx + a * u, cy + b * u, u, u); });
       // タイトル（縦組み）
-      const fs = Math.round(w * (mobile ? .44 : .42)), chars = [...s.game.title.replace('10', '①')];
+      const chars = [...s.game.title.replace('10', '①')], avail = h - w * .55 - w * .62 - 10;
+      const fs = Math.floor(Math.min(w * (mobile ? .46 : .42), avail / (chars.length * 1.08 + .3)));
       o.fillStyle = s.t; o.textAlign = 'center'; o.textBaseline = 'middle';
       o.font = `${fs}px "DotGothic16","Zen Kaku Gothic New",sans-serif`;
       let y = 1.5 + w * .55 + fs * .95;
@@ -293,7 +294,7 @@
     seed = 11; spines = [];
     if (mobile) {
       const gap = 2, sw = (right - left - gap * (GAMES.length - 1)) / GAMES.length;
-      const tall = clamp(board - $('.fv-cta').getBoundingClientRect().bottom + r.top - 26, 120, 210);
+      const tall = clamp(board - $('.fv-cta').getBoundingClientRect().bottom + r.top - 26, 120, 250);
       GAMES.forEach((g, i) => spines.push({ x: left + i * (sw + gap), w: sw, h: tall * (.86 + rnd() * .14), c: g.c, t: g.t, game: g, no: 30 + i * 13, seed: (rnd() * 255) | 0 }));
     } else {
       const sw = W < 1200 ? 42 : 48, total = right - left;
