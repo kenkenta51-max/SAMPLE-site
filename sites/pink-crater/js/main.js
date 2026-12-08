@@ -116,7 +116,6 @@
       this.sky.width = this.c.width; this.sky.height = this.c.height;
       const s = this.sky.getContext('2d'); s.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       if (o.sky) { s.fillStyle = o.sky; s.fillRect(0, 0, W, H); }
-      if (o.farRidge) o.farRidge(s, W, H);
       if (o.halftone) {
         s.fillStyle = 'rgba(242,114,159,.5)';
         const hz = typeof o.halftone === 'function' ? o.halftone(W, H) : { cx: W * .98, cy: H * .12, R: Math.min(W * .6, H), y0: 92, y1: H * .75 };
@@ -127,6 +126,7 @@
           s.beginPath(); s.arc(x, y, r, 0, 7); s.fill();
         }
       }
+      if (o.farRidge) o.farRidge(s, W, H);
       this.parts.length = 0; this.cones.length = 0; this.rings.length = 0;
       if (!opts.keepStuck) this.stuck.length = 0;
       // 最初からあるクレーターと、刺さったままのコーン
@@ -461,7 +461,27 @@
       minSurf: mobile ? .52 : .55,
       autoRange: mobile ? [.12, .88] : [.5, .94],
       pre: mobile ? [{ x: .2, R: 46 }, { x: .82, R: 40 }] : [{ x: .27, R: 52 }, { x: .62, R: 36 }, { x: .93, R: 44 }],
-      preStuck: mobile ? [{ x: .82, s: .9, rot: .28 }] : [{ x: .93, s: 1, rot: .3 }],
+      preStuck: mobile ? [{ x: .82, s: .9, rot: .28 }] : [{ x: .8, s: 2.7, rot: -.06, keep: true }, { x: .95, s: 1, rot: .3 }],
+      farRidge: (s, W, H) => {
+        if (W < 700) return;
+        // 遠くの月面の稜線（右半分に奥行きを足す）
+        const x0 = W * .4, base = H * .95;
+        const ridge = (col, top, amp, seed, step) => {
+          s.beginPath(); s.moveTo(x0, base);
+          let x = x0, k = 0;
+          while (x < W + step) {
+            const t = (x - x0) / (W - x0);
+            const env = Math.sin(Math.min(1, t * 1.4) * Math.PI / 2);
+            const y = H * .72 - env * (top + Math.sin(k * 1.7 + seed) * amp * .4) - (k % 2 ? 0 : amp * env);
+            s.lineTo(x, y); x += step * (0.7 + ((k * 37 + seed * 11) % 10) / 16); k++;
+          }
+          s.lineTo(W, base); s.closePath(); s.fillStyle = col; s.fill();
+        };
+        ridge('#fbd7e3', H * .24, 26, 1, 46);
+        ridge('#f8c1d4', H * .13, 18, 3, 34);
+        s.fillStyle = 'rgba(242,114,159,.22)';
+        [[.62, .66, 40], [.78, .6, 28], [.9, .64, 52]].forEach(([fx, fy, r]) => { s.beginPath(); s.ellipse(W * fx, H * fy, r, r * .22, 0, 0, Math.PI * 2); s.fill(); });
+      },
       intro: mobile
         ? [{ t: 80, x: .55, s: 1.45, vy: 7 }, { t: 1300, x: .26, s: .95, vy: 4 }, { t: 2000, x: .78, s: .85, vy: 4 }]
         : [{ t: 80, x: .7, s: 1.7, vy: 9 }, { t: 1250, x: .86, s: 1, vy: 7 }, { t: 1900, x: .56, s: .9, vy: 7 }],

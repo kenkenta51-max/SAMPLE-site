@@ -587,3 +587,4 @@ button{background:none;border:0;padding:0;cursor:pointer}
 
 @media (min-width:761px) and (max-height:860px){.fv-color-note{min-height:0;margin-top:8px}.fv-color-title,.fv-length-title{margin-bottom:10px}.ruler{flex-direction:row;padding-left:0;gap:16px}.ruler::before{display:none}.ruler li{padding-top:16px}.ruler li::before{left:0;top:0}.ruler li b{font-size:14px}}
 @media (min-width:761px) and (max-height:760px){.ruler li{font-size:0}.ruler li b{font-size:13px}}
+@media (min-width:1101px) and (max-height:860px){.fv-cta .btn{padding-left:18px;padding-right:18px;letter-spacing:.08em;white-space:nowrap}}
