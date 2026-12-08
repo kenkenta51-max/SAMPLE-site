@@ -520,7 +520,7 @@
     whip: { colors: ['#ffffff', '#fff6ee'], size: [3, 5], n: 260 },
     vanilla: { colors: ['#fff3c9', '#f7e7b0'], size: [4, 6], n: 170 }
   };
-  const PHASE = { 20: ['新月', 'しんげつ'], 30: ['三日月', 'みかづき'], 40: ['七日月', 'なのかづき'], 50: ['半月', 'はんげつ'], 60: ['十三夜', 'じゅうさんや'], 70: ['満月', 'まんげつ'], 80: ['十六夜', 'いざよい'] };
+  const PHASE = { 20: ['新月', 'しんげつ'], 30: ['三日月', 'みかづき'], 40: ['七日月', 'なのかづき'], 50: ['半月', 'はんげつ'], 60: ['十三夜', 'じゅうさんや'], 70: ['満月', 'まんげつ'] };
   const basePrice = pk => (pk >= 70 ? 680 : pk >= 40 ? 720 : 760);
   const yen = n => '¥' + n.toLocaleString('ja-JP');
   let lab = null, labState = { pk: 50, tops: [] };
@@ -534,7 +534,7 @@
   function labUI() {
     const pk = labState.pk;
     $('#pkOut').textContent = pk; $('#ccOut').textContent = 100 - pk;
-    ratio.style.setProperty('--fill', ((pk - 20) / 60 * 100) + '%');
+    ratio.style.setProperty('--fill', ((pk - 20) / 50 * 100) + '%');
     ratio.setAttribute('aria-valuetext', `いちご${pk}%、カカオ${100 - pk}%`);
     const r = labName();
     $('#resultName').textContent = r.name; $('#resultRead').textContent = r.read; $('#resultPrice').textContent = yen(r.price);

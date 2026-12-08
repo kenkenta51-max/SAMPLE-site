@@ -56,8 +56,8 @@
   </div>
   <p class="fv-hint" id="fvHint" aria-hidden="true"><svg viewBox="0 0 20 26"><path d="M10 1L19 24H1z" fill="currentColor"/></svg><span id="fvHintText"><span class="pc-only">空をクリックすると、チョコが落ちてくる</span><span class="sp-only">空をタップすると、チョコが落ちてくる</span></span></p>
   <a class="fv-card" href="#menu">
-    <img src="assets/img/shake-half-sm.webp" width="120" height="180" alt="上半分がいちご、下半分がカカオの半月シェイク">
-    <span><small>いちばん人気</small><b>半月シェイク</b><em>いちご5：カカオ5　¥720</em></span>
+    <img src="assets/img/shake-half-sm.webp" width="120" height="180" alt="上半分がいちご、下半分がカカオの半月">
+    <span><small>いちばん人気</small><b>半月</b><em>いちご5：カカオ5　¥720</em></span>
   </a>
   <p class="fv-scroll" aria-hidden="true">スクロールすると、月面がゆれる</p>
 </section>
@@ -94,7 +94,7 @@
         <p class="mrow-price">¥680<small>M 400ml／約320kcal</small></p>
       </li>
       <li class="mrow" style="--pk:50">
-        <figure class="mrow-ph"><img src="assets/img/shake-half.webp" width="700" height="1050" loading="lazy" alt="いちごとカカオがちょうど半分ずつの半月シェイク"></figure>
+        <figure class="mrow-ph"><img src="assets/img/shake-half.webp" width="700" height="1050" loading="lazy" alt="いちごとカカオがちょうど半分ずつの半月"></figure>
         <div class="mrow-body">
           <p class="mrow-no"><i class="m m-half" aria-hidden="true"></i>半月<span>はんげつ</span><em>いちばん人気</em></p>
           <h3>境目でストローを止めると、<br>半分ずつ来る。</h3>
@@ -166,7 +166,7 @@
         <svg class="lab-cup-line" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path d="M6 2 L36 398 L264 398 L294 2" fill="none" stroke="#fff2e6" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
       </div>
       <button class="lab-drop" id="labDrop" type="button"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M1 2h18L10 25z" fill="currentColor"/></svg>コーンを落とす</button>
-      <p class="lab-tip">カップの中をタップしても落とせます</p>
+      <p class="lab-tip"><span class="pc-only">カップの中をクリックしても落とせます</span><span class="sp-only">カップの中をタップしても落とせます</span></p>
     </div>
 
     <div class="lab-panel">
@@ -179,8 +179,8 @@
           <div class="ratio">
             <span class="ratio-end">いちご<b id="pkOut">50</b>%</span>
             <span class="ratio-track">
-              <input type="range" id="ratio" min="20" max="80" step="10" value="50" aria-label="いちごの割合（パーセント）" aria-valuetext="いちご50%、カカオ50%">
-              <span class="ratio-scale" aria-hidden="true"><i>新月</i><i>三日月</i><i>七日月</i><i>半月</i><i>十三夜</i><i>満月</i><i>十六夜</i></span>
+              <input type="range" id="ratio" min="20" max="70" step="10" value="50" aria-label="いちごの割合（パーセント）" aria-valuetext="いちご50%、カカオ50%">
+              <span class="ratio-scale" aria-hidden="true"><i>新月</i><i>三日月</i><i>七日月</i><i>半月</i><i>十三夜</i><i>満月</i></span>
             </span>
             <span class="ratio-end">カカオ<b id="ccOut">50</b>%</span>
           </div>
@@ -229,9 +229,9 @@
           <path d="M20 20 L48 330 L212 330 L240 20" fill="none" stroke="#fff2e6" stroke-width="2.5"/>
         </svg>
         <ul class="diagram-notes">
-          <li class="dn-1"><b>−4°C</b>いちごの層<span>空気をふくませて軽く。ふわっと、すぐ溶ける。</span></li>
-          <li class="dn-2"><b>12回</b>境目<span>カカオの表面を、ヘラで縦に12回刻む。山の数がそのまま、味の切りかわる回数に。</span></li>
-          <li class="dn-3"><b>−6°C</b>カカオの層<span>かために練って重く。だから下に沈んだまま動かない。</span></li>
+          <li class="dn-1"><b>−4℃</b>いちごの層<span>空気をふくませて軽く。ふわっと、すぐ溶ける。</span></li>
+          <li class="dn-2"><b>12回</b>境目<span>カカオの表面を、ヘラで縦に12回刻んで12の山に。ストローの先が山と谷をまたぐたび、いちごとカカオの割合が少しずつ変わる。</span></li>
+          <li class="dn-3"><b>−6℃</b>カカオの層<span>かために練って重く。だから下に沈んだまま動かない。</span></li>
         </ul>
       </div>
     </div>
@@ -240,7 +240,7 @@
       <li><span class="process-t">0秒</span><h3>カカオを注ぐ</h3><p>重いほうを先に。量は配合しだいで、半月ならカップの半分まで。</p></li>
       <li><span class="process-t">20秒</span><h3>ヘラで刻む</h3><p>表面に12本の山をつくる。これが境目のギザギザになる。</p></li>
       <li><span class="process-t">45秒</span><h3>いちごを重ねる</h3><p>軽いいちごを、山にそって細く注ぐ。</p></li>
-      <li><span class="process-t">90秒</span><h3>コーンを刺して、手わたし</h3><p>温度差は2℃。層がくっきりしているのは、受け取ってから約20分です。</p></li>
+      <li><span class="process-t">90秒</span><h3>コーンを刺して、手わたし</h3><p>温度差は2℃。層がくっきりしているのは、受け取ってから20分のあいだです。</p></li>
     </ol>
   </div>
 </section>
@@ -256,7 +256,7 @@
       <h2 class="season-title" id="seasonTitle"><span>冬の月</span><small>12月1日から2月28日まで</small></h2>
       <h3 class="season-name">雪山の月<span>¥780</span></h3>
       <p>上はミルク、下はいちごミルク。冬だけは白とピンクの二層にして、境目のギザギザを雪山に見立てました。のせるのは、先だけピンクの白いコーン。粉砂糖は受け取る直前にふります。</p>
-      <h3 class="cal-title">これからの限定</h3>
+      <h3 class="cal-title">限定のこよみ</h3>
       <ol class="calendar">
         <li class="is-now"><time>12.1 — 2.28</time><b>雪山の月</b><span>ミルク×いちごミルク<em>販売中</em></span></li>
         <li><time>1.10 — 1.31</time><b>新月エスプレッソ</b><span>近所の焙煎所「まめ灯（あかり）」と。新月のカカオに深煎りのエスプレッソを一杯ぶん</span></li>
@@ -272,7 +272,7 @@
   <div class="wrap">
     <div class="shop-head">
       <h2 class="shop-title" id="shopTitle"><svg class="pin" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 2L26 32H2z" fill="#3a1e18"/><path d="M14 2l5.6 14-2.2-1.8-2.2 2-2.2-2-2.2 2-2.2-2L8.4 16z" fill="#f2729f"/><ellipse cx="14" cy="32" rx="12" ry="3" fill="#5c3226"/></svg><span>月見坂の、<br class="sp">立ち飲みシェイク屋。</span></h2>
-      <p>カウンター6席だけの小さなお店です。注文を受けてから、ひとつずつ層を重ねます。</p>
+      <p>立ち飲み6人までの小さなお店です。注文を受けてから、ひとつずつ層を重ねます。</p>
     </div>
     <div class="shop-grid">
       <figure class="shop-photo"><img src="assets/img/store.webp" width="1400" height="933" loading="lazy" alt="ピンクのタイルのカウンターに二層シェイクが並ぶ、チョコレート色の壁の小さな店内"></figure>
@@ -284,19 +284,19 @@
           <path d="M0 60 L320 76" stroke="#fff2e6" stroke-width="8" fill="none"/>
           <path d="M230 0 L214 240" stroke="#fff2e6" stroke-width="8" fill="none"/>
           <rect x="8" y="160" width="74" height="22" rx="4" fill="#3a1e18"/>
-          <text x="45" y="175" text-anchor="middle" font-size="11" fill="#fff2e6" font-family="Zen Kaku Gothic New, sans-serif" font-weight="700">西荻窪駅</text>
+          <text x="45" y="175" text-anchor="middle" font-size="11" fill="#fff2e6" font-family="Zen Kaku Gothic New, sans-serif" font-weight="700">月見坂駅</text>
           <text x="180" y="117" font-size="10" fill="#3a1e18" font-family="Zen Kaku Gothic New, sans-serif" font-weight="700" transform="rotate(-6 180 117)">月見坂通り</text>
           <ellipse cx="168" cy="96" rx="22" ry="8" fill="#3a1e18" opacity=".18"/>
           <path d="M156 62 h24 L168 96z" fill="#3a1e18"/><path d="M161.6 76 l2-2 2 2.4 2.4-2.4 2.4 2.4 2-2 L168 96z" fill="#f2729f"/><ellipse cx="168" cy="62" rx="12" ry="3.2" fill="#5c3226"/>
           <path d="M60 168 C90 150 120 130 160 100" stroke="#3a1e18" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
         </svg>
-        <p>西荻窪駅 南口から、月見坂通りを東へ徒歩7分</p>
+        <p>月見坂駅 南口から、月見坂通りを東へ徒歩7分</p>
       </div>
       <dl class="shop-info">
         <div><dt>住所</dt><dd>東京都杉並区月見坂2-14-3　1F</dd></div>
         <div><dt>営業時間</dt><dd>11:00〜20:00（ラストオーダー19:30）</dd></div>
         <div><dt>定休日</dt><dd>水曜日</dd></div>
-        <div><dt>席</dt><dd>立ち飲みカウンター6席／持ち帰り可</dd></div>
+        <div><dt>席</dt><dd>立ち飲み6人まで／持ち帰り可</dd></div>
         <div><dt>お支払い</dt><dd>現金・クレジットカード・交通系IC・QRコード決済</dd></div>
       </dl>
       <div class="crowd">
@@ -325,7 +325,7 @@
 <!-- ============ FAQ ============ -->
 <section class="faq" id="faq" aria-labelledby="faqTitle">
   <div class="wrap faq-grid">
-    <h2 class="faq-title" id="faqTitle">よく聞かれる<br>こと</h2>
+    <h2 class="faq-title" id="faqTitle"><span class="nw">よく聞かれる</span><span class="nw">こと</span></h2>
     <div class="faq-list">
       <details>
         <summary>二層は、混ぜてから飲むものですか？</summary>
@@ -333,7 +333,7 @@
       </details>
       <details>
         <summary>持ち帰ると、層は何分もちますか？</summary>
-        <p>くっきり分かれているのは、受け取ってから約20分です。保冷バッグがあれば30分ほどもちます。それ以上たっても味は変わりませんが、境目がゆるやかになります。</p>
+        <p>くっきり分かれているのは、受け取ってから20分のあいだです。保冷バッグがあれば30分ほどもちます。それ以上たっても味は変わりませんが、境目がゆるやかになります。</p>
       </details>
       <details>
         <summary>アレルギーの表示はありますか？</summary>
@@ -345,7 +345,7 @@
       </details>
       <details>
         <summary>甘さはどれくらいですか？</summary>
-        <p>いちばん甘いのは満月（M 約320kcal）、ほろ苦いのは新月（M 約390kcal）です。新月はカロリーが高めですが、これはカカオ分70%のチョコの脂肪分によるもので、砂糖は満月より少なくしています。</p>
+        <p>いちばん甘い満月でも、いちごミルクより少し甘さをおさえた、すっきりした甘さです。半月はいちごの甘ずっぱさとカカオのほろ苦さが半分ずつ、新月はビターチョコのような、ほとんど甘くない後味です。甘いのが好きな方はホイップ増しを足すと、ちょうどよくなります。</p>
       </details>
     </div>
   </div>
@@ -360,7 +360,7 @@
       <p>当日の11:00〜19:30まで、15分きざみで予約できます。お支払いはお店で。</p>
       <ul class="order-notes">
         <li>受け取りは、カウンター横のピンクの棚から。名前の札が目印です。</li>
-        <li>層がいちばんきれいなのは、受け取ってから20分。予約の時刻に合わせて、ちょうどに仕上げます。</li>
+        <li>層がいちばんきれいなのは、受け取ってから20分のあいだ。予約の時刻に合わせて、ちょうどに仕上げます。</li>
         <li>15分すぎても来られないときは、層を重ね直してお渡しします。</li>
       </ul>
     </div>
