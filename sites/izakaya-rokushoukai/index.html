@@ -46,7 +46,7 @@
         <div class="door-glow" aria-hidden="true"></div>
         <canvas class="steam" id="fvSteam" aria-hidden="true"></canvas>
         <ul class="tags" id="fvTags" aria-hidden="true">
-          <li data-x=".42" data-y=".63"><b>炙りチャーシュー</b><span>2枚</span></li>
+          <li class="up" data-x=".44" data-y=".6"><b>炙りチャーシュー</b><span>2枚</span></li>
           <li data-x=".5" data-y=".47"><b>辛子明太子</b><span>1本</span></li>
           <li data-x=".65" data-y=".57"><b>半熟味玉</b><span>1個</span></li>
         </ul>
@@ -54,7 +54,7 @@
       <div class="noren-clip"><canvas class="noren" id="fvNoren" aria-hidden="true"></canvas></div>
       <div class="noren-fallback" aria-hidden="true"><span>緑</span><span>青</span><span>海</span><span class="r">麺</span></div>
       <div class="door-rod" aria-hidden="true"></div>
-      <p class="fv-hint" id="fvHint"><span class="pc-only">カーソルで</span><span class="sp-only">指で</span>のれんを、かき分けてみてください</p>
+      <p class="fv-hint" id="fvHint"><span><span class="pc-only">カーソルで</span><span class="sp-only">指で</span>、のれんをかき分けてみてください</span></p>
       <p class="fv-scroll" aria-hidden="true">スクロールで、のれんをくぐる</p>
     </div>
 
@@ -253,7 +253,7 @@
           <h3>明太子を、<br>ほぐして溶かす。</h3>
           <p>箸で明太子をくずして、スープへ。白いスープがうす紅に変わり、ピリッとした辛みでもう一度箸が進みます。</p>
         </div>
-        <img src="assets/img/mentai-melt.webp" width="1400" height="933" alt="箸で明太子をほぐしてスープに溶かしているところ" loading="lazy">
+        <img src="assets/img/mentai-melt.webp" width="1400" height="933" alt="麺が半分に減った丼で、箸で明太子をほぐしてスープに溶かしているところ" loading="lazy">
       </li>
       <li class="step">
         <svg class="bowl-ico" viewBox="0 0 64 40" aria-hidden="true"><path class="bi-soup" d="M14 26 H50 C46 32 40 36 32 36 C24 36 18 32 14 26Z"/><path class="bi-line" d="M4 10 H60 M6 10 C6 26 18 36 32 36 C46 36 58 26 58 10"/></svg>
@@ -278,7 +278,7 @@
     <div class="menu-grid">
       <div class="fuda-wall">
         <ul class="fuda">
-          <li class="fuda-main"><b>とんこつらーめん</b><span>九百八十円</span></li>
+          <li class="fuda-main"><b>とんこつラーメン</b><span>九百八十円</span></li>
           <li><b>替え玉</b><span>百五十円</span></li>
           <li><b>味玉</b><span>百二十円</span></li>
           <li><b>明太子増し</b><span>二百円</span></li>
@@ -317,13 +317,13 @@
     <div class="voice-head">
       <p class="voice-num"><span>1,200</span>杯</p>
       <h2 class="h-mincho">先月、この店で出たラーメンの数です。</h2>
-      <p>2026年10月の一か月で、とんこつラーメンを1,200杯お出ししました。食べた方の声を、伝票の裏から少しだけ。</p>
+      <p>2026年11月のひと月で、とんこつラーメンを1,200杯お出ししました。食べた方の声を、伝票の裏から少しだけ。</p>
     </div>
     <ul class="slips">
       <li class="slip">
         <p class="slip-hd"><span>3番卓</span><span>4名</span><span>23:02</span></p>
         <p class="slip-order">とんこつ ×4　替玉 ×2</p>
-        <blockquote>2軒目に移動しなくていいのが本当にラク。〆はもうここと決めています。</blockquote>
+        <blockquote>二軒目に移動しなくていいのが本当にラク。〆はもうここと決めています。</blockquote>
         <p class="slip-who">30代・会社員</p>
       </li>
       <li class="slip">
@@ -350,7 +350,7 @@
       <details><summary>ラーメンだけでも注文できますか？</summary><p>はい、ラーメンだけでも大丈夫です。おひとりさまはカウンター席へご案内します。</p></details>
       <details><summary>麺の硬さは選べますか？</summary><p>バリカタ・カタ・ふつう・やわの4段階から選べます。おすすめは「カタ」です。</p></details>
       <details><summary>明太子が苦手です。</summary><p>明太子抜きにできます。代わりに青ねぎを多めにのせてお出しします。</p></details>
-      <details><summary>ラーメンは何時まで頼めますか？</summary><p>フードのラストオーダー、深夜0:30までご注文いただけます。</p></details>
+      <details><summary>ラーメンは何時まで頼めますか？</summary><p>フードのラストオーダーは深夜0:30です。ラーメンもそれまでご注文いただけます。</p></details>
       <details><summary>予約なしでも入れますか？</summary><p>空いていればご案内できます。金・土の21時〜23時は混み合うので、ご予約がおすすめです。</p></details>
     </div>
   </div>
@@ -360,8 +360,8 @@
 <section class="info" id="info">
   <div class="wrap info-grid">
     <figure class="info-photo">
-      <img src="assets/img/exterior.webp" width="900" height="1350" alt="夜の路地にある緑青海の店先。紺ののれんと赤い提灯" loading="lazy">
-      <figcaption>紺ののれんと、赤い提灯が目印です。</figcaption>
+      <img src="assets/img/exterior.webp" width="900" height="1350" alt="ビルの1階にある緑青海の店先。緑・青・海・麺と染め抜いた紺ののれんと赤い提灯" loading="lazy">
+      <figcaption>緑青ビルの1階。「緑青海」と染め抜いた紺ののれんと、赤い提灯が目印です。</figcaption>
     </figure>
     <div class="info-body">
       <h2 class="h-mincho">店舗情報・アクセス</h2>
@@ -412,10 +412,10 @@
   <div class="wrap reserve-grid">
     <div class="reserve-head">
       <h2 class="h-brush">今夜の席、<br>空けておきます。</h2>
-      <p>Web予約は24時間受付。日時と人数を選ぶだけで完了です。お電話（03-1234-5678／16:00から）でも承ります。</p>
+      <p>Web予約は24時間受付。日時・人数・席を選んで送信すると、お店から確定のご連絡をします。お電話（03-1234-5678／16:00から）でも承ります。</p>
       <ol class="flow">
         <li><b>日時・人数・席を選ぶ</b>コースの有無もここで。</li>
-        <li><b>確認のご連絡</b>お店から予約確定をお知らせします。</li>
+        <li><b>お店から確定のご連絡</b>空席を確認して、お電話かSMSでお知らせします。</li>
         <li><b>乾杯からどうぞ</b>最後に「とんこつ」とお声がけください。</li>
       </ol>
     </div>
@@ -426,7 +426,7 @@
       </div>
       <div class="f-row f-2">
         <label>人数<select name="num" required><option value="">選択</option><option>1名</option><option>2名</option><option>3名</option><option>4名</option><option>5名</option><option>6名</option><option>7名</option><option>8名</option><option>9名以上（お電話で）</option></select></label>
-        <label>コース<select name="course"><option>席のみ</option><option>飲み放題コース ¥4,500</option></select></label>
+        <label>コース<select name="course"><option value="">席のみ</option><option value="course">飲み放題コース ¥4,500</option></select><small class="f-note">コースは2名さまから、前日までのご予約で承ります。</small></label>
       </div>
       <fieldset class="f-seat"><legend>席の希望</legend>
         <label><input type="radio" name="seat" value="table" checked><span>テーブル</span></label>

@@ -52,7 +52,7 @@
       const c = this.c, o = this.o, r = { width: c.clientWidth, height: c.clientHeight };
       const W = Math.max(50, Math.round(r.width)), H = Math.max(50, Math.round(r.height));
       const mobile = innerWidth < 760;
-      this.dpr = Math.min(devicePixelRatio || 1, mobile ? 1.75 : 2);
+      this.dpr = Math.min(devicePixelRatio || 1, 1.5);
       c.width = W * this.dpr; c.height = H * this.dpr; this.W = W; this.H = H;
       const n = o.labels.length, x0 = W * o.inset, x1 = W * (1 - o.inset);
       const gap = Math.max(4, (x1 - x0) * 0.012);
@@ -119,8 +119,8 @@
           g.save(); g.globalAlpha = this.dye; g.textAlign = 'center'; g.textBaseline = 'middle';
           g.font = `400 ${fs}px "Yuji Boku","Shippori Mincho B1",serif`;
           if (lab.mon) {
-            g.fillStyle = '#efe5d1'; g.beginPath(); g.arc(x + tw / 2, cy, fs * .62, 0, Math.PI * 2); g.fill();
-            g.fillStyle = '#b5302a'; g.font = `400 ${fs * .78}px "Yuji Boku","Shippori Mincho B1",serif`;
+            g.fillStyle = '#efe5d1'; g.beginPath(); g.arc(x + tw / 2, cy, fs * .5, 0, Math.PI * 2); g.fill();
+            g.fillStyle = '#b5302a'; g.font = `400 ${fs * .64}px "Yuji Boku","Shippori Mincho B1",serif`;
             g.fillText(lab.ch, x + tw / 2, cy + fs * .03);
           } else {
             g.fillStyle = 'rgba(239,229,209,.25)';
@@ -169,7 +169,7 @@
           const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
           if (d2 < R2) {
             const d = Math.sqrt(d2) || 1, q = 1 - d / R;
-            ax += (dx / d) * q * 2800; az -= q * 700;
+            ax += (dx / d) * q * 2600; az -= q * 380;
             p.x += clamp(ptr.vx, -30, 30) * q * .25; p.y += clamp(ptr.vy, -30, 30) * q * .08;
           }
         }
@@ -177,7 +177,7 @@
         p.ox = p.x; p.oy = p.y; p.oz = p.z;
         p.x += vx + ax * dt2; p.y += vy + ay * dt2; p.z += vz + az * dt2;
       }
-      for (let it = 0; it < 4; it++) {
+      for (let it = 0; it < 3; it++) {
         for (const [a, b, r] of C) {
           const A = P[a], B = P[b];
           const dx = B.x - A.x, dy = B.y - A.y, dz = B.z - A.z;
@@ -189,7 +189,8 @@
           else { A.x += dx * diff; A.y += dy * diff; A.z += dz * diff; B.x -= dx * diff; B.y -= dy * diff; B.z -= dz * diff; }
         }
       }
-      for (const p of P) if (!p.pin && p.y < 2) p.y = 2;
+      // めくれ量の上限：裾が元の高さの6割より上へ行かない（文字が裏返らない）
+      for (const p of P) if (!p.pin) { const lim = p.hy * .6; if (p.y < lim) { p.y = lim; p.oy = Math.min(p.oy, lim + 1); } if (p.z < -60) p.z = -60; if (p.z > 60) p.z = 60; }
     }
     render(glow = 1) {
       const { P, gl, cols, rows, n } = this; const pos = this.pos, nor = this.nor, row = cols + 1;
@@ -233,7 +234,7 @@
     constructor(canvas, o) { this.c = canvas; this.g = canvas.getContext('2d'); this.o = o; this.ps = []; this.t = 0; this.ptr = { x: -9999, y: -9999, vx: 0, vy: 0, on: false }; this.rate = 1; this.resize(); }
     resize() {
       const r = this.c.getBoundingClientRect(); const mobile = innerWidth < 760;
-      this.dpr = mobile ? 1 : Math.min(devicePixelRatio || 1, 1.5);
+      this.dpr = 1;
       this.W = Math.max(10, r.width); this.H = Math.max(10, r.height);
       this.c.width = Math.round(this.W * this.dpr); this.c.height = Math.round(this.H * this.dpr);
       this.max = Math.round(this.o.count * (mobile ? .5 : 1));
@@ -268,9 +269,9 @@
     }
     draw(alpha = 1) {
       const g = this.g; g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, this.W, this.H);
-      g.globalCompositeOperation = 'screen';
+      g.globalCompositeOperation = 'lighter';
       for (const p of this.ps) {
-        const k = p.age / p.life; const a = Math.sin(Math.PI * k) * this.o.alpha * alpha;
+        const k = p.age / p.life; const a = Math.min(.06, Math.sin(Math.PI * k) * this.o.alpha * alpha);
         if (a <= .002) continue;
         const s = p.s * (1 + k * 1.8);
         g.globalAlpha = a; g.drawImage(puff, p.x - s / 2, p.y - s / 2, s, s);
@@ -302,6 +303,8 @@
   const fv = $('#top'), door = $('#door'), doorIn = $('.door-in', door), bowl = $('#fvBowl');
   const nCv = $('#fvNoren'), sCv = $('#fvSteam'), tags = $$('#fvTags li'), hint = $('#fvHint');
   let cloth = null, steam = null, prog = 0, interacted = false, bowlK = 1;
+  const bootT = performance.now();
+  window.__iz = { get cloth() { return cloth; }, get steam() { return steam; } };
 
   // 写真（object-fit:cover）上の位置 → .door-in 内の座標
   function imgPt(fx, fy) {
@@ -317,7 +320,7 @@
     cloth = new Cloth(nCv, { labels: LABELS, inset: .03 / 1.06, len: .56, lenSp: .5 });
   } catch (e) { door.classList.add('no-gl'); }
   steam = new Steam(sCv, {
-    count: 120, size: 120, alpha: .07,
+    count: 90, size: 120, alpha: .06,
     src: () => { const [x, y, dw] = imgPt(.495, .49); return { cx: x, cy: y, rx: dw * .2, ry: dw * .06 }; }
   });
 
@@ -383,7 +386,7 @@
     nCv.style.opacity = 1 - sstep(.75, 1, prog);
     bowlK = 1 + sstep(.1, .9, prog) * .16;
     bowl.style.transform = `scale(${bowlK})`;
-    steam.rate = 1 + lift * .6;
+    steam.rate = 1 + lift * .15;
     placeTags(sstep(.5, .9, prog) * 1.2);
     if (prog > .04) hint.classList.add('is-off');
     if (reduce && cloth) { cloth.settle(60); cloth.render(); }
@@ -396,7 +399,10 @@
         cloth.wind = .55 + Math.sin(cloth.t * .23) * .25;
         cloth.step(dt); cloth.render(1 - prog * .5);
       }
-      steam.step(dt); steam.draw(1);
+      // 読み込み直後の数秒は多めに立て、スクロール後半は霞にならないよう抑える
+      const boot = clamp(1 - (performance.now() - bootT) / 4000);
+      steam.rate = Math.min(1.25, 1 + boot * .5 + sstep(.3, .85, prog) * .15);
+      steam.step(dt); steam.draw((1 + boot * .5) * (1 - sstep(.45, 1, prog) * .45));
     });
   }
 
@@ -484,7 +490,7 @@
 
   /* ---------- 予約フォーム（デモ） ---------- */
   const form = $('#form'), msg = $('#formMsg');
-  const today = new Date(); const iso = d => d.toISOString().slice(0, 10);
+  const today = new Date(); const pad = n => String(n).padStart(2, '0'); const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   form.date.min = iso(today);
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -492,7 +498,11 @@
     if (miss.length) { msg.textContent = '未入力の項目があります。日付・時間・人数・お名前・電話番号をご確認ください。'; miss[0].focus(); return; }
     const d = new Date(form.date.value + 'T00:00');
     if (d.getDay() === 0) { msg.textContent = '日曜日は定休日です。別の日をお選びください。'; form.date.focus(); return; }
-    msg.textContent = `デモのため送信はしていません。実際には ${d.getMonth() + 1}月${d.getDate()}日 ${form.time.value}・${form.num.value}でお席をお取りします。`;
+    const course = form.course.value === 'course';
+    if (course && form.num.value === '1名') { msg.textContent = '飲み放題コースは2名さまからです。人数を2名以上にするか「席のみ」をお選びください。'; form.num.focus(); return; }
+    if (course && form.date.value <= iso(new Date())) { msg.textContent = '飲み放題コースは前日までのご予約です。明日以降の日付か「席のみ」をお選びください。'; form.date.focus(); return; }
+    const seat = { table: 'テーブル席', room: '半個室', counter: 'カウンター席' }[form.seat.value];
+    msg.textContent = `デモのため送信はしていません。実際の店なら ${d.getMonth() + 1}月${d.getDate()}日 ${form.time.value}・${form.num.value.replace(/（.*）/, '')}・${seat}${course ? '・飲み放題コース' : ''}で空席を確認し、お店から確定のご連絡をします。`;
   });
 
   /* ---------- ヘッダー・スマホ下部バー ---------- */

@@ -465,14 +465,14 @@
       farRidge: (s, W, H) => {
         if (W < 700) return;
         // 遠くの月面の稜線（右半分に奥行きを足す）
-        const x0 = W * .4, base = H * .95;
+        const x0 = W * .36, base = H * .95;
         const ridge = (col, top, amp, seed, step) => {
           s.beginPath(); s.moveTo(x0, base);
           let x = x0, k = 0;
           while (x < W + step) {
             const t = (x - x0) / (W - x0);
             const env = Math.sin(Math.min(1, t * 1.4) * Math.PI / 2);
-            const y = H * .72 - env * (top + Math.sin(k * 1.7 + seed) * amp * .4) - (k % 2 ? 0 : amp * env);
+            const y = H * .77 - env * (H * .05 + top + Math.sin(k * 1.7 + seed) * amp * .4) - (k % 2 ? 0 : amp * env);
             s.lineTo(x, y); x += step * (0.7 + ((k * 37 + seed * 11) % 10) / 16); k++;
           }
           s.lineTo(W, base); s.closePath(); s.fillStyle = col; s.fill();
@@ -608,7 +608,7 @@
   }
   oTime.selectedIndex = 14;
   const labNameEl = $('#oLabName');
-  const syncLabName = () => { const on = oShake.value === 'lab' && labPick; labNameEl.hidden = !on; if (on) labNameEl.textContent = `配合：${labPick.name}（M ${yen(labPick.price)}）`; };
+  const syncLabName = () => { const on = oShake.value === 'lab' && labPick; labNameEl.hidden = !on; if (on) labNameEl.textContent = `配合：${labPick.name}`; };
   oShake.addEventListener('change', () => syncLabName());
   const curPrice = () => (oShake.value === 'lab' && labPick ? labPick.price : PRICES[oShake.value] || 0);
   function total() {

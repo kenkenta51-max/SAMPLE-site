@@ -243,17 +243,24 @@
           const b = s * N, vis = Math.min(this.len[s], 2 + Math.ceil(show0 * (N - 2)));
           for (let i = 1; i < vis; i++) { const k = b + i, j = clamp((X[k] / bw) | 0, 0, NB - 1); if (Y[k] < top[j]) top[j] = Y[k]; if (Y[k] > bot[j]) bot[j] = Y[k]; }
         }
+        // 輪郭を少しならし、両端は内側へ寄せて角を出さない
+        let j0 = -1, j1 = -1;
+        for (let j = 0; j < NB; j++) if (bot[j] > top[j] + 20) { if (j0 < 0) j0 = j; j1 = j; }
+        const sm = this._sm || (this._sm = new Float32Array(NB));
+        for (let j = 0; j < NB; j++) { if (bot[j] > top[j] + 20) { let t = 0, n = 0; for (let d = -1; d <= 1; d++) { const q = j + d; if (q >= 0 && q < NB && bot[q] > top[q] + 20) { t += bot[q]; n++; } } sm[j] = t / n; } }
+        for (let j = 0; j < NB; j++) if (bot[j] > top[j] + 20) bot[j] = sm[j];
+        const ex = j => (j + .5) * bw + (j === j0 ? bw * .45 : j === j1 ? -bw * .45 : 0);
         ctx.beginPath(); let started = false;
-        for (let j = 0; j < NB; j++) if (bot[j] > top[j] + 20) { const x = (j + .5) * bw, y = top[j] + 6; started ? ctx.lineTo(x, y) : (ctx.moveTo(x, y), started = true); }
+        for (let j = 0; j < NB; j++) if (bot[j] > top[j] + 20) { const x = ex(j), y = top[j] + 8; started ? ctx.lineTo(x, y) : (ctx.moveTo(x, y), started = true); }
         let maxB = 0;
         for (let j = NB - 1; j >= 0; j--) if (bot[j] > top[j] + 20) {
           const sb = Math.min(bot[j], bot[Math.max(0, j - 1)] > 0 ? bot[Math.max(0, j - 1)] : bot[j], bot[Math.min(NB - 1, j + 1)] > 0 ? bot[Math.min(NB - 1, j + 1)] : bot[j]) - 24;
-          maxB = Math.max(maxB, sb); ctx.lineTo((j + .5) * bw, sb);
+          maxB = Math.max(maxB, sb); ctx.lineTo(ex(j), sb);
         }
         if (started) {
           ctx.closePath();
           const gy = ctx.createLinearGradient(0, hy - ry, 0, maxB), c = `${a[0] * .55 | 0},${a[1] * .55 | 0},${a[2] * .55 | 0}`;
-          gy.addColorStop(0, `rgba(${c},.85)`); gy.addColorStop(.75, `rgba(${c},.6)`); gy.addColorStop(1, `rgba(${c},0)`);
+          gy.addColorStop(0, `rgba(${c},.8)`); gy.addColorStop(.6, `rgba(${c},.45)`); gy.addColorStop(1, `rgba(${c},0)`);
           ctx.fillStyle = gy; ctx.fill();
         }
       }
@@ -273,6 +280,7 @@
         const amp = 3.4 * this.scale * m, ph = this.ph[s];
         const lay = this.layer[s], tn = this.tone[s] * (lay ? 1 : .7), gloss = ((1 - Math.min(m, 1)) * .9 + .1) * (lay ? 1 : .5);
         let cur = -1, arr = null, px = X[b], py = Y[b];
+        const dq = (s * 7) % 16 - 7.5; // 色の段差が横じまにならないよう、毛ごとに量子化をずらす
         for (let i = 1; i < vis; i++) {
           const k = b + i;
           let x = X[k], y = Y[k];
@@ -285,7 +293,7 @@
           const sh = (Math.exp(-d1 * d1) * .55 + Math.exp(-d2 * d2) * .22) * gloss;
           let r = this.CR[k] * tn, gg = this.CG[k] * tn, bb = this.CB[k] * tn;
           r += (250 - r) * sh; gg += (236 - gg) * sh; bb += (214 - bb) * sh;
-          const key = (lay << 12) | ((Math.min(255, r) >> 4) << 8) | ((Math.min(255, gg) >> 4) << 4) | (Math.min(255, bb) >> 4);
+          const key = (lay << 12) | ((Math.min(255, r + dq) >> 4) << 8) | ((Math.min(255, gg + dq) >> 4) << 4) | (Math.min(255, bb + dq) >> 4);
           if (key !== cur) { cur = key; arr = B.get(key); if (!arr) { arr = []; B.set(key, arr); } arr.push(NaN, px, py); }
           arr.push(x, y);
           px = x; py = y;
