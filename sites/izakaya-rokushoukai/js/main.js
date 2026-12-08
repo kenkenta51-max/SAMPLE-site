@@ -169,7 +169,7 @@
           const dx = p.x - ptr.x, dy = p.y - ptr.y, d2 = dx * dx + dy * dy;
           if (d2 < R2) {
             const d = Math.sqrt(d2) || 1, q = 1 - d / R;
-            ax += (dx / d) * q * 4200; az -= q * 900;
+            ax += (dx / d) * q * 2800; az -= q * 700;
             p.x += clamp(ptr.vx, -30, 30) * q * .25; p.y += clamp(ptr.vy, -30, 30) * q * .08;
           }
         }
@@ -365,7 +365,7 @@
   function placeTags(show) {
     tags.forEach((li, i) => {
       const [x, y] = imgPt(+li.dataset.x, +li.dataset.y);
-      const flip = x > doorIn.clientWidth * .55;
+      const flip = x + li.offsetWidth > doorIn.clientWidth - 10;
       li.classList.toggle('flip', flip);
       li.style.transform = `translate(${x}px,${y}px)` + (flip ? ' translateX(-100%)' : '');
       const on = show > i * .18 + .05;
@@ -426,14 +426,22 @@
 
   /* ---------- 18時間の時計 ---------- */
   const clock = $('#clock'), arc = $('#clockArc'), clockH = $('#clockH'), pts = $$('.clock-pts li', clock);
-  function clockScroll() {
-    const r = clock.getBoundingClientRect();
-    const q = reduce ? 1 : clamp((innerHeight * .9 - r.top) / (r.height + innerHeight * .35));
+  function setClock(q) {
     arc.style.strokeDasharray = `${q * 83.333} 100`;
     clockH.textContent = Math.round(q * 18);
-    pts.forEach(li => li.classList.toggle('on', q >= +getComputedStyle(li).getPropertyValue('--a') - .001));
+    pts.forEach((li, i) => li.classList.toggle('on', q >= i / 3 - .001));
   }
-  addEventListener('scroll', clockScroll, { passive: true });
+  setClock(1); // 既定は炊き上がった状態。画面に入ったときだけ0時間目から回す
+  let clockDone = reduce;
+  if (!reduce) {
+    const cio = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting || clockDone) return; clockDone = true; cio.disconnect();
+      const t0 = performance.now();
+      const f = now => { const t = clamp((now - t0) / 2600); setClock(1 - Math.pow(1 - t, 2.2)); if (t < 1) requestAnimationFrame(f); };
+      setClock(0); setTimeout(() => requestAnimationFrame(f), 250);
+    }, { threshold: .55 });
+    cio.observe(clock);
+  }
 
   /* ---------- 比較スライダー ---------- */
   const cmp = $('#cmp'), range = $('#cmpRange');
@@ -508,6 +516,6 @@
     }, 150);
   });
 
-  fvScroll(); clockScroll(); chrome();
+  fvScroll(); chrome();
   start();
 })();

@@ -54,7 +54,7 @@
       <a class="btn btn-line" href="#menu">お品書き</a>
     </div>
   </div>
-  <p class="fv-hint" id="fvHint" aria-hidden="true"><svg viewBox="0 0 20 26"><path d="M1 2h18L10 25z" fill="currentColor"/></svg><span class="pc-only">空をクリックすると、チョコが落ちてくる</span><span class="sp-only">空をタップすると、チョコが落ちてくる</span></p>
+  <p class="fv-hint" id="fvHint" aria-hidden="true"><svg viewBox="0 0 20 26"><path d="M10 1L19 24H1z" fill="currentColor"/></svg><span id="fvHintText"><span class="pc-only">空をクリックすると、チョコが落ちてくる</span><span class="sp-only">空をタップすると、チョコが落ちてくる</span></span></p>
   <a class="fv-card" href="#menu">
     <img src="assets/img/shake-half-sm.webp" width="120" height="180" alt="上半分がいちご、下半分がカカオの半月シェイク">
     <span><small>いちばん人気</small><b>半月シェイク</b><em>いちご5：カカオ5　¥720</em></span>
@@ -214,8 +214,8 @@
 
     <div class="border-grid">
       <figure class="border-photo">
-        <img src="assets/img/pour.webp" width="1400" height="933" loading="lazy" alt="カカオの層の上に、ピッチャーからいちごのシェイクを静かに注いでいるところ">
-        <figcaption>カカオの上に、いちごを細く注ぐ。ここで急ぐと、境目がにごる。</figcaption>
+        <img src="assets/img/pour.webp" width="1400" height="933" loading="lazy" alt="ギザギザに刻んだカカオの層の上に、ピッチャーからいちごのシェイクを細く注いでいるところ">
+        <figcaption>刻んだカカオの山に、いちごを細く注ぐ。ここで急ぐと、境目がにごる。</figcaption>
       </figure>
 
       <div class="diagram" aria-label="カップの断面図">
@@ -229,9 +229,9 @@
           <path d="M20 20 L48 330 L212 330 L240 20" fill="none" stroke="#fff2e6" stroke-width="2.5"/>
         </svg>
         <ul class="diagram-notes">
-          <li class="dn-1"><b>−4℃</b>いちごの層<span>空気をふくませて軽く。ふわっと、すぐ溶ける。</span></li>
+          <li class="dn-1"><b>−4°C</b>いちごの層<span>空気をふくませて軽く。ふわっと、すぐ溶ける。</span></li>
           <li class="dn-2"><b>12回</b>境目<span>カカオの表面を、ヘラで縦に12回刻む。山の数がそのまま、味の切りかわる回数に。</span></li>
-          <li class="dn-3"><b>−6℃</b>カカオの層<span>かために練って重く。だから下に沈んだまま動かない。</span></li>
+          <li class="dn-3"><b>−6°C</b>カカオの層<span>かために練って重く。だから下に沈んだまま動かない。</span></li>
         </ul>
       </div>
     </div>
@@ -254,11 +254,11 @@
     </figure>
     <div class="season-body">
       <h2 class="season-title" id="seasonTitle"><span>冬の月</span><small>12月1日から2月28日まで</small></h2>
-      <h3 class="season-name">雪見の月<span>¥780</span></h3>
+      <h3 class="season-name">雪山の月<span>¥780</span></h3>
       <p>上はミルク、下はいちごミルク。冬だけは白とピンクの二層にして、境目のギザギザを雪山に見立てました。のせるのは、先だけピンクの白いコーン。粉砂糖は受け取る直前にふります。</p>
       <h3 class="cal-title">これからの限定</h3>
       <ol class="calendar">
-        <li class="is-now"><time>12.1 — 2.28</time><b>雪見の月</b><span>ミルク×いちごミルク<em>販売中</em></span></li>
+        <li class="is-now"><time>12.1 — 2.28</time><b>雪山の月</b><span>ミルク×いちごミルク<em>販売中</em></span></li>
         <li><time>1.10 — 1.31</time><b>新月エスプレッソ</b><span>近所の焙煎所「まめ灯（あかり）」と。新月のカカオに深煎りのエスプレッソを一杯ぶん</span></li>
         <li><time>3.1 — 4.15</time><b>夜桜の月</b><span>桜あん×いちご。塩漬けの花びらをのせて</span></li>
         <li><time>5.1 — 6.30</time><b>甘夏の月</b><span>甘夏×カカオ。黄色とチョコの二層</span></li>
@@ -271,7 +271,7 @@
 <section class="shop" id="shop" aria-labelledby="shopTitle">
   <div class="wrap">
     <div class="shop-head">
-      <h2 class="shop-title" id="shopTitle">月見坂の、<br>立ち飲みシェイク屋。</h2>
+      <h2 class="shop-title" id="shopTitle"><svg class="pin" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 2L26 32H2z" fill="#3a1e18"/><path d="M14 2l5.6 14-2.2-1.8-2.2 2-2.2-2-2.2 2-2.2-2L8.4 16z" fill="#f2729f"/><ellipse cx="14" cy="32" rx="12" ry="3" fill="#5c3226"/></svg><span>月見坂の、<br class="sp">立ち飲みシェイク屋。</span></h2>
       <p>カウンター6席だけの小さなお店です。注文を受けてから、ひとつずつ層を重ねます。</p>
     </div>
     <div class="shop-grid">
@@ -332,7 +332,7 @@
         <p>最初は混ぜずに、ストローを上・境目・下と動かしてみてください。味が3回変わります。半分ほど飲んだら、ぐるっと混ぜてチョコいちごにするのもおすすめです。</p>
       </details>
       <details>
-        <summary>持ち帰ると、層はどのくらいもちますか？</summary>
+        <summary>持ち帰ると、層は何分もちますか？</summary>
         <p>くっきり分かれているのは、受け取ってから約20分です。保冷バッグがあれば30分ほどもちます。それ以上たっても味は変わりませんが、境目がゆるやかになります。</p>
       </details>
       <details>
@@ -366,7 +366,7 @@
           <option value="満月">満月　¥680</option>
           <option value="半月" selected>半月　¥720</option>
           <option value="新月">新月　¥760</option>
-          <option value="雪見の月">雪見の月（冬の限定）　¥780</option>
+          <option value="雪山の月">雪山の月（冬の限定）　¥780</option>
           <option value="lab" id="oLabOpt" hidden>ラボの配合</option>
         </select>
       </div>

@@ -161,7 +161,7 @@
       </div>
       <ol class="st-picks">${s.picks.map(([id, why]) => { const g = byId[id]; return `
         <li>${spineHTML(g, 'spine--s')}
-          <div class="sp-body"><h4>${g.title}<small>${g.genre}／${g.players}</small></h4><p>${why}</p></div>
+          <div class="sp-body"><h4 class="sr-only">${g.title}</h4><p class="sp-genre">${g.genre}／${g.players}</p><p>${why}</p></div>
           <p class="sp-meta"><span>${g.time}</span><b>${yen(g.price)}</b></p>
         </li>`; }).join('')}</ol>
     </article>`).join('');
@@ -421,7 +421,14 @@
       if (s === cur && phase === 'lift') { y -= s.h * .42 * easeIO(clamp((now - phaseT) / 380)); }
       if (!s.present && !(s === cur && phase === 'lift')) {
         // 空いたスロット（影だけ）
-        ctx.fillStyle = 'rgba(32,30,26,.12)'; ctx.fillRect(s.x, board - s.h * .96, s.w, s.h * .96);
+        const sy = board - s.h * .96, sh = s.h * .96;
+        ctx.fillStyle = 'rgba(32,30,26,.1)'; ctx.fillRect(s.x, sy, s.w, sh);
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(32,30,26,.55)'; ctx.lineWidth = 1.5; ctx.strokeRect(s.x + 1, sy + 1, s.w - 2, sh - 2); ctx.setLineDash([]);
+        if (s === cur && !s.returning) {
+          const fs = Math.min(15, s.w * .36); ctx.font = `${fs}px "DotGothic16",monospace`; ctx.fillStyle = '#d2401f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ['試', '遊', '中'].forEach((ch, j) => ctx.fillText(ch, s.x + s.w / 2, board - sh * .5 + (j - 1) * fs * 1.25));
+          ctx.fillText('▲', s.x + s.w / 2, sy + fs * 1.2);
+        }
         continue;
       }
       if (s.drop > 0) { y -= s.drop; s.drop *= .82; if (s.drop < .3) s.drop = 0; }

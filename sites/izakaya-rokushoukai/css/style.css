@@ -49,7 +49,10 @@ p{text-wrap:pretty}
 
 /* ---------- FV ---------- */
 .fv{position:relative;height:190vh;background:var(--ai)}
-.fv-stage{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden}
+.fv-stage{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;z-index:1}
+.fv-after{position:absolute;left:0;right:0;bottom:0;height:calc(100% - 100vh);overflow:hidden;z-index:0}
+.fv-after img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.fv-after p{position:absolute;left:50%;bottom:8vh;transform:translateX(-50%);font:400 clamp(1.6rem,3vw,2.6rem)/1.4 var(--brush);white-space:nowrap;text-shadow:0 2px 20px rgba(0,0,0,.8)}
 .fv-wall{position:absolute;inset:0;background:
   radial-gradient(ellipse 50% 60% at 70% 60%,rgba(255,150,70,.18),transparent 70%),
   repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 120px),
@@ -230,7 +233,7 @@ p{text-wrap:pretty}
 
 /* ---------- 食べ方 ---------- */
 .howto{background:var(--kinari2);color:var(--ink);padding:130px 0}
-.howto-grid{display:grid;grid-template-columns:.75fr 2fr;gap:64px;align-items:start}
+.howto-grid{display:grid;grid-template-columns:.95fr 2fr;gap:64px;align-items:start}
 .howto-head{position:sticky;top:120px}
 .howto-head .h-mincho{color:var(--ai);margin-bottom:18px}
 .steps{display:grid;gap:56px;counter-reset:s}
@@ -253,12 +256,12 @@ p{text-wrap:pretty}
 .menu-head{display:flex;align-items:flex-end;gap:48px;margin-bottom:56px}
 .menu-head p{opacity:.8;font-size:.92rem}
 .menu-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
-.fuda{display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:14px;padding-top:24px;border-top:6px solid #5a3a20;position:relative}
-.fuda li{writing-mode:vertical-rl;display:flex;flex-direction:column;justify-content:space-between;gap:24px;width:68px;min-height:330px;padding:22px 0;align-items:center;background:linear-gradient(90deg,#d6b585,#ebd3a6 45%,#d2ae7c);color:#22160d;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(80,45,15,.3),0 10px 18px rgba(0,0,0,.35);position:relative}
+.fuda{display:flex;flex-direction:row-reverse;justify-content:space-between;gap:14px;padding-top:24px;border-top:6px solid #5a3a20;position:relative}
+.fuda li{writing-mode:vertical-rl;display:flex;flex-direction:row;justify-content:space-between;gap:24px;flex:1;max-width:84px;min-height:330px;padding:22px 0;align-items:center;background:linear-gradient(90deg,#d6b585,#ebd3a6 45%,#d2ae7c);color:#22160d;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(80,45,15,.3),0 10px 18px rgba(0,0,0,.35);position:relative}
 .fuda li::before{content:"";position:absolute;top:-16px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#1a100a;box-shadow:0 0 0 2px #7b5230}
 .fuda b{font:400 1.5rem/1 var(--brush);letter-spacing:.12em}
 .fuda span{font:800 .95rem/1 var(--mincho);letter-spacing:.14em;color:var(--shu)}
-.fuda .fuda-main{width:104px;min-height:400px;background:linear-gradient(90deg,#b5302a,#cc4232 45%,#a92a24);color:var(--kinari)}
+.fuda .fuda-main{flex:1.5;max-width:120px;min-height:400px;background:linear-gradient(90deg,#b5302a,#cc4232 45%,#a92a24);color:var(--kinari)}
 .fuda .fuda-main b{font-size:2.2rem}
 .fuda .fuda-main span{color:#fff;font-size:1.1rem}
 .katasa{margin-top:40px}
@@ -323,6 +326,7 @@ p{text-wrap:pretty}
 .info{position:relative;background:var(--kinari);color:var(--ink);padding:130px 0}
 .info .wrap{position:relative}
 .info-grid{display:grid;grid-template-columns:.85fr 1.3fr;gap:64px;align-items:start}
+.info-photo{position:sticky;top:100px}
 .info-photo img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px}
 .info-photo figcaption{font-size:.82rem;color:var(--muted);margin-top:10px}
 .info-body .h-mincho{color:var(--ai);margin-bottom:28px}
@@ -408,6 +412,7 @@ p{text-wrap:pretty}
   .logo-txt i{display:none}
   .hd-cta{padding:0 14px;font-size:.8rem;letter-spacing:.08em}
   .fv{height:165svh}
+  .fv-after{height:calc(100% - 100svh)}
   .fv-stage{height:100svh;min-height:600px}
   .door{left:12px;right:12px;top:calc(var(--hd) + 14px);bottom:auto;height:57%}
   .door::before{left:-12px;width:12px}.door::after{right:-12px;width:12px}
@@ -465,9 +470,9 @@ p{text-wrap:pretty}
   .menu{padding:90px 0}
   .menu-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:36px}
   .fuda{gap:8px;justify-content:space-between}
-  .fuda li{width:52px;min-height:260px;padding:16px 0}
+  .fuda li{min-height:260px;padding:16px 0}
   .fuda b{font-size:1.2rem}.fuda span{font-size:.8rem}
-  .fuda .fuda-main{width:70px;min-height:300px}
+  .fuda .fuda-main{min-height:300px}
   .fuda .fuda-main b{font-size:1.6rem}
   .katasa-btns button{font-size:.88rem}
   .course-body{padding:22px 20px 24px}
@@ -479,7 +484,8 @@ p{text-wrap:pretty}
   .faq-list summary{font-size:.98rem}
   .faq-list details p{padding-left:0}
   .info{padding:90px 0}
-  .info-photo img{aspect-ratio:4/3;object-position:50% 30%}
+  .info-photo{position:sticky;top:100px}
+.info-photo img{aspect-ratio:4/3;object-position:50% 30%}
   .info-dl > div{grid-template-columns:5.6em 1fr;gap:10px}
   .busy-row{grid-template-columns:3.6em repeat(8,1fr);gap:4px}
   .reserve{padding-bottom:90px}

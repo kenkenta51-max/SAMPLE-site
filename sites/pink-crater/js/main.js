@@ -91,7 +91,7 @@
       }
       t.restore();
       // カカオ層
-      path(this.bnd, null); t.fillStyle = PAL.choco[0]; t.fill();
+      path(this.bnd, null); t.fillStyle = o.chocoFill || PAL.choco[0]; t.fill();
       t.save(); t.clip();
       t.lineWidth = 2;
       for (let s = 1; s < 6; s++) {
@@ -192,7 +192,7 @@
 
     /* 円すいチョコを落とす */
     drop(x, y, s = 1, vy = 2) {
-      if (this.cones.length > 7) return;
+      if (this.cones.length > 12) return;
       const sc = s * this.o.coneScale;
       this.cones.push({ x, y: y == null ? (this.o.spawnY ? this.o.spawnY() : -4) : y, age: 0, vy, vx: rnd(-.25, .25), rot: rnd(-.35, .35), vr: rnd(-.015, .015), s: sc });
       this.wake();
@@ -472,7 +472,19 @@
       fvMoon.drop = (x, y, s, vy) => origDrop(x, Math.max(y == null ? 0 : y, copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 96), s, vy);
     }
     const placeHint = () => { if (innerWidth < 700) hint.style.top = (copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 14) + 'px'; else hint.style.top = ''; };
-    const startFV = () => { placeHint(); fvMoon.start(); fvMoon.bindPointer(() => hint.classList.add('is-off')); };
+    let drops = 0;
+    const hintText = $('#fvHintText');
+    const onUserDrop = () => {
+      drops++;
+      if (drops % 6 === 0) {
+        // 6個ごとに、チョコの流星群
+        for (let k = 0; k < 11; k++) fvMoon.introQ.push({ t: performance.now() - fvMoon.t0 + k * 110 + Math.random() * 80, x: .08 + Math.random() * .86, s: rnd(.55, .85), vy: rnd(5, 9) });
+        fvMoon.introQ.sort((a, b) => a.t - b.t);
+        fvMoon.cones.length = Math.min(fvMoon.cones.length, 2);
+        hintText.textContent = '流星群！　また6個落とすと、もう一度';
+      } else hintText.textContent = `落としたチョコ ${drops}個　あと${6 - drops % 6}個で流星群`;
+    };
+    const startFV = () => { placeHint(); fvMoon.start(); fvMoon.bindPointer(onUserDrop); };
     (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 400))]) : Promise.resolve()).then(startFV);
 
     let lastY = scrollY, rw = innerWidth;
@@ -487,8 +499,8 @@
   const foot = $('#footCanvas');
   if (foot) {
     const fm = new Moon(foot, {
-      sky: null, ground: (x, W, H) => H * .5 + Math.sin(x / W * 9) * 6 + Math.sin(x / W * 23) * 3,
-      crust: () => 30, zig: [16, 28, 5, 10], maxParts: 900, maxStuck: innerWidth < 700 ? 4 : 9, coneScale: .7, splash: .7, minSurf: .2,
+      sky: null, chocoFill: '#3a1e18', ground: (x, W, H) => H * .56 + Math.sin(x / W * 9) * 6 + Math.sin(x / W * 23) * 3,
+      crust: () => 34, zig: [16, 28, 5, 10], maxParts: 900, maxStuck: innerWidth < 700 ? 4 : 9, coneScale: innerWidth < 700 ? .8 : 1, splash: .7, minSurf: .2,
       autoRange: [.06, .94], autoGap: [1600, 3200], pre: [{ x: .15, R: 30 }, { x: .5, R: 26 }, { x: .82, R: 34 }]
     });
     let started = false;
@@ -565,7 +577,7 @@
 
   /* ---------- 予約フォーム ---------- */
   const oShake = $('#oShake'), oTime = $('#oTime'), oQty = $('#oQty'), oTotal = $('#oTotal'), oLab = $('#oLabOpt');
-  const PRICES = { '満月': 680, '半月': 720, '新月': 760, '雪見の月': 780 };
+  const PRICES = { '満月': 680, '半月': 720, '新月': 760, '雪山の月': 780 };
   let labPick = null;
   for (let m = 11 * 60; m <= 19 * 60 + 30; m += 15) {
     const o = document.createElement('option'); o.textContent = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; oTime.appendChild(o);

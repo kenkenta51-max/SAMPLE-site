@@ -273,11 +273,27 @@
     /* ---- 画面に見えている色の割合 ---- */
     const nums = $$('.mixcard-rows .num'), bars = $$('.mixcard-rows .bar i'), word = $('#mixWord');
     let shown = todayMix.slice(), current = todayMix.slice();
-    function readStats() {
+    // WebGL2 では PBO＋フェンスで非同期に読み、描画を止めない
+    let pbo = null, fence = null;
+    if (isGL2) { pbo = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.bufferData(gl.PIXEL_PACK_BUFFER, statBuf.byteLength, gl.STREAM_READ); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); }
+    function readStats(sync) {
+      if (pbo && fence && !sync) {
+        if (gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) return;
+        gl.deleteSync(fence); fence = null;
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, statBuf); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        tally(); return;
+      }
       const u = use('stats'); gl.uniform2f(u.texel, 1 / SN, 1 / SN);
       gl.uniform1i(u.uDye, dye.read.attach(0)); gl.uniform1f(u.top, DRIP / H);
       blit(stat);
+      if (pbo && !sync) {
+        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+        fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); return;
+      }
       gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, statBuf);
+      tally();
+    }
+    function tally() {
       const s = [0, 0, 0];
       for (let i = 0; i < statBuf.length; i += 4) { s[0] += statBuf[i]; s[1] += statBuf[i + 1]; s[2] += statBuf[i + 2]; }
       const tot = s[0] + s[1] + s[2]; if (!tot) return;
@@ -368,11 +384,11 @@
       step(dt);
       render();
       statClock += dt;
-      if (statClock > .35) { statClock = 0; readStats(); }
+      if (statClock > .3 || fence) { if (!fence) statClock = 0; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);
     }
-    function staticFrame() { dripAmt = .32; render(); readStats(); shown = current.slice(); updateCard(); }
+    function staticFrame() { dripAmt = .32; render(); readStats(true); shown = current.slice(); updateCard(); }
     function setRun() {
       const should = visible && !document.hidden && !reduce;
       if (should && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
