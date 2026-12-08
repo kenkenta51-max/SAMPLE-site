@@ -494,7 +494,7 @@
       const i = (y * S + x) * 4;
       if (r > 1) { d[i + 3] = 0; continue; }
       let a = Math.atan2(dy, dx) / (Math.PI * 2) + .5;
-      let u = a + r * 1.6 + rot + .05 * Math.sin(r * 18 + a * 12);
+      let u = a + r * 1.6 + rot + .05 * Math.sin(r * 18 + a * Math.PI * 4);
       u -= Math.floor(u);
       let col = u < e0 ? cols[0] : u < e1 ? cols[1] : cols[2];
       // 境目のクリーム色の線
@@ -502,7 +502,8 @@
       const line = (drawRatio.filter(v => v > 0).length > 1 || true) && b < .006 * (1 + r) ? 1 : 0;
       if (line) col = cream;
       const shade = .86 + .14 * Math.cos((u * 6 + r * 3) * Math.PI) * (1 - r * .3);
-      const edge = r > .97 ? .7 : 1;
+      if (r > .965) col = cream;
+      const edge = r > .965 ? .92 : 1;
       d[i] = col[0] * shade * edge; d[i + 1] = col[1] * shade * edge; d[i + 2] = col[2] * shade * edge; d[i + 3] = 255;
     }
     mctx.putImageData(img, 0, 0);

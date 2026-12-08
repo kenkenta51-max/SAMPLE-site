@@ -6,9 +6,11 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const easeO = t => 1 - Math.pow(1 - t, 3);
+  const easeOutBack = t => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
   const easeIO = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const yen = n => '¥' + n.toLocaleString('ja-JP');
+  const yenH = n => yen(n).replace(',', '<span class="cm">,</span>');
 
   /* ---------------- データ ---------------- */
   const GAMES = [
@@ -17,7 +19,7 @@
     { id: 'neko', title: 'ねこ配達便', genre: 'パズル', g: 'pzl', players: '1人', time: '1面 約10分', price: 1980, c: '#e7ae36', t: '#201e1a', img: 'game-neko', staff: '小森', played: '14時間', short: true, multi: false, calm: true,
       pop: '坂道で荷物が転がるたび、猫がちょっと振り返る。その顔が見たくて全面やりました。' },
     { id: 'yusha', title: '10秒勇者', genre: 'アクション', g: 'act', players: '1人', time: '1面 10秒×120面', price: 1500, c: '#d2401f', t: '#f3eee3', img: 'game-yusha', staff: '遊佐', played: '22時間', short: true, multi: false, calm: false,
-      pop: '失敗してもすぐ次が始まるので、気づくと1時間たってます。最終面は今も練習中。' },
+      pop: '失敗してもすぐ次が始まるので、気づくと1時間。全面クリア済み、最終面のタイムは今も更新中。' },
     { id: 'pan', title: '迷路パン屋', genre: 'パズル', g: 'pzl', players: '1〜2人', time: '1面 約5分', price: 1800, c: '#f0927c', t: '#201e1a', img: 'game-pan', staff: '小森', played: '9時間', short: true, multi: true, calm: false,
       pop: '2人で遊ぶと、オーブンの前で必ず渋滞します。けんかにならない、ちょうどいい難しさ。' },
     { id: 'golf', title: '月面ゴルフ', genre: 'スポーツ', g: 'spt', players: '1〜4人', time: '1ラウンド 約20分', price: 2200, c: '#efe6d3', t: '#201e1a', img: 'game-golf', staff: '遊佐', played: '12時間', short: true, multi: true, calm: false,
@@ -37,6 +39,8 @@
     { id: 'bloom', title: 'ビットブルーム', genre: 'パズル', g: 'pzl', players: '1人', time: '1面 約3分', price: 980, c: '#f2c3b2', t: '#201e1a', short: true, multi: false, calm: true },
     { id: 'sento', title: '銭湯ダンジョン', genre: 'RPG', g: 'rpg', players: '1人', time: 'クリアまで約15時間', price: 2750, c: '#5b8fb8', t: '#201e1a', short: false, multi: false, calm: true },
     { id: 'amayado', title: '雨宿りカード', genre: 'カード', g: 'card', players: '1〜2人', time: '1回 約20分', price: 1430, c: '#d9c27a', t: '#201e1a', short: true, multi: true, calm: true },
+    { id: 'toudai', title: '灯台守の手紙', genre: 'アドベンチャー', g: 'adv', players: '1人', time: 'クリアまで約6時間', price: 1760, c: '#c9a24a', t: '#201e1a', short: false, multi: false, calm: true },
+    { id: 'yuki', title: '逆さ雪合戦', genre: 'アクション', g: 'act', players: '1〜2人', time: '1試合 約3分', price: 1100, c: '#a8bcb0', t: '#201e1a', short: true, multi: true, calm: false },
     { id: 'shuden', title: '終電ラリー', genre: 'レース', g: 'spt', players: '1〜4人', time: '1レース 約3分', price: 2090, c: '#3e5a50', t: '#f3eee3', short: true, multi: true, calm: false }
   ];
   const ALL = [...GAMES, ...BACK];
@@ -46,11 +50,11 @@
     { name: '宵田', role: '店長', shelf: '物語と、夜ふかしの棚', count: 64, word: '夜の1時に始めて、気づいたら朝になっている物語を探しています。',
       av: ['..HHHH..', '.HHHHHH.', '.HFFFFH.', '.GGFFGG.', '.FFFFFF.', '..FMMF..', '..SSSS..', '.SSSSSS.', 'SSSSSSSS', 'SSSSSSSS'],
       pal: { H: '#201e1a', F: '#efc49b', G: '#201e1a', M: '#b5482c', S: '#2a4ba8' },
-      picks: [['yofuka', '依頼人が全員うそをつく探偵もの。メモ帳を手元に置いて遊んでください。'], ['shinkai', '灯りを消して遊ぶと、潜水艇の窓の外が本当に暗く感じます。'], ['noise', '森の音だけを頼りに道を探す。目を閉じたくなる、ふしぎな5時間。']] },
+      picks: [['yofuka', '依頼人が全員うそをつく探偵もの。メモ帳を手元に置いて遊んでください。'], ['toudai', '嵐の夜に届く手紙を、灯台の明かりで読み解く。最後の1通で、声が出ました。'], ['noise', '森の音だけを頼りに道を探す。目を閉じたくなる、ふしぎな5時間。']] },
     { name: '遊佐', role: 'アクション担当', shelf: 'アクションと、手に汗の棚', count: 88, word: 'うまくなっていくのが、自分の指でわかるゲームが好きです。',
       av: ['..CCCC..', '.CCCCCCC', '.HFFFFH.', '.FEFFEF.', '.FFFFFF.', '..FMMF..', '..SSSS..', '.SSSSSS.', 'SSSSSSSS', 'SSSSSSSS'],
       pal: { C: '#d2401f', H: '#201e1a', F: '#e8b48a', E: '#201e1a', M: '#7a2e1c', S: '#e7ae36' },
-      picks: [['bancho', 'ボタン2つだけの殴り合い。説明書を読まずに始められます。'], ['yusha', '1面10秒。うまい人の手元を見ているだけでも楽しい。'], ['shuden', '終電までに家に着けるかを競うレース。閉店前によく遊んでいます。']] },
+      picks: [['bancho', 'ボタン2つだけの殴り合い。説明書を読まずに始められます。'], ['yuki', '天井から雪玉が降ってくる2人対戦。反射神経より、読み合いで勝てます。'], ['shuden', '終電までに家に着けるかを競うレース。閉店前によく遊んでいます。']] },
     { name: '小森', role: 'のんびり担当', shelf: 'のんびりと、ふたり用の棚', count: 51, word: '勝ち負けより、隣の人と笑えたかどうかで選んでいます。',
       av: ['..HHHH..', '.HHHHHH.', 'HHFFFFHH', 'HFEFFEFH', 'HFFFFFFH', 'HHFMMFHH', '..SSSS..', '.SSSSSS.', 'SSSSSSSS', 'SSSSSSSS'],
       pal: { H: '#6b4a32', F: '#f2cfa6', E: '#201e1a', M: '#b5482c', S: '#4c9f82' },
@@ -80,8 +84,8 @@
   function renderKeep() {
     $('#keepCount').textContent = keep.size; $('#keepCount2').textContent = keep.size;
     const ul = $('#keepList');
-    ul.innerHTML = keep.size ? [...keep].map(id => { const g = byId[id]; return `<li><span>${g.title}</span><b>${yen(g.price)}</b></li>`; }).join('') +
-      `<li class="rk-sum"><span>合計</span><b>${yen([...keep].reduce((s, id) => s + byId[id].price, 0))}</b></li>`
+    ul.innerHTML = keep.size ? [...keep].map(id => { const g = byId[id]; return `<li><span>${g.title}</span><b>${yenH(g.price)}</b></li>`; }).join('') +
+      `<li class="rk-sum"><span>合計</span><b>${yenH([...keep].reduce((s, id) => s + byId[id].price, 0))}</b></li>`
       : '<li class="rk-empty">「今週の棚」の「取り置く」を押すと、ここに入ります。</li>';
     $$('.keep-btn').forEach(b => { const on = keep.has(b.dataset.id); b.setAttribute('aria-pressed', on); b.textContent = on ? '取り置き中' : '取り置く'; });
     hd.classList.toggle('has-keep', keep.size > 0);
@@ -98,7 +102,7 @@
         <dl class="case-spec"><div><dt>人数</dt><dd>${g.players}</dd></div><div><dt>遊ぶ時間</dt><dd>${g.time}</dd></div></dl>
         <div class="case-pop"><p>${g.pop}</p><span class="case-sign">${g.staff}</span></div>
         <div class="case-foot">
-          <p class="price-tag"><b>${yen(g.price)}</b><small>税込</small><span>店員が遊んだ時間 ${g.played}</span></p>
+          <p class="price-tag"><b>${yenH(g.price)}</b><small>税込</small><span>店員が遊んだ時間 ${g.played}</span></p>
           <button class="keep-btn" type="button" data-id="${g.id}" aria-pressed="false">取り置く</button>
         </div>
       </div>
@@ -162,7 +166,7 @@
       <ol class="st-picks">${s.picks.map(([id, why]) => { const g = byId[id]; return `
         <li>${spineHTML(g, 'spine--s')}
           <div class="sp-body"><h4 class="sr-only">${g.title}</h4><p class="sp-genre">${g.genre}／${g.players}</p><p>${why}</p></div>
-          <p class="sp-meta"><span>${g.time}</span><b>${yen(g.price)}</b></p>
+          <p class="sp-meta"><span>${g.time}</span><b>${yenH(g.price)}</b></p>
         </li>`; }).join('')}</ol>
     </article>`).join('');
 
@@ -178,7 +182,7 @@
     const hits = ALL.filter(g => (fGenre === 'all' || g.g === fGenre) && [...fCond].every(c => g[c]));
     ALL.forEach((g, i) => miniSpines[i].classList.toggle('is-hit', hits.includes(g)));
     $('#hitCount').textContent = hits.length;
-    $('#hitList').innerHTML = hits.length ? hits.map(g => `<li><i style="background:${g.c}"></i><b>${g.title}</b><span>${g.genre}／${g.players}／${g.time}</span><em>${yen(g.price)}</em>${g.img ? '<a href="#g-' + g.id + '" class="hl-new">今週の棚</a>' : ''}</li>`).join('')
+    $('#hitList').innerHTML = hits.length ? hits.map(g => `<li><i style="background:${g.c}"></i><b>${g.title}</b><span>${g.genre}／${g.players}／${g.time}</span><em>${yenH(g.price)}</em>${g.img ? '<a href="#g-' + g.id + '" class="hl-new">今週の棚</a>' : ''}</li>`).join('')
       : '<li class="hl-none">この組み合わせは、いまは棚にありません。条件をひとつ外してみてください。</li>';
   }
   $('#genreChips').addEventListener('click', e => {
@@ -195,7 +199,8 @@
   $('#notifyForm').addEventListener('submit', e => {
     e.preventDefault();
     const em = $('#notifyEmail'), msg = $('#notifyMsg');
-    if (!em.value || !em.checkValidity()) { msg.textContent = 'メールアドレスの形をもう一度たしかめてください。'; msg.className = 'pc-msg is-err'; em.focus(); return; }
+    if (!em.value.trim()) { msg.textContent = 'メールアドレスを入れてください。'; msg.className = 'pc-msg is-err'; em.focus(); return; }
+    if (!em.checkValidity()) { msg.textContent = 'メールアドレスの形をもう一度たしかめてください。'; msg.className = 'pc-msg is-err'; em.focus(); return; }
     msg.textContent = 'これはデザインサンプルのため、送信はしていません。実際のお店なら、次の入荷のときに1通届きます。'; msg.className = 'pc-msg is-ok';
   });
 
@@ -406,6 +411,13 @@
   }
 
   /* --- 1フレーム --- */
+  function syncHit(s) {
+    if (!s.btn) return;
+    const ly = Math.round(s.lift * (mobile ? 10 : 14) * 10) / 10, le = Math.round(s.lean * 1000) / 1000;
+    if (s._ly === ly && s._le === le) return;
+    s._ly = ly; s._le = le;
+    s.btn.style.transform = `translateY(${-ly}px) rotate(${le}rad)`;
+  }
   function drawShelf(now) {
     // 棚板
     ctx.fillStyle = '#201e1a'; ctx.fillRect(0, board, W, mobile ? 12 : 16);
@@ -414,21 +426,26 @@
     const intro = now - t0;
     for (const s of spines) {
       // 差し込み（読み込み時）
-      const delay = (s.i / spines.length) * 650, a = reduce ? 1 : easeO(clamp((intro - delay) / 420));
-      if (a <= 0) continue;
+      const delay = 60 + (s.i / spines.length) * 760, k = reduce ? 1 : clamp((intro - delay) / 360);
+      if (k <= 0) continue;
+      const a = Math.min(1, k * 3), drop = k < 1 ? 1 - easeOutBack(k) : 0;
       s.lift = lerp(s.lift, s.liftT, .25);
-      let y = board - s.h - (1 - a) * (s.h * .5 + 40) - s.lift * (mobile ? 10 : 14);
+      let y = board - s.h - drop * (s.h * .9 + 60) - s.lift * (mobile ? 10 : 14);
+      syncHit(s);
       if (s === cur && phase === 'lift') { y -= s.h * .42 * easeIO(clamp((now - phaseT) / 380)); }
       if (!s.present && !(s === cur && phase === 'lift')) {
         // 空いたスロット（影だけ）
-        const sy = board - s.h * .96, sh = s.h * .96;
-        ctx.fillStyle = 'rgba(32,30,26,.1)'; ctx.fillRect(s.x, sy, s.w, sh);
-        ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(32,30,26,.55)'; ctx.lineWidth = 1.5; ctx.strokeRect(s.x + 1, sy + 1, s.w - 2, sh - 2); ctx.setLineDash([]);
-        if (s === cur && !s.returning) {
+        const sh = s.h * .96;
+        ctx.save(); ctx.translate(s.x + s.w, board); if (s.lean > .001) ctx.rotate(s.lean);
+        ctx.fillStyle = 'rgba(32,30,26,.1)'; ctx.fillRect(-s.w, -sh, s.w, sh);
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(32,30,26,.55)'; ctx.lineWidth = 1.5; ctx.strokeRect(-s.w + 1, -sh + 1, s.w - 2, sh - 2); ctx.setLineDash([]);
+        if (s === cur && !s.returning && s.lean < .05) {
           const fs = Math.min(15, s.w * .36); ctx.font = `${fs}px "DotGothic16",monospace`; ctx.fillStyle = '#d2401f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ['試', '遊', '中'].forEach((ch, j) => ctx.fillText(ch, s.x + s.w / 2, board - sh * .5 + (j - 1) * fs * 1.25));
-          ctx.fillText('▲', s.x + s.w / 2, sy + fs * 1.2);
+          ctx.globalAlpha = 1 - s.lean / .05;
+          ['試', '遊', '中'].forEach((ch, j) => ctx.fillText(ch, -s.w / 2, -sh * .5 + (j - 1) * fs * 1.25));
+          ctx.fillText('▲', -s.w / 2, -sh + fs * 1.2); ctx.globalAlpha = 1;
         }
+        ctx.restore();
         continue;
       }
       if (s.drop > 0) { y -= s.drop; s.drop *= .82; if (s.drop < .3) s.drop = 0; }
@@ -517,6 +534,16 @@
       const z = p.done ? cell + .4 : p.sz;
       ctx.fillRect(p.x, p.y, z, z);
     }
+    // 飛んでいく軌跡
+    if (left) {
+      ctx.globalAlpha = .28; last = '';
+      for (const p of parts) {
+        if (p.done || t < p.d) continue;
+        if (p.c !== last) { ctx.fillStyle = p.c; last = p.c; }
+        const z = p.sz * .7; ctx.fillRect(p.x - p.vx * 3, p.y - p.vy * 3, z, z); ctx.globalAlpha = .14; ctx.fillRect(p.x - p.vx * 6, p.y - p.vy * 6, z * .8, z * .8); ctx.globalAlpha = .28;
+      }
+      ctx.globalAlpha = 1;
+    }
     return left;
   }
 
@@ -599,9 +626,9 @@
     const g = s.game;
     tagEl.querySelector('b').textContent = g.title;
     tagEl.querySelector('span').textContent = `${g.genre}／${g.players}／${yen(g.price)}`;
-    const x = clamp(s.x + s.w / 2, 110, W - 110);
-    tagEl.style.left = x + 'px';
-    tagEl.classList.add('is-on'); railInfo.classList.add('is-off');
+    tagEl.classList.add('is-on');
+    const half = tagEl.offsetWidth / 2, cx = s.x + s.w / 2, x = clamp(cx, half + 8, W - half - 8);
+    tagEl.style.left = x + 'px'; tagEl.style.setProperty('--px', (cx - x + half) + 'px'); railInfo.classList.add('is-off');
   }
   spinesEl.addEventListener('pointerover', e => { const b = e.target.closest('.spine-hit'); if (!b) return; const s = spines[+b.dataset.i]; s.liftT = 1; showTag(s); });
   spinesEl.addEventListener('pointerout', e => { const b = e.target.closest('.spine-hit'); if (!b) return; spines[+b.dataset.i].liftT = 0; showTag(null); });
@@ -664,7 +691,7 @@
   build(); layoutShelf(); onScroll();
   setRun();
   const first = () => spines.find(s => s.game && s.game.id === 'neko');
-  const start = () => { if (!reduce) setTimeout(() => pull(first(), { first: true }), Math.max(0, 1050 - (performance.now() - t0))); else pull(first(), { first: true }); };
+  const start = () => { if (!reduce) setTimeout(() => pull(first(), { first: true }), Math.max(0, 1150 - (performance.now() - t0))); else pull(first(), { first: true }); };
   // 書体が届いたら背表紙を描き直す（届かなくても始める）
   const fontsOk = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('20px "DotGothic16"'), document.fonts.load('40px "Dela Gothic One"'), document.fonts.ready]), new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
   fontsOk.then(() => { build(); layoutShelf(); }).finally(start);
