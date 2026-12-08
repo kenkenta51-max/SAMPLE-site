@@ -1,80 +1,455 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#05b1ca"><meta name="description" content="メルアクリニックの全身医療脱毛。つるすべ肌で、夏も、私らしく。架空のクリニックのデモサイトです。"><title>全身医療脱毛｜メルアクリニック</title><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./pricing.css"><link rel="stylesheet" href="./sections.css"></head><body>
-<a class="skip-link" href="#home">メインコンテンツへ</a>
-<main class="site-shell" id="lp">
-<header class="header"><a class="logo" href="#home" aria-label="メルアクリニック トップ"><svg viewBox="0 0 46 52" aria-hidden="true"><path d="M23 1l6 9-6 9-6-9z"/><path d="M8 45C-2 33 8 19 13 12l10 18 10-18c5 8 15 21 5 33 4-12-2-20-5-24L23 40 13 21C8 28 4 35 8 45Z"/><path d="M13 35q10 17 20 0c-1 20-19 20-20 0Z"/></svg><span class="wordmark">MELUA CLINIC<small>メルアクリニック</small></span></a><details class="fv-menu"><summary aria-label="メニューを開く"><span></span><span></span><span></span></summary><nav aria-label="メインメニュー"><a href="#home">トップ</a><a href="#features">安心のポイント</a><a href="#plans">料金・プラン</a><a href="#skin-comparison">肌の見え方を比較</a><a href="#reasons">選ばれる理由</a><a href="#visit-flow">来院・施術の流れ</a><a href="#faq">よくある質問</a><a href="#counseling" data-reserve>無料カウンセリング</a><button type="button" id="motion-toggle" aria-pressed="false">動きを止める</button></nav></details></header>
-<section class="fv" id="home" tabindex="-1" aria-labelledby="hero-title">
-<div class="category"><p><span>医療の安心 × 夏の素肌</span></p><h2>全身医療脱毛</h2></div>
-<div class="campaign">
-<div class="headline-wrap"><h1 id="hero-title"><span class="headline-first">つるすべ肌で、</span><span class="headline-second"><em>夏も、</em><span class="headline-underline">私らしく。</span></span></h1></div>
-<div class="portrait photo"><div class="summer-type" aria-hidden="true"><span>SMOOTH</span><span>SUMMER</span></div><img class="woman" src="./assets/woman.webp" alt="夏の海ではしゃぐ自然な笑顔の成人女性" width="620" height="827" fetchpriority="high" decoding="async"><img class="woman skin-light" alt="" aria-hidden="true" width="620" height="827"></div>
-<ul class="trust-strip" id="features" aria-label="クリニックの安心ポイント"><li><svg viewBox="0 0 32 38" aria-hidden="true"><circle cx="16" cy="9" r="6"/><path d="M4 36v-9c0-7 6-11 12-11s12 4 12 11v9M10 19v9a6 6 0 0 0 12 0v-9M11 31v6m-3-3h6"/></svg><span>医師が診察</span></li><li><svg viewBox="0 0 32 38" aria-hidden="true"><path d="M2 26q7-7 14 0t14 0M12 28c-1-11 10-17 12-25-1 14-12 17-10 28M9 5v8m-4-4h8M27 13v6m-3-3h6"/><circle cx="16" cy="31" r="4"/></svg><span>肌に合わせた<br>施術</span></li><li><svg viewBox="0 0 32 38" aria-hidden="true"><rect x="5" y="6" width="22" height="30" rx="3"/><rect x="11" y="2" width="10" height="7" rx="2"/><path d="M10 17h12M10 23h7m0 6 3 3 6-7"/></svg><span>料金は事前に<br>ご案内</span></li></ul>
-<div class="conversion" id="counseling"><button class="cta" id="reserve" type="button" aria-haspopup="dialog" aria-controls="booking-dialog"><span class="cta-title">無料カウンセリング予約<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M1 12h26M18 2l10 10-10 10"/></svg></span><span class="cta-note">相談だけでもOK</span></button></div><footer class="disclaimer">架空のクリニック／写真・内容はイメージです</footer>
-</div></section><section class="pricing" id="plans" aria-labelledby="pricing-title">
-  <header class="pricing-intro">
-    <p class="pricing-kicker">MELUA SUMMER PLAN</p>
-    <img class="pricing-model" src="./assets/plan-woman.webp" width="620" height="827" alt="夏の素肌を楽しむ女性のイメージ" loading="lazy" decoding="async">
-    <div class="pricing-intro-copy"><h2 id="pricing-title">夏の素肌準備、<br>料金も、<br><em>わかりやすく。</em></h2><p>部位・回数・総額・追加費用まで。</p></div>
-  </header>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全身医療脱毛｜メルアクリニック　剃らない夏を、医師とはじめる。</title>
+<meta name="description" content="皮膚科医が診察する全身医療脱毛のメルアクリニック。全身5回 総額79,800円（税込）。追加費用・有効期限・痛みの目安・リスクまで、契約前にすべてお見せします。無料カウンセリングは相談だけでも大丈夫です。">
+<meta property="og:title" content="全身医療脱毛｜メルアクリニック">
+<meta property="og:description" content="曇りなく、説明します。総額・追加費用・痛み・リスクまで、契約前にすべて。皮膚科医が診察する全身医療脱毛。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/fv-skin.webp">
+<meta name="theme-color" content="#eef6f6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/fv-skin.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#worry">本文へ移動</a>
 
-  <div class="pricing-content">
-    <section class="price-offer" aria-labelledby="offer-heading">
-      <h3 id="offer-heading">夏の医療脱毛プラン</h3>
-      <div class="price-offer-body">
-        <p class="price-plan-name"><strong id="selected-plan-name">全身医療脱毛</strong><span id="selected-plan-exclusion">顔・VIOを除く</span></p>
-        <div class="price-total-row"><span class="price-sessions">5<small>回</small></span><p class="price-total"><strong id="selected-plan-total">79,800</strong><span class="price-yen"><small>税込総額</small>円</span></p></div>
-        <div class="price-per-session"><p>1回あたり <strong id="selected-plan-unit">15,960<span>円</span></strong></p><small>※総額を5回で割った参考額です。<br>都度払い料金ではありません。</small></div>
-        <p class="pricing-sample">料金・条件はデザイン用サンプルです</p>
+<header class="hd" id="hd">
+  <a class="logo" href="#fv" aria-label="メルアクリニック トップへ">
+    <svg class="logo-drop" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C7 7 2 11.5 2 16.5a8 8 0 0 0 16 0C18 11.5 13 7 10 1Z"/></svg>
+    <span class="logo-en">MELUA</span><span class="logo-jp">メルアクリニック<small>皮膚科医が診察する医療脱毛</small></span>
+  </a>
+  <nav class="gnav" id="gnav" aria-label="メインメニュー">
+    <a href="#mechanism">しくみと痛み</a>
+    <a href="#price">料金</a>
+    <a href="#doctor">医師と院内</a>
+    <a href="#flow">当日の流れ</a>
+    <a href="#faq">よくある質問</a>
+    <a class="gnav-cta" href="#reserve">無料カウンセリング</a>
+  </nav>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><i></i><i></i></button>
+</header>
+
+<main>
+<!-- ================= FV ================= -->
+<section class="fv" id="fv" aria-labelledby="fvTitle">
+  <div class="fv-glass" id="fvGlass">
+    <img class="fv-photo" id="fvPhoto" src="assets/img/fv-skin.webp" alt="湯気の残るバスルームの光の中の、肩から二の腕の素肌" width="1536" height="1024" fetchpriority="high">
+    <div class="fv-veil" aria-hidden="true"></div>
+    <div class="fv-head" id="fvHead">
+      <p class="fv-cat">全身医療脱毛<span>／</span>皮膚科医が診察</p>
+      <h1 id="fvTitle">剃らない夏を、<br><span class="nb">医師と</span>はじめる。</h1>
+      <p class="fv-lead">自己処理のチクチクから離れたい人へ。<br>総額も、追加費用も、通う回数も。<br class="sp">契約の前に、くもりなくお見せします。</p>
+    </div>
+    <canvas class="fv-fog" id="fogCanvas" aria-hidden="true"></canvas>
+  </div>
+
+  <div class="fv-notes" aria-hidden="true">
+    <p class="note note-a"><b>医師メモ</b>照射の前に、毛質と肌の状態を診察します</p>
+    <p class="note note-b"><b>ご案内</b>全身5回・有効期限12か月・自由診療</p>
+  </div>
+
+  <div class="fv-ui" id="fvUi">
+    <a class="fv-price" href="#price" aria-label="料金の詳細へ：全身（顔・VIOを除く）5回 総額79,800円 税込、1回あたり15,960円">
+      <span class="fp-cell"><small>全身（顔・VIOを除く）5回　総額</small><b>79,800<i>円（税込）</i></b></span>
+      <span class="fp-cell"><small>1回あたり</small><b>15,960<i>円</i></b></span>
+      <span class="fp-more">追加費用と条件を見る</span>
+    </a>
+    <div class="fv-ctas">
+      <a class="btn" href="#reserve">無料カウンセリングを予約</a>
+      <p>相談だけでも大丈夫です。<br>当日の契約はおすすめしていません。</p>
+    </div>
+  </div>
+
+  <p class="fv-hint" id="fvHint" aria-hidden="true"><span class="fv-hint-line"></span><span class="pc">ガラスをなぞって、くもりを拭ってみてください</span><span class="sp">指で横になぞると、くもりが拭えます</span></p>
+  <div class="fv-finger" id="fvFinger" aria-hidden="true"></div>
+  <a class="fv-scroll" href="#worry"><span>下へ</span></a>
+</section>
+
+<!-- ================= 自己処理の一日 ================= -->
+<section class="worry" id="worry" aria-labelledby="worryTitle">
+  <div class="wrap worry-grid">
+    <div class="worry-head">
+      <p class="kicker">自己処理の、ある一日</p>
+      <h2 id="worryTitle">鏡の前の数分が、<br>毎日<em class="wipe">くり返される</em>。</h2>
+      <p class="lede">カミソリでの自己処理は、手軽な反面、肌への負担と手間が毎日続きます。よく聞く悩みを、時間の順に並べてみました。</p>
+    </div>
+    <ol class="day">
+      <li>
+        <time>6:50</time>
+        <div><h3>出かける前に、急いで剃る。</h3><p>時間がない朝ほど、カミソリ負けの赤みやヒリつきが出やすくなります。</p></div>
+      </li>
+      <li>
+        <time>13:20</time>
+        <div><h3>袖口から、もうチクチク。</h3><p>剃った毛は断面が平らなため、伸びはじめると指先や服に当たって気になります。</p></div>
+      </li>
+      <li>
+        <time>21:40</time>
+        <div><h3>背中とうなじは、鏡でも見えない。</h3><p>合わせ鏡をしても確かめにくく、剃り残しや剃りすぎが起きやすい場所です。</p></div>
+      </li>
+    </ol>
+  </div>
+  <p class="wrap worry-close">その数分を、<strong>医師に相談する</strong>という選択肢もあります。</p>
+</section>
+
+<!-- ================= しくみと痛み ================= -->
+<section class="mech" id="mechanism" aria-labelledby="mechTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">医療脱毛のしくみ</p>
+      <h2 id="mechTitle">1回で終わらないのには、<br><em class="wipe">理由</em>があります。</h2>
+    </div>
+    <div class="mech-grid">
+      <figure class="cycle" id="cycle">
+        <svg viewBox="0 0 640 450" role="img" aria-labelledby="cycleCap">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0d8" stop-opacity="0"/><stop offset=".35" stop-color="#7fd0d8" stop-opacity=".55"/><stop offset="1" stop-color="#7fd0d8" stop-opacity="0"/></linearGradient>
+            <radialGradient id="heat"><stop offset="0" stop-color="#ffb199" stop-opacity=".95"/><stop offset="1" stop-color="#ffb199" stop-opacity="0"/></radialGradient>
+            <pattern id="dermis" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.1" fill="#e9c9bc"/><circle cx="10" cy="11" r=".9" fill="#e9c9bc"/></pattern>
+          </defs>
+          <rect x="0" y="150" width="640" height="300" fill="#f8e4dc"/>
+          <rect x="0" y="150" width="640" height="300" fill="url(#dermis)"/>
+          <path d="M0 150 Q80 142 160 150 T320 150 T480 150 T640 150 V172 Q560 166 480 172 T320 172 T160 172 T0 172Z" fill="#f2d2c5"/>
+          <!-- growth -->
+          <g class="f f1">
+            <path d="M118 172 C112 240 108 300 112 352 Q124 372 136 352 C140 300 136 240 130 172Z" fill="#efcfc2" stroke="#dcb3a4"/>
+            <ellipse cx="124" cy="352" rx="15" ry="13" fill="#c97f6c"/>
+            <path class="hair" d="M124 346 C124 280 122 200 126 150 C130 110 138 80 146 52" stroke="#3a2a26" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle class="hot" cx="124" cy="350" r="38" fill="url(#heat)"/>
+          </g>
+          <!-- regression -->
+          <g class="f f2">
+            <path d="M318 172 C314 220 312 252 316 282 Q324 296 332 282 C336 252 334 220 330 172Z" fill="#efcfc2" stroke="#dcb3a4"/>
+            <ellipse cx="324" cy="282" rx="10" ry="9" fill="#d9a493"/>
+            <path d="M324 278 C324 230 322 190 325 150 C327 126 331 112 336 98" stroke="#7d6a63" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- resting -->
+          <g class="f f3">
+            <path d="M518 172 C515 200 514 222 517 240 Q524 250 531 240 C534 222 533 200 530 172Z" fill="#efcfc2" stroke="#dcb3a4"/>
+            <ellipse cx="524" cy="240" rx="8" ry="7" fill="#e3b8a9"/>
+            <path d="M524 330 c-6 -8 -6 -16 0 -24" stroke="#c59a8b" stroke-width="2" fill="none" stroke-dasharray="3 4"/>
+          </g>
+          <rect class="laser" x="84" y="0" width="80" height="380" fill="url(#beam)"/>
+          <rect class="laser l2" x="284" y="0" width="80" height="380" fill="url(#beam)"/>
+          <rect class="laser l3" x="484" y="0" width="80" height="380" fill="url(#beam)"/>
+          <g class="lbl" font-family="Zen Kaku Gothic New, sans-serif" text-anchor="middle">
+            <rect x="0" y="378" width="640" height="72" fill="#fff" opacity=".7"/>
+            <text x="124" y="406" font-size="17" font-weight="700" fill="#173540">成長期</text>
+            <text x="324" y="406" font-size="17" font-weight="700" fill="#173540">退行期</text>
+            <text x="524" y="406" font-size="17" font-weight="700" fill="#173540">休止期</text>
+            <text x="124" y="432" font-size="13" fill="#1d6f78">熱が届きやすい</text>
+            <text x="324" y="432" font-size="13" fill="#566f77">毛根が浅くなっている</text>
+            <text x="524" y="432" font-size="13" fill="#566f77">毛が生えていない</text>
+          </g>
+        </svg>
+        <figcaption id="cycleCap">毛は「成長期 → 退行期 → 休止期」をくり返しています。レーザーの熱が届きやすいのは、主に成長期の毛です（模式図）。</figcaption>
+      </figure>
+      <div class="mech-text">
+        <p>医療レーザーは、毛の黒い色（メラニン）に反応して毛根へ熱を届けます。ただ、いま生えている毛のうち成長期にあるのは一部だけ。休止期の毛は、そのとき照射しても反応しません。</p>
+        <p>そのため、毛が生えかわるタイミングに合わせて<strong>2〜3か月おき</strong>に照射を重ねていきます。</p>
+        <dl class="mech-facts">
+          <div><dt>照射の間隔</dt><dd>約2〜3か月</dd></div>
+          <div><dt>プランの回数</dt><dd>5回<small>（回数の目安を約束するものではありません）</small></dd></div>
+          <div><dt>使用する機器</dt><dd>冷却機能つきの医療レーザー</dd></div>
+        </dl>
+        <p class="caution">必要な回数や、効果の感じ方には個人差があります。毛質・肌質・部位によって異なるため、診察で医師がご説明します。</p>
       </div>
-    </section>
+    </div>
 
-    <section class="pricing-block" aria-labelledby="plan-comparison-title">
-      <h3 class="pricing-heading" id="plan-comparison-title"><span>02</span>あなたに合うプランを選べる</h3>
-      <p class="pricing-overline">すべて税込総額／サンプル料金</p>
-      <fieldset class="plan-options"><legend class="visually-hidden">ご相談する料金プランを選択</legend>
-        <label class="plan-option"><input type="radio" name="pricing-plan" value="body" checked><span class="plan-option-card"><svg class="plan-mini" viewBox="0 0 36 48" aria-hidden="true"><path d="M12 2v7l-7 5-3 17 5 1 4-12-1 26h6l2-16 2 16h6l-1-26 4 12 5-1-3-17-7-5V2"/><path d="M11 17q7 5 14 0l-2 12H13Z" class="mini-fill"/></svg><span class="plan-option-copy"><strong>全身<br>5回</strong><small>顔・VIOを除く</small></span><span class="plan-option-price">79,800<small>円</small></span><span class="plan-radio-mark" aria-hidden="true"></span></span></label>
-        <label class="plan-option"><input type="radio" name="pricing-plan" value="vio"><span class="plan-option-card"><svg class="plan-mini" viewBox="0 0 36 48" aria-hidden="true"><path d="M12 2v7l-7 5-3 17 5 1 4-12-1 26h6l2-16 2 16h6l-1-26 4 12 5-1-3-17-7-5V2"/><path d="M11 17q7 5 14 0l-2 12H13Zm1 16 6 8 6-8Z" class="mini-fill"/></svg><span class="plan-option-copy"><strong>全身＋VIO<br>5回</strong><small><span class="plan-option-tag">VIOもまとめて</span><br>顔を除く</small></span><span class="plan-option-price">109,800<small>円</small></span><span class="plan-radio-mark" aria-hidden="true"></span></span></label>
-        <label class="plan-option"><input type="radio" name="pricing-plan" value="full"><span class="plan-option-card"><svg class="plan-mini" viewBox="0 0 36 48" aria-hidden="true"><circle cx="18" cy="6" r="4"/><path d="M12 13 5 17 2 32l5 1 4-12-1 25h6l2-16 2 16h6l-1-25 4 12 5-1-3-15-7-4"/><path d="M11 22q7 5 14 0l-2 8H13Zm1 12 6 8 6-8Z" class="mini-fill"/></svg><span class="plan-option-copy"><strong>全身＋顔＋VIO<br>5回</strong><small>顔・VIOも含む</small></span><span class="plan-option-price">139,800<small>円</small></span><span class="plan-radio-mark" aria-hidden="true"></span></span></label>
-      </fieldset>
-      <p class="plan-selection-note" id="plan-selection-status" role="status" aria-live="polite">選択中：全身5回・税込総額79,800円</p>
-    </section>
-
-    <section class="pricing-block" aria-labelledby="body-areas-title">
-      <h3 class="pricing-heading" id="body-areas-title"><span>03</span>照射範囲を先にチェック</h3>
-      <div class="pricing-panel body-areas"><img src="./assets/body-areas.svg" alt="腕、脚、ワキ、胴体の照射範囲を確認する女性の前面・背面イラスト" width="210" height="270" loading="lazy"><div class="body-area-lists"><div><h4>全身プランに含む</h4><ul><li>腕</li><li>脚</li><li>ワキ</li><li>胸</li><li>お腹</li><li>背中</li><li>ヒップ</li></ul></div><div><h4>オプション</h4><ul><li>顔</li><li>VIO</li></ul></div></div><p class="pricing-fine body-area-note">※部位の詳細はカウンセリングでご案内。</p></div>
-    </section>
-
-    <section class="pricing-block" aria-labelledby="included-title">
-      <h3 class="pricing-heading" id="included-title"><span>04</span>基本料金に含まれるもの</h3>
-      <div class="pricing-panel"><ul class="included-grid">
-        <li><svg viewBox="0 0 40 44" aria-hidden="true"><circle cx="20" cy="10" r="7"/><path d="M6 42V31c0-8 6-12 14-12s14 4 14 12v11M13 23v10a7 7 0 0 0 14 0V23M13 36v7m-3-3h6"/></svg><strong>カウンセリング</strong><p>お肌の状態や<br>ご希望をていねいに<br>確認します。</p></li>
-        <li><svg viewBox="0 0 40 44" aria-hidden="true"><rect x="6" y="7" width="28" height="34" rx="3"/><rect x="14" y="2" width="12" height="9" rx="2"/><path d="M13 20h14m-14 7h14m-14 7h9"/></svg><strong>初診・再診</strong><p>ご契約後の<br>診察料も<br>含まれています。</p></li>
-        <li><svg viewBox="0 0 40 44" aria-hidden="true"><rect x="12" y="12" width="16" height="29" rx="4"/><path d="M14 12V6h12v6M13 3h14m-7 18c-7 8-5 13 0 13s7-5 0-13Z"/></svg><strong>施術後の保湿ケア</strong><p>施術後の<br>お肌を整える<br>ケアを行います。</p></li>
-        <li><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 3 34 9v13c0 10-8 15-14 19C14 37 6 32 6 22V9Z"/><path d="M20 14v15m-7-7h14"/></svg><strong>肌トラブル時の診察</strong><p>万が一の肌トラブル<br>にも、医師が<br>適切に対応します。</p></li>
-      </ul><p class="pricing-fine">※掲載内容は仮のサービス条件です。</p></div>
-    </section>
-
-    <section class="pricing-block" aria-labelledby="additional-fees-title">
-      <h3 class="pricing-heading" id="additional-fees-title"><span>05</span>追加料金も、先に確認。</h3>
-      <div class="pricing-panel"><table class="fee-table"><caption class="visually-hidden">追加費用と変更・キャンセルのサンプル条件</caption><thead><tr><th scope="col">項目</th><th scope="col">サンプル条件</th></tr></thead><tbody><tr><th scope="row">麻酔</th><td>希望時 1回 <span>3,300円</span></td></tr><tr><th scope="row">剃毛補助</th><td>剃り残し 1部位 <span>1,100円</span></td></tr><tr><th scope="row">予約変更</th><td>前日18時まで無料</td></tr><tr><th scope="row">期限後キャンセル</th><td>1回分消化</td></tr></tbody></table><p class="pricing-fine">※追加費用は税込のサンプル金額です。<br>追加費用・対応範囲は実際の条件確定後に調整します。</p></div>
-    </section>
-
-    <section class="pricing-block" aria-labelledby="plan-conditions-title">
-      <h3 class="pricing-heading" id="plan-conditions-title"><span>06</span>お申し込み前に知ってほしいこと</h3>
-      <div class="pricing-panel"><dl class="plan-conditions"><div><dt>対象</dt><dd>当院で初めて契約される方</dd></div><div><dt>お支払い</dt><dd>一括払いの税込総額表示</dd></div><div><dt>施術回数</dt><dd>各プラン5回</dd></div><div><dt>有効期限</dt><dd>契約から12か月</dd></div><div><dt>キャンペーン期間</dt><dd>未設定</dd></div><div><dt>適用条件・併用可否</dt><dd>相談時に確認</dd></div></dl><p class="pricing-fine">※上記はすべて架空のプラン・条件です。</p></div>
-    </section>
-
-    <section class="pricing-block pricing-consult" aria-labelledby="plan-consult-title"><h3 class="pricing-heading" id="plan-consult-title"><span>07</span>わからないことは、契約前に。</h3><p>お肌の状態とご希望に合わせて、<br>プランをご案内します。</p><button class="cta plan-consult-button" type="button" data-reserve data-consult-plan aria-haspopup="dialog" aria-controls="booking-dialog"><span class="cta-title">料金・プランを無料で相談する<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M1 12h26M18 2l10 10-10 10"/></svg></span><span class="cta-note">相談だけでもOK</span></button><p class="pricing-fine">架空のクリニックのデザイン案です。<br>料金・条件はすべて仮設定です。</p></section>
+    <div class="pain" id="pain">
+      <div class="pain-head">
+        <h3>痛みの目安</h3>
+        <p>「ゴムで弾かれたような」と表現されることが多い感覚です。冷却しながら照射し、出力は様子を見ながら調整します。麻酔クリーム（1回3,300円）も選べます。</p>
+      </div>
+      <table class="pain-table">
+        <caption class="sr-only">部位ごとの痛みの目安</caption>
+        <thead><tr><th scope="col">部位</th><th scope="col">感じやすさ</th><th scope="col">感じ方の例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">腕・脚</th><td><span class="gauge" style="--v:2" aria-label="5段階中2"></span></td><td>範囲は広いものの、比較的感じにくい部位です。</td></tr>
+          <tr><th scope="row">ワキ</th><td><span class="gauge" style="--v:3" aria-label="5段階中3"></span></td><td>毛が太く密集しているため、チクッと感じやすくなります。</td></tr>
+          <tr><th scope="row">顔（鼻下・あご）</th><td><span class="gauge" style="--v:4" aria-label="5段階中4"></span></td><td>骨に近く、響くように感じることがあります。</td></tr>
+          <tr><th scope="row">VIO</th><td><span class="gauge" style="--v:5" aria-label="5段階中5"></span></td><td>もっとも感じやすい部位。麻酔を選ぶ方が多い部位です。</td></tr>
+        </tbody>
+      </table>
+      <p class="caution">痛みの感じ方には個人差があります。照射中でも、合図があればすぐに止めます。</p>
+    </div>
   </div>
 </section>
 
-<section class="lp-section " id="self-care" aria-labelledby="section-03-title"><header class="section-heading"><p class="section-kicker">03 / YOUR SKIN, YOUR TIME</p><h2 id="section-03-title">自己処理、<br>そろそろ<em>卒業</em>しない？</h2><p class="section-sub">チクチクも、剃り残しも、毎日の手間も。</p></header><div class="art-crop concern-photo" style="aspect-ratio:950/375"><img src="./designs/03-self-care.webp" alt="腕の状態を確認する成人女性のイメージ" loading="lazy" decoding="async" width="1105" height="1423" style="width:116.31579%;left:-12.63158%;top:-86.66667%"></div><div class="concern-list"><article class="concern"><span class="icon-disc"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M25 5C13 16 26 28 16 37c-7 5-12-3-7-7 4-3 7 2 4 4M30 8v8m-4-4h8"/></svg></span><div><h3>剃った翌日、もう<b>チクチク。</b></h3><p>すべすべを保ちたくて、また自己処理。</p></div></article><article class="concern"><span class="icon-disc"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M14 5q6-5 12 0v9l8 7v17H6V21l8-7zM14 21v15m12-15v15"/></svg></span><div><h3>見えにくい場所に、<b>剃り残し。</b></h3><p>うなじや背中は、自分では確かめにくい。</p></div></article><article class="concern"><span class="icon-disc"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M14 4v7l-8 7 7 6-7 14h28l-7-14 7-6-8-7V4M14 11q6 7 12 0"/></svg></span><div><h3>お出かけ前の、<b>ひと手間。</b></h3><p>着たい服より、肌の準備が先になる。</p></div></article></div><div class="section-closing"><h3>自己処理に<b>追われない</b>毎日へ。</h3><p>医療脱毛という選択を、一緒に考えてみませんか。</p></div><a class="section-next" href="#skin-comparison">次は、肌の見え方をチェック<span aria-hidden="true">⌄</span></a></section>
-<section class="lp-section " id="skin-comparison" aria-labelledby="section-04-title"><header class="section-heading"><p class="section-kicker">04 / SKIN COMPARISON</p><h2 id="section-04-title">素肌の印象、<br>動かして<em>比べて。</em></h2><p class="section-sub">毛の見え方を、左右でチェック。</p></header><div class="comparison" style="--split:50%"><img class="comparison-base" src="./assets/comparison-arm.webp" width="1536" height="1024" alt="同じ腕で自己処理の有無を表現した比較イメージ" loading="lazy"><div class="comparison-hair" aria-hidden="true"><img src="./assets/comparison-arm-natural-hair.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></div><div class="comparison-labels" aria-hidden="true"><span>処理していない状態</span><span>処理した状態</span></div><div class="comparison-divider" aria-hidden="true"><span>‹ ›</span></div><input id="skin-range" type="range" min="0" max="100" value="50" aria-label="処理していない状態を表示する範囲" aria-valuetext="処理していない状態を50パーセント表示"></div><label class="swipe-instruction" for="skin-range">↔ 左右にスワイプして比較</label><p class="section-fine">※自己処理の有無を表現したAI生成・加工イメージです。実際の施術前後の写真ではありません。</p><div class="three-points"><div><span class="icon-disc"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M25 5C13 16 26 28 16 37c-7 5-12-3-7-7 4-3 7 2 4 4M30 8v8m-4-4h8"/></svg></span><h3>見た目</h3><p>毛の目立ち方を<br>チェック。</p></div><div><span class="icon-disc"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M4 28l10-7 17-4q5 0 1 3l-11 5 13-2q6 0 2 4L20 37H8M20 6v8m-4-4h8"/></svg></span><h3>なめらかさ</h3><p>触れたくなる<br>素肌を目指す。</p></div><div><span class="icon-disc"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M7 9h27v28H7zM7 17h27M14 4v10m13-10v10M13 24h6m5 0h4m-15 7h6"/></svg></span><h3>毎日のケア</h3><p>自己処理の負担を<br>考える。</p></div></div><div class="section-closing"><h3>自分に合う脱毛を、<br><b>医師と相談</b>しながら。</h3><p>施術の効果・必要な回数には個人差があります。</p></div><a class="section-next" href="#reasons">メルアが大切にしていること<span aria-hidden="true">⌄</span></a></section>
-<section class="lp-section " id="reasons" aria-labelledby="section-05-title"><header class="section-heading"><p class="section-kicker">05 / WHY MELUA</p><h2 id="section-05-title">医療の<em>安心</em>も、<br><em>通いやすさ</em>も。</h2><p class="section-sub">はじめての一歩に、3つの理由。</p></header><article class="reason"><span class="reason-number">REASON<strong>01</strong></span><div class="art-crop reason-photo" style="aspect-ratio:430/300"><img src="./designs/05-reasons.webp" alt="診察・施術・料金説明のイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:238.13953%;left:-137.20930%;top:-108.33333%"></div><div class="reason-copy"><h3><b>医師が診察。</b>肌のことから。</h3><p>肌の状態やお悩みを確認して、<br>施術についてご案内します。</p><ul class="reason-tags"><li>肌状態の確認</li><li>相談しながら</li></ul></div></article><article class="reason"><span class="reason-number">REASON<strong>02</strong></span><div class="art-crop reason-photo" style="aspect-ratio:430/320"><img src="./designs/05-reasons.webp" alt="診察・施術・料金説明のイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:238.13953%;left:-137.20930%;top:-200.00000%"></div><div class="reason-copy"><h3>肌に合わせて、<br><b>ていねいに。</b></h3><p>肌質・毛質に配慮しながら、<br>照射やケアを進めます。</p><ul class="reason-tags"><li>状態に合わせた施術</li><li>施術後のケア</li></ul></div></article><article class="reason"><span class="reason-number">REASON<strong>03</strong></span><div class="art-crop reason-photo" style="aspect-ratio:410/300"><img src="./designs/05-reasons.webp" alt="診察・施術・料金説明のイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:249.75610%;left:-148.78049%;top:-325.00000%"></div><div class="reason-copy"><h3>料金も、通い方も、<br><b>わかりやすく。</b></h3><p>プランや追加費用、予約変更の条件まで。<br>契約前に、ひとつずつご説明します。</p><ul class="reason-tags"><li>総額のご案内</li><li>条件を事前に確認</li></ul></div></article><div class="mini-consult"><h3>気になることは、<b>契約前に。</b></h3><p>無料カウンセリングで、お気軽にご相談ください。</p><button class="section-cta" type="button" data-reserve aria-haspopup="dialog" aria-controls="booking-dialog">まずは無料で相談する<span aria-hidden="true">›</span></button><p class="consult-note">相談だけでもOK</p></div></section>
-<section class="lp-section " id="reviews" aria-labelledby="section-06-title"><header class="section-heading"><p class="section-kicker">06 / VOICE & EXPERIENCE</p><h2 id="section-06-title">はじめての不安、<br>ひとつずつ<em>安心</em>に。</h2><p class="section-sub">相談や通院の雰囲気を、体験の言葉で。</p></header><p class="sample-label">以下はすべて架空のレビュー・体験例です。</p><div class="review-list"><figure class="review"><div class="review-person"><div class="art-crop " style="aspect-ratio:155/155"><img src="./designs/06-reviews.webp" alt="架空のレビュー投稿者のイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:660.64516%;left:-35.48387%;top:-287.09677%"></div><figcaption>20代女性<br><small>架空のレビュー例</small></figcaption></div><blockquote><h3>「料金の説明がわかりやすかった」</h3><p>総額や追加費用を先に確認できたので、相談しやすかったです。</p></blockquote></figure><figure class="review"><div class="review-person"><div class="art-crop " style="aspect-ratio:155/155"><img src="./designs/06-reviews.webp" alt="架空のレビュー投稿者のイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:660.64516%;left:-35.48387%;top:-409.67742%"></div><figcaption>20代女性<br><small>架空のレビュー例</small></figcaption></div><blockquote><h3>「初めてでも質問しやすい雰囲気」</h3><p>肌のことや通い方まで、気になることをていねいに聞いてもらえました。</p></blockquote></figure><figure class="review"><div class="review-person"><div class="art-crop " style="aspect-ratio:155/155"><img src="./designs/06-reviews.webp" alt="架空のレビュー投稿者のイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:660.64516%;left:-35.48387%;top:-532.25806%"></div><figcaption>20代女性<br><small>架空のレビュー例</small></figcaption></div><blockquote><h3>「清潔で、落ち着いて過ごせた」</h3><p>クリニックが明るく、気軽に相談できました。</p></blockquote></figure></div><h3 class="creator-title">美容クリエイターの<b>体験イメージ</b></h3><div class="creator-steps"><figure><figcaption><span>01</span>カウンセリング</figcaption><div class="art-crop " style="aspect-ratio:290/170"><img src="./designs/06-reviews.webp" alt="カウンセリングの体験イメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:353.10345%;left:-15.51724%;top:-658.82353%"></div></figure><figure><figcaption><span>02</span>医師の診察</figcaption><div class="art-crop " style="aspect-ratio:290/170"><img src="./designs/06-reviews.webp" alt="医師の診察の体験イメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:353.10345%;left:-131.03448%;top:-658.82353%"></div></figure><figure><figcaption><span>03</span>施術の雰囲気</figcaption><div class="art-crop " style="aspect-ratio:290/170"><img src="./designs/06-reviews.webp" alt="施術の雰囲気の体験イメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:353.10345%;left:-244.82759%;top:-658.82353%"></div></figure></div><p class="section-fine">※写真・体験内容はすべてイメージです。</p><div class="section-closing"><h3>通う前に、<b>気になること</b>を聞いてみよう。</h3></div><button class="section-cta" type="button" data-reserve aria-haspopup="dialog" aria-controls="booking-dialog">無料カウンセリングで相談する<span aria-hidden="true">›</span></button><p class="consult-note">相談だけでもOK</p></section>
-<section class="lp-section " id="price-details" aria-labelledby="section-07-title"><header class="section-heading"><p class="section-kicker">07 / PLAN & PRICE</p><h2 id="section-07-title">選ぶ前に、<br><em>総額</em>まで納得。</h2><p class="section-sub">ご希望の部位から、プランを確認。</p></header><p class="sample-label">架空の料金サンプル／すべて税込総額</p><div class="summary-plans"><article class="summary-plan"><header><h3>全身医療脱毛</h3><span>顔・VIOを除く</span></header><div class="summary-plan-price"><span class="five">全身<strong>5<small>回</small></strong></span><p><strong>79,800</strong>円<small>（税込）</small></p></div><p class="unit-price">1回あたり <strong>15,960</strong>円</p></article><article class="summary-plan"><header><h3>全身＋VIO</h3><span>顔を除く</span></header><div class="summary-plan-price"><span class="five">全身<strong>5<small>回</small></strong></span><p><strong>109,800</strong>円<small>（税込）</small></p></div><p class="unit-price">1回あたり <strong>21,960</strong>円</p></article><article class="summary-plan"><header><h3>全身＋顔＋VIO</h3><span>顔・VIOを含む</span></header><div class="summary-plan-price"><span class="five">全身<strong>5<small>回</small></strong></span><p><strong>139,800</strong>円<small>（税込）</small></p></div><p class="unit-price">1回あたり <strong>27,960</strong>円</p></article></div><p class="section-fine">※1回あたりは総額÷5の参考額です。都度払い料金ではありません。</p><div class="summary-fees"><h3>追加費用・予約変更</h3><dl><div><dt>麻酔（希望時）</dt><dd>1回 3,300円</dd></div><div><dt>剃毛補助</dt><dd>1部位 1,100円</dd></div><div><dt>予約変更</dt><dd>前日18時まで無料</dd></div><div><dt>期限後のキャンセル</dt><dd>1回分消化</dd></div></dl></div><div class="contract-check"><h3>✓ ご契約前の確認</h3><p>5回・有効期限 <strong>12か月</strong><br>総額と条件を事前にご案内。</p></div><button class="section-cta" type="button" data-reserve aria-haspopup="dialog" aria-controls="booking-dialog">料金・プランを無料で相談する<span aria-hidden="true">›</span></button><p class="consult-note">相談だけでもOK</p><p class="section-fine">※料金・条件は架空のサンプルです。</p></section>
-<section class="lp-section " id="visit-flow" aria-labelledby="section-08-title"><header class="section-heading"><p class="section-kicker">08 / YOUR FIRST VISIT</p><h2 id="section-08-title">はじめてでも、<br>流れがわかると<em>安心。</em></h2><p class="section-sub">ご予約から施術後のケアまで、ご案内します。</p></header><ol class="visit-steps"><li><span class="step-number"><small>STEP</small>01</span><div class="step-content"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M7 9h27v28H7zM7 17h27M14 4v10m13-10v10M13 24h6m5 0h4m-15 7h6"/></svg><h3>無料カウンセリングを予約</h3><p>ご都合のよい日時を選んで、<br>まずは相談から。</p></div><div class="art-crop step-photo" style="aspect-ratio:310/175"><img src="./designs/08-visit-flow.webp" alt="無料カウンセリングを予約のイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:330.32258%;left:-229.03226%;top:-182.85714%"></div></li><li><span class="step-number"><small>STEP</small>02</span><div class="step-content"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 7h30v22H22L12 37v-8H6zM13 17h2m6 0h2m6 0h2"/></svg><h3>カウンセリング</h3><p>気になることや、料金・通い方を<br>ご相談。</p></div><div class="art-crop step-photo" style="aspect-ratio:340/175"><img src="./designs/08-visit-flow.webp" alt="カウンセリングのイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:301.17647%;left:-200.00000%;top:-294.28571%"></div></li><li><span class="step-number"><small>STEP</small>03</span><div class="step-content"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M15 4v13q0 11 12 11t12-11V4M12 4h6m18 0h6M27 28v7q0 8-10 8M8 31a6 6 0 1 0 0 12 6 6 0 0 0 0-12"/></svg><h3>医師の診察</h3><p>肌の状態を確認し、<br>施術の可否をご説明。</p></div><div class="art-crop step-photo" style="aspect-ratio:340/175"><img src="./designs/08-visit-flow.webp" alt="医師の診察のイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:301.17647%;left:-200.00000%;top:-400.00000%"></div></li><li><span class="step-number"><small>STEP</small>04</span><div class="step-content"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M4 28l10-7 17-4q5 0 1 3l-11 5 13-2q6 0 2 4L20 37H8M20 6v8m-4-4h8"/></svg><h3>施術</h3><p>肌の状態に合わせて、<br>ていねいに照射。</p></div><div class="art-crop step-photo" style="aspect-ratio:370/180"><img src="./designs/08-visit-flow.webp" alt="施術のイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:276.75676%;left:-175.67568%;top:-494.44444%"></div></li><li><span class="step-number"><small>STEP</small>05</span><div class="step-content"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M13 13h17v26H13zM17 13V5h12M12 5h23M21 21v10m-5-5h10"/></svg><h3>施術後のケア</h3><p>お手入れ方法と、<br>次回のご案内。</p></div><div class="art-crop step-photo" style="aspect-ratio:340/165"><img src="./designs/08-visit-flow.webp" alt="施術後のケアのイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:301.17647%;left:-200.00000%;top:-663.63636%"></div></li></ol><div class="mini-consult"><h3>まずは<b>相談</b>からで大丈夫。</h3><button class="section-cta" type="button" data-reserve aria-haspopup="dialog" aria-controls="booking-dialog">無料カウンセリングを予約する<span aria-hidden="true">›</span></button><p class="consult-note">相談だけでもOK</p></div></section>
-<section class="lp-section " id="faq" aria-labelledby="section-09-title"><header class="section-heading"><p class="section-kicker">09 / FAQ</p><h2 id="section-09-title">気になること、<br>先に<em>解消。</em></h2><p class="section-sub">ご相談前によくいただく質問をまとめました。</p></header><div class="faq-list"><details class="faq-item" open><summary><span aria-hidden="true">Q</span>痛みはありますか？</summary><div class="faq-answer"><span aria-hidden="true">A</span><p>部位や肌の状態、感じ方には個人差があります。気になる方は診察時にご相談ください。</p></div></details><details class="faq-item" open><summary><span aria-hidden="true">Q</span>何回くらい必要ですか？</summary><div class="faq-answer"><span aria-hidden="true">A</span><p>毛質・肌質・部位によって異なります。5回はプランの回数で、効果を保証するものではありません。</p></div></details><details class="faq-item" open><summary><span aria-hidden="true">Q</span>肌が弱くても相談できますか？</summary><div class="faq-answer"><span aria-hidden="true">A</span><p>医師が肌の状態を確認し、施術の可否をご説明します。まずはご相談ください。</p></div></details><details class="faq-item" open><summary><span aria-hidden="true">Q</span>追加料金はかかりますか？</summary><div class="faq-answer"><span aria-hidden="true">A</span><p>麻酔や剃毛補助など、ご希望・状況によって別途費用がかかります。契約前にご案内します。</p></div></details><details class="faq-item" open><summary><span aria-hidden="true">Q</span>予約変更・キャンセルは？</summary><div class="faq-answer"><span aria-hidden="true">A</span><p>サンプル条件：前日18時までの変更は無料。期限後のキャンセルは1回分消化となります。</p></div></details><details class="faq-item" open><summary><span aria-hidden="true">Q</span>相談だけでも大丈夫ですか？</summary><div class="faq-answer"><span aria-hidden="true">A</span><p>はい。料金や肌の悩み、通い方など、気になることをご相談ください。</p></div></details></div><p class="faq-invite">ほかの質問も、お気軽に。</p><button class="section-cta" type="button" data-reserve aria-haspopup="dialog" aria-controls="booking-dialog">無料カウンセリングで相談する<span aria-hidden="true">›</span></button><p class="consult-note">相談だけでもOK</p><p class="section-fine">サービス・条件は架空のデザイン用サンプルです。</p></section>
-<section class="lp-section final-consultation" id="final-consultation" aria-labelledby="section-10-title"><header class="section-heading"><p class="section-kicker">10 / FREE CONSULTATION</p><h2 id="section-10-title">まずは、<em>無料</em>で<br>話してみませんか。</h2><p class="section-sub">料金も、肌の悩みも、通い方も。</p></header><div class="art-crop final-photo" style="aspect-ratio:925/510"><img src="./designs/10-final-consultation.webp" alt="女性医師と成人女性がカウンセリングで相談するイメージ" loading="lazy" decoding="async" width="1024" height="1536" style="width:110.70270%;left:-10.27027%;top:-73.52941%"></div><div class="three-points final-points"><div><span class="icon-disc"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M9 7l12 14L33 7M21 21v19M10 24h22M10 30h22"/></svg></span><h3>料金・プランを<br><b>わかりやすく</b></h3></div><div><span class="icon-disc"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M15 4v13q0 11 12 11t12-11V4M12 4h6m18 0h6M27 28v7q0 8-10 8M8 31a6 6 0 1 0 0 12 6 6 0 0 0 0-12"/></svg></span><h3>医師が肌の<br><b>状態を確認</b></h3></div><div><span class="icon-disc"><svg class="line-icon" viewBox="0 0 46 46" aria-hidden="true"><path d="M6 7h30v22H22L12 37v-8H6zM13 17h2m6 0h2m6 0h2"/></svg></span><h3>相談だけでも<br><b>OK</b></h3></div></div><button class="section-cta" type="button" data-reserve aria-haspopup="dialog" aria-controls="booking-dialog">無料カウンセリングを予約する<span aria-hidden="true">›</span></button><p class="consult-note">相談だけでもOK</p><a class="back-to-plans" href="#plans">料金・プランをもう一度見る <span aria-hidden="true">›</span></a></section><footer class="lp-footer"><a class="footer-brand" href="#home"><svg viewBox="0 0 80 24" aria-hidden="true"><path d="M2 13Q18-4 40 12T78 9Q60 29 38 14T2 13Z"/></svg>MELUA CLINIC<small>メルアクリニック</small></a><nav aria-label="フッターメニュー"><button type="button" data-info="clinic">クリニック情報</button><button type="button" data-info="privacy">プライバシーポリシー</button><button type="button" data-reserve>お問い合わせ</button></nav><p>架空のクリニック／写真・内容はイメージです</p><small>© MELUA CLINIC — DESIGN DEMO</small></footer>
+<!-- ================= 料金（ここだけ） ================= -->
+<section class="price" id="price" aria-labelledby="priceTitle">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div>
+        <p class="kicker">照射範囲と料金</p>
+        <h2 id="priceTitle">料金は、<em class="wipe">この場所だけ</em>に<br>まとめました。</h2>
+      </div>
+      <p class="lede">このページで料金が出てくるのは、ここだけです。部位を選ぶと、総額・1回あたり・照射範囲が切り替わります。表示はすべて税込の総額。自由診療（保険適用外）です。</p>
+    </div>
+
+    <div class="plan" id="plan">
+      <fieldset class="plan-pick">
+        <legend>プランを選ぶ</legend>
+        <label class="pp"><input type="radio" name="plan" value="body" checked><span class="pp-name">全身<small>顔・VIOを除く</small></span><span class="pp-yen">79,800<i>円</i></span></label>
+        <label class="pp"><input type="radio" name="plan" value="vio"><span class="pp-name">全身＋VIO<small>顔を除く</small></span><span class="pp-yen">109,800<i>円</i></span></label>
+        <label class="pp"><input type="radio" name="plan" value="all"><span class="pp-name">全身＋顔＋VIO<small>すべての部位</small></span><span class="pp-yen">139,800<i>円</i></span></label>
+      </fieldset>
+
+      <div class="plan-result" aria-live="polite">
+        <p class="pr-label" id="prLabel">全身（顔・VIOを除く）5回</p>
+        <p class="pr-total"><span class="pr-small">総額</span><b id="prTotal">79,800</b><span class="pr-unit">円<small>（税込）</small></span></p>
+        <dl class="pr-meta">
+          <div><dt>1回あたり</dt><dd><b id="prPer">15,960</b>円</dd></div>
+          <div><dt>回数</dt><dd><b>5</b>回</dd></div>
+          <div><dt>有効期限</dt><dd>契約から<b>12</b>か月</dd></div>
+        </dl>
+        <p class="pr-note">1回あたりは総額を5で割った参考額で、都度払いの料金ではありません。お支払いは一括（現金・各種カード）または医療ローンから選べます。</p>
+      </div>
+
+      <figure class="bodymap" id="bodymap" data-plan="body">
+        <svg viewBox="0 0 440 430" role="img" aria-labelledby="bmCap">
+          <g class="fig" transform="translate(20 0)">
+            <ellipse class="z z-face" cx="100" cy="46" rx="27" ry="33"/>
+            <rect class="z-neutral" x="89" y="76" width="22" height="18" rx="6"/>
+            <path class="z z-chest" d="M62 96 Q100 86 138 96 L146 206 Q100 220 54 206Z"/>
+            <ellipse class="z z-pit" cx="66" cy="112" rx="9" ry="13"/>
+            <ellipse class="z z-pit" cx="134" cy="112" rx="9" ry="13"/>
+            <path class="z z-arm" d="M52 100 L30 254" stroke-width="24"/>
+            <path class="z z-arm" d="M148 100 L170 254" stroke-width="24"/>
+            <path class="z z-vio" d="M70 208 Q100 222 130 208 L124 236 Q100 256 76 236Z"/>
+            <path class="z z-leg" d="M82 236 L80 404" stroke-width="32"/>
+            <path class="z z-leg" d="M118 236 L120 404" stroke-width="32"/>
+            <text x="100" y="428" text-anchor="middle">前</text>
+          </g>
+          <g class="fig" transform="translate(220 0)">
+            <ellipse class="z-neutral" cx="100" cy="46" rx="27" ry="33"/>
+            <path class="z z-back" d="M88 74 H112 V90 Q126 92 138 96 L146 206 Q100 214 54 206 L62 96 Q74 92 88 90Z"/>
+            <path class="z z-arm" d="M52 100 L30 254" stroke-width="24"/>
+            <path class="z z-arm" d="M148 100 L170 254" stroke-width="24"/>
+            <path class="z z-hip" d="M58 204 Q100 214 142 204 L140 246 Q100 262 60 246Z"/>
+            <path class="z z-leg" d="M82 250 L80 404" stroke-width="32"/>
+            <path class="z z-leg" d="M118 250 L120 404" stroke-width="32"/>
+            <text x="100" y="428" text-anchor="middle">後ろ</text>
+          </g>
+        </svg>
+        <figcaption id="bmCap"><span class="key on"></span>照射する範囲 <span class="key"></span>プランに含まれない範囲<br><small id="bmList">腕・ワキ・胸・お腹・背中・うなじ・ヒップ・脚（手足の甲・指を含む）</small></figcaption>
+      </figure>
+    </div>
+
+    <div class="cost-grid">
+      <div class="cost-block">
+        <h3>料金に含まれるもの</h3>
+        <ul class="incl">
+          <li><b>0円</b>カウンセリング・初診・再診</li>
+          <li><b>0円</b>照射後の保湿・冷却ケア</li>
+          <li><b>0円</b>肌トラブル時の診察とお薬</li>
+          <li><b>0円</b>シェービング（うなじ・背中など手の届きにくい部位）</li>
+        </ul>
+      </div>
+      <div class="cost-block">
+        <h3>状況によって、追加でかかる費用</h3>
+        <table class="cost-table">
+          <tbody>
+            <tr><th scope="row">麻酔クリーム</th><td>希望した回のみ</td><td class="yen">3,300円</td></tr>
+            <tr><th scope="row">剃毛補助</th><td>手の届く部位の剃り残し／1部位</td><td class="yen">1,100円</td></tr>
+            <tr><th scope="row">予約の変更・キャンセル</th><td>前日18時まで</td><td class="yen">0円</td></tr>
+            <tr><th scope="row">期限後のキャンセル・無断欠席</th><td>1回分を消化</td><td class="yen">—</td></tr>
+          </tbody>
+        </table>
+        <p class="caution">これ以外の費用（入会金・解約手数料など）はいただいていません。</p>
+      </div>
+    </div>
+
+    <div class="terms">
+      <dl class="terms-list">
+        <div><dt>対象</dt><dd>18歳以上で、当院を初めて契約される方（未成年の方は保護者の同意書が必要です）</dd></div>
+        <div><dt>有効期限</dt><dd>契約日から12か月。期限内に5回を消化できなかった場合は、残り回数に応じて返金します。</dd></div>
+        <div><dt>中途解約</dt><dd>いつでも可能です。未消化分を返金し、手数料はいただきません。</dd></div>
+        <div><dt>照射できない場合</dt><dd>日焼け直後・妊娠中・服薬内容によっては、医師の判断で照射を見送ることがあります。</dd></div>
+      </dl>
+      <div class="risk">
+        <h3>主なリスク・副作用</h3>
+        <p>照射後に赤み・ほてり・毛嚢炎（ニキビのような湿疹）が出ることがあります。まれに、やけど・色素沈着・硬毛化（毛が太くなる現象）が起こる可能性があります。症状が出た場合は医師が診察し、必要なお薬を処方します（無料）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 医師と院内 ================= -->
+<section class="doctor" id="doctor" aria-labelledby="docTitle">
+  <div class="wrap">
+    <div class="doc-grid">
+      <figure class="doc-photo">
+        <img src="assets/img/doctor.webp" alt="診察室のデスクで、タブレットを見ながら説明する女性医師" width="1400" height="933" loading="lazy">
+      </figure>
+      <div class="doc-text">
+        <p class="kicker">医師と院内</p>
+        <h2 id="docTitle">照射の前に、<br>まず<em class="wipe">皮膚科医が</em>診ます。</h2>
+        <blockquote>
+          <p>「脱毛はスタッフが照射しますが、照射してよい肌かどうかを決めるのは医師です。日焼け、乾燥、服薬、ほくろ。気になることは、ささいなことでも聞かせてください。できないことは、できないとお伝えします。」</p>
+        </blockquote>
+        <div class="doc-name">
+          <p><small>院長・皮膚科専門医</small>水瀬 遥<span>みなせ はるか</span></p>
+          <ol class="career">
+            <li><time>2009</time>医学部を卒業</li>
+            <li><time>2011</time>大学病院 皮膚科に勤務</li>
+            <li><time>2016</time>日本皮膚科学会 皮膚科専門医を取得</li>
+            <li><time>2021</time>メルアクリニックを開院</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="trouble">
+      <h3>肌トラブルが<br>起きたときは</h3>
+      <ol class="trouble-steps">
+        <li><span>1</span><p><b>まず連絡</b>赤み・かゆみが続いたら、電話かLINEでご連絡ください。写真での相談もできます。</p></li>
+        <li><span>2</span><p><b>医師が診察</b>原則2日以内に診察枠をご用意します。診察料はかかりません。</p></li>
+        <li><span>3</span><p><b>お薬の処方</b>必要に応じて塗り薬・飲み薬を処方します。お薬代も無料です。</p></li>
+        <li><span>4</span><p><b>次回の照射を調整</b>肌が落ち着くまで、照射の間隔や出力を見直します。</p></li>
+      </ol>
+    </div>
+
+    <div class="clinic">
+      <figure class="cl-a"><img src="assets/img/room.webp" alt="白いベッドと淡い水色の壁の、個室の施術室" width="1400" height="933" loading="lazy"><figcaption>施術室はすべて個室。着替えも室内で済みます。</figcaption></figure>
+      <figure class="cl-b"><img src="assets/img/lobby.webp" alt="淡い水色のソファと観葉植物のある待合室" width="1400" height="933" loading="lazy"><figcaption>待合室とパウダールーム。照射後のメイクもできます。</figcaption></figure>
+      <div class="cl-info">
+        <h3>院内のこと</h3>
+        <dl>
+          <div><dt>施術室</dt><dd>完全個室 3室</dd></div>
+          <div><dt>スタッフ</dt><dd>照射は女性の看護師が担当</dd></div>
+          <div><dt>診療時間</dt><dd>平日 11:00〜20:00<br>土日祝 10:00〜19:00</dd></div>
+          <div><dt>休診日</dt><dd>水曜</dd></div>
+        </dl>
+        <div class="map" aria-label="アクセス：駅の東口から徒歩3分">
+          <svg viewBox="0 0 300 150" aria-hidden="true">
+            <rect width="300" height="150" fill="#eef6f6"/>
+            <path d="M0 98 H300" stroke="#fff" stroke-width="16"/><path d="M196 0 V150" stroke="#fff" stroke-width="12"/>
+            <path d="M0 40 H300" stroke="#9fb6bb" stroke-width="4" stroke-dasharray="14 8"/>
+            <rect x="24" y="28" width="86" height="24" rx="4" fill="#173540"/><text x="67" y="45" fill="#fff" font-size="12" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif">駅 東口</text>
+            <path d="M88 56 C 110 96, 150 98, 196 98 S 214 112, 222 118" stroke="#1f7f8a" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>
+            <path d="M232 94 c-6 10 -12 15 -12 22 a12 12 0 0 0 24 0 c0 -7 -6 -12 -12 -22Z" fill="#c8553f"/>
+            <text x="252" y="128" font-size="12" fill="#173540" font-family="Zen Kaku Gothic New, sans-serif">4F</text>
+            <text x="128" y="122" font-size="12" fill="#1f7f8a" font-family="Zen Kaku Gothic New, sans-serif">徒歩3分</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 当日の流れ ================= -->
+<section class="flow" id="flow" aria-labelledby="flowTitle">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <div>
+        <p class="kicker">はじめての日の流れ</p>
+        <h2 id="flowTitle">予約から照射まで、<br><em class="wipe">かかる時間</em>も先に。</h2>
+      </div>
+      <p class="lede">初回はカウンセリングと診察だけで帰ることもできます。照射は、内容に納得してから別の日でもかまいません。</p>
+    </div>
+    <ol class="steps">
+      <li><span class="st-time">いつでも</span><h3>Web・電話で予約</h3><p>相談したい部位と希望日を選ぶだけ。費用はかかりません。</p></li>
+      <li><span class="st-time">約30分</span><h3>カウンセリング</h3><p>料金・条件・リスクを書面で説明します。当日に契約する必要はありません。</p></li>
+      <li><span class="st-time">約10分</span><h3>医師の診察</h3><p>肌の状態・毛質・服薬を確認し、照射できるかを医師が判断します。</p></li>
+      <li><span class="st-time">全身 約60分</span><h3>照射</h3><p>前日に手の届く範囲を自己処理してきてください。冷却しながら照射します。</p></li>
+      <li><span class="st-time">約10分</span><h3>アフターケア</h3><p>保湿と、ご自宅でのケアの説明。次回は約2〜3か月後です。</p></li>
+    </ol>
+    <figure class="flow-photo">
+      <img src="assets/img/care.webp" alt="照射後、看護師が前腕に保湿ジェルを塗っている手元" width="1400" height="933" loading="lazy">
+      <figcaption>
+        <b>当日お持ちいただくもの</b>
+        <span>本人確認書類</span><span>服用中のお薬の名前（お薬手帳）</span><span>未成年の方は保護者の同意書</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap faq-grid">
+    <div class="sec-head">
+      <p class="kicker">よくある質問</p>
+      <h2 id="faqTitle">契約の前に、<br><em class="wipe">聞いておきたい</em>こと。</h2>
+      <p class="lede">ここにない質問は、カウンセリングでそのままどうぞ。</p>
+    </div>
+    <div class="qa">
+      <details><summary>5回で毛はなくなりますか？</summary><p>お約束はできません。必要な回数は毛質・肌質・部位で大きく異なり、5回で満足される方もいれば、追加で通われる方もいます。5回後の状態を見て、続けるかどうかを一緒に考えます。</p></details>
+      <details><summary>勧誘されませんか？</summary><p>カウンセリングでは料金と条件を説明するだけで、その場での契約はおすすめしていません。持ち帰って検討していただけるよう、説明書面をお渡しします。</p></details>
+      <details><summary>日焼けをしていても照射できますか？</summary><p>日焼け直後はやけどのリスクが高くなるため、医師の判断で照射を見送ることがあります。見送った回は消化しません。</p></details>
+      <details><summary>生理中でも通えますか？</summary><p>VIO以外の部位は照射できます。VIOは衛生面から、生理中の照射を控えています。予約の変更は前日18時まで無料です。</p></details>
+      <details><summary>肌が弱く、アトピーがあります。</summary><p>症状が落ち着いていれば照射できることが多いですが、炎症がある部位は避けます。診察で医師が状態を確認してから判断します。</p></details>
+      <details><summary>ほくろやタトゥーがある部分は？</summary><p>濃いほくろは保護シールで覆って照射します。タトゥー・アートメイクの部分は照射できません。</p></details>
+      <details><summary>途中で解約できますか？</summary><p>いつでも解約できます。未消化の回数分を返金し、手数料はいただきません。</p></details>
+      <details><summary>家族や友人と一緒に行けますか？</summary><p>待合室でお待ちいただけます。カウンセリングへの同席もできます。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 予約 ================= -->
+<section class="reserve" id="reserve" aria-labelledby="resTitle">
+  <div class="wrap res-grid">
+    <div class="res-text">
+      <p class="kicker">無料カウンセリング</p>
+      <h2 id="resTitle">まずは、<br><em class="wipe">相談だけ</em>。</h2>
+      <ul class="promise">
+        <li>カウンセリングと診察は無料です</li>
+        <li>当日の契約はおすすめしていません</li>
+        <li>説明書面を持ち帰って検討できます</li>
+        <li>強引な勧誘はしません</li>
+      </ul>
+      <figure class="res-photo"><img src="assets/img/counsel.webp" alt="白紙の説明シートをペンで示しながら話すカウンセリングの手元" width="1400" height="933" loading="lazy"></figure>
+      <p class="res-tel">お電話でのご予約<b>03-0000-0000</b><small>平日 11:00〜20:00／土日祝 10:00〜19:00（水曜休診）</small></p>
+    </div>
+    <form class="res-form" id="resForm" novalidate>
+      <fieldset>
+        <legend>相談したい部位<small>（複数選べます）</small></legend>
+        <div class="chips">
+          <label><input type="checkbox" name="area" value="全身" checked><span>全身</span></label>
+          <label><input type="checkbox" name="area" value="VIO"><span>VIO</span></label>
+          <label><input type="checkbox" name="area" value="顔"><span>顔</span></label>
+          <label><input type="checkbox" name="area" value="未定"><span>まだ決めていない</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>希望日</legend>
+        <div class="dates" id="dates"></div>
+      </fieldset>
+      <div class="row">
+        <label class="field"><span>時間帯</span>
+          <select name="time"><option>11:00〜13:00</option><option>13:00〜16:00</option><option>16:00〜18:00</option><option>18:00〜20:00</option></select>
+        </label>
+        <label class="field"><span>お名前</span><input type="text" name="name" autocomplete="name" placeholder="例）山田 花子"></label>
+      </div>
+      <label class="field"><span>電話番号</span><input type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-0000-0000"></label>
+      <button class="btn btn--wide" type="submit">この内容で相談を予約する</button>
+      <p class="res-done" id="resDone" role="status" hidden></p>
+    </form>
+  </div>
+</section>
 </main>
-<dialog id="booking-dialog" aria-labelledby="dialog-title"><h2 id="dialog-title">メルアクリニック</h2><p>こちらは架空のクリニックのデモサイトです。予約機能は未接続のため、実際の予約は受け付けていません。</p><p id="booking-plan-summary" hidden></p><button id="close" type="button" autofocus>閉じる</button></dialog><dialog id="info-dialog" aria-labelledby="info-title"><h2 id="info-title"></h2><p id="info-copy"></p><button type="button" id="info-close" autofocus>閉じる</button></dialog><script src="./sections.js" defer></script><script src="./script.js" defer></script><script src="./pricing.js" defer></script></body></html>
+
+<footer class="ft">
+  <div class="wrap ft-grid">
+    <div>
+      <p class="logo logo--ft"><span class="logo-en">MELUA</span><span class="logo-jp">メルアクリニック</span></p>
+      <p class="ft-addr">駅 東口から徒歩3分・4F<br>平日 11:00〜20:00／土日祝 10:00〜19:00（水曜休診）</p>
+    </div>
+    <div class="ft-legal">
+      <p>当院の医療脱毛は自由診療（保険適用外）です。表示価格はすべて税込です。効果・必要な回数・痛みの感じ方には個人差があります。主なリスク・副作用は<a href="#price">料金の欄</a>に記載しています。</p>
+      <p class="ft-note">※架空のクリニックによるデザインサンプルです。医師・料金・条件・連絡先は実在しません。</p>
+    </div>
+  </div>
+  <p class="ft-copy">© MELUA CLINIC</p>
+</footer>
+
+<a class="float-cta" id="floatCta" href="#reserve">無料カウンセリングを予約</a>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
