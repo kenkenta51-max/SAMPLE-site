@@ -116,7 +116,7 @@
       gradient: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uVelocity;
         void main(){float L=texture2D(uPressure,vL).x;float R=texture2D(uPressure,vR).x;float T=texture2D(uPressure,vT).x;float B=texture2D(uPressure,vB).x;vec2 v=texture2D(uVelocity,vUv).xy-vec2(R-L,T-B);gl_FragColor=vec4(v,0.,1.);}`,
       scale: `${HEAD}uniform sampler2D uTarget;uniform float value;void main(){gl_FragColor=value*texture2D(uTarget,vUv);}`,
-      display: `${HEAD}uniform sampler2D uDye;uniform vec2 res;uniform vec2 dyeTexel;uniform float fvBottom;uniform float drip;uniform float time;uniform float dpr;
+      display: `${HEAD}uniform sampler2D uDye;uniform vec2 res;uniform vec2 dyeTexel;uniform float fvBottom;uniform float drip;uniform float time;uniform float dpr;uniform float aa;
         uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
         float h1(float n){return fract(sin(n*91.7)*45758.5);}
         vec3 shade(vec2 uv){vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);vec4 v=vec4(d,cr);vec4 n=v/(v.x+v.y+v.z+v.w+1e-4);vec4 w=pow(n+1e-4,vec4(4.));w/=w.x+w.y+w.z+w.w;
@@ -137,7 +137,8 @@
           float base=fvBottom*res.y+ 6.*dpr*sin(px.x/(40.*dpr));float edge=base-best;
           float a=smoothstep(edge-1.2*dpr,edge+1.2*dpr,px.y);
           if(a<=0.){gl_FragColor=vec4(0.);return;}
-          vec3 col=shade(vUv);
+          /* 低解像度のときは、色の境目を4点で平均して階段状のギザギザを消す */
+          vec3 col;if(aa>0.){vec2 o=dyeTexel*aa;col=.25*(shade(vUv+vec2(o.x*.4,o.y))+shade(vUv+vec2(-o.x,o.y*.4))+shade(vUv-vec2(o.x*.4,o.y))+shade(vUv+vec2(o.x,-o.y*.4)));}else col=shade(vUv);
           vec2 e=dyeTexel*1.5;float hx=hgt(vUv+vec2(e.x,0.))-hgt(vUv-vec2(e.x,0.));float hy=hgt(vUv+vec2(0.,e.y))-hgt(vUv-vec2(0.,e.y));
           vec3 n=normalize(vec3(-hx,-hy,.35));vec3 l=normalize(vec3(-.5,.6,.9));float dif=clamp(dot(n,l),0.,1.);
           float spec=pow(clamp(dot(reflect(-l,n),vec3(0.,0.,1.)),0.,1.),24.);
@@ -264,14 +265,15 @@
       gl.uniform1i(u.uDye, dye.read.attach(0));
       gl.uniform2f(u.res, canvas.width, canvas.height);
       gl.uniform1f(u.fvBottom, DRIP / H); gl.uniform1f(u.drip, dripAmt * DRIP * dpr * .92);
-      gl.uniform1f(u.time, time); gl.uniform1f(u.dpr, dpr);
+      gl.uniform1f(u.time, time); gl.uniform1f(u.dpr, dpr); gl.uniform1f(u.aa, lowQ || mobile() ? .7 : .45);
       gl.uniform3f(u.c0, ...FLAVORS[0].rgb); gl.uniform3f(u.c1, ...FLAVORS[1].rgb); gl.uniform3f(u.c2, ...FLAVORS[2].rgb); gl.uniform3f(u.c3, 1, .984, .91);
       blit(null);
     }
 
     /* ---- 画面に見えている色の割合 ---- */
     const nums = $$('.mixcard-rows .num'), bars = $$('.mixcard-rows .bar i'), word = $('#mixWord');
-    let shown = todayMix.slice(), current = todayMix.slice();
+    const fv0 = fvMix.map(v => Math.round(v)); fv0[1] = 100 - fv0[0] - fv0[2];
+    let shown = fv0.slice(), current = fv0.slice();
     // 小さなFBOで色ごとの面積を集計（1秒ごと）
     const statTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, statTex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -307,7 +309,7 @@
         touched--;
       }
       // 積分的に効かせる：足りない色ほど境目で勝ちやすくなり、目標の面積へ戻っていく
-      bias = bias.map((b, i) => Math.min(4, Math.max(.4, b * Math.pow(target[i] / Math.max(current[i], 1), .5))));
+      bias = bias.map((b, i) => Math.min(4, Math.max(.4, b * Math.pow(target[i] / Math.max(current[i], 1), .65))));
     }
     function tally() {
       const s = [0, 0, 0];
@@ -372,7 +374,7 @@
     function hideHint() { hint.classList.add('is-used'); }
 
     /* ---- ループ ---- */
-    let ambientN = 0, frames = 0, slow = 0, swirlT = 0, swirlPeak = 1.5, last = performance.now(), running = false, visible = true, raf = 0, statClock = 0, ambient = 0, scrollP = 0;
+    let ambientN = 0, frames = 0, slow = 0, swirlT = 0, swirlPeak = 1.5, last = performance.now(), running = false, visible = true, raf = 0, statClock = -1.5, ambient = 0, scrollP = 0;
     function updateSwirlCenter() {
       const cr = cupEl.getBoundingClientRect(), r = canvas.getBoundingClientRect();
       swirlC = [(cr.left + cr.width / 2 - r.left) / r.width, 1 - (cr.top + cr.height * .45 - r.top) / r.height];
@@ -405,7 +407,8 @@
       for (let i = 0; i < subs; i++) step(dt);
       render();
       statClock += dt * subs;
-      if (statClock > 1 && !statPending) { statClock = 0; readStats(); }
+      // 最初の集計は約2.5秒後、そのあとは1.5秒ごと（読み出しの回数を減らす）
+      if (statClock > 1 && !statPending) { statClock = -.5; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);
     }
