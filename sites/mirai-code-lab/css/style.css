@@ -601,3 +601,40 @@ h1,h2,h3,p,li,dd,dt,b,summary,figcaption,td,th{word-break:auto-phrase;text-wrap:
   .skip{min-height:44px;display:flex;align-items:center}
   .lp-n{min-width:44px;min-height:44px}
 }
+
+/* ---------- 仕上げ ---------- */
+.hd{background-color:var(--paper);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+.hd.is-scrolled{background-color:rgba(255,246,218,.96)}
+.fv{display:flex;flex-direction:column;justify-content:center}
+.fv-grid{width:100%}
+/* 料金：見出しは横いっぱい、その下に表と時間割 */
+.sh--span{max-width:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 56px;align-items:end;margin-bottom:48px}
+.sh--span .sh-blk{grid-column:1/-1;justify-self:start}
+.sh--span h2 br{display:none}
+.sh--span .sh-lead{margin-top:0;max-width:30em}
+.price-grid{align-items:start}
+/* 保護者の声：見出しを左に固定、声は右に1列 */
+.voice .sec-in{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 64px;align-items:start}
+.voice .sh{position:sticky;top:110px}
+.voice .sh h2{font-size:clamp(32px,4vw,58px);line-height:1.3}
+.voice .sh h2::before{content:"“";display:block;font-family:var(--px);font-size:1.8em;line-height:.6;color:var(--pink);margin-bottom:6px}
+.voice .comments{columns:1;margin-top:0}
+.voice .cm,.voice .cm:nth-child(2){margin-top:0;margin-bottom:24px}
+.voice .cm:nth-child(even){margin-left:40px}
+.timeline li:nth-child(2){min-width:190px}
+@media (max-width:900px){
+  .sh--span{grid-template-columns:1fr}
+  .sh--span .sh-lead{margin-top:20px}
+  .sh--span h2 br{display:inline}
+  .voice .sec-in{grid-template-columns:1fr}
+  .voice .sh{position:static;margin-bottom:32px}
+  .voice .cm:nth-child(even){margin-left:0}
+}
+@media (max-width:640px){
+  .fv{display:block}
+  .cal{row-gap:9px}
+  .voice .sh h2{font-size:clamp(25px,7.2vw,32px)}
+}
+.voice .sh h2{font-size:clamp(28px,3vw,44px)}
+.voice .sh h2::before{margin-bottom:14px}
+.voice .sh-lead{margin-top:20px}

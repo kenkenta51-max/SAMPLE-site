@@ -226,7 +226,7 @@
       else {
         const gx = ((xi % hs) + hs) % hs - hs / 2, gy = ((yi + hs / 2) % hs) - hs / 2;
         if (gx * gx + gy * gy < hr * hr * 2.2) t = 4;
-        else if (D(xi - dd, yi - dd) - D(xi + dd, yi + dd) > .12 || (dp > .97 && Math.random() < .18)) t = 5;
+        else if (D(xi - dd, yi - dd) - D(xi + dd, yi + dd) > .12 || (dp > .97 && Math.random() < .08)) t = 5;
         else if (D(xi + dd, yi + dd) < .62) t = 1;
       }
       pts.push(xi - s / 2, yi - s / 2); tones.push(t);

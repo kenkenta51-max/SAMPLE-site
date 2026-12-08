@@ -92,7 +92,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .comb{position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .mirror.is-combing .comb{opacity:1}
 
-.fv-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;color:#f6ecd9;white-space:nowrap;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.5);transition:opacity .5s}
+.fv-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;color:#f6ecd9;white-space:nowrap;pointer-events:none;background:rgba(43,36,28,.62);padding:6px 16px;border-radius:20px;transition:opacity .5s}
 .fv-hint i{width:28px;height:1px;background:currentColor;position:relative;overflow:hidden}
 .fv-hint .is-touch{display:none}
 @media (hover:none){.fv-hint .is-touch{display:inline}.fv-hint .is-fine{display:none}}
@@ -100,8 +100,8 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .fv-color{position:absolute;left:calc(50% + var(--mw)/2 + clamp(36px,4vw,64px));top:clamp(120px,15vh,150px);width:clamp(200px,18vw,250px)}
 .fv-color-title,.fv-length-title{font-family:var(--mincho);font-size:14px;letter-spacing:.16em;margin-bottom:18px;display:flex;align-items:center;gap:12px}
 .fv-color-title::before,.fv-length-title::before{content:"";width:22px;height:1px;background:var(--brass)}
-.chips{display:flex;flex-direction:column;gap:4px}
-.chip{display:flex;align-items:center;gap:16px;width:100%;padding:7px 0;text-align:left;font-size:12px;letter-spacing:.1em;color:var(--ink-2);transition:color .3s}
+.chips{display:flex;flex-direction:column;gap:0}
+.chip{display:flex;align-items:center;gap:16px;width:100%;padding:5px 0;text-align:left;font-size:12px;letter-spacing:.1em;color:var(--ink-2);transition:color .3s}
 .chip i{flex:none;width:56px;height:18px;border-radius:2px 12px 12px 2px;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 45%,rgba(0,0,0,.18)),var(--c);transition:width .35s var(--ease),box-shadow .3s}
 .chip span{display:flex;flex-direction:column;line-height:1.35}
 .chip em{font-family:var(--latin);font-size:18px;font-weight:500;color:var(--ink);letter-spacing:.01em}
@@ -112,6 +112,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .fv-color-note b{font-weight:500;color:var(--ink)}
 
 .fv-length{position:absolute;left:calc(50% + var(--mw)/2 + clamp(36px,4vw,64px));top:calc(clamp(120px,15vh,150px) + 380px)}
+@media (max-height:860px){.fv-length{display:none}}
 .ruler{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:12px}
 .ruler::before{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:repeating-linear-gradient(180deg,var(--ink-2) 0 1px,transparent 1px 6px)}
 .ruler li{position:relative;font-size:11.5px;color:var(--ink-2);line-height:1.5;letter-spacing:.1em;transition:color .3s}

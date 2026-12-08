@@ -181,6 +181,7 @@
         const p = rp.pts[i]; if (p === grab) continue;
         const tx = lerp(A.x, Bn.x, i / n), ty = lerp(A.y, Bn.y, i / n);
         p.x += (tx - p.x) * .045; p.y += (ty - p.y) * .045 - .38 * .6 * .9;
+        p.ox += (p.x - p.ox) * .06; p.oy += (p.y - p.oy) * .06;
       }
     }
     // マウスの風
@@ -215,6 +216,18 @@
         const diff = (d - c.len) / d / s;
         a.x += dx * diff * ia; a.y += dy * diff * ia;
         b.x -= dx * diff * ib; b.y -= dy * diff * ib;
+      }
+    }
+    // 吊り糸は家族の結び目より上へ跳ね上がらない（写真の裏で折れて「く」の字にはみ出さない）
+    if (nodes.C2) {
+      const floorY = nodes.C2.y + 2;
+      for (const rp of ropes) {
+        if (rp.type !== 'hang') continue;
+        for (const p of rp.pts) {
+          if (p.inv === 0 || p.frozen || p === grab || p.r) continue;
+          const vx = p.x - p.ox, vy = p.y - p.oy; p.ox = p.x - vx * .9; p.oy = p.y - vy * .9;
+          if (p.y < floorY) { p.y = floorY; p.oy = p.y; }
+        }
       }
     }
     // 重り同士・ふちで止める
@@ -494,6 +507,12 @@
     tip.classList.add('is-on');
   }
   let downAt = null;
+  // 糸や写真をつまんだときだけ、スマホのスクロールを止める
+  cv.addEventListener('touchstart', e => {
+    if (reduce || !e.touches[0]) return;
+    const r = cv.getBoundingClientRect(), x = e.touches[0].clientX - r.left, y = e.touches[0].clientY - r.top - (-scrollP * (mobile ? 0 : 60));
+    if (pick(x, y, 30)) e.preventDefault();
+  }, { passive: false });
   cv.addEventListener('pointerdown', e => {
     const [x, y] = local(e); mouse.x = mouse.px = x; mouse.y = mouse.py = y; mouse.on = true;
     downAt = { x, y, t: performance.now() };
@@ -593,7 +612,7 @@
       const tg = sel ? $(sel, k.el.closest('.sec')) : $('.sec-title', k.el);
       if (tg) {
         let rr = tg.getBoundingClientRect(), rx = rr.left, rw = rr.width, ry;
-        if (!sel) { const rg = document.createRange(); rg.selectNodeContents(tg); const tr = rg.getBoundingClientRect(); rx = tr.left; rw = Math.min(tr.width + 24, rr.width); ry = tr.bottom + 14; }
+        if (!sel) { const rg = document.createRange(); rg.selectNodeContents(tg); const tr = rg.getBoundingClientRect(); rx = tr.left; rw = Math.min(tr.width + 24, rr.width); ry = tr.bottom + 12; }
         else ry = rr.top + .75;
         ry = ry + scrollY - top;
         const br = document.createElementNS(ns, 'path');

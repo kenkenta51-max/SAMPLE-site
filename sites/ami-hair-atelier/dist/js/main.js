@@ -86,24 +86,24 @@
       this.Lmax = Math.min(H * .66, rx * 4.2);
       this.bobY = this.hy + ry * 1.12; this.midY = this.hy + ry * 2.05;
       this.floorY = H - 8;
+      this.shY = this.hy + ry * 1.5; this.shK = .5;
       const n = S * N;
       this.X = new Float32Array(n); this.Y = new Float32Array(n); this.PX = new Float32Array(n); this.PY = new Float32Array(n);
       this.CR = new Float32Array(n); this.CG = new Float32Array(n); this.CB = new Float32Array(n);
       this.rx0 = new Float32Array(S); this.ry0 = new Float32Array(S); this.dx = new Float32Array(S); this.dy = new Float32Array(S);
       this.sl = new Float32Array(S); this.len = new Uint8Array(S); this.messy = new Float32Array(S); this.ph = new Float32Array(S);
       this.tone = new Float32Array(S); this.layer = new Uint8Array(S); this.dyeT = new Float32Array(S).fill(1e12);
-      const cx = this.hx, cy = this.hy - ry * .62;
-      const order = [];
+            const order = [];
       for (let s = 0; s < S; s++) {
-        // 頭頂の上半分に根元を散らす
-        const th = -Math.PI + .1 + Math.random() * (Math.PI - .2);
-        const r = Math.sqrt(.3 + Math.random() * .7);
-        const x0 = this.hx + Math.cos(th) * rx * r * 1.0, y0 = this.hy + Math.sin(th) * ry * r * .96 + ry * .06;
-        let ddx = x0 - cx, ddy = y0 - cy; const dl = Math.hypot(ddx, ddy) || 1; ddx /= dl; ddy /= dl;
-        ddy = ddy * .7 + .3; const d2 = Math.hypot(ddx, ddy); ddx /= d2; ddy /= d2;
+        // 頭頂の上半分に根元を散らす（つむじ寄りに多く）
+        const th = -Math.PI + .05 + Math.random() * (Math.PI - .1);
+        const r = Math.random() < .25 ? Math.random() * .6 : .78 + Math.random() * .22;
+        const x0 = this.hx + Math.cos(th) * rx * r, y0 = this.hy + Math.sin(th) * ry * r;
+        // 外向き＋下向きに生える
+        let ddx = Math.cos(th) * .8, ddy = Math.sin(th) * .55 + .65; const dl = Math.hypot(ddx, ddy) || 1; ddx /= dl; ddy /= dl;
         this.rx0[s] = x0; this.ry0[s] = y0; this.dx[s] = ddx; this.dy[s] = ddy;
         this.sl[s] = this.Lmax / (N - 1) * (.9 + Math.random() * .16);
-        this.len[s] = N; this.messy[s] = .55 + Math.random() * .45; this.ph[s] = Math.random() * 6.28;
+        this.len[s] = N; this.messy[s] = .35 + Math.random() * .4; this.ph[s] = Math.random() * 6.28;
         this.tone[s] = .72 + Math.random() * .5;
         this.layer[s] = Math.random() < .55 ? 1 : 0;
         order.push(s);
@@ -146,14 +146,13 @@
     }
     step(now, silent) {
       const { N, S, X, Y, PX, PY, hx, hy, rx, ry } = this;
-      const g = .32 * this.scale, damp = .935;
+      const g = .75 * this.scale, damp = .9;
       const t = now * .001;
       const p = this.ptr, R = 46 * Math.max(.8, this.scale), R2 = R * R;
       let cvx = 0, cvy = 0, comb = false;
       if (p.on && now - p.t < 120) { cvx = clamp(p.x - p.px, -40, 40); cvy = clamp(p.y - p.py, -40, 40); comb = Math.abs(cvx) + Math.abs(cvy) > .3; }
       if (p.on) { p.px = lerp(p.px, p.x, .5); p.py = lerp(p.py, p.y, .5); }
-      const irx = 1 / (rx * 1.03), iry = 1 / (ry * 1.03);
-      const tr = this.target, cut = this.cutY, wind = this.wind;
+            const tr = this.target, cut = this.cutY, wind = this.wind;
       for (let s = 0; s < S; s++) {
         const b = s * N, L = this.sl[s], len = this.len[s];
         X[b] = this.rx0[s]; Y[b] = this.ry0[s];
@@ -167,7 +166,7 @@
           x += vx + (Math.sin(t * .9 + y * .012 + this.ph[s] * .3) * .018 + wind) * (i / N);
           y += vy + g;
           // 曲げの硬さ（根元ほど強い）
-          const kb = .16 * (1 - i / N) + .015;
+          const u = 1 - i / N, kb = .06 * u * u * u + .002;
           x += (2 * X[k - 1] - X[k - 2] - x) * kb; y += (2 * Y[k - 1] - Y[k - 2] - y) * kb;
           // くし
           if (comb) {
@@ -183,8 +182,6 @@
           let ex = x - X[k - 1], ey = y - Y[k - 1]; const d = Math.sqrt(ex * ex + ey * ey) || 1;
           x = X[k - 1] + ex / d * L; y = Y[k - 1] + ey * L / d;
           // 頭との衝突
-          const qx = (x - hx) * irx, qy = (y - hy) * iry, q = qx * qx + qy * qy;
-          if (q < 1) { const sq = 1 / Math.sqrt(q || 1e-4); x = hx + (x - hx) * sq; y = hy + (y - hy) * sq; }
           X[k] = x; Y[k] = y;
           // 染まる（根元から毛先へ）
           if (dyeActive && now > this.dyeT[s] + i * 70) {
@@ -250,7 +247,7 @@
       const order = this.order;
       for (let oi = 0; oi < order.length; oi++) {
         const s = order[oi]; const b = s * N, len = this.len[s], m = this.messy[s], L = this.sl[s];
-        const amp = 6 * this.scale * m, ph = this.ph[s];
+        const amp = 3.2 * this.scale * m, ph = this.ph[s];
         for (let i = 0; i < len; i++) {
           const k = b + i; let x = X[k], y = Y[k];
           if (i > 1 && amp > .2) {
@@ -305,7 +302,10 @@
     }
     frame(now) {
       const t0 = performance.now();
-      this.step(now); this.draw(now);
+      const dt = this.lastNow ? now - this.lastNow : 16.7; this.lastNow = now;
+      const n = dt > 26 ? 2 : 1;
+      for (let i = 0; i < n; i++) this.step(now);
+      this.draw(now);
       // 重い端末では本数を減らす
       if (++this.frames > 20 && this.frames < 140) {
         this.slow = lerp(this.slow, performance.now() - t0, .1);
@@ -319,7 +319,7 @@
      ========================================================= */
   const fv = $('#fv'), stage = $('#fvStage'), mirror = $('#mirror'), canvas = $('#hairCanvas');
   const comb = $('#comb'), cutline = $('#cutline'), cutLabel = $('#cutLabel');
-  const hair = new Hair(canvas, { count: 2400, countSm: 1000, intro: true, cut: true });
+  const hair = window.__hair = new Hair(canvas, { count: 2400, countSm: 1000, intro: true, cut: true });
   let fvP = 0, lastScroll = scrollY, lastLen = -1;
 
   // 色のチップ

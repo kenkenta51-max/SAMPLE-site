@@ -23,6 +23,7 @@ ul,ol{list-style:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--yellow)}
 .wrap{width:min(100% - 48px,1200px);margin-inline:auto}
 .pc{display:inline}
+.sp{display:none}
 
 /* ---------- 共通パーツ ---------- */
 .h2{font-family:var(--disp);font-weight:400;font-size:clamp(28px,3.4vw,50px);line-height:1.32;letter-spacing:.01em}
@@ -328,6 +329,7 @@ ul,ol{list-style:none}
   :root{--hd:58px}
   .wrap{width:calc(100% - 32px)}
   .pc{display:none}
+  .sp{display:inline}
   .hd{padding:0 12px;gap:10px}
   .hd-brand{font-size:17px;gap:6px}
   .hd-brand svg{width:36px;height:32px}
@@ -343,7 +345,7 @@ ul,ol{list-style:none}
   .fv-title{margin:12px 0 8px;font-size:min(10.4vw,44px);-webkit-text-stroke:2.5px var(--ink);text-shadow:4px 4px 0 var(--ink)}
   .fv-lead{font-size:12.5px;line-height:1.75}
   .fv-cta{position:fixed;display:none}
-  .fv-window{left:30px;right:14px;width:auto;top:322px;bottom:78px;border-width:3px;border-radius:999px 999px 26px 26px / 170px 170px 26px 26px}
+  .fv-window{left:30px;right:14px;width:auto;top:240px;bottom:78px;border-width:3px;border-radius:999px 999px 26px 26px / 170px 170px 26px 26px}
   .fv-win-label{font-size:10.5px;padding:5px 14px;top:-16px;letter-spacing:.12em}
   .fv-hit{inset:24px 10px 70px}
   .fv-pick{bottom:12px;gap:8px}
