@@ -18,6 +18,7 @@ button,input,select{font:inherit;color:inherit}
 h1,h2,h3{text-wrap:balance;font-weight:inherit}
 p{text-wrap:pretty}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.nw{white-space:nowrap;display:inline-block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--kinari);color:var(--ink);padding:10px 16px}
 .skip:focus{left:8px}
@@ -109,7 +110,7 @@ p{text-wrap:pretty}
 .fv-meta{font-size:.76rem;letter-spacing:.16em;line-height:1.8;color:var(--gold);border-left:2px solid var(--shu);padding-left:12px;margin-bottom:22px}
 .fv-lead{font:500 .92rem/2 var(--mincho);margin-bottom:22px;opacity:.92}
 .fv-price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid rgba(244,236,220,.25);border-bottom:1px solid rgba(244,236,220,.25);padding:12px 0;margin-bottom:18px}
-.fv-price-name{font:800 1.05rem/1.4 var(--mincho);letter-spacing:.08em}
+.fv-price-name{font:800 1rem/1.4 var(--mincho);letter-spacing:.02em;white-space:nowrap}
 .fv-price-name small{display:block;font:500 .72rem/1.4 var(--sans);letter-spacing:.2em;color:var(--gold)}
 .fv-price-yen{font:800 2.4rem/1 var(--mincho);letter-spacing:.02em}
 .fv-price-yen small{font:500 .7rem/1 var(--sans);margin-left:4px;letter-spacing:.1em}
@@ -505,4 +506,5 @@ p{text-wrap:pretty}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
   .fv-h1 span{clip-path:none}
+  .fv-hint,.fv-scroll::after{display:none}
 }

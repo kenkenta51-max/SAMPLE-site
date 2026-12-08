@@ -666,6 +666,6 @@
   const first = () => spines.find(s => s.game && s.game.id === 'neko');
   const start = () => { if (!reduce) setTimeout(() => pull(first(), { first: true }), Math.max(0, 1050 - (performance.now() - t0))); else pull(first(), { first: true }); };
   // 書体が届いたら背表紙を描き直す（届かなくても始める）
-  const fontsOk = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('20px "DotGothic16"'), new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
-  fontsOk.then(() => { spines.forEach(paintSpine); }).finally(start);
+  const fontsOk = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('20px "DotGothic16"'), document.fonts.load('40px "Dela Gothic One"'), document.fonts.ready]), new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
+  fontsOk.then(() => { build(); layoutShelf(); }).finally(start);
 })();

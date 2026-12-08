@@ -449,3 +449,4 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .keep-btn { white-space: nowrap; }
 @media (max-width: 759px) { .fv-key { display: none; } }
 .plate-title { grid-column: 1; grid-row: 1 / span 2; } .plate-date, .plate-sub { grid-column: 2; } @media (max-width: 759px) { .plate-title, .plate-date, .plate-sub { grid-column: 1; grid-row: auto; } .plate-title { order: -1; } }
+@media (max-width: 759px) { .pc-title { font-size: 23px; } .postcard > * { min-width: 0; } .postcard { grid-template-columns: minmax(0, 1fr); } }

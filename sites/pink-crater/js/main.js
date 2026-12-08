@@ -357,7 +357,7 @@
         this.drawCone(ctx, c.x, c.y, c.s, c.rot, fa);
       }
       // ポインターの位置に、落とす前のコーン
-      if (this.o.ghost && this.ptr.inside && fine) {
+      if (this.o.ghost && this.ptr.inside && fine && this.o.ghost(this.ptr.x, this.ptr.y)) {
         const gy = this.surfAt(this.ptr.x);
         if (this.ptr.y < gy - 70) {
           ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(58,30,24,.35)'; ctx.lineWidth = 1.5;
@@ -448,7 +448,7 @@
       ground: groundFn,
       crust: (W, H) => (W < 700 ? 64 : Math.max(80, H * .11)),
       zig: mobile ? [18, 30, 6, 12] : [24, 44, 8, 16],
-      ghost: true, spawnY: () => 120,
+      ghost: (x, y) => { const fb = fv.getBoundingClientRect(), cb = copy.getBoundingClientRect(); return !(x < cb.right - fb.left + 30 && y < cb.bottom - fb.top + 40); },
       halftone: (W, H) => {
         if (W >= 700) return { cx: W * .98, cy: H * .12, R: Math.min(W * .6, H), y0: 92, y1: H * .75 };
         const cb = copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top;
@@ -466,11 +466,14 @@
         : [{ t: 80, x: .7, s: 1.7, vy: 9 }, { t: 1250, x: .86, s: 1, vy: 7 }, { t: 1900, x: .56, s: .9, vy: 7 }],
       onImpact: () => { title.classList.remove('hit'); void title.offsetWidth; title.classList.add('hit'); }
     });
-    if (mobile) {
-      // スマホ：見出しの下から落とす
-      const origDrop = fvMoon.drop.bind(fvMoon);
-      fvMoon.drop = (x, y, s, vy) => origDrop(x, Math.max(y == null ? 0 : y, copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 96), s, vy);
-    }
+    // 見出しの上を横切らないよう、見出しの範囲では見出しの下から落とす
+    const origDrop = fvMoon.drop.bind(fvMoon);
+    fvMoon.drop = (x, y, s, vy) => {
+      const fb = fv.getBoundingClientRect(), cb = copy.getBoundingClientRect(), hb = hint.getBoundingClientRect();
+      let yy = y == null ? (innerWidth < 700 ? 0 : hb.bottom - fb.top + 50) : y;
+      if (x < cb.right - fb.left + 30 && yy < cb.bottom - fb.top + 90) yy = cb.bottom - fb.top + (innerWidth < 700 ? 96 : 90);
+      origDrop(x, yy, s, vy);
+    };
     const placeHint = () => { if (innerWidth < 700) hint.style.top = (copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 14) + 'px'; else hint.style.top = ''; };
     let drops = 0;
     const hintText = $('#fvHintText');
@@ -478,7 +481,7 @@
       drops++;
       if (drops % 6 === 0) {
         // 6個ごとに、チョコの流星群
-        for (let k = 0; k < 11; k++) fvMoon.introQ.push({ t: performance.now() - fvMoon.t0 + k * 110 + Math.random() * 80, x: .08 + Math.random() * .86, s: rnd(.55, .85), vy: rnd(5, 9) });
+        for (let k = 0; k < 11; k++) fvMoon.introQ.push({ t: performance.now() - fvMoon.t0 + k * 110 + Math.random() * 80, x: innerWidth < 700 ? .08 + Math.random() * .84 : .5 + Math.random() * .46, s: rnd(.55, .85), vy: rnd(5, 9) });
         fvMoon.introQ.sort((a, b) => a.t - b.t);
         fvMoon.cones.length = Math.min(fvMoon.cones.length, 2);
         hintText.textContent = '流星群！　また6個落とすと、もう一度';

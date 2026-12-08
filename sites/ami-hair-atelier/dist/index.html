@@ -124,15 +124,12 @@
       <p>カットの目安は「切った日」ではなく「2か月後」。<br>毛先が肩に当たってはねる位置、えり足の伸びる速さまで見て、長さを決めます。</p>
     </div>
     <div class="len-board">
-      <div class="len-ruler" aria-hidden="true">
-        <span class="len-crown">つむじ</span>
-        <span class="len-mark" style="--y:22%">あご</span>
-        <span class="len-mark" style="--y:48%">鎖骨</span>
-        <span class="len-mark" style="--y:86%">肩甲骨</span>
-        <svg class="len-sil" viewBox="0 0 120 400" preserveAspectRatio="none"><path d="M60 8c-26 0-40 22-40 50 0 20 6 34 14 44l-2 14c-14 4-28 10-30 24v266h116V140c-2-14-16-20-30-24l-2-14c8-10 14-24 14-44 0-28-14-50-40-50z" fill="#e3d8c5"/><path d="M60 6c-30 0-44 24-44 54v20c-4 30-6 56-6 70 0 0 6 0 12-6v-74 74c8 6 18 8 38 8s30-2 38-8v-74 74c6 6 12 6 12 6 0-14-2-40-6-70V60c0-30-14-54-44-54z" fill="#8c6a52" opacity=".55"/></svg>
+      <div class="len-tape" aria-hidden="true">
+        <p class="tape-cap">つむじからの長さ（cm）</p>
+        <div class="tape"><span class="tape-n" style="top:10px">20</span><span class="tape-n tape-n--key" style="top:140px">25</span><span class="tape-n" style="top:270px">30</span><span class="tape-n tape-n--key" style="top:400px">35</span><span class="tape-n" style="top:530px">40</span><span class="tape-n" style="top:660px">45</span><span class="tape-n tape-n--key" style="top:790px">50</span><span class="tape-n" style="top:920px">55</span></div>
       </div>
       <ol class="len-rows">
-      <li class="len-item len-item--bob" style="--y:22%">
+      <li class="len-item len-item--bob" style="--y:140px" data-mark="あご・25cm">
         <figure><img src="assets/img/short.webp" alt="あご下で内側に丸くおさまる、ベージュブラウンのボブの後ろ姿" width="1100" height="1375" loading="lazy"></figure>
         <div class="len-text">
           <h3>ボブ<span>あごの下〜首のつけ根</span></h3>
@@ -144,7 +141,7 @@
           <p>えり足を短く締めて、表面を長めに残す。伸びても重さが下に落ちるので、はねずに丸く戻ります。</p>
         </div>
       </li>
-      <li class="len-item len-item--mid" style="--y:48%">
+      <li class="len-item len-item--mid" style="--y:400px" data-mark="鎖骨・35cm">
         <figure><img src="assets/img/medium.webp" alt="鎖骨にかかるチェスナットブラウンのミディアムヘア、毛先に軽い動きのある後ろ姿" width="1100" height="1375" loading="lazy"></figure>
         <div class="len-text">
           <h3>ミディアム<span>鎖骨〜肩下5cm</span></h3>
@@ -156,7 +153,7 @@
           <p>いちばん「はねる」長さ。肩に当たる毛先だけ段を入れて、外はねを「くせ」ではなく「動き」に見せます。</p>
         </div>
       </li>
-      <li class="len-item len-item--long" style="--y:86%">
+      <li class="len-item len-item--long" style="--y:790px" data-mark="肩甲骨・50cm">
         <figure><img src="assets/img/long.webp" alt="背中の中ほどまでのローズブラウンのロングヘア、ゆるいウェーブの後ろ姿" width="1100" height="1375" loading="lazy"></figure>
         <div class="len-text">
           <h3>ロング<span>肩甲骨より下</span></h3>
@@ -272,7 +269,7 @@
       <h2 class="h2 h2--v" id="firstTitle"><span>初めての方へ、</span><span>当日の120分。</span></h2>
       <div class="first-intro">
         <p>カット＋カラーの日を例に、ご予約から仕上がりまでを時間どおりに並べました。<br>なりたい写真がなくても大丈夫です。「伸ばしかけ」「朝が苦手」など、言葉で十分です。</p>
-        <figure><img src="assets/img/salon-craft.webp" alt="窓辺の席で、美容師がコームで髪をすくい、毛先にはさみを入れている後ろ姿" width="1400" height="933" loading="lazy"></figure>
+        <figure><img src="assets/img/salon-craft.webp" alt="真鍮のアーチ鏡の前、オリーブ色の椅子に座ったお客さまの毛先を、美容師がコームとはさみで切っている後ろ姿" width="1400" height="933" loading="lazy"></figure>
       </div>
     </div>
     <ol class="timeline">
@@ -300,7 +297,7 @@
     </div>
     <div class="staff-list">
       <article class="person person--lead">
-        <figure><img src="assets/img/staff1.webp" alt="窓辺の席で、お客さまの髪をブローしている青井の仕事中の姿" width="1100" height="1375" loading="lazy"></figure>
+        <figure><img src="assets/img/staff1.webp" alt="アーチ鏡の並ぶ店内で、オリーブ色の椅子のお客さまの髪をブローしている青井" width="1100" height="1375" loading="lazy"></figure>
         <div class="person-body">
           <p class="person-role">店主・カラー担当</p>
           <h3>青井 ゆかり<span>あおい ゆかり</span></h3>
@@ -328,7 +325,7 @@
         </div>
       </article>
       <article class="person">
-        <figure><img src="assets/img/staff3.webp" alt="コームで髪をすくい、毛先を整える小野の手元" width="1100" height="1375" loading="lazy"></figure>
+        <figure><img src="assets/img/staff3.webp" alt="ロングヘアの毛先をコームでとかし、指にはさんで長さを確かめる小野の手元" width="1100" height="1375" loading="lazy"></figure>
         <div class="person-body">
           <p class="person-role">スタイリスト</p>
           <h3>小野 ひなた<span>おの ひなた</span></h3>

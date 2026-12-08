@@ -305,7 +305,7 @@
       // 重い端末では本数を減らす（rAF間隔の中央値で判定）
       if (this.ivals.length >= 30) {
         const v = this.ivals.slice().sort((x, y) => x - y)[15]; this.ivals.length = 0;
-        if (v > 24 && this.S > 320) {
+        if (v > 24 && this.S > 320 && !/noadapt/.test(location.search)) {
           this.S = Math.max(320, Math.round(this.S * .6));
           this.order = this.order.filter(s => s < this.S);
         }

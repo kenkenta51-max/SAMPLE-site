@@ -279,7 +279,7 @@
       const x = x0 + Math.random() * (x1 - x0), u = (x - (x0 + x1) / 2) / ((x1 - x0) / 2);
       q.hx = x; q.hy = WIN.pick - 8 - Math.random() * heap * Math.max(.06, 1 - u * u);
     });
-    ready = true; idleDrawn = false;
+    ready = true; idleDrawn = false; maxV = 99;
   }
 
   function setPicker(i) { pickBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); }

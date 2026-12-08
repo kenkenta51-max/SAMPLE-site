@@ -109,8 +109,6 @@
       gradient: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uVelocity;
         void main(){float L=texture2D(uPressure,vL).x;float R=texture2D(uPressure,vR).x;float T=texture2D(uPressure,vT).x;float B=texture2D(uPressure,vB).x;vec2 v=texture2D(uVelocity,vUv).xy-vec2(R-L,T-B);gl_FragColor=vec4(v,0.,1.);}`,
       scale: `${HEAD}uniform sampler2D uTarget;uniform float value;void main(){gl_FragColor=value*texture2D(uTarget,vUv);}`,
-      stats: `${HEAD}uniform sampler2D uDye;uniform float top;
-        void main(){vec2 uv=vec2(vUv.x,mix(top,1.,vUv.y));vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float s=d.x+d.y+d.z+1e-4;gl_FragColor=vec4(d/s*step(.12,s),1.);}`,
       display: `${HEAD}uniform sampler2D uDye;uniform vec2 res;uniform vec2 dyeTexel;uniform float fvBottom;uniform float drip;uniform float time;uniform float dpr;
         uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
         float h1(float n){return fract(sin(n*91.7)*45758.5);}
@@ -185,20 +183,14 @@
     }
     function use(k) { gl.useProgram(P[k].p); return P[k].u; }
 
-    // 統計用（8bit）
-    const SN = 24;
-    const statTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, statTex);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SN, SN, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-    const statFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, statFb);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, statTex, 0);
-    const stat = { fb: statFb, w: SN, h: SN }, statBuf = new Uint8Array(SN * SN * 4);
+    const SN = 24, statBuf = new Uint8Array(SN * SN * 4);
 
     let W = 0, H = 0, FVH = 0, DRIP = 0, dpr = 1, vel, dye, divg, curlT, pres, aspect = 1, lowQ = false;
     const mobile = () => innerWidth < 760;
 
     function resize(keep) {
       const r = fv.getBoundingClientRect();
+      if (r.width < 20 || r.height < 20) return;
       dpr = lowQ ? .6 : Math.min(window.devicePixelRatio || 1, mobile() ? 1.5 : 1.75);
       FVH = r.height; DRIP = mobile() ? 120 : 190;
       W = r.width; H = FVH + DRIP;
@@ -273,24 +265,19 @@
     /* ---- 画面に見えている色の割合 ---- */
     const nums = $$('.mixcard-rows .num'), bars = $$('.mixcard-rows .bar i'), word = $('#mixWord');
     let shown = todayMix.slice(), current = todayMix.slice();
-    // WebGL2 では PBO＋フェンスで非同期に読み、描画を止めない
-    let pbo = null, fence = null;
-    if (isGL2) { pbo = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.bufferData(gl.PIXEL_PACK_BUFFER, statBuf.byteLength, gl.STREAM_READ); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); }
-    function readStats(sync) {
-      if (pbo && fence && !sync) {
-        if (gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) return;
-        gl.deleteSync(fence); fence = null;
-        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, statBuf); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
-        tally(); return;
+    // 描いた画面を小さく縮めて、色ごとの面積を数える（GPUからの直接の読み出しはしない）
+    const sc = document.createElement('canvas'); sc.width = SN; sc.height = SN;
+    const sctx = sc.getContext('2d', { willReadFrequently: true });
+    const PAL = [[15, 90, 58], [226, 56, 43], [255, 210, 63], [255, 251, 232]];
+    function readStats() {
+      sctx.clearRect(0, 0, SN, SN);
+      sctx.drawImage(canvas, 0, 0, canvas.width, Math.round(FVH * dpr), 0, 0, SN, SN);
+      const d = sctx.getImageData(0, 0, SN, SN).data;
+      for (let i = 0; i < d.length; i += 4) {
+        let best = 3, bd = 1e9;
+        for (let k = 0; k < 4; k++) { const dr = d[i] - PAL[k][0], dg = d[i + 1] - PAL[k][1], db = d[i + 2] - PAL[k][2], dd = dr * dr + dg * dg + db * db; if (dd < bd) { bd = dd; best = k; } }
+        statBuf[i] = best === 0 ? 255 : 0; statBuf[i + 1] = best === 1 ? 255 : 0; statBuf[i + 2] = best === 2 ? 255 : 0;
       }
-      const u = use('stats'); gl.uniform2f(u.texel, 1 / SN, 1 / SN);
-      gl.uniform1i(u.uDye, dye.read.attach(0)); gl.uniform1f(u.top, DRIP / H);
-      blit(stat);
-      if (pbo && !sync) {
-        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
-        fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); return;
-      }
-      gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, statBuf);
       tally();
     }
     function tally() {
@@ -384,11 +371,11 @@
       step(dt);
       render();
       statClock += dt;
-      if (statClock > .3 || fence) { if (!fence) statClock = 0; readStats(); }
+      if (statClock > .3) { statClock = 0; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);
     }
-    function staticFrame() { dripAmt = .32; render(); readStats(true); shown = current.slice(); updateCard(); }
+    function staticFrame() { dripAmt = .32; render(); readStats(); shown = current.slice(); updateCard(); }
     function setRun() {
       const should = visible && !document.hidden && !reduce;
       if (should && !running) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); }

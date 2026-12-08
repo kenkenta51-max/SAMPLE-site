@@ -99,8 +99,8 @@ br.sp{display:none}
 .fv-card small{font-size:12px;font-weight:700;color:var(--pink-d)}
 .fv-card b{font-family:var(--disp);font-weight:400;font-size:20px}
 .fv-card em{font-style:normal;font-size:13px;font-weight:700}
-.fv-scroll{position:absolute;left:var(--g);bottom:clamp(20px,4vh,40px);z-index:2;display:flex;align-items:center;gap:12px;color:var(--cream);font-size:13px;font-weight:700;letter-spacing:.1em;pointer-events:none}
-.fv-scroll::before{content:"";width:2px;height:36px;background:linear-gradient(var(--pink) 50%,var(--cream) 50%);animation:scrollbar 1.8s ease-in-out infinite}
+.fv-scroll{position:absolute;left:var(--g);bottom:clamp(20px,4vh,40px);z-index:2;display:flex;align-items:center;gap:12px;background:var(--choco);padding:8px 18px 8px 14px;border-radius:999px;color:var(--cream);font-size:13px;font-weight:700;letter-spacing:.1em;pointer-events:none}
+.fv-scroll::before{content:"";width:2px;height:22px;background:linear-gradient(var(--pink) 50%,var(--cream) 50%);animation:scrollbar 1.8s ease-in-out infinite}
 @keyframes scrollbar{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(.2);transform-origin:bottom}}
 
 /* ---------- お品書き ---------- */
@@ -352,6 +352,8 @@ br.sp{display:none}
   .shop-photo{grid-column:1/-1;grid-row:auto}
   .shop-map,.shop-info{grid-column:span 6}
   .menu-foot{grid-template-columns:1fr}
+  .size-note{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start}
+  .cone-photo{grid-row:1/6;margin-bottom:0}
 }
 
 /* ---------- スマホ ---------- */
@@ -399,6 +401,8 @@ br.sp{display:none}
   .mrow-price small{margin-top:0}
   .cut{width:54px;height:76px}
   .menu-foot{gap:40px;margin-top:48px}
+  .size-note{display:block}
+  .cone-photo{margin-bottom:24px}
   .topping-table th{white-space:normal;font-size:14px;padding-right:10px}
   .topping-table td{font-size:12.5px}
   .lab{padding-top:72px}

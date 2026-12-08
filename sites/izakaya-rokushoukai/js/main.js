@@ -317,7 +317,7 @@
     cloth = new Cloth(nCv, { labels: LABELS, inset: .03 / 1.06, len: .56, lenSp: .5 });
   } catch (e) { door.classList.add('no-gl'); }
   steam = new Steam(sCv, {
-    count: 110, size: 110, alpha: .05,
+    count: 120, size: 120, alpha: .07,
     src: () => { const [x, y, dw] = imgPt(.495, .49); return { cx: x, cy: y, rx: dw * .2, ry: dw * .06 }; }
   });
 
