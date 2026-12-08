@@ -369,7 +369,7 @@
   function placeTags(show) {
     tags.forEach((li, i) => {
       const [x, y] = imgPt(+li.dataset.x, +li.dataset.y);
-      const flip = x + li.offsetWidth > doorIn.clientWidth - 10;
+      const lw = li.offsetWidth, flip = x + lw > doorIn.clientWidth - 8 && x - lw > 8;
       li.classList.toggle('flip', flip);
       li.style.transform = `translate(${x}px,${y}px)` + (flip ? ' translateX(-100%)' : '');
       const on = show > i * .18 + .05;

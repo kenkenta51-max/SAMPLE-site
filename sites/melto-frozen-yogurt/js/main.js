@@ -252,7 +252,7 @@
       gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform2f(u.dyeTexel, dye.tx, dye.ty);
       gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, 0);
       blit(dye.write); dye.swap();
-      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .045); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
+      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .05); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
     }
 
     let dripAmt = 0;
@@ -277,35 +277,23 @@
     const statFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, statFb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, statTex, 0);
     const stat = { fb: statFb, w: SN, h: SN };
-    let pbo = null, fence = null;
-    if (isGL2) {
-      pbo = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo);
-      gl.bufferData(gl.PIXEL_PACK_BUFFER, statBuf.byteLength, gl.STREAM_READ);
-      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
-    }
+    // 集計は「前のフレームの終わりに描き、次のフレームの頭で読む」。描画が済んだあとに読むので待ちが出にくい
+    let statPending = false;
     function drawStats() {
       const u = use('stats'); gl.uniform2f(u.texel, 1 / SN, 1 / SN);
       gl.uniform1i(u.uDye, dye.read.attach(0)); gl.uniform1f(u.top, DRIP / H);
       blit(stat);
     }
     function pollStats() {
-      if (!fence) return;
-      const st = gl.clientWaitSync(fence, 0, 0);
-      if (st !== gl.ALREADY_SIGNALED && st !== gl.CONDITION_SATISFIED) return;
-      gl.deleteSync(fence); fence = null;
-      gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.getBufferSubData(gl.PIXEL_PACK_BUFFER, 0, statBuf); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
+      if (!statPending) return;
+      statPending = false;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, stat.fb);
+      gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, statBuf);
       tally(); rebalance();
     }
     function readStats(sync) {
-      if (fence) return;
       drawStats();
-      if (pbo && !sync) {
-        gl.bindBuffer(gl.PIXEL_PACK_BUFFER, pbo); gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null);
-        fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
-        return;
-      }
-      gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, statBuf);
-      tally(); rebalance();
+      if (sync) { statPending = true; pollStats(); } else statPending = true;
     }
     // 目標の比率（はじめは日付の配合）。なぞった色は少しずつ目標に取り込むが、どの色も15%は残す
     let target = todayMix.slice(), bias = [1, 1, 1], touched = 0;
@@ -315,10 +303,8 @@
         target = target.map(t => Math.max(18, t)); const ts = target.reduce((a, b) => a + b, 0); target = target.map(t => t / ts * 100);
         touched--;
       }
-      bias = bias.map((b, i) => {
-        const want = Math.pow(target[i] / Math.max(current[i], 2), 1.3);
-        return Math.min(5, Math.max(.35, b * .4 + want * .6));
-      });
+      // 積分的に効かせる：足りない色ほど境目で勝ちやすくなり、目標の面積へ戻っていく
+      bias = bias.map((b, i) => Math.min(8, Math.max(.25, b * Math.pow(target[i] / Math.max(current[i], 1), .6))));
     }
     function tally() {
       const s = [0, 0, 0];
@@ -390,6 +376,7 @@
     }
     function frame(nowT) {
       raf = 0;
+      pollStats();
       const raw = (nowT - last) / 1000; last = nowT;
       // 1回の計算は1/60秒まで。遅い端末では2回に分ける（大きな刻みは色の面積が崩れる）
       const subs = raw > 1 / 40 ? 2 : 1, dt = Math.min(raw / subs, 1 / 60); time += dt * subs;
@@ -415,7 +402,6 @@
       for (let i = 0; i < subs; i++) step(dt);
       render();
       statClock += dt * subs;
-      pollStats();
       if (statClock > 1) { statClock = 0; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);

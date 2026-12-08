@@ -439,8 +439,10 @@ p{text-wrap:pretty}
   .fv-price-yen{font-size:2rem}
   .fv-tel{display:none}
   .btn{min-height:54px}
-  .tags li b{font-size:.82rem}.tags li{font-size:.72rem}
-  .tags li::after{width:22px}
+  .tags li b{font-size:.78rem;padding:2px 5px 2px 7px}.tags li{font-size:.68rem}.tags li span{padding:2px 7px 2px 0}
+  .tags li::after{width:18px;margin:0 4px 0 4px}
+  .tags li.up::after{width:30px;transform:rotate(32deg) translate(2px,2px)}
+  .tags li.up b,.tags li.up span{transform:translate(-4px,20px)}
   .compare{padding:84px 0}
   .compare-head,.reasons-head{grid-template-columns:1fr;gap:18px;margin-bottom:32px}
   .cmp{height:auto;aspect-ratio:3/4.4}
