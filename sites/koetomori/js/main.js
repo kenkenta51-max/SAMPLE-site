@@ -204,6 +204,11 @@
     const sh = document.createElement('canvas'); sh.width = sh.height = s;
     const so = sh.getContext('2d');
     so.drawImage(off, 0, 0); so.globalCompositeOperation = 'source-in'; so.fillStyle = '#2a1d14'; so.fillRect(0, 0, s, s);
+    // 影は外側だけ見せる（内側は窓の色で抜く）
+    const sx = Math.round(s * .022), sy = Math.round(s * .0275);
+    const sh2 = document.createElement('canvas'); sh2.width = sh2.height = s + Math.max(sx, sy);
+    const s2 = sh2.getContext('2d');
+    s2.drawImage(sh, sx, sy); s2.globalCompositeOperation = 'destination-out'; s2.drawImage(off, 0, 0);
     o.clearRect(0, 0, s, s);
     if (im && im.org) { o.drawImage(im.org, pad, pad, inner, inner); org = o.getImageData(0, 0, s, s).data; o.clearRect(0, 0, s, s); }
     const fs = Math.min(s * .12, s * .44 / [...f.word].length * 1.05);
@@ -231,7 +236,7 @@
       }
       pts.push(xi - s / 2, yi - s / 2); tones.push(t);
     }
-    return { shape: resample(pts, tones, N, step), shadow: sh };
+    return { shape: resample(pts, tones, N, step), shadow: sh2 };
   }
 
   function sampleWord(i, step) {
@@ -380,8 +385,8 @@
     // 影
     if (fa > .05 && shadows[cur]) {
       ctx.globalAlpha = .9 * fa * fa * (1 - e) * (1 - e);
-      const off = S * .022;
-      ctx.drawImage(shadows[cur], CX - S / 2 + off, CY - S / 2 + off * 1.25, S, S);
+      const sc = S / Math.round(S), sw = shadows[cur].width * sc;
+      ctx.drawImage(shadows[cur], CX - S / 2, CY - S / 2, sw, sw);
       ctx.globalAlpha = 1;
     }
     // 粒子（色ごとにまとめて描く）
