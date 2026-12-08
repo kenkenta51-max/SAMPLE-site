@@ -91,7 +91,7 @@
           vec4 r=manual>.5?bil(uSource,c,dyeTexel):texture2D(uSource,c);gl_FragColor=r/(1.+dissipation*dt);}`,
       sharpen: `${HEAD}uniform sampler2D uTarget;uniform float k;uniform vec4 bias;
         void main(){vec3 d=clamp(texture2D(uTarget,vUv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);vec4 v=vec4(d,cr);
-          vec4 p=v*v*v*bias;float sp=p.x+p.y+p.z+p.w+1e-5;vec4 s=p/sp;vec3 o=mix(d,s.xyz,k);
+          vec4 p=v*bias;float sp=p.x+p.y+p.z+p.w+1e-5;vec4 s=p/sp;vec3 o=mix(d,s.xyz,k);
           float sum=o.x+o.y+o.z;if(sum>1.)o/=sum;gl_FragColor=vec4(o,1.);}`,
       stats: `${HEAD}uniform sampler2D uDye;uniform float top;
         void main(){vec2 uv=vec2(vUv.x,mix(top,1.,vUv.y));vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);
@@ -252,7 +252,7 @@
       gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform2f(u.dyeTexel, dye.tx, dye.ty);
       gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, 0);
       blit(dye.write); dye.swap();
-      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .06); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
+      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .12); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
     }
 
     let dripAmt = 0;
