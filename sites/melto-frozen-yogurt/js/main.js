@@ -403,7 +403,7 @@
       for (let i = 0; i < subs; i++) step(dt);
       render();
       statClock += dt * subs;
-      if (statClock > 1 && !statPending) { statClock = 0; readStats(); }
+      if (statClock > .5 && !statPending) { statClock = 0; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);
     }

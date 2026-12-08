@@ -231,7 +231,7 @@
     g.fillStyle = r; g.fillRect(0, 0, 64, 64); return c;
   })();
   class Steam {
-    constructor(canvas, o) { this.c = canvas; this.g = canvas.getContext('2d'); this.o = o; this.ps = []; this.cap = 1; this.t = 0; this.ptr = { x: -9999, y: -9999, vx: 0, vy: 0, on: false }; this.rate = 1; this.resize(); }
+    constructor(canvas, o) { this.c = canvas; this.g = canvas.getContext('2d'); this.o = o; this.ps = []; this.cap = 1; this.t = 0; this.ptr = { x: -9999, y: -9999, vx: 0, vy: 0, on: false }; this.rate = 1; this.comp = 0; this.resize(); }
     resize() {
       const r = this.c.getBoundingClientRect(); const mobile = innerWidth < 760;
       this.dpr = .5; // 湯気はやわらかいので半分の解像度で十分
@@ -245,7 +245,11 @@
       const em = this.o.emit;
       if (em && Math.random() < .6) { // 細い筋：決まった数か所から続けて立てる
         const e = em[(Math.random() * em.length) | 0];
-        this.ps.push({ x: src.cx + e * src.rx + (Math.random() - .5) * 10, y: src.cy + (Math.random() - .5) * src.ry * .6, vx: 0, vy: -(40 + Math.random() * 20), age: 0, life: 2.4 + Math.random() * 1.8, s: s * (.22 + Math.random() * .16), seed: e * 40, w: true });
+        let ex = src.cx + e * src.rx * .9 + (Math.random() - .5) * 10, ey = Math.max(src.cy, (src.hem || 0) + 14) + Math.random() * src.ry * .8;
+        if (src.hem && Math.random() < .45) { // のれんの隙間から
+          ex = this.W * (.25 + ((Math.random() * 3) | 0) * .25) + (Math.random() - .5) * 8; ey = src.hem * (.62 + Math.random() * .4);
+        }
+        this.ps.push({ x: ex, y: ey, vx: 0, vy: -(40 + Math.random() * 20), age: 0, life: 2.4 + Math.random() * 1.8, s: s * (.22 + Math.random() * .16), seed: e * 40, w: true });
         return;
       }
       this.ps.push({ x: src.cx + Math.cos(a) * src.rx * rr, y: (y0 ?? src.cy + Math.sin(a) * src.ry * rr), vx: 0, vy: -(18 + Math.random() * 30), age: 0, life: 3 + Math.random() * 3.5, s: s * (.6 + Math.random() * .6), seed: Math.random() * 100 });
@@ -279,6 +283,10 @@
       for (const p of this.ps) {
         const k = p.age / p.life; const a = p.w ? Math.min(.16 * this.cap, Math.sin(Math.PI * Math.min(1, k * 1.6)) * (1 - k) * .3 * alpha) : Math.min(.05 * this.cap, Math.sin(Math.PI * k) * this.o.alpha * alpha * .8);
         let aa = a;
+        if (p.w && this.comp > 0) { // 上ほど薄くなるマスクを、開幕だけ打ち消す
+          const f = 1 - p.y / this.H, m = f < .38 ? 1 : f < .52 ? 1 - (f - .38) / .14 * .55 : f < .75 ? .45 - (f - .52) / .23 * .23 : .22 - (f - .75) / .25 * .1;
+          aa = Math.min(.34, aa * (1 + (1 / Math.max(.12, m) - 1) * this.comp));
+        }
         if (P.on) { const d = Math.hypot(p.x - P.x, p.y - P.y); if (d < R) aa *= .45 + .55 * d / R; }
         if (aa <= .002) continue;
         const s = p.s * (1 + k * (p.w ? 2.4 : 1.8));
@@ -328,7 +336,7 @@
   } catch (e) { door.classList.add('no-gl'); }
   steam = new Steam(sCv, {
     count: 130, size: 120, alpha: .06, emit: [-.62, -.25, .1, .42, .7],
-    src: () => { const [x, y, dw] = imgPt(.495, .49); return { cx: x, cy: y, rx: dw * .2, ry: dw * .06 }; }
+    src: () => { const [x, y, dw] = imgPt(.495, .49); return { cx: x, cy: y, rx: dw * .2, ry: dw * .06, hem: prog < .3 ? doorIn.clientHeight * (innerWidth < 760 ? .5 : .56) : 0 }; }
   });
 
   fontsReady.then(() => {
@@ -414,6 +422,7 @@
       const late = sstep(.3, 1, prog);
       steam.rate = Math.min(1.25 + boot * .55, 1 + boot * .8 + late * .15);
       steam.cap = 1 + boot * 1.6 * (1 - late);
+      steam.comp = (.55 + boot * .45) * (1 - sstep(.05, .3, prog));
       steam.step(dt); steam.draw((1.15 + boot * 1.4) * (1 - sstep(.45, 1, prog) * .5));
     });
   }
