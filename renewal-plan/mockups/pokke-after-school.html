@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Maru Gothic",sans-serif;background:#fff4c9;color:#1e3aa8;overflow:hidden;height:100vh}
+.hd{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 44px;z-index:5}
+.logo{font-weight:900;font-size:28px;letter-spacing:-.02em}.logo small{font-size:11px;margin-left:8px;letter-spacing:.1em}
+.nav{display:flex;gap:26px;font-weight:700;font-size:14px;align-items:center}.nav .b{background:#1e3aa8;color:#fff;padding:12px 20px;border-radius:999px}
+.lockers{position:absolute;left:44px;right:44px;top:92px;bottom:40px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:14px;background:#e9b949;padding:14px;border-radius:18px;box-shadow:inset 0 0 0 4px #c99a2e}
+.box{background:#d79a2a;border-radius:8px;position:relative;overflow:hidden;box-shadow:inset 0 10px 18px rgba(0,0,0,.25)}
+.box .nm{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#fff;border-radius:4px;font-size:12px;padding:2px 10px;color:#333;font-family:"Kiwi Maru";white-space:nowrap;z-index:2;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.box img{width:100%;height:100%;object-fit:cover}
+.box .bag{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:54%;height:52%;border-radius:12px 12px 6px 6px}
+.copy{grid-column:2/5;grid-row:1/3;background:#fffdf6;border-radius:10px;display:flex;flex-direction:column;justify-content:center;padding:0 44px;box-shadow:inset 0 0 0 3px #1e3aa8}
+.time{font-weight:900;font-size:15px;color:#e5533d;display:flex;align-items:center;gap:10px}.time b{font-size:28px;background:#1e3aa8;color:#fff;border-radius:8px;padding:2px 10px;font-family:monospace;letter-spacing:.05em}
+h1{font-weight:900;font-size:62px;line-height:1.28;margin:16px 0 12px}
+h1 span{color:#e5533d}
+.copy p{font-weight:700;font-size:15px;line-height:1.9;color:#33449a}
+.cta{margin-top:18px;display:flex;gap:12px}.cta a{background:#1e3aa8;color:#fff;padding:14px 24px;border-radius:999px;font-size:15px}.cta a+a{background:#fff;color:#1e3aa8;box-shadow:inset 0 0 0 2px #1e3aa8}
+.open{position:absolute;z-index:3;background:#e5533d;color:#fff;font-weight:900;font-size:12px;padding:6px 10px;border-radius:999px;right:-6px;bottom:10px}
+@media (max-width:600px){
+ .hd{padding:14px 16px}.nav a:not(.b){display:none}.nav .b{font-size:12px;padding:8px 14px}.logo{font-size:22px}.logo small{display:none}
+ .lockers{left:10px;right:10px;top:62px;bottom:14px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,1fr);gap:8px;padding:8px}
+ .copy{grid-column:1/4;grid-row:2/4;padding:0 18px}
+ .time b{font-size:20px}.time{font-size:12px}
+ h1{font-size:34px;margin:10px 0 6px}.copy p{font-size:12px;line-height:1.7}
+ .cta a{padding:11px 14px;font-size:12.5px}
+ .box .nm{font-size:10px;padding:1px 6px}
+ .hide-sp{display:none}
+}
+</style></head><body>
+<header class="hd"><div class="logo">pokke.<small>ポッケ放課後クラブ</small></div><nav class="nav"><a>ポッケの一日</a><a>あそび</a><a>安心の仕組み</a><a>料金・入会</a><a class="b">見学を予約</a></nav></header>
+<div class="lockers">
+ <div class="box"><span class="nm">はると</span><img src="img/po-1.jpg" alt=""></div>
+ <div class="copy"><span class="time"><b>14:30</b> いま、ただいまの時間。</span>
+  <h1>きょうは、<br><span>なにしてあそぶ？</span></h1>
+  <p>ランドセルを置いたら、ここからはきみの時間。<br>つくる・走る・ぼーっとする。決めるのは、こどもです。</p>
+  <div class="cta"><a>ポッケの一日を見る</a><a>料金・入会のこと</a></div></div>
+ <div class="box"><span class="nm">ゆい</span><img src="img/po-2.jpg" alt=""><span class="open">そとあそび中</span></div>
+ <div class="box hide-sp"><span class="nm">そうた</span><div class="bag" style="background:#1e3aa8"></div></div>
+ <div class="box hide-sp"><span class="nm">めい</span><img src="img/po-3.jpg" alt=""></div>
+ <div class="box"><span class="nm">りく</span><div class="bag" style="background:#e5533d"></div></div>
+ <div class="box"><span class="nm">こはる</span><img src="img/po-4.jpg" alt=""></div>
+ <div class="box"><span class="nm">あおい</span><div class="bag" style="background:#3c8f5a"></div></div>
+ <div class="box hide-sp"><span class="nm">れん</span><div class="bag" style="background:#e5533d"></div></div>
+ <div class="box"><span class="nm">ひなた</span><img src="img/po-0.jpg" alt=""></div>
+ <div class="box"><span class="nm">きみの名前</span><span class="open" style="background:#1e3aa8;left:50%;right:auto;bottom:40%;transform:translateX(-50%)">あいてるよ</span></div>
+ <div class="box hide-sp"><span class="nm">つむぎ</span><div class="bag" style="background:#9a5cc6"></div></div>
+</div>
+</body></html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Dela+Gothic+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Space Mono",monospace;background:#0b0b0f;color:#f2f0e6;overflow:hidden;height:100vh}
+.hd{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;z-index:9;border-bottom:1px solid #26262e;background:#0b0b0f}
+.logo{font-family:"Dela Gothic One";font-size:24px;letter-spacing:.02em}.logo b{color:#e8ff2a}
+.nav{display:flex;gap:28px;font-size:12px;letter-spacing:.12em}
+.cart{border:1px solid #e8ff2a;color:#e8ff2a;padding:8px 14px;font-size:12px}
+.shelf{position:absolute;left:0;right:0;top:74px;bottom:150px;display:flex;align-items:flex-end;gap:6px;padding:0 40px;background:linear-gradient(#0b0b0f,#121219)}
+.shelf:after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:#2b2b35;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.sp{width:46px;flex:none;height:86%;border-radius:3px 3px 0 0;position:relative;display:flex;justify-content:center;padding-top:14px;writing-mode:vertical-rl;font-family:"DotGothic16";font-size:17px;letter-spacing:.08em;box-shadow:inset -6px 0 0 rgba(0,0,0,.25)}
+.sp small{font-family:"Space Mono";font-size:9px;position:absolute;bottom:12px;letter-spacing:.1em}
+.pulled{position:absolute;left:47%;top:96px;width:560px;height:66%;transform:translateX(-50%) rotate(-4deg);z-index:5;background:#16161d;border:2px solid #e8ff2a;box-shadow:0 0 0 6px #0b0b0f,0 30px 80px rgba(232,255,42,.18),0 40px 80px rgba(0,0,0,.7);overflow:hidden}
+.pulled img{width:100%;height:76%;object-fit:cover;display:block}
+.pulled .meta{padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.pulled .meta b{font-family:"Dela Gothic One";font-size:24px;font-weight:400}
+.pulled .meta span{font-size:11px;color:#9b9aa6}
+.pulled .tag{position:absolute;top:12px;left:12px;background:#ff3d8b;color:#fff;font-size:11px;padding:4px 8px;letter-spacing:.1em}
+.copy{position:absolute;left:40px;bottom:28px;z-index:6}
+.copy h1{font-family:"Dela Gothic One";font-weight:400;font-size:64px;line-height:1.1}
+.copy h1 span{color:#e8ff2a}
+.copy p{font-size:12px;color:#9b9aa6;margin-top:6px;letter-spacing:.06em}
+.side{position:absolute;right:40px;bottom:34px;z-index:6;text-align:right}
+.side .btn{display:inline-block;background:#e8ff2a;color:#0b0b0f;font-weight:700;padding:16px 26px;font-size:14px;letter-spacing:.08em}
+.side small{display:block;margin-top:10px;font-size:11px;color:#9b9aa6;letter-spacing:.1em}
+.hand{position:absolute;left:calc(47% + 250px);top:130px;z-index:7;font-size:11px;color:#0b0b0f;background:#e8ff2a;padding:6px 10px;letter-spacing:.1em}
+.cnt{position:absolute;right:40px;top:96px;z-index:6;font-size:11px;letter-spacing:.14em;color:#9b9aa6;text-align:right;line-height:1.8}
+.cnt b{color:#e8ff2a;font-size:28px;font-family:"Dela Gothic One";font-weight:400;display:block}
+@media (max-width:600px){
+ .hd{padding:14px 16px}.nav{display:none}.logo{font-size:20px}.cart{font-size:10px;padding:6px 10px}
+ .shelf{top:58px;bottom:300px;padding:0 10px;gap:4px;overflow:hidden}.sp{width:30px;font-size:12px}.sp small{display:none}
+ .pulled{left:50%;top:92px;width:300px;height:330px}.pulled .meta b{font-size:18px}.pulled .meta{padding:10px 12px}
+ .hand{left:auto;right:18px;top:88px}
+ .cnt{display:none}
+ .copy{left:16px;right:16px;bottom:120px}.copy h1{font-size:38px}
+ .side{left:16px;right:16px;bottom:26px;text-align:left}.side .btn{display:block;text-align:center}
+}
+</style></head><body>
+<header class="hd"><div class="logo">PLAY<b>RIOT</b></div><nav class="nav"><a>GAMES</a><a>今週のランキング</a><a>スタッフの推し</a><a>買い方</a></nav><a class="cart">CART [0]</a></header>
+<div class="shelf">
+ <div class="sp" style="background:#ff3d8b;height:80%">ネオンリフト<small>ACT</small></div>
+ <div class="sp" style="background:#2be0d0;color:#0b0b0f;height:84%">ビットブルーム<small>PZL</small></div>
+ <div class="sp" style="background:#e8ff2a;color:#0b0b0f">オーバードライブ<small>RCE</small></div>
+ <div class="sp" style="background:#5b3bff;height:78%">夜更かし探偵<small>ADV</small></div>
+ <div class="sp" style="background:#f2f0e6;color:#0b0b0f;height:88%">ポケットの宇宙<small>SIM</small></div>
+ <div class="sp" style="background:#ff6a2b;height:82%">カエル会議<small>PTY</small></div>
+ <div class="sp" style="background:#1d1d26;border:1px solid #444;height:80%">　<small></small></div>
+ <div class="sp" style="background:#1d1d26;border:1px solid #444;height:80%">　</div>
+ <div class="sp" style="background:#1d1d26;border:1px solid #444;height:80%">　</div>
+ <div class="sp" style="background:#1d1d26;border:1px solid #444;height:80%">　</div>
+ <div class="sp" style="background:#1d1d26;border:1px solid #444;height:80%">　</div>
+ <div class="sp" style="background:#1d1d26;border:1px solid #444;height:80%">　</div>
+ <div class="sp" style="background:#2be0d0;color:#0b0b0f;height:90%">深海ラジオ<small>ADV</small></div>
+ <div class="sp" style="background:#ff3d8b;height:84%">ドット農園<small>SIM</small></div>
+ <div class="sp" style="background:#e8ff2a;color:#0b0b0f;height:80%">10秒勇者<small>ACT</small></div>
+ <div class="sp" style="background:#5b3bff;height:86%">ねこ配達便<small>PZL</small></div>
+ <div class="sp" style="background:#f2f0e6;color:#0b0b0f;height:82%">影ふみ<small>ACT</small></div>
+ <div class="sp" style="background:#ff6a2b;height:88%">月面ゴルフ<small>SPT</small></div>
+ <div class="sp" style="background:#2be0d0;color:#0b0b0f;height:80%">あおぞら列車<small>SIM</small></div>
+ <div class="sp" style="background:#ff3d8b;height:86%">ピクセル番長<small>ACT</small></div>
+ <div class="sp" style="background:#e8ff2a;color:#0b0b0f;height:84%">迷路パン屋<small>PZL</small></div>
+ <div class="sp" style="background:#5b3bff;height:82%">ノイズの森<small>ADV</small></div>
+</div>
+<div class="pulled"><span class="tag">STAFF PICK #01</span><img src="img/pl-2-screen.jpg" alt=""><div class="meta"><b>NEON RIFT</b><span>ACTION ／ ¥2,400<br>夜のネオン街を、0.5秒で駆け抜けろ。</span></div></div>
+<span class="hand">◀ 棚から抜いて試遊</span>
+<div class="cnt">ON THE SHELF<b>128</b>INDIE TITLES</div>
+<div class="copy"><h1>退屈は、<span>棚に戻せ。</span></h1><p>店員が全部遊んでから並べる、インディーゲーム専門店。</p></div>
+<div class="side"><a class="btn">今夜の1本を引き抜く →</a><small>SPACE キーでランダムに1本</small></div>
+</body></html>

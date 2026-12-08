@@ -50,7 +50,7 @@ def main():
                 dest = target / relative
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(file, dest)
-        if site['slug'] == 'mirai-code-lab':
+        if site['slug'] == 'mirai-code-lab' and any((target / 'designs').glob('*.png')):
             archive = target / 'downloads' / 'MIRAI_CODE_LAB_sections_04-09.zip'
             archive.parent.mkdir(parents=True, exist_ok=True)
             with ZipFile(archive, 'w', ZIP_DEFLATED) as bundle:
