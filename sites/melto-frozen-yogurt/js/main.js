@@ -37,13 +37,15 @@
      FV：WebGL の流体（3色の濃度を移流させる）
      ========================================================= */
   const fv = $('#top'), canvas = $('#fluid'), cupEl = $('#fvCup'), stirZone = $('#stirZone');
-  let selected = 0;
+  let selected = 0, userPicked = false;
+  function setChip(k) {
+    selected = k;
+    $$('.chip').forEach(c => { const on = +c.dataset.color === k; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', on); });
+  }
   const fluid = initFluid();
 
   $$('.chip').forEach(b => b.addEventListener('click', () => {
-    selected = +b.dataset.color;
-    $$('.chip').forEach(c => { c.classList.toggle('is-on', c === b); c.setAttribute('aria-pressed', c === b); });
-    fv.style.setProperty('--sel', `var(--c${selected})`);
+    userPicked = true; setChip(+b.dataset.color);
     if (fluid) fluid.drop(selected);
   }));
   $('#btnStir').addEventListener('click', () => fluid && fluid.stir());
@@ -103,7 +105,7 @@
           vec2 v=texture2D(uVelocity,vUv).xy+f*dt;
           vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*3.)*300.;
           float col=.55+.45*sin(vUv.x*31.+sin(vUv.x*7.+time*.4)*2.);v.y-=melt*dt*col*(1.-smoothstep(.75,1.,vUv.y))*120.;
-          gl_FragColor=vec4(clamp(v,-1000.,1000.),0.,1.);}`,
+          float m=length(v);if(m>220.)v*=220./m;gl_FragColor=vec4(v,0.,1.);}`,
       pressure: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uDivergence;
         void main(){float L=texture2D(uPressure,vL).x;float R=texture2D(uPressure,vR).x;float T=texture2D(uPressure,vT).x;float B=texture2D(uPressure,vB).x;float d=texture2D(uDivergence,vUv).x;gl_FragColor=vec4((L+R+B+T-d)*.25,0.,0.,1.);}`,
       gradient: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uVelocity;
@@ -305,6 +307,8 @@
       if (blocked(e.target)) return;
       const [x, y] = toUv(e); Object.assign(pointer, { down: true, x, y, px: x, py: y, moved: 0, id: e.pointerId });
       lastInput = time; hideHint();
+      // 色を選んでいなければ、いま少ない色で描く
+      if (!userPicked) setChip(current.indexOf(Math.min(...current)));
     });
     addEventListener('pointermove', e => {
       const [x, y] = toUv(e);
@@ -312,8 +316,8 @@
         const dx = x - pointer.x, dy = y - pointer.y;
         pointer.moved += Math.hypot(dx * aspect, dy);
         const r = mobile() ? .0016 : .0011;
-        splatVel(x, y, dx * 3400, dy * 3400, r * 1.8);
-        if (pointer.moved > .02) splatDye(x, y, selected, r * .8, .75);
+        const f = Math.min(1, .03 / (Math.hypot(dx, dy) + 1e-6)); splatVel(x, y, dx * 3400 * f, dy * 3400 * f, r * 1.8);
+        if (pointer.moved > .02) splatDye(x, y, selected, r * 1.5, .85);
         pointer.x = x; pointer.y = y; lastInput = time;
       } else if (e.pointerType === 'mouse' && e.target.closest('.fv') && !blocked(e.target) && y > DRIP / H) {
         // ホバーだけでも、わずかに揺れる

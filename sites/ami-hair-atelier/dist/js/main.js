@@ -85,7 +85,7 @@
       const N = this.N = small ? 8 : 9;
       const S = this.S = keepCount || (small ? this.o.countSm : this.o.count);
       this.Lmax = Math.min(H * .64, rx * 5);
-      this.bobY = this.hy + ry * 1.12; this.midY = this.hy + ry * 2.05;
+      this.bobY = this.hy + ry * 1.3; this.midY = this.hy + ry * 2.05;
       this.floorY = H - 8;
       const n = S * N;
       this.X = new Float32Array(n); this.Y = new Float32Array(n); this.PX = new Float32Array(n); this.PY = new Float32Array(n);
@@ -180,7 +180,7 @@
             this.CR[k] += (tr[0] - this.CR[k]) * .07; this.CG[k] += (tr[1] - this.CG[k]) * .07; this.CB[k] += (tr[2] - this.CB[k]) * .07;
           }
           // 切る：切った線より下に出た点から先は、すべて落とす
-          if (y > cut && i >= 3) {
+          if (y > cut) {
             if (makeClips && (this.cuts++ % 4 === 0) && this.clips.length < 260) this.clips.push({ x, y, a: Math.atan2(ey, ex), l: L * (.5 + Math.random() * .5), vx: vx * .4 + (Math.random() - .5), vy: 0, va: (Math.random() - .5) * .2, rest: 0, f: this.floorY - Math.random() * 10 * this.scale });
             len = i; break;
           }
@@ -325,7 +325,7 @@
     }
     frame(now) {
       const dt = this.lastNow ? now - this.lastNow : 16.7; this.lastNow = now;
-      if (dt > 0 && dt < 500) this.ivals.push(dt);
+      if (dt > 0 && dt < 500 && now - this.t0 > 1800) this.ivals.push(dt);
       this.step(now); if (dt > 30) this.step(now);
       this.draw(now);
       // 重い端末では本数を減らす（rAF間隔の中央値で判定）
