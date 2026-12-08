@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",sans-serif;background:#f6fafa;color:#173540;overflow:hidden;height:100vh}
+.hd{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px 56px;z-index:5}
+.logo{font-family:"Cormorant Garamond";font-size:22px;letter-spacing:.3em}.logo small{display:block;font-family:"Zen Kaku Gothic New";font-size:10px;letter-spacing:.2em;color:#5b7b85}
+.nav{display:flex;gap:30px;font-size:13px;align-items:center}.nav .r{background:#173540;color:#fff;padding:12px 22px;border-radius:999px}
+.photo{position:absolute;right:0;top:0;bottom:0;width:50%;overflow:hidden;background:#e6f1f1}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f6fafa 0,rgba(246,250,250,0) 22%)}
+.mark{position:absolute;border:1px solid rgba(255,255,255,.9);z-index:2}
+.m1{right:22%;top:42%;width:120px;height:120px;border-radius:50%}
+.tag{position:absolute;z-index:3;background:rgba(255,255,255,.92);font-size:12px;padding:8px 12px;border-radius:6px;line-height:1.5;box-shadow:0 6px 20px rgba(23,53,64,.12)}
+.tag b{display:block;font-size:10px;letter-spacing:.2em;color:#2aa7b4}
+.t1{right:calc(22% + 132px);top:46%}
+.t2{right:5%;top:72%}
+.line{position:absolute;right:calc(22% + 120px);top:calc(42% + 60px);width:12px;border-top:1px solid #fff;z-index:2}
+.copy{position:absolute;left:56px;top:150px;width:600px;z-index:3}
+.cat{font-size:13px;letter-spacing:.2em;color:#2aa7b4;display:flex;gap:10px;align-items:center}.cat:before{content:"";width:28px;border-top:1px solid #2aa7b4}
+h1{font-family:"Zen Old Mincho";font-weight:600;font-size:56px;line-height:1.45;margin:20px 0 18px;letter-spacing:.04em}
+h1 em{font-style:normal;background:linear-gradient(transparent 70%,#bfe8ec 70%)}
+.lead{font-size:15px;line-height:2;color:#3f5d66}
+.price{margin-top:30px;display:flex;align-items:stretch;border:1px solid #c9dfe2;background:#fff;width:fit-content}
+.price div{padding:16px 22px}.price div+div{border-left:1px solid #c9dfe2}
+.price small{display:block;font-size:11px;color:#5b7b85;letter-spacing:.1em}
+.price b{font-family:"Cormorant Garamond";font-size:40px;font-weight:500;line-height:1.1}.price b span{font-size:14px;font-family:"Zen Kaku Gothic New"}
+.ctas{margin-top:26px;display:flex;gap:18px;align-items:center}
+.btn{background:#e8705f;color:#fff;font-weight:700;padding:18px 32px;border-radius:999px;font-size:15px;box-shadow:0 10px 24px rgba(232,112,95,.3)}
+.ctas small{font-size:12px;color:#5b7b85;line-height:1.7}
+.foot{position:absolute;left:56px;bottom:30px;font-size:11px;color:#7a959c;z-index:3}
+@media (max-width:600px){
+ .hd{padding:16px}.nav a:not(.r){display:none}.nav .r{font-size:12px;padding:9px 14px}.logo{font-size:17px}
+ .photo{top:62px;bottom:auto;height:360px;width:100%}.photo:before{background:linear-gradient(0deg,#f6fafa 0,rgba(246,250,250,0) 30%)}
+ .m1{right:16%;top:46%;width:80px;height:80px}.t1{right:auto;left:16px;top:300px}.t2{display:none}.line{display:none}
+ .copy{left:18px;right:18px;top:370px;width:auto}
+ .cat{font-size:11px}h1{font-size:30px;margin:10px 0 10px}.lead{font-size:12.5px;line-height:1.8}
+ .price{margin-top:14px;width:100%}.price div{padding:10px 12px;flex:1}.price b{font-size:28px}
+ .ctas{margin-top:14px;flex-direction:column;align-items:stretch;gap:6px;text-align:center}.btn{padding:15px}
+ .foot{display:none}
+}
+</style></head><body>
+<header class="hd"><div class="logo">MELUA<small>メルア クリニック ・ 皮膚科医在籍</small></div><nav class="nav"><a>はじめての方へ</a><a>料金</a><a>施術の流れ</a><a>医師紹介</a><a class="r">無料カウンセリング</a></nav></header>
+<div class="photo"><img src="img/mel-woman.webp" alt=""></div>
+
+<div class="tag t1"><b>DOCTOR'S NOTE</b>照射前に毛質と肌の状態を医師が確認</div>
+<div class="tag t2"><b>PLAN</b>全身5回・有効期限12か月</div>
+<div class="copy"><span class="cat">全身医療脱毛 ／ 夏の素肌準備</span>
+ <h1>剃らない夏を、<br><em>医師と</em>はじめる。</h1>
+ <p class="lead">自己処理のチクチクから卒業したい人へ。<br>総額・追加費用・通う回数まで、契約前にすべてお見せします。</p>
+ <div class="price"><div><small>全身（顔・VIO除く）5回</small><b>79,800<span>円 税込</span></b></div><div><small>1回あたり</small><b>15,960<span>円</span></b></div></div>
+ <div class="ctas"><a class="btn">無料カウンセリングを予約</a><small>相談だけでもOK<br>当日の契約はおすすめしていません</small></div></div>
+<p class="foot">※架空のクリニックによるデザインサンプルです</p>
+</body></html>

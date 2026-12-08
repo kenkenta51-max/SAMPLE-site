@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",sans-serif;background:#3b1f1a;color:#fff3ea;overflow:hidden;height:100vh}
+.stage{position:relative;height:100vh;overflow:hidden;background:#3b1f1a}
+/* two-tone apollo split with ridged edge */
+.pink{position:absolute;inset:0;background:#f27aa8;clip-path:polygon(0 0,100% 0,100% 38%,96% 40%,92% 39%,88% 42%,84% 40%,80% 43%,76% 42%,72% 44%,68% 44%,64% 46%,60% 45%,56% 48%,52% 46%,48% 49%,44% 48%,40% 50%,36% 50%,32% 52%,28% 51%,24% 54%,20% 52%,16% 55%,12% 54%,8% 56%,4% 56%,0 58%)}
+.pink:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.35),transparent 40%);}
+.grain{position:absolute;inset:0;opacity:.18;background-image:radial-gradient(#fff 1px,transparent 1.2px);background-size:7px 7px;mix-blend-mode:overlay}
+.hd{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px 44px;z-index:5;color:#3b1f1a}
+.logo{font-family:"Archivo Black";font-size:20px;line-height:.9;letter-spacing:-.02em}
+.nav{display:flex;gap:30px;font-weight:700;font-size:14px}
+.cart{background:#3b1f1a;color:#f27aa8;padding:10px 18px;border-radius:999px;font-weight:700;font-size:13px}
+.en{position:absolute;left:44px;top:96px;font-family:"Archivo Black";font-size:190px;line-height:.82;letter-spacing:-.05em;color:#3b1f1a;z-index:4;pointer-events:none}
+.en span{display:block;color:#fff3ea;-webkit-text-stroke:0}
+.shake{position:absolute;left:50%;top:50%;transform:translate(-2%,-46%) rotate(8deg);height:94vh;z-index:3;filter:drop-shadow(30px 40px 40px rgba(40,10,10,.45))}
+.crater{position:absolute;left:66%;top:57%;width:520px;height:120px;border-radius:50%;border:2px solid rgba(255,243,234,.5);transform:translate(-50%,-50%) rotate(-14deg);z-index:2}
+.crater.c2{width:760px;height:180px;border-color:rgba(255,243,234,.25)}
+.crater.c3{width:1000px;height:240px;border-color:rgba(255,243,234,.12)}
+.jp{position:absolute;left:44px;bottom:48px;z-index:4;text-align:left}
+.jp h1{font-family:"Dela Gothic One";font-weight:400;font-size:64px;line-height:1.2;color:#fff3ea}
+.jp h1 b{color:#f27aa8;font-weight:400}
+.jp p{margin-top:16px;font-size:15px;line-height:1.9;font-weight:500;color:#f6d6c6}
+.cta{display:inline-flex;align-items:center;gap:14px;margin-top:22px;background:#fff3ea;color:#3b1f1a;border-radius:999px;padding:16px 28px;font-weight:700;font-size:15px}
+.orbit{position:absolute;right:44px;bottom:44px;z-index:4;display:flex;gap:14px;align-items:center}
+.orbit .dot{width:44px;height:44px;border-radius:50%;border:2px solid #fff3ea;display:flex;align-items:center;justify-content:center;font-family:"Archivo Black";font-size:12px}
+.orbit .dot.on{background:#fff3ea;color:#3b1f1a}
+.orbit .t{font-size:13px;line-height:1.6;margin-left:6px}
+.orbit .t b{font-family:"Archivo Black";font-size:18px;display:block;letter-spacing:-.01em}
+.drop{position:absolute;left:61%;top:13%;z-index:4;font-family:"Archivo Black";font-size:12px;letter-spacing:.2em;color:#3b1f1a;writing-mode:vertical-rl}
+.drop:after{content:"";display:block;width:2px;height:90px;background:#3b1f1a;margin:10px auto 0}
+@media (max-width:600px){
+ .hd{padding:18px}.nav{display:none}.logo{font-size:16px}
+ .pink{clip-path:polygon(0 0,100% 0,100% 44%,90% 47%,80% 45%,70% 50%,60% 48%,50% 53%,40% 51%,30% 56%,20% 54%,10% 59%,0 57%)}
+ .en{font-size:86px;left:18px;top:74px}
+ .shake{height:58vh;left:50%;top:46%;transform:translate(-14%,-46%) rotate(8deg)}
+ .crater{width:300px;height:70px;left:52%;top:58%}.crater.c2{width:440px;height:100px}.crater.c3{display:none}
+ .jp{left:18px;right:18px;bottom:96px;text-align:left}
+ .jp h1{font-size:34px}.jp p{font-size:12.5px;margin-top:8px}.cta{padding:13px 22px;font-size:14px;margin-top:14px}
+ .orbit{left:18px;right:auto;bottom:26px}.orbit .dot{width:34px;height:34px;font-size:10px}.orbit .t{display:none}
+ .drop{display:none}
+}
+</style></head><body>
+<div class="stage">
+ <div class="pink"><div class="grain"></div></div>
+ <header class="hd"><div class="logo">PINK<br>CRATER</div><nav class="nav"><a>シェイク</a><a>クレーターラボ</a><a>月面の話</a><a>店舗</a></nav><a class="cart">ORBIT CART 0</a></header>
+ <div class="en">PINK<span>CRATER</span></div>
+ <div class="drop">DROP ZONE</div>
+ <div class="crater c3"></div><div class="crater c2"></div><div class="crater"></div>
+ <img class="shake" src="img/pc-shake2.webp" alt="">
+ <div class="jp"><h1>いちごの月に、<br><b>チョコ</b>が落ちた。</h1>
+  <p>ストロベリーとカカオの二層シェイク。<br>ひと口ごとに、境目の味が変わる。</p>
+  <a class="cta">自分のクレーターをつくる →</a></div>
+ <div class="orbit"><span class="dot">01</span><span class="dot on">02</span><span class="dot">03</span><span class="t"><b>CACAO ECLIPSE</b>いちご×ダークカカオ ¥760</span></div>
+</div></body></html>

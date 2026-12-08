@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=Cormorant+Garamond:ital,wght@1,500&family=Zen+Kaku+Gothic+New:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",sans-serif;background:#f3ede2;color:#3a3a2c;overflow:hidden;height:100vh}
+.hd{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:30px 56px;z-index:5}
+.logo{font-family:"Cormorant Garamond";font-style:italic;font-size:34px}
+.nav{display:flex;gap:34px;font-size:13px;letter-spacing:.14em}
+.rsv{border-bottom:1px solid #3a3a2c;padding-bottom:4px;font-size:13px;letter-spacing:.14em}
+.mirror{position:absolute;left:50%;top:96px;bottom:0;width:560px;transform:translateX(-50%);border-radius:280px 280px 0 0;overflow:hidden;border:10px solid #b89a6b;border-bottom:none;box-shadow:0 0 0 1px #8c7148,inset 0 0 0 1px rgba(255,255,255,.5)}
+.mirror img{width:100%;height:100%;object-fit:cover;object-position:62% center;filter:sepia(.18) saturate(.95)}
+.mirror:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.28),transparent 35%,transparent 70%,rgba(255,255,255,.12));mix-blend-mode:screen}
+.tint{position:absolute;inset:0;background:#8a5a3c;mix-blend-mode:soft-light;opacity:.45}
+h1{position:absolute;right:calc(50% + 320px);top:150px;writing-mode:vertical-rl;font-family:"Shippori Mincho";font-weight:500;font-size:46px;line-height:1.7;letter-spacing:.18em}
+.sub{position:absolute;right:calc(50% + 320px);bottom:56px;font-size:13px;line-height:2.1;text-align:right;letter-spacing:.06em}
+.chips{position:absolute;left:calc(50% + 330px);top:170px;display:flex;flex-direction:column;gap:18px}
+.chip{display:flex;align-items:center;gap:16px;font-size:12px;letter-spacing:.1em}
+.chip i{width:64px;height:20px;border-radius:2px 14px 14px 2px;display:block;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.chip.on{font-weight:600}.chip.on i{outline:1px solid #3a3a2c;outline-offset:4px}
+.chip b{display:block;font-family:"Cormorant Garamond";font-style:italic;font-size:20px;font-weight:500;letter-spacing:0}
+.lbl{position:absolute;left:calc(50% + 330px);top:120px;font-size:11px;letter-spacing:.3em;color:#7a7a5c}
+.cta{position:absolute;left:calc(50% + 330px);bottom:56px;font-size:13px;line-height:2}
+.cta a{display:inline-block;margin-top:10px;background:#4d5a35;color:#f3ede2;padding:14px 24px;letter-spacing:.14em}
+.count{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;font-size:11px;letter-spacing:.3em;z-index:3}
+@media (max-width:600px){
+ .hd{padding:18px}.nav{display:none}.logo{font-size:28px}
+ .mirror{width:262px;top:78px;bottom:auto;height:470px;border-width:7px;border-radius:150px 150px 0 0;left:auto;right:16px;transform:none}
+ h1{right:auto;left:14px;top:96px;font-size:25px;line-height:1.6}
+ .sub{display:none}
+ .lbl{left:18px;top:600px}
+ .chips{left:18px;right:18px;top:624px;flex-direction:row;gap:10px}
+ .chip{flex-direction:column;align-items:flex-start;gap:6px;font-size:10px}.chip i{width:100%;min-width:96px;height:16px}.chip b{font-size:15px}
+ .cta{left:18px;right:18px;bottom:22px}.cta p{display:none}.cta a{display:block;text-align:center}
+ .count{bottom:auto;top:520px;left:auto;right:30px;transform:none}
+}
+</style></head><body>
+<header class="hd"><div class="logo">Ami</div><nav class="nav"><a>想い</a><a>スタイル</a><a>メニュー</a><a>スタッフ</a></nav><a class="rsv">ご予約 ↗</a></header>
+<h1>髪から、<br>　わたしらしく。</h1>
+<p class="sub">表参道の路地、窓のあるサロン。<br>まずは鏡の前で、なりたい気分の話から。</p>
+<div class="mirror"><img src="img/ami-2.jpg" alt=""><div class="tint"></div></div>
+<span class="count">MIRROR 01 / 03</span>
+<span class="lbl">TRY A COLOR</span>
+<div class="chips">
+ <div class="chip on"><i style="background:#8a5a3c"></i><span><b>Soft chestnut</b>やわらかブラウン</span></div>
+ <div class="chip"><i style="background:#c9a982"></i><span><b>Airy beige</b>軽やかベージュ</span></div>
+ <div class="chip"><i style="background:#9b5e5a"></i><span><b>Rose brown</b>ほんのりローズ</span></div>
+</div>
+<div class="cta"><p>色を選ぶと、鏡の中の髪色が変わります。</p><a>この色で相談する →</a></div>
+</body></html>

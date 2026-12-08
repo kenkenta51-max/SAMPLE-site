@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Mochiy+Pop+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",sans-serif;overflow:hidden;height:100vh;background:#0f5a3a;color:#fffbe8}
+.bands{position:absolute;inset:0;display:flex}
+.band{flex:1;position:relative;overflow:hidden}
+.g{background:#0f5a3a}.r{background:#e2382b}.y{background:#ffd93b}
+/* swirl in middle: conic swirl */
+.swirl{position:absolute;left:50%;top:54%;width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;
+ background:conic-gradient(from 20deg,#0f5a3a 0 33%,#e2382b 0 66%,#ffd93b 0 100%);
+ -webkit-mask:repeating-radial-gradient(circle,#000 0 34px,transparent 34px 36px);mask:repeating-radial-gradient(circle,#000 0 34px,transparent 34px 36px);animation:none;filter:saturate(1.05)}
+.swirl.s2{transform:translate(-50%,-50%) rotate(40deg);width:640px;height:640px}
+.swirl.s3{transform:translate(-50%,-50%) rotate(80deg);width:380px;height:380px}
+.topbar{position:absolute;top:0;left:0;right:0;height:34px;background:#e2382b;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;letter-spacing:.3em;z-index:6}
+.hd{position:absolute;top:34px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 44px;z-index:6}
+.logo{font-family:"Bricolage Grotesque";font-size:34px;letter-spacing:-.04em}
+.logo b{color:#ffd93b}
+.nav{display:flex;gap:28px;font-weight:700;font-size:14px;align-items:center}
+.nav .c{background:#ffd93b;color:#0f5a3a;padding:10px 20px;border-radius:999px;font-weight:900}
+.cup{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);height:74vh;z-index:4;filter:drop-shadow(0 40px 50px rgba(0,0,0,.35))}
+.h1{position:absolute;left:44px;top:170px;z-index:5}
+.h1 h1{font-family:"Mochiy Pop One";font-weight:400;font-size:84px;line-height:1.1;writing-mode:vertical-rl;color:#fffbe8;text-shadow:5px 5px 0 rgba(0,0,0,.18)}
+.h1 h1 span{color:#ffd93b}
+.meter{position:absolute;right:44px;top:170px;width:340px;z-index:5;background:#fffbe8;color:#0f5a3a;border-radius:24px;padding:22px 24px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.meter small{font-weight:900;font-size:11px;letter-spacing:.2em}
+.meter h2{font-family:"Mochiy Pop One";font-weight:400;font-size:22px;margin:8px 0 14px}
+.row{display:flex;justify-content:space-between;font-weight:900;font-size:13px;margin-top:10px}
+.bar{height:10px;border-radius:99px;background:#eee6c8;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.mix{margin-top:18px;display:block;text-align:center;background:#0f5a3a;color:#ffd93b;border-radius:999px;padding:12px;font-weight:900;font-size:14px}
+.lead{position:absolute;left:44px;bottom:46px;z-index:5;font-weight:700;font-size:16px;line-height:1.9;color:#fffbe8}
+.lead b{display:block;font-size:12px;letter-spacing:.25em;color:#ffd93b}
+.hint{position:absolute;right:44px;bottom:46px;z-index:5;font-weight:900;font-size:12px;letter-spacing:.2em;color:#0f5a3a;background:#fffbe8;padding:10px 16px;border-radius:999px}
+@media (max-width:600px){
+ .topbar{font-size:9px;letter-spacing:.15em;height:28px}
+ .hd{top:28px;padding:12px 16px}.nav a:not(.c){display:none}.logo{font-size:26px}.nav .c{font-size:12px;padding:8px 14px}
+ .swirl{width:620px;height:620px;top:50%}.swirl.s2{width:440px;height:440px}.swirl.s3{width:260px;height:260px}
+ .cup{height:40vh;top:53%}
+ .h1{left:16px;right:16px;top:96px}.h1 h1{font-size:38px;writing-mode:horizontal-tb;text-shadow:3px 3px 0 #0f5a3a,-2px -2px 0 #0f5a3a,2px -2px 0 #0f5a3a,-2px 2px 0 #0f5a3a}
+ .meter{left:16px;right:16px;top:auto;bottom:22px;width:auto;padding:14px 16px;border-radius:18px}
+ .meter h2{font-size:16px;margin:4px 0 6px}.row{font-size:11px;margin-top:4px}.bar{height:7px;margin-top:3px}.mix{padding:9px;margin-top:10px;font-size:13px}
+ .lead{display:none}.hint{right:14px;top:auto;bottom:250px;font-size:10px;padding:7px 10px}
+}
+</style></head><body>
+<div class="bands"><div class="band g"></div><div class="band r"></div><div class="band y"></div></div>
+<div class="swirl"></div><div class="swirl s2"></div><div class="swirl s3"></div>
+<div class="topbar">KIWI ・ BERRY ・ MANGO ― 3色をまぜて、きょうの1カップ</div>
+<header class="hd"><div class="logo">MELTO<b>.</b></div><nav class="nav"><a>フレーバー</a><a>まぜる</a><a>お店</a><a class="c">じぶん色をつくる →</a></nav></header>
+<div class="h1"><h1>まぜたら、<br><span>きょうの色。</span></h1></div>
+<img class="cup" src="img/me-0.webp" alt="">
+<aside class="meter"><small>TODAY'S MIX</small><h2>すっきり、ときどき甘い。</h2>
+ <div class="row"><span>● キウイ</span><span>50%</span></div><div class="bar"><i style="width:50%;background:#0f5a3a"></i></div>
+ <div class="row"><span>● いちご</span><span>30%</span></div><div class="bar"><i style="width:30%;background:#e2382b"></i></div>
+ <div class="row"><span>● マンゴー</span><span>20%</span></div><div class="bar"><i style="width:20%;background:#ffd93b"></i></div>
+ <a class="mix">この配合でまぜる ↻</a></aside>
+<p class="lead"><b>FROZEN YOGURT STAND</b>すっきりキウイ、ときめくいちご、濃厚マンゴー。<br>3色のフルーツとヨーグルトで、あなた色のひとくち。</p>
+<span class="hint">← ドラッグで渦をまぜる</span>
+</body></html>

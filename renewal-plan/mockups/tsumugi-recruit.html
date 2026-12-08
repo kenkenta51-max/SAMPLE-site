@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Kaku Gothic New",sans-serif;background:#f7f4ee;color:#1b2340;overflow:hidden;height:100vh}
+.hd{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px 48px;z-index:5}
+.logo{font-family:"Shippori Mincho";font-weight:700;font-size:20px;letter-spacing:.1em}.logo small{font-family:"Zen Kaku Gothic New";font-size:10px;letter-spacing:.3em;display:block;color:#5d6688;font-weight:500}
+.nav{display:flex;gap:30px;font-size:13px;letter-spacing:.08em;align-items:center}.nav .b{background:#1b2340;color:#f7f4ee;padding:12px 22px}
+svg.tree{position:absolute;right:48px;top:110px;width:720px;height:640px;z-index:1}
+.node{position:absolute;z-index:2;font-size:11px;letter-spacing:.1em;color:#5d6688;text-align:center}
+.node i{display:block;width:14px;height:14px;border-radius:50%;border:1.5px solid #3349a8;background:#f7f4ee;margin:0 auto 6px}
+.ph{position:absolute;z-index:3;border-radius:50%;overflow:hidden;border:4px solid #f7f4ee;box-shadow:0 0 0 1.5px #3349a8}
+.ph img{width:100%;height:100%;object-fit:cover}
+.cap{position:absolute;z-index:3;font-size:12px;line-height:1.7;background:#fff;padding:10px 14px;border-left:3px solid #3349a8;box-shadow:0 8px 24px rgba(27,35,64,.08)}
+.cap b{display:block;font-family:"Shippori Mincho";font-size:15px}
+.copy{position:absolute;left:48px;top:170px;z-index:4;width:520px}
+.copy .k{font-size:12px;letter-spacing:.3em;color:#3349a8}
+h1{font-family:"Shippori Mincho";font-weight:500;font-size:54px;line-height:1.55;margin:20px 0 22px;letter-spacing:.06em}
+h1 em{font-style:normal;border-bottom:2px solid #3349a8}
+.copy p{font-size:15px;line-height:2.05;color:#3c4566}
+.jobs{margin-top:32px;display:flex;border-top:1px solid #c8c4bb}
+.jobs a{flex:1;padding:16px 0;border-bottom:1px solid #c8c4bb;font-family:"Shippori Mincho";font-size:19px;display:flex;justify-content:space-between;align-items:center;padding-right:18px}
+.jobs a+a{padding-left:18px;border-left:1px solid #c8c4bb}
+.jobs small{display:block;font-family:"Zen Kaku Gothic New";font-size:11px;color:#5d6688}
+.count{position:absolute;left:48px;bottom:34px;font-size:12px;color:#5d6688;letter-spacing:.1em;z-index:4}
+.count b{font-family:"Shippori Mincho";font-size:26px;color:#1b2340;margin:0 4px}
+@media (max-width:600px){
+ .hd{padding:16px}.nav a:not(.b){display:none}.nav .b{font-size:11px;padding:8px 12px}.logo{font-size:15px}
+ svg.tree{right:-10px;top:64px;width:400px;height:330px}
+ .copy{left:18px;right:18px;top:350px;width:auto}
+ h1{font-size:30px;margin:10px 0 10px}.copy p{font-size:12.5px;line-height:1.85}
+ .jobs{margin-top:16px}.jobs a{font-size:15px;padding:12px 8px 12px 0}.jobs a+a{padding-left:10px}
+ .count{display:none}
+ .sp-hide{display:none}.ph.main{right:150px!important;top:214px!important;width:100px!important;height:100px!important}
+}
+</style></head><body>
+<header class="hd"><div class="logo">税理士法人 つむぎ相続<small>RECRUIT 2027</small></div><nav class="nav"><a>仕事</a><a>人</a><a>働き方</a><a>数字で見る</a><a class="b">募集要項・エントリー</a></nav></header>
+<svg class="tree" viewBox="0 0 720 640" fill="none" stroke="#3349a8" stroke-width="1.5">
+ <path d="M200 90 H520" /><path d="M360 90 V200" /><path d="M160 200 H600" /><path d="M160 200 V320" /><path d="M360 200 V330" stroke-width="2.5"/><path d="M600 200 V320" />
+ <path d="M360 330 C 360 420, 470 420, 470 470" stroke-dasharray="4 6" stroke-width="2"/>
+ <circle cx="200" cy="90" r="9" fill="#f7f4ee"/><circle cx="520" cy="90" r="9" fill="#f7f4ee"/><circle cx="160" cy="320" r="9" fill="#f7f4ee"/><circle cx="600" cy="320" r="9" fill="#f7f4ee"/>
+ <text x="200" y="60" font-size="13" fill="#5d6688" stroke="none" text-anchor="middle" font-family="Zen Kaku Gothic New">被相続人</text>
+ <text x="520" y="60" font-size="13" fill="#5d6688" stroke="none" text-anchor="middle" font-family="Zen Kaku Gothic New">配偶者</text>
+ <text x="160" y="350" font-size="13" fill="#5d6688" stroke="none" text-anchor="middle" font-family="Zen Kaku Gothic New">長女</text>
+ <text x="600" y="350" font-size="13" fill="#5d6688" stroke="none" text-anchor="middle" font-family="Zen Kaku Gothic New">次男</text>
+</svg>
+<div class="ph main" style="right:278px;top:350px;width:150px;height:150px"><img src="img/ts-explain.jpg" alt="" style="object-position:30% 30%"></div>
+<div class="ph sp-hide" style="right:180px;top:560px;width:118px;height:118px"><img src="img/ts-main.jpg" alt="" style="object-position:50% 20%"></div>
+<div class="cap sp-hide" style="right:48px;top:440px"><b>長男 ― 申告担当</b>「三人の納得が、<br>そろうまで並べます」</div>
+<div class="copy"><span class="k">INHERITANCE TAX SPECIALISTS</span>
+ <h1>家族の思いを、<br><em>数字でつなぐ</em>仕事。</h1>
+ <p>相続税申告は、年間120件。<br>ご家族全員が「この分け方でよかった」と思えるまで、<br>私たちは数字と話を往復します。</p>
+ <div class="jobs"><a><span>税理士<small>申告の主担当</small></span>→</a><a><span>税理士補助<small>未経験から</small></span>→</a></div></div>
+<p class="count">2027年度 募集 <b>4</b>名 ／ 平均残業 <b>12</b>h ／ 資格取得支援 <b>100</b>%</p>
+</body></html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Zen Maru Gothic",sans-serif;background:#fbefd6;color:#2a1d14;overflow:hidden}
+.hd{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:.08em}
+.logo svg{width:44px;height:38px}
+.nav{display:flex;gap:28px;font-weight:700;font-size:14px;align-items:center}
+.nav .buy{background:#2a1d14;color:#fbefd6;padding:10px 20px;border-radius:999px}
+.fv{position:relative;margin:4px 32px 0;height:calc(100vh - 100px);min-height:700px;background:#ef4f87;border-radius:28px 28px 0 0;border:4px solid #2a1d14;border-bottom:none;overflow:hidden;
+ background-image:radial-gradient(#f77aa5 2.4px,transparent 2.6px);background-size:22px 22px}
+/* package side stripe */
+.fv:before{content:"";position:absolute;left:0;top:0;bottom:0;width:46px;background:repeating-linear-gradient(-45deg,#ffd23f 0 14px,#ef4f87 14px 28px);border-right:4px solid #2a1d14}
+.vert{position:absolute;left:58px;top:40px;writing-mode:vertical-rl;font-weight:900;font-size:13px;letter-spacing:.3em;color:#fff}
+.copy{position:absolute;left:110px;top:120px;width:520px;z-index:3}
+.age{display:inline-flex;gap:8px;align-items:center;background:#ffd23f;border:3px solid #2a1d14;border-radius:999px;padding:6px 16px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 #2a1d14}
+h1{font-family:"Mochiy Pop One",sans-serif;font-weight:400;color:#fff;font-size:70px;line-height:1.2;white-space:nowrap;margin:22px 0 18px;letter-spacing:.02em;
+ -webkit-text-stroke:3px #2a1d14;paint-order:stroke fill;text-shadow:6px 6px 0 #2a1d14}
+h1 em{font-style:normal;color:#ffd23f}
+.lead{color:#fff;font-weight:700;font-size:17px;line-height:1.9;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.ctas{display:flex;gap:14px;margin-top:26px}
+.btn{border:3px solid #2a1d14;border-radius:999px;padding:14px 26px;font-weight:900;font-size:16px;background:#fff;box-shadow:4px 4px 0 #2a1d14}
+.btn.y{background:#ffd23f}
+/* window of the box */
+.window{position:absolute;right:56px;top:70px;width:640px;height:600px;background:#fdf5e4;border:4px solid #2a1d14;border-radius:180px 180px 40px 40px;box-shadow:inset 0 -18px 0 rgba(239,79,135,.12);z-index:2}
+.window .label{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:#2a1d14;color:#ffd23f;font-weight:900;font-size:14px;letter-spacing:.2em;padding:8px 22px;border-radius:999px;white-space:nowrap}
+.biscuits{position:absolute;inset:60px 40px 40px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.bis{position:relative;background:#e9b872;border:3px solid #2a1d14;border-radius:46% 54% 48% 52%/52% 46% 54% 48%;display:flex;align-items:center;justify-content:center;
+ background-image:radial-gradient(#c98f4a 2.5px,transparent 3px);background-size:26px 26px;background-position:13px 13px;box-shadow:inset -8px -10px 0 rgba(150,90,30,.25),5px 6px 0 #2a1d14}
+.bis:nth-child(2){transform:rotate(5deg)}.bis:nth-child(3){transform:rotate(-6deg)}.bis:nth-child(4){transform:rotate(3deg)}.bis:nth-child(1){transform:rotate(-3deg)}
+.bis svg{width:150px;height:150px;margin-bottom:28px}
+.bis .stamp{position:absolute;bottom:14px;font-family:"Mochiy Pop One";font-size:20px;color:#7a4a1d;letter-spacing:.06em;opacity:.85}
+.bubble{position:absolute;background:#fff;border:3px solid #2a1d14;border-radius:22px;padding:8px 16px;font-weight:900;font-size:18px;white-space:nowrap;z-index:4;box-shadow:3px 3px 0 #2a1d14}
+.bubble:after{content:"";position:absolute;bottom:-12px;left:26px;width:16px;height:16px;background:#fff;border-right:3px solid #2a1d14;border-bottom:3px solid #2a1d14;transform:rotate(45deg)}
+.b1{right:500px;top:120px;background:#ffd23f}.b1:after{background:#ffd23f}
+.b2{right:40px;top:132px}
+.cursor{position:absolute;right:452px;top:300px;z-index:5;font-size:13px;font-weight:900;background:#2a1d14;color:#fff;padding:6px 12px;border-radius:999px}
+.panel{position:absolute;left:110px;bottom:32px;display:flex;gap:10px;z-index:3}
+.panel span{background:#fff;border:3px solid #2a1d14;border-radius:14px;padding:6px 12px;font-weight:900;font-size:13px}
+.ticker{position:absolute;left:0;right:0;bottom:0;height:0}
+@media (max-width:600px){
+ .hd{height:58px;padding:0 16px}.nav a:not(.buy){display:none}.nav .buy{padding:8px 14px;font-size:12px}.logo{font-size:17px}.logo svg{width:34px}
+ .fv{margin:0 10px;height:auto;min-height:0;padding:22px 16px 24px 48px;border-radius:22px 22px 0 0}
+ .fv:before{width:30px}.vert{left:36px;top:18px;font-size:10px;display:none}
+ .fv{display:flex;flex-direction:column}
+ .copy{position:relative;left:0;top:0;width:auto;display:contents}
+ .age{order:1;align-self:flex-start}h1{order:2}.window{order:3}.lead{order:4;margin-top:14px}.ctas{order:5}.panel{order:6}.bubble{display:none}
+ h1{font-size:38px;margin:14px 0 6px;-webkit-text-stroke:2px #2a1d14;text-shadow:4px 4px 0 #2a1d14}
+ .lead{font-size:13.5px;line-height:1.8}
+ .window{position:relative;right:auto;top:auto;width:100%;height:300px;margin-top:26px;border-radius:120px 120px 26px 26px}
+ .window .label{font-size:11px;padding:6px 14px;top:-18px}
+ .biscuits{inset:40px 14px 18px;gap:12px}
+ .bis svg{width:74px;height:74px;margin-bottom:18px}.bis .stamp{font-size:13px;bottom:6px}
+ .b1{right:auto;left:40px;top:258px;font-size:13px;padding:6px 12px}.b2{right:12px;top:300px;font-size:13px;padding:6px 12px}
+ .cursor{display:none}
+ .ctas{position:relative;flex-direction:column;margin-top:22px}.btn{text-align:center;font-size:15px;padding:12px}.ctas{flex-direction:row}.ctas .btn{flex:1;font-size:13px;padding:12px 6px}
+ .panel{position:relative;left:0;bottom:0;margin-top:16px;flex-wrap:wrap}.panel span{font-size:11px}
+ .sp-order{display:flex;flex-direction:column}
+}
+</style></head><body>
+<svg class="sr-only" aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="brand-mark" viewBox="0 0 64 56">
+        <path d="M7 9h34a14 14 0 0 1 14 14v5a14 14 0 0 1-14 14H26L14 51l2-9H7A14 14 0 0 1-7 28v-5A14 14 0 0 1 7 9Z" transform="translate(7)" fill="#43c4e8" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="26" cy="25" r="4" fill="#181818"/>
+        <circle cx="40" cy="25" r="4" fill="#181818"/>
+        <path d="M27 34c4 3 8 3 12 0" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round"/>
+        <path d="M49 8c7-8 13-3 9 4-3 5-9 7-13 6 0-4 1-7 4-10Z" fill="#31b86b" stroke="#181818" stroke-width="4" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="product" viewBox="0 0 520 420">
+        <path d="M158 116V88c0-34 27-61 61-61h82c34 0 61 27 61 61v28" fill="none" stroke="#181818" stroke-width="18" stroke-linecap="round"/>
+        <path d="M160 116V87c0-32 26-58 58-58h84c32 0 58 26 58 58v29" fill="none" stroke="#fff3d6" stroke-width="8" stroke-linecap="round"/>
+        <path d="M107 91h306c35 0 60 20 67 54l29 151c8 43-24 82-68 82H79c-44 0-76-39-68-82l29-151c7-34 32-54 67-54Z" fill="var(--product-color, #f23878)" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M86 127h348c18 0 31 10 35 28l23 125c5 26-14 50-41 50H69c-27 0-46-24-41-50l23-125c4-18 17-28 35-28Z" fill="#fff3d6" stroke="#181818" stroke-width="5"/>
+        <path d="M92 144h336" stroke="#181818" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+        <circle cx="128" cy="213" r="48" fill="#ffd43b" stroke="#181818" stroke-width="5"/>
+        <path d="M107 221c13-21 31-21 43 0" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="117" cy="202" r="4" fill="#181818"/><circle cx="139" cy="202" r="4" fill="#181818"/>
+        <path d="M210 168c34-17 67 10 56 44-9 29-56 60-56 60s-47-31-56-60c-11-34 22-61 56-44Z" fill="#43c4e8" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="197" cy="207" r="4" fill="#181818"/><circle cx="223" cy="207" r="4" fill="#181818"/>
+        <path d="M197 221c8 6 17 6 25 0" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round"/>
+        <rect x="284" y="164" width="96" height="96" rx="28" fill="#31b86b" stroke="#181818" stroke-width="5" transform="rotate(4 332 212)"/>
+        <circle cx="320" cy="206" r="4" fill="#181818"/><circle cx="344" cy="206" r="4" fill="#181818"/>
+        <path d="M320 224h25" stroke="#181818" stroke-width="5" stroke-linecap="round"/>
+        <path d="M422 170c34 0 57 27 48 58-8 25-29 48-48 62-19-14-40-37-48-62-9-31 14-58 48-58Z" fill="#8c5bc4" stroke="#181818" stroke-width="5"/>
+        <circle cx="410" cy="215" r="4" fill="#181818"/><circle cx="434" cy="215" r="4" fill="#181818"/>
+        <path d="M410 232c8 5 16 5 24 0" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round"/>
+        <path d="M170 303c15-12 27-12 42 0m18 0c15-12 27-12 42 0m18 0c15-12 27-12 42 0" fill="none" stroke="#181818" stroke-width="8" stroke-linecap="round"/>
+        <path d="M78 379v16m364-16v16" stroke="#181818" stroke-width="15" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="lion" viewBox="0 0 240 240">
+        <circle cx="120" cy="48" r="31" fill="#f0544f" stroke="#181818" stroke-width="5"/>
+        <circle cx="75" cy="66" r="31" fill="#f0544f" stroke="#181818" stroke-width="5"/>
+        <circle cx="165" cy="66" r="31" fill="#f0544f" stroke="#181818" stroke-width="5"/>
+        <circle cx="62" cy="112" r="31" fill="#f0544f" stroke="#181818" stroke-width="5"/>
+        <circle cx="178" cy="112" r="31" fill="#f0544f" stroke="#181818" stroke-width="5"/>
+        <circle cx="84" cy="151" r="31" fill="#f0544f" stroke="#181818" stroke-width="5"/>
+        <circle cx="156" cy="151" r="31" fill="#f0544f" stroke="#181818" stroke-width="5"/>
+        <path d="M76 118c0-43 19-69 44-69s44 26 44 69c0 42-19 70-44 70s-44-28-44-70Z" fill="#ffd43b" stroke="#181818" stroke-width="5"/>
+        <circle cx="103" cy="108" r="5" fill="#181818"/><circle cx="137" cy="108" r="5" fill="#181818"/>
+        <path d="M112 126h16l-8 9Z" fill="#f23878" stroke="#181818" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M120 136c-5 12-18 12-22 3m22-3c5 12 18 12 22 3" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round"/>
+        <path d="M78 167c18-18 66-18 84 0l12 53H66Z" fill="#43c4e8" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M77 190 49 177m114 13 28-13" stroke="#181818" stroke-width="16" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="penguin" viewBox="0 0 240 240">
+        <path d="M66 88c0-44 23-72 54-72s54 28 54 72v77c0 42-22 67-54 67s-54-25-54-67Z" fill="#8c5bc4" stroke="#181818" stroke-width="5"/>
+        <path d="M89 86c0-25 13-42 31-42s31 17 31 42v76c0 29-13 47-31 47s-31-18-31-47Z" fill="#fff3d6" stroke="#181818" stroke-width="5"/>
+        <path d="m116 96 20 11-20 12-19-12Z" fill="#ffd43b" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="103" cy="79" r="5" fill="#181818"/><circle cx="138" cy="79" r="5" fill="#181818"/>
+        <path d="M72 112 34 148l40 12m94-58 38 47-37 6" fill="#43c4e8" stroke="#181818" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m88 220 26-13m38 13-26-13" stroke="#181818" stroke-width="12" stroke-linecap="round"/>
+        <path d="M57 46c14-14 26-19 38-21" fill="none" stroke="#43c4e8" stroke-width="10" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="elephant" viewBox="0 0 240 240">
+        <circle cx="70" cy="96" r="47" fill="#31b86b" stroke="#181818" stroke-width="5"/>
+        <circle cx="170" cy="96" r="47" fill="#31b86b" stroke="#181818" stroke-width="5"/>
+        <path d="M69 93c0-46 21-73 51-73s51 27 51 73v41c0 26-11 46-30 56l-4 24c-3 18-34 19-34-3 0-17 19-23 19-38" fill="#f0544f" stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="102" cy="88" r="5" fill="#181818"/><circle cx="142" cy="88" r="5" fill="#181818"/>
+        <path d="M105 111c9 7 20 7 29 0" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round"/>
+        <path d="M75 166c22-17 68-17 90 0l14 55H61Z" fill="#ffd43b" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="92" cy="188" r="8" fill="#8c5bc4" stroke="#181818" stroke-width="4"/>
+        <circle cx="146" cy="196" r="8" fill="#8c5bc4" stroke="#181818" stroke-width="4"/>
+      </symbol>
+
+      <symbol id="giraffe" viewBox="0 0 240 240">
+        <path d="M89 24v25m62-25v25" stroke="#181818" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="89" cy="20" r="12" fill="#43c4e8" stroke="#181818" stroke-width="5"/>
+        <circle cx="151" cy="20" r="12" fill="#43c4e8" stroke="#181818" stroke-width="5"/>
+        <path d="M78 53c0-23 19-36 42-36s42 13 42 36v43c0 18-8 30-19 38v83h-46v-83c-11-8-19-20-19-38Z" fill="#8c5bc4" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M61 64 88 78M179 64l-27 14" stroke="#181818" stroke-width="17" stroke-linecap="round"/>
+        <circle cx="103" cy="75" r="5" fill="#181818"/><circle cx="139" cy="75" r="5" fill="#181818"/>
+        <path d="M102 99h36c-3 23-33 23-36 0Z" fill="#fff3d6" stroke="#181818" stroke-width="5"/>
+        <path d="M88 168c20-13 44-13 64 0l18 53H70Z" fill="#31b86b" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="112" cy="148" r="8" fill="#ffd43b" stroke="#181818" stroke-width="4"/>
+        <rect x="123" y="174" width="18" height="18" rx="5" fill="#ffd43b" stroke="#181818" stroke-width="4" transform="rotate(11 132 183)"/>
+        <circle cx="94" cy="198" r="8" fill="#ffd43b" stroke="#181818" stroke-width="4"/>
+      </symbol>
+
+      <symbol id="icon-voice" viewBox="0 0 100 100">
+        <path d="M20 42h18l20-17v50L38 58H20Z" fill="#fff3d6" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M70 38c9 7 9 17 0 24m10-34c18 14 18 30 0 44" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-grow" viewBox="0 0 100 100">
+        <circle cx="32" cy="69" r="15" fill="#fff3d6" stroke="#181818" stroke-width="5"/>
+        <circle cx="70" cy="43" r="24" fill="#ffd43b" stroke="#181818" stroke-width="5"/>
+        <path d="M39 60 54 50m9 0 7-7 7 7" fill="none" stroke="#181818" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-screen" viewBox="0 0 100 100">
+        <rect x="18" y="20" width="64" height="53" rx="12" fill="#fff3d6" stroke="#181818" stroke-width="5"/>
+        <path d="M40 84h20M23 18l56 64" stroke="#181818" stroke-width="7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 64 64">
+        <path d="m32 5 8 18 19 2-14 13 4 19-17-10-17 10 4-19L5 25l19-2Z" fill="currentColor" stroke="#181818" stroke-width="5" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="flower" viewBox="0 0 64 64">
+        <circle cx="32" cy="14" r="12" fill="currentColor" stroke="#181818" stroke-width="5"/>
+        <circle cx="49" cy="28" r="12" fill="currentColor" stroke="#181818" stroke-width="5"/>
+        <circle cx="43" cy="49" r="12" fill="currentColor" stroke="#181818" stroke-width="5"/>
+        <circle cx="21" cy="49" r="12" fill="currentColor" stroke="#181818" stroke-width="5"/>
+        <circle cx="15" cy="28" r="12" fill="currentColor" stroke="#181818" stroke-width="5"/>
+        <circle cx="32" cy="32" r="9" fill="#ffd43b" stroke="#181818" stroke-width="4"/>
+      </symbol>
+    </defs>
+  </svg>
+<header class="hd"><div class="logo"><svg viewBox="0 0 64 56"><use href="#brand-mark"/></svg>コエトモリ</div>
+<nav class="nav"><a>あそびかた</a><a>なかまたち</a><a>からだにやさしい理由</a><a>よくある質問</a><a class="buy">おうちに迎える ¥6,980</a></nav></header>
+<main class="fv">
+ <div class="vert">KOETOMORI ・ TALKING PALETTE ・ 3–8 YEARS</div>
+ <div class="copy">
+  <span class="age">3〜8さいの「なんで？」に</span>
+  <h1>おすたび、<br><em>せかい</em>が<br>しゃべりだす。</h1>
+  <p class="lead">どうぶつの声と、小さなおはなし。<br>ボタンひとつで、親子の会話がはじまる<br>スクリーンのいらない、おしゃべり玩具です。</p>
+  <div class="ctas"><a class="btn y">なかまの声をきく ▶</a><a class="btn">あそびかたを見る</a></div>
+ </div>
+ <div class="window"><span class="label">なかの なかまを おしてみて</span>
+  <div class="biscuits">
+   <div class="bis"><svg viewBox="0 0 240 240"><use href="#lion"/></svg><span class="stamp">ガオー</span></div>
+   <div class="bis"><svg viewBox="0 0 240 240"><use href="#penguin"/></svg><span class="stamp">ペタペタ</span></div>
+   <div class="bis"><svg viewBox="0 0 240 240"><use href="#elephant"/></svg><span class="stamp">なんで？</span></div>
+   <div class="bis"><svg viewBox="0 0 240 240"><use href="#giraffe"/></svg><span class="stamp">むかしむかし</span></div>
+  </div></div>
+ <div class="bubble b1">「おおきなこえ、だしてみて！」</div>
+ <div class="bubble b2">「きみならどうする？」</div>
+ <span class="cursor">TAP ▶ 声が鳴る</span>
+ <div class="panel"><span>画面・通信なし</span><span>音量3段階</span><span>月額0円</span></div>
+</main>
+</body></html>

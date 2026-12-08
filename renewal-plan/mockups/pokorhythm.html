@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&family=Rampart+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"M PLUS Rounded 1c",sans-serif;background:#fff6e2;color:#1f3a2c;overflow:hidden;height:100vh}
+.hd{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 44px;z-index:9}
+.logo{font-weight:900;font-size:24px;display:flex;gap:8px;align-items:center}
+.logo i{width:30px;height:30px;border-radius:50%;background:#f4c430;display:inline-block;box-shadow:inset 0 0 0 3px #1f3a2c}
+.nav{display:flex;gap:26px;font-weight:800;font-size:14px;align-items:center}
+.snd{border:2.5px solid #1f3a2c;border-radius:999px;padding:8px 16px}
+/* the cup */
+.cup{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:760px;height:86vh;z-index:2}
+.sticks{position:absolute;left:30px;right:30px;bottom:290px;height:56vh;display:flex;align-items:flex-end;gap:10px}
+.st{flex:1;border-radius:18px 18px 6px 6px;position:relative;box-shadow:inset -8px 0 0 rgba(0,0,0,.08),inset 0 8px 0 rgba(255,255,255,.35);display:flex;justify-content:center;padding-top:16px;font-weight:900;font-size:18px;color:rgba(31,58,44,.55)}
+.st:before{content:"";position:absolute;top:28%;width:12px;height:12px;border-radius:50%;background:#c79a3a;box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+.st.hit{transform:translateY(-26px)}
+.st.hit:after{content:"ぽこっ";position:absolute;top:-58px;font-size:26px;color:#e8442f;font-weight:900;white-space:nowrap}
+.body{position:absolute;left:0;right:0;bottom:0;height:300px;background:#1f6b45;border-radius:26px 26px 120px 120px;border:5px solid #1f3a2c;overflow:hidden}
+.body:before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:#f4c430;border-bottom:5px solid #1f3a2c}
+.label{position:absolute;left:50%;top:58px;transform:translateX(-50%) rotate(-3deg);background:#fff6e2;border:5px solid #1f3a2c;border-radius:22px;padding:18px 34px;text-align:center;width:600px}
+.label h1{font-family:"Rampart One";font-weight:400;font-size:50px;line-height:1.15;white-space:nowrap;color:#e8442f;letter-spacing:.02em}
+.label h1 span{color:#1f3a2c}
+.label p{font-weight:800;font-size:14px;margin-top:6px}
+.cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff6e2;font-weight:800;font-size:13px;letter-spacing:.2em}
+.mallet{position:absolute;right:110px;top:110px;width:300px;transform:rotate(18deg);z-index:3}
+.side{position:absolute;left:56px;top:150px;width:300px;z-index:3}
+.side .tag{display:inline-block;background:#1f3a2c;color:#f4c430;font-weight:900;font-size:13px;padding:6px 14px;border-radius:999px;letter-spacing:.1em}
+.side p{margin-top:18px;font-weight:800;font-size:17px;line-height:1.9}
+.keys{margin-top:20px;display:flex;gap:6px}.keys kbd{font-family:inherit;border:2.5px solid #1f3a2c;border-radius:8px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:900;background:#fff;box-shadow:0 3px 0 #1f3a2c}
+.ins{position:absolute;right:60px;bottom:70px;z-index:3;display:flex;flex-direction:column;gap:10px}
+.ins span{background:#fff;border:2.5px solid #1f3a2c;border-radius:999px;padding:8px 18px;font-weight:900;font-size:14px}
+.ins span.on{background:#f4c430}
+@media (max-width:600px){
+ .hd{padding:16px}.nav a{display:none}.logo{font-size:20px}.snd{font-size:12px;padding:6px 12px}
+ .cup{width:100%;height:80vh;bottom:0}
+ .sticks{left:16px;right:16px;bottom:250px;height:44vh;gap:6px}.st{font-size:12px}.st.hit:after{font-size:18px;top:-40px}
+ .body{height:280px;border-radius:20px 20px 80px 80px}
+ .label{width:90%;padding:12px 8px;top:40px}.label h1{font-size:27px}.label p{font-size:11px}
+ .mallet{width:150px;right:10px;top:70px}
+ .side{left:16px;top:66px;width:62%}.side p{display:none}.keys{display:none}
+ .ins{left:16px;right:auto;bottom:auto;top:110px;flex-direction:row}.ins span{font-size:11px;padding:5px 10px}
+}
+</style></head><body>
+<header class="hd"><div class="logo"><i></i>ぽこりずむ</div><nav class="nav"><a>ぽこりずむとは</a><a>3つの楽器</a><a>あそびかた</a><a>つくり手</a><a class="snd">♪ 音をオン</a></nav></header>
+<div class="side"><span class="tag">WOODEN SOUND TOY</span><p>カップからのぞく木の板を<br>どれでもいいから、たたいてみて。</p><div class="keys"><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd></div></div>
+<div class="ins"><span class="on">もっきん</span><span>たいこ</span><span>シェイカー</span></div>
+<img class="mallet" src="img/pr-3.webp" alt="">
+<div class="cup">
+ <div class="sticks">
+  <div class="st" style="background:#fbf1dc;height:78%">ド</div><div class="st" style="background:#e8442f;height:92%">レ</div><div class="st hit" style="background:#f4c430;height:84%">ミ</div><div class="st" style="background:#79bf8f;height:100%">ファ</div><div class="st" style="background:#f6b98f;height:88%">ソ</div><div class="st" style="background:#fbf1dc;height:80%">ラ</div><div class="st" style="background:#e8442f;height:95%">シ</div><div class="st" style="background:#f4c430;height:86%">ド</div>
+ </div>
+ <div class="body"><div class="label"><h1><span>たたけば、</span><br>きょうが踊りだす。</h1><p>木の音でつくる、3つのあそび楽器</p></div><div class="cap">POKORHYTHM ・ 3+ YEARS ・ MADE OF WOOD</div></div>
+</div>
+</body></html>
