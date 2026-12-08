@@ -437,7 +437,7 @@
       const cb = copy.getBoundingClientRect(), fb = fv.getBoundingClientRect();
       const copyBottom = cb.bottom - fb.top;
       let base;
-      if (mobile) base = clamp(Math.max(H * .6, copyBottom + 120), H * .5, H - 170);
+      if (mobile) base = clamp(Math.max(H * .62, copyBottom + 205), H * .5, H - 200);
       else base = clamp(Math.max(H * .7, copyBottom + 70), H * .55, H - 120);
       const f = x / W;
       const tilt = mobile ? 0 : (f - .5) * -H * .05;
@@ -471,10 +471,10 @@
     fvMoon.drop = (x, y, s, vy) => {
       const fb = fv.getBoundingClientRect(), cb = copy.getBoundingClientRect(), hb = hint.getBoundingClientRect();
       let yy = y == null ? (innerWidth < 700 ? 0 : hb.bottom - fb.top + 50) : y;
-      if (x < cb.right - fb.left + 30 && yy < cb.bottom - fb.top + 90) yy = cb.bottom - fb.top + (innerWidth < 700 ? 96 : 90);
+      if (x < cb.right - fb.left + 30 && yy < cb.bottom - fb.top + 90) yy = cb.bottom - fb.top + (innerWidth < 700 ? 84 : 90);
       origDrop(x, yy, s, vy);
     };
-    const placeHint = () => { if (innerWidth < 700) hint.style.top = (copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 14) + 'px'; else hint.style.top = ''; };
+    const placeHint = () => {};
     let drops = 0;
     const hintText = $('#fvHintText');
     const onUserDrop = () => {

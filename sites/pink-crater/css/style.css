@@ -374,7 +374,8 @@ br.sp{display:none}
   .fv-lead{margin-top:12px;font-size:13.5px;line-height:1.75}
   .fv-actions{margin-top:16px;gap:10px}
   .fv-actions .btn{min-height:48px;padding:0 20px;font-size:14px}
-  .fv-hint{left:20px;right:auto;font-size:12px}
+  .fv-hint{left:20px;right:auto;top:auto;bottom:112px;font-size:12px;color:var(--cream);background:var(--choco);padding:8px 14px;border-radius:999px}
+  .fv-hint svg{color:var(--pink)}
   .fv-card{left:20px;right:20px;bottom:18px;padding:8px 16px 8px 8px;border-radius:16px}
   .fv-card img{width:46px;height:68px;border-radius:10px}
   .fv-card b{font-size:17px}

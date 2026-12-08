@@ -78,7 +78,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .mirror-frame{position:absolute;inset:5px 5px 0;border-radius:999px 999px 0 0;border:1px solid rgba(255,244,220,.55);border-bottom:0;pointer-events:none}
 .mirror-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
 .mirror-glass::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,transparent 30%,rgba(30,24,18,.55));z-index:1;pointer-events:none}
-.mirror-glass canvas{position:absolute;inset:0;z-index:2;touch-action:pan-y}
+.mirror-glass canvas{position:absolute;inset:0;z-index:2;touch-action:pan-y;will-change:transform}
 .mirror-sheen{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.1),transparent 28%,transparent 64%,rgba(255,255,255,.07) 80%,transparent)}
 .mirror-sheen::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,250,236,.34) 45%,rgba(255,250,236,.08) 60%,transparent);transform:skewX(-14deg);animation:sheen 1.8s .35s var(--ease) both}
 @keyframes sheen{to{left:130%}}
