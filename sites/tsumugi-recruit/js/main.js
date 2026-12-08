@@ -47,7 +47,7 @@
   let mouse = { x: -999, y: -999, px: -999, py: -999, vx: 0, vy: 0, on: false }, grab = null, hoverKey = null;
   let scrollP = 0, scrollT = 0, lay = 0;
   const STITCH_START = 120, STITCH_DUR = 2000, DROP_AT = 2350;
-  let box = { bx: 0, by: 0, bw: 0, bh: 0 }, whipped = false, labelBoxes = [], reachT = {}, unr = 0;
+  let gridCv = null, box = { bx: 0, by: 0, bw: 0, bh: 0 }, whipped = false, labelBoxes = [], reachT = {}, unr = 0;
 
   function pt(x, y, pinned) { const p = { x, y, ox: x, oy: y, hx: x, hy: y, inv: pinned ? 0 : 1, vx: 0, vy: 0 }; P.push(p); return p; }
 
@@ -103,6 +103,17 @@
     // 開幕：担当者は長男の結び目から落ちてくる
     if (!reduce && (!started || performance.now() - t0 < DROP_AT)) foldHang();
     fibersInit();
+    // 方眼紙：縁は放射状にぼかす（くっきりした四角を出さない）
+    gridCv = document.createElement('canvas'); gridCv.width = W; gridCv.height = H;
+    { const g2 = gridCv.getContext('2d'), g = mobile ? 18 : 24, x0 = bx - g * 3, x1 = bx + bw + g * 3, y0 = by - g * 4, y1 = by + bh + g * 2;
+      g2.strokeStyle = 'rgba(43,63,146,.09)'; g2.lineWidth = 1; g2.beginPath();
+      for (let x = x0; x <= x1; x += g) { g2.moveTo(x + .5, y0); g2.lineTo(x + .5, y1); }
+      for (let y = y0; y <= y1; y += g) { g2.moveTo(x0, y + .5); g2.lineTo(x1, y + .5); }
+      g2.stroke();
+      const cx = bx + bw / 2, cy = by + bh * .42, rad = Math.max(bw, bh) * .62;
+      const gr = g2.createRadialGradient(cx, cy, rad * .25, cx, cy, rad);
+      gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.6, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g2.globalCompositeOperation = 'destination-in'; g2.fillStyle = gr; g2.fillRect(0, 0, W, H); }
     if (reduce) { lay = 1; for (let i = 0; i < 400; i++) step(); draw(); }
   }
 
@@ -304,12 +315,7 @@
     if (!reduce) {
       const ga = .55 * (1 - unr);
       ctx.save(); ctx.globalAlpha = ga;
-      ctx.strokeStyle = 'rgba(43,63,146,.07)'; ctx.lineWidth = 1;
-      const g = mobile ? 18 : 24, x0 = box.bx - g * 2, x1 = box.bx + box.bw + g * 2, y0 = box.by - g * 3, y1 = box.by + box.bh + g;
-      ctx.beginPath();
-      for (let x = x0; x <= x1; x += g) { ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
-      for (let y = y0; y <= y1; y += g) { ctx.moveTo(x0, y); ctx.lineTo(x1, y); }
-      ctx.stroke();
+      if (gridCv) ctx.drawImage(gridCv, 0, 0, W, H);
       ctx.setLineDash([3, 6]); ctx.strokeStyle = 'rgba(43,63,146,.45)'; ctx.lineWidth = 1;
       for (const rp of ropes) {
         if (rp.type !== 'tree' || rp.kind === 'lead') continue;
@@ -327,6 +333,14 @@
       const f = clamp((layD - rp.t0) / (rp.t1 - rp.t0));
       if (f <= 0) continue;
       ctx.strokeStyle = AI; ctx.lineWidth = mobile ? 1.4 : 1.7;
+      if (rp.kind === 'lead') {
+        // 開幕のあと、画面の外へ伸びる糸の端は被相続人の結び目へ引き込む
+        const k = reduce ? 0 : clamp(1 - (t - DROP_AT - 500) / 900);
+        if (k <= 0 || f < 1) { if (f < 1) { const e = pathRope(rp.pts, f); ctx.stroke(); needle = e; } continue; }
+        const rev = rp.pts.slice().reverse(); pathRope(rev, k); ctx.stroke();
+        if (k < 1 && Math.random() < .5) { const q = rev[Math.min(rev.length - 1, Math.floor(k * (rev.length - 1)))]; burst(q.x, q.y, 1, 1); }
+        continue;
+      }
       if (rp.kind === 'marry') {
         pathRope(rp.pts, f, 0, -2.6); ctx.stroke();
         const e = pathRope(rp.pts, f, 0, 2.6); ctx.stroke(); if (f < 1) needle = e;
