@@ -204,7 +204,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .hit-list b { grid-area: b; font-size: 16px; }
 .hit-list span { grid-area: s; font-size: 12px; color: var(--ink2); }
 .hit-list em { grid-area: e; font-style: normal; font-family: var(--f-dot); font-size: 17px; }
-.hit-list .hl-new { grid-area: n; font-size: 12px; font-weight: 700; color: var(--tomato); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 32px; }
+.hit-list .hl-new { grid-area: n; font-size: 12px; font-weight: 700; color: var(--tomato); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0; }
 .hit-list .hl-none { display: block; grid-column: 1 / -1; font-weight: 700; }
 
 /* ---------------- 試遊会 ---------------- */
