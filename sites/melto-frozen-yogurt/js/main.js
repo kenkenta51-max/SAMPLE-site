@@ -91,9 +91,13 @@
           return mix(mix(a,b,f.x),mix(c,d,f.x),f.y);}
         void main(){vec2 v=manual>.5?bil(uVelocity,vUv,texel).xy:texture2D(uVelocity,vUv).xy;vec2 c=vUv-dt*v*texel;
           vec4 r=manual>.5?bil(uSource,c,dyeTexel):texture2D(uSource,c);gl_FragColor=r/(1.+dissipation*dt);}`,
-      sharpen: `${HEAD}uniform sampler2D uTarget;uniform float k;uniform vec4 bias;
+      sharpen: `${HEAD}uniform sampler2D uTarget;uniform float k;uniform vec4 bias;uniform float t;uniform float aspect;
+        float hs(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+        float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
         void main(){vec3 d=clamp(texture2D(uTarget,vUv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);vec4 v=vec4(d,cr);
-          vec4 p=v*bias;float sp=p.x+p.y+p.z+p.w+1e-5;vec4 s=p/sp;vec3 o=mix(d,s.xyz,k);
+          /* まざって色が拮抗したところは、色ごとにずらしたノイズで勝ち負けを決める。どの色にも陣地が残るので、一色に偏らない */
+          vec2 q=vec2(vUv.x*aspect,vUv.y)*4.;vec3 nz=vec3(vn(q+vec2(0.,t)),vn(q+vec2(17.3,-t)),vn(q+vec2(-9.1,31.7+t)));
+          vec4 p=pow(v,vec4(1.5))*bias*vec4(.6+.8*nz,1.);float sp=p.x+p.y+p.z+p.w+1e-5;vec4 s=p/sp;vec3 o=mix(d,s.xyz,k);
           float sum=o.x+o.y+o.z;if(sum>1.)o/=sum;gl_FragColor=vec4(o,1.);}`,
       stats: `${HEAD}uniform sampler2D uDye;uniform float top;
         void main(){vec2 uv=vec2(vUv.x,mix(top,1.,vUv.y));vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);
@@ -255,7 +259,7 @@
       gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform2f(u.dyeTexel, dye.tx, dye.ty);
       gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, 0);
       blit(dye.write); dye.swap();
-      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .12); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
+      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .1); gl.uniform1f(u.t, time * .04); gl.uniform1f(u.aspect, aspect); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
     }
 
     let dripAmt = 0;
@@ -301,15 +305,17 @@
       if (sync) { statPending = 4; pollStats(); }
     }
     // 目標の比率（はじめは日付の配合）。なぞった色は少しずつ目標に取り込むが、どの色も15%は残す
-    let target = fvMix.slice(), bias = [1, 1, 1], touched = 0;
+    let target = fvMix.slice(), bias = [1, 1, 1], touched = 0, stirAt = -9;
     function rebalance() {
       if (touched > 0) {
         target = target.map((t, i) => t + (current[i] - t) * .25);
         target = target.map(t => Math.max(24, t)); const ts = target.reduce((a, b) => a + b, 0); target = target.map(t => t / ts * 100);
         touched--;
       }
-      // 積分的に効かせる：足りない色ほど境目で勝ちやすくなり、目標の面積へ戻っていく
-      bias = bias.map((b, i) => Math.min(4, Math.max(.4, b * Math.pow(target[i] / Math.max(current[i], 1), .65))));
+      // 比例で効かせる：毎回「目標÷いま」から決め直す（積み上げないので行き過ぎて振れない）。
+      // 「ぐるっとまぜる」の直後3秒は、強めに戻す
+      const boost = time - stirAt < 3.5, g = boost ? 2 : 1.5, lo = boost ? .5 : .6, hi = boost ? 2.6 : 2.2;
+      bias = target.map((t, i) => Math.min(hi, Math.max(lo, Math.pow(t / Math.max(current[i], 1), g))));
     }
     function tally() {
       const s = [0, 0, 0];
@@ -369,12 +375,12 @@
       lastInput = time; hideHint();
       if (reduce) staticFrame();
     }
-    function stir() { swirlT = 0; swirlPeak = 1.2; lastInput = time; hideHint(); if (reduce) { for (let i = 0; i < 90; i++) { swirlAmt = .9; time += 1 / 60; step(1 / 60); } swirlAmt = 0; staticFrame(); } }
+    function stir() { stirAt = time; swirlT = 0; swirlPeak = 1.2; lastInput = time; hideHint(); if (reduce) { for (let i = 0; i < 90; i++) { swirlAmt = .9; time += 1 / 60; step(1 / 60); } swirlAmt = 0; staticFrame(); } }
     const hint = $('#fvHint');
     function hideHint() { hint.classList.add('is-used'); }
 
     /* ---- ループ ---- */
-    let ambientN = 0, frames = 0, slow = 0, swirlT = 0, swirlPeak = 1.5, last = performance.now(), running = false, visible = true, raf = 0, statClock = -1.5, ambient = 0, scrollP = 0;
+    let ambientN = 0, frames = 0, slow = 0, swirlT = 0, swirlPeak = 1.5, last = performance.now(), running = false, visible = true, raf = 0, statClock = -.1, ambient = 0, scrollP = 0;
     function updateSwirlCenter() {
       const cr = cupEl.getBoundingClientRect(), r = canvas.getBoundingClientRect();
       swirlC = [(cr.left + cr.width / 2 - r.left) / r.width, 1 - (cr.top + cr.height * .45 - r.top) / r.height];
@@ -406,9 +412,9 @@
       dripAmt += ((.3 + scrollP * .7) - dripAmt) * .06;
       for (let i = 0; i < subs; i++) step(dt);
       render();
-      statClock += dt * subs;
-      // 最初の集計は約2.5秒後、そのあとは1.5秒ごと（読み出しの回数を減らす）
-      if (statClock > 1 && !statPending) { statClock = -.5; readStats(); }
+      // 集計は実時間で0.4秒ごと（最初は約0.5秒後）。遅い端末でも数字と補正が古くならないようにする
+      statClock += Math.min(raw, .25);
+      if (statClock > .4 && !statPending) { statClock = 0; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);
     }
