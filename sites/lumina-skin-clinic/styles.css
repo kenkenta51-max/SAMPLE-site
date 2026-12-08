@@ -839,3 +839,14 @@ body{background:var(--night);color:var(--txt)}
 .ft-no em{filter:drop-shadow(0 0 14px rgba(255,170,230,.45))}
 .movie::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--night),transparent 18%,transparent 70%,rgba(7,7,24,.7)),linear-gradient(100deg,rgba(255,92,170,.18),transparent 40%,rgba(80,170,255,.18));mix-blend-mode:normal}
 .movie-cap{z-index:2}
+/* night photos */
+.fv-photo img{object-position:50% 30%}
+.doctor{background:var(--night)}
+.doctor-in{background-color:transparent;background-position:left center}
+.doctor-in::after{width:62%;background:linear-gradient(90deg,transparent,var(--night) 26%)}
+.reserve-img img{object-position:40% 25%}
+@media (max-width:760px){.fv-photo img{object-position:50% 30%}.doctor-in::before{background-position:center 15%}}
+.reserve-head{align-self:end;padding-bottom:10px}
+.movie-v{filter:brightness(.72) saturate(.95)}
+.movie::before{background:linear-gradient(180deg,var(--night),transparent 18%,transparent 70%,rgba(7,7,24,.7)),linear-gradient(100deg,rgba(255,92,170,.28),rgba(40,30,110,.25) 45%,rgba(80,170,255,.28))}
+@media (max-width:760px){.reserve-head{align-self:auto}}
