@@ -74,7 +74,7 @@
     build(keepCount) {
       const box = this.cv.parentElement.getBoundingClientRect();
       const W = this.W = Math.max(120, Math.round(box.width)), H = this.H = Math.max(200, Math.round(box.height));
-      const small = window.innerWidth < 760;
+      const small = this.small = window.innerWidth < 760;
       this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       this.cv.width = Math.round(W * this.dpr); this.cv.height = Math.round(H * this.dpr);
       this.cv.style.width = W + 'px'; this.cv.style.height = H + 'px';
@@ -181,7 +181,7 @@
           }
           // 切る：切った線より下に出た点から先は、すべて落とす
           if (y > cut) {
-            if (makeClips && (this.cuts++ % 4 === 0) && this.clips.length < 260) this.clips.push({ x, y, a: Math.atan2(ey, ex), l: L * (.5 + Math.random() * .5), vx: vx * .4 + (Math.random() - .5), vy: 0, va: (Math.random() - .5) * .2, rest: 0, f: this.floorY - Math.random() * 10 * this.scale });
+            if (makeClips && (this.cuts++ % (this.small ? 8 : 4) === 0) && this.clips.length < (this.small ? 120 : 260)) this.clips.push({ x, y, a: Math.atan2(ey, ex), l: L * (.5 + Math.random() * .5), vx: vx * .4 + (Math.random() - .5), vy: 1.5 * this.scale, va: (Math.random() - .5) * .2, rest: 0, f: this.floorY - Math.random() * 6 * this.scale });
             len = i; break;
           }
         }
@@ -198,15 +198,15 @@
       for (let i = 0; i < 3; i++) this.avg[i] = lerp(this.avg[i], tr[i], .03);
       // 切った毛：落ちて、床で少しずつ消える
       if (this.clips.length) {
-        const cg = .3 * this.scale;
+        const cg = .7 * this.scale;
         for (const c of this.clips) {
           c.age = (c.age || 0) + 1;
           if (c.rest) { c.rest++; continue; }
           c.vy += cg; c.vx *= .97; c.vy *= .985; c.x += c.vx; c.y += c.vy; c.a += c.va;
           if (c.y >= c.f) { c.y = c.f; c.rest = 1; c.a = (Math.random() - .5) * .5; }
         }
-        // 空中でも床でも、約1.2秒で消す（途中で止まって見えないように）
-        this.clips = this.clips.filter(c => c.age < 72 && c.rest < 30);
+        // 床（鏡の下端）まで落ちてから、約0.6秒で消す
+        this.clips = this.clips.filter(c => c.age < 240 && c.rest < 36);
       }
     }
     draw(now) {
@@ -329,10 +329,10 @@
       if (this.clips.length) {
         ctx.lineWidth = 1;
         ctx.strokeStyle = `rgb(${a[0] * .85 | 0},${a[1] * .85 | 0},${a[2] * .85 | 0})`;
-        for (const [lo, hi, al] of [[0, 36, .7], [36, 56, .4], [56, 99, .15]]) {
+        for (const [lo, hi, al] of [[0, 1, .7], [1, 14, .45], [14, 99, .18]]) {
           ctx.globalAlpha = al; ctx.beginPath();
           for (const c of this.clips) {
-            const g = c.age || 0; if (g < lo || g >= hi) continue;
+            const g = c.rest; if (g < lo || g >= hi) continue;
             const ca = Math.cos(c.a) * c.l * .5, sa = Math.sin(c.a) * c.l * .5;
             ctx.moveTo(c.x - ca, c.y - sa); ctx.lineTo(c.x + ca, c.y + sa);
           }
@@ -521,7 +521,7 @@
      カラー見本帳
      ========================================================= */
   $('#palRows').innerHTML = COLORS.map((c, i) => `<tr>
-    <th scope="row"><span class="dot" style="--c:${c.hex}"></span><span class="pal-name">${c.ja}<em>${c.la}</em></span></th>
+    <th scope="row"><span class="pal-cell"><span class="dot" style="--c:${c.hex}"></span><span class="pal-name">${c.ja}<em>${c.la}</em></span></span></th>
     <td class="pal-tone">${c.tone}</td>
     <td><span class="fade" style="background:linear-gradient(90deg,${fadeOf(c).join(',')})" role="img" aria-label="入れた日から8週間で少しずつ明るくなる"></span></td>
     <td class="pal-mood">${c.mood}<button type="button" class="pal-try" data-try="${i}">この色で予約</button></td></tr>`).join('');

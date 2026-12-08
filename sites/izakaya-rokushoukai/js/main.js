@@ -242,6 +242,12 @@
     spawn(src, y0) {
       const a = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random());
       const s = this.o.size * (src.rx / 160 + .4);
+      const em = this.o.emit;
+      if (em && Math.random() < .6) { // 細い筋：決まった数か所から続けて立てる
+        const e = em[(Math.random() * em.length) | 0];
+        this.ps.push({ x: src.cx + e * src.rx + (Math.random() - .5) * 10, y: src.cy + (Math.random() - .5) * src.ry * .6, vx: 0, vy: -(40 + Math.random() * 20), age: 0, life: 2.4 + Math.random() * 1.8, s: s * (.22 + Math.random() * .16), seed: e * 40, w: true });
+        return;
+      }
       this.ps.push({ x: src.cx + Math.cos(a) * src.rx * rr, y: (y0 ?? src.cy + Math.sin(a) * src.ry * rr), vx: 0, vy: -(18 + Math.random() * 30), age: 0, life: 3 + Math.random() * 3.5, s: s * (.6 + Math.random() * .6), seed: Math.random() * 100 });
     }
     setPointer(x, y, on) { const p = this.ptr; if (on && p.on) { p.vx = (x - p.x); p.vy = (y - p.y); } else p.vx = p.vy = 0; p.x = x; p.y = y; p.on = on; }
@@ -253,7 +259,7 @@
       for (let i = this.ps.length - 1; i >= 0; i--) {
         const p = this.ps[i]; p.age += dt;
         if (p.age > p.life || p.y < -p.s * 2) { this.ps.splice(i, 1); continue; }
-        const sway = Math.sin(this.t * .9 + p.seed + p.y * .012) * 16 + Math.sin(this.t * .37 + p.seed * 2) * 8;
+        const sway = (Math.sin(this.t * .9 + p.seed + p.y * .012) * 16 + Math.sin(this.t * .37 + p.seed * 2) * 8) * (p.w ? .7 : 1);
         p.vx += (sway - p.vx) * dt * 1.1; p.vy += (-52 - p.vy) * dt * .5;
         if (P.on) {
           const dx = p.x - P.x, dy = p.y - P.y, d2 = dx * dx + dy * dy;
@@ -271,11 +277,11 @@
       const g = this.g; g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, this.W, this.H);
       g.globalCompositeOperation = 'source-over'; const P = this.ptr, R = Math.max(110, this.W * .16);
       for (const p of this.ps) {
-        const k = p.age / p.life; const a = Math.min(.06 * this.cap, Math.sin(Math.PI * k) * this.o.alpha * alpha);
+        const k = p.age / p.life; const a = p.w ? Math.min(.16 * this.cap, Math.sin(Math.PI * Math.min(1, k * 1.6)) * (1 - k) * .3 * alpha) : Math.min(.05 * this.cap, Math.sin(Math.PI * k) * this.o.alpha * alpha * .8);
         let aa = a;
         if (P.on) { const d = Math.hypot(p.x - P.x, p.y - P.y); if (d < R) aa *= .45 + .55 * d / R; }
         if (aa <= .002) continue;
-        const s = p.s * (1 + k * 1.8);
+        const s = p.s * (1 + k * (p.w ? 2.4 : 1.8));
         g.globalAlpha = aa; g.drawImage(puff, p.x - s / 2, p.y - s / 2, s, s);
       }
       g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
@@ -321,7 +327,7 @@
     cloth = new Cloth(nCv, { labels: LABELS, inset: .03 / 1.06 + .014, len: .56, lenSp: .5 });
   } catch (e) { door.classList.add('no-gl'); }
   steam = new Steam(sCv, {
-    count: 90, size: 120, alpha: .06,
+    count: 130, size: 120, alpha: .06, emit: [-.62, -.25, .1, .42, .7],
     src: () => { const [x, y, dw] = imgPt(.495, .49); return { cx: x, cy: y, rx: dw * .2, ry: dw * .06 }; }
   });
 
