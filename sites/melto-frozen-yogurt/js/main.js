@@ -101,7 +101,7 @@
         void main(){float L=texture2D(uCurl,vL).x;float R=texture2D(uCurl,vR).x;float T=texture2D(uCurl,vT).x;float B=texture2D(uCurl,vB).x;float C=texture2D(uCurl,vUv).x;
           vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=curl*C;f.y*=-1.;
           vec2 v=texture2D(uVelocity,vUv).xy+f*dt;
-          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*3.)*150.;
+          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*3.)*300.;
           float col=.55+.45*sin(vUv.x*31.+sin(vUv.x*7.+time*.4)*2.);v.y-=melt*dt*col*(1.-smoothstep(.75,1.,vUv.y))*120.;
           gl_FragColor=vec4(clamp(v,-1000.,1000.),0.,1.);}`,
       pressure: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uDivergence;
@@ -348,13 +348,15 @@
     }
     function frame(nowT) {
       raf = 0;
-      const raw = (nowT - last) / 1000, dt = Math.min(raw, 1 / 20); last = nowT; time += dt;
+      const raw = (nowT - last) / 1000; last = nowT;
+      // 1回の計算は1/60秒まで。遅い端末では2回に分ける（大きな刻みは色の面積が崩れる）
+      const subs = raw > 1 / 40 ? 2 : 1, dt = Math.min(raw / subs, 1 / 60); time += dt * subs;
       // 遅い端末では解像度を落として作り直す（開幕のうちに一度だけ）
       frames++; if (frames > 3 && frames < 12) slow += raw > .055 ? 1 : 0;
       if (frames === 12 && slow >= 6 && !lowQ) { lowQ = true; updateSwirlCenter(); resize(false); swirlT = 0; }
       // 開幕：帯がねじれて渦になる（約2秒）
-      swirlT += Math.min(raw, .1);
-      swirlAmt = swirlPeak * Math.max(0, Math.sin(Math.min(swirlT / 2.2, 1) * Math.PI));
+      swirlT += dt * subs;
+      swirlAmt = swirlPeak * Math.max(0, Math.sin(Math.min(swirlT / 1.8, 1) * Math.PI));
       // 何もしていないときは、ゆっくり自動でかきまぜる
       if (time - lastInput > 5 && swirlT > 2.2) {
         ambient += dt;
@@ -368,7 +370,7 @@
       }
       melt = scrollP * 1.2 + .015;
       dripAmt += ((.3 + scrollP * .7) - dripAmt) * .06;
-      step(dt);
+      for (let i = 0; i < subs; i++) step(dt);
       render();
       statClock += dt;
       if (statClock > .3) { statClock = 0; readStats(); }

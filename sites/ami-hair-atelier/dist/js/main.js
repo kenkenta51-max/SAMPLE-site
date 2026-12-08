@@ -232,12 +232,35 @@
       for (let i = -3; i <= 3; i++) { ctx.moveTo(hx + i * rx * .55, sy + ry * .5); ctx.lineTo(hx + i * rx * .9, H); }
       ctx.stroke();
       ctx.beginPath(); ctx.ellipse(hx, hy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.fillStyle = `rgb(${a[0] * .5 | 0},${a[1] * .5 | 0},${a[2] * .5 | 0})`; ctx.fill();
+      ctx.fillStyle = `rgb(${a[0] * .62 | 0},${a[1] * .62 | 0},${a[2] * .62 | 0})`; ctx.fill();
 
+      // 髪の量感（すき間から下地が透けないよう、毛の輪郭で塗る）
+      {
+        const NB = 28, top = this._top || (this._top = new Float32Array(NB)), bot = this._bot || (this._bot = new Float32Array(NB));
+        top.fill(1e9); bot.fill(-1e9);
+        const bw = W / NB, S = this.S, show0 = this.o.intro && !reduce ? easeO(clamp((now - this.t0 - 250) / 1300)) : 1;
+        for (let s = 0; s < S; s += 3) {
+          const b = s * N, vis = Math.min(this.len[s], 2 + Math.ceil(show0 * (N - 2)));
+          for (let i = 1; i < vis; i++) { const k = b + i, j = clamp((X[k] / bw) | 0, 0, NB - 1); if (Y[k] < top[j]) top[j] = Y[k]; if (Y[k] > bot[j]) bot[j] = Y[k]; }
+        }
+        ctx.beginPath(); let started = false;
+        for (let j = 0; j < NB; j++) if (bot[j] > top[j] + 20) { const x = (j + .5) * bw, y = top[j] + 6; started ? ctx.lineTo(x, y) : (ctx.moveTo(x, y), started = true); }
+        let maxB = 0;
+        for (let j = NB - 1; j >= 0; j--) if (bot[j] > top[j] + 20) {
+          const sb = Math.min(bot[j], bot[Math.max(0, j - 1)] > 0 ? bot[Math.max(0, j - 1)] : bot[j], bot[Math.min(NB - 1, j + 1)] > 0 ? bot[Math.min(NB - 1, j + 1)] : bot[j]) - 24;
+          maxB = Math.max(maxB, sb); ctx.lineTo((j + .5) * bw, sb);
+        }
+        if (started) {
+          ctx.closePath();
+          const gy = ctx.createLinearGradient(0, hy - ry, 0, maxB), c = `${a[0] * .55 | 0},${a[1] * .55 | 0},${a[2] * .55 | 0}`;
+          gy.addColorStop(0, `rgba(${c},.85)`); gy.addColorStop(.75, `rgba(${c},.6)`); gy.addColorStop(1, `rgba(${c},0)`);
+          ctx.fillStyle = gy; ctx.fill();
+        }
+      }
       // 開幕：根元から毛先へ流れ出る／縮れは2秒で落ち着く
       const age = now - this.t0;
       const show = this.o.intro && !reduce ? easeO(clamp((age - 250) / 1300)) : 1;
-      const calm = this.o.intro && !reduce ? lerp(1.5, .35, clamp(age / 2000)) : .35;
+      const calm = this.o.intro && !reduce ? lerp(1.4, .6, clamp(age / 2000)) : .6;
       // 髪：色ごとにまとめて直線で描く
       const B = this.buckets; for (const v of B.values()) v.length = 0;
       const band1 = hy - ry * .28, bw1 = 1 / (ry * .2), band2 = hy + ry * 1.5, bw2 = 1 / (ry * .5);
@@ -270,7 +293,7 @@
       }
       ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
       for (const lay of [0, 1]) {
-        ctx.lineWidth = (lay ? 1 : 1.5) * Math.max(.85, this.scale);
+        ctx.lineWidth = 1 / this.dpr; // 1デバイスピクセルの細線（速い）
         ctx.globalAlpha = lay ? .8 : .62;
         for (const [key, arr] of B) {
           if ((key >> 12) !== lay || !arr.length) continue;
@@ -321,7 +344,7 @@
      ========================================================= */
   const fv = $('#fv'), stage = $('#fvStage'), mirror = $('#mirror'), canvas = $('#hairCanvas');
   const comb = $('#comb'), cutline = $('#cutline'), cutLabel = $('#cutLabel');
-  const hair = window.__hair = new Hair(canvas, { count: 1400, countSm: 600, intro: true, cut: true });
+  const hair = window.__hair = new Hair(canvas, { count: 2400, countSm: 1000, intro: true, cut: true });
   let fvP = 0, lastScroll = scrollY, lastLen = -1;
 
   const chips = $('#chips');
@@ -441,7 +464,7 @@
   const quiz = $('#quiz'), result = $('#result'), resWait = $('#resWait');
   let qi = 0, score = {};
   const hist = [];
-  const mini = new Hair($('#miniCanvas'), { count: 480, countSm: 360, intro: false, cut: false });
+  const mini = new Hair($('#miniCanvas'), { count: 800, countSm: 600, intro: false, cut: false });
   mini.visible = false; instances.push(mini); io.observe(mini.cv);
   const mg = mini.cv.parentElement;
   if (!reduce) {
