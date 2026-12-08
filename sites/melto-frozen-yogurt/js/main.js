@@ -101,7 +101,7 @@
         void main(){float L=texture2D(uCurl,vL).x;float R=texture2D(uCurl,vR).x;float T=texture2D(uCurl,vT).x;float B=texture2D(uCurl,vB).x;float C=texture2D(uCurl,vUv).x;
           vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=curl*C;f.y*=-1.;
           vec2 v=texture2D(uVelocity,vUv).xy+f*dt;
-          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*3.)*vec2(1./aspect,1.)*240.;
+          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*3.)*240.;
           float col=.55+.45*sin(vUv.x*31.+sin(vUv.x*7.+time*.4)*2.);v.y-=melt*dt*col*(1.-smoothstep(.75,1.,vUv.y))*120.;
           gl_FragColor=vec4(clamp(v,-1000.,1000.),0.,1.);}`,
       pressure: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uDivergence;

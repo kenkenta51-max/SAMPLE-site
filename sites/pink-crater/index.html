@@ -178,10 +178,12 @@
           <legend><b>1</b>いちごとカカオの割合</legend>
           <div class="ratio">
             <span class="ratio-end">いちご<b id="pkOut">50</b>%</span>
-            <input type="range" id="ratio" min="20" max="80" step="10" value="50" aria-label="いちごの割合（パーセント）" aria-valuetext="いちご50%、カカオ50%">
+            <span class="ratio-track">
+              <input type="range" id="ratio" min="20" max="80" step="10" value="50" aria-label="いちごの割合（パーセント）" aria-valuetext="いちご50%、カカオ50%">
+              <span class="ratio-scale" aria-hidden="true"><i>新月</i><i>三日月</i><i>七日月</i><i>半月</i><i>十三夜</i><i>満月</i><i>十六夜</i></span>
+            </span>
             <span class="ratio-end">カカオ<b id="ccOut">50</b>%</span>
           </div>
-          <ol class="ratio-scale" aria-hidden="true"><li>新月</li><li>三日月</li><li>七日月</li><li>半月</li><li>十三夜</li><li>満月</li><li>十六夜</li></ol>
         </fieldset>
 
         <fieldset class="step">

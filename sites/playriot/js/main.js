@@ -62,7 +62,7 @@
     rows.forEach((row, y) => [...row].forEach((ch, x) => { if (pal[ch]) r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[ch]}"/>`; }));
     return `<svg viewBox="0 0 8 10" aria-hidden="true" shape-rendering="crispEdges">${r}</svg>`;
   };
-  const spineHTML = (g, cls = '') => `<span class="spine ${cls}" style="--c:${g.c};--t:${g.t}">${g.title}</span>`;
+  const spineHTML = (g, cls = '') => `<span class="spine ${cls}" style="--c:${g.c};--t:${g.t}">${g.title.replace('10', '<span class="tcy">10</span>')}</span>`;
 
   /* ---------------- ヘッダー・メニュー ---------------- */
   const hd = $('#hd'), menuBtn = $('#menuBtn');

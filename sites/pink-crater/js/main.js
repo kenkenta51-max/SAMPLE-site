@@ -118,8 +118,8 @@
       if (o.sky) { s.fillStyle = o.sky; s.fillRect(0, 0, W, H); }
       if (o.halftone) {
         s.fillStyle = 'rgba(242,114,159,.5)';
-        const cx = W * .98, cy = H * .02, R = Math.min(W * .62, H * 1.05), g = W < 700 ? 13 : 16;
-        for (let y = g / 2; y < H * .75; y += g) for (let x = (y / g % 2) * g / 2; x < W; x += g) {
+        const cx = W * .98, cy = H * .12, R = Math.min(W * .6, H * 1.0), g = W < 700 ? 13 : 16, y0 = W < 700 ? 74 : 92;
+        for (let y = y0; y < H * .75; y += g) for (let x = (y / g % 2) * g / 2; x < W; x += g) {
           const d = Math.hypot(x - cx, y - cy) / R; if (d > 1) continue;
           const r = (1 - d) * g * .3; if (r < .5) continue;
           s.beginPath(); s.arc(x, y, r, 0, 7); s.fill();
@@ -130,7 +130,7 @@
       // 最初からあるクレーターと、刺さったままのコーン
       o.pre.forEach(p => this.impactAt(p.x * W, p.R * (W < 700 ? .7 : 1), 0, true));
       this.settle(400);
-      o.preStuck.forEach(p => { const x0 = p.x * W, i = this.col(x0); this.stuck.push({ x: x0, y: this.surf[i] + 18 * p.s, rot: p.rot, s: p.s * o.coneScale, born: -1 }); });
+      o.preStuck.forEach(p => { const x0 = p.x * W, i = this.col(x0); this.stuck.push({ x: x0, y: this.surf[i] + 12 * p.s, rot: p.rot, s: p.s * o.coneScale, born: -1 }); });
     }
 
     col(x) { return clamp((x / this.o.cw) | 0, 0, this.cols - 1); }
@@ -193,7 +193,7 @@
     drop(x, y, s = 1, vy = 2) {
       if (this.cones.length > 7) return;
       const sc = s * this.o.coneScale;
-      this.cones.push({ x, y: y == null ? -10 : y, vy, vx: rnd(-.25, .25), rot: rnd(-.35, .35), vr: rnd(-.015, .015), s: sc });
+      this.cones.push({ x, y: y == null ? -4 : y, vy, vx: rnd(-.25, .25), rot: rnd(-.35, .35), vr: rnd(-.015, .015), s: sc });
       this.wake();
     }
 
@@ -244,7 +244,7 @@
         if (c.y >= ground) {
           const R = clamp((20 + c.vy * 2.1) * c.s, 16, W < 700 ? 64 : 96) * (this.o.craterK || 1);
           const { s0, D } = this.impactAt(c.x, R, c.vy, false);
-          this.stuck.push({ x: c.x, y: s0 + D + 14 * c.s, rot: c.rot * .7 + rnd(-.12, .12), s: c.s, born: now });
+          this.stuck.push({ x: c.x, y: s0 + D + 8 * c.s, rot: c.rot * .6 + rnd(-.1, .1), s: c.s, born: now });
           this.shake = Math.min(14, this.shake + c.vy * .45 * c.s);
           this.cones.splice(k, 1);
           if (this.stuck.length > this.o.maxStuck) this.shatter(this.stuck.shift());
@@ -298,35 +298,29 @@
     shatter(st) {
       const h = 64 * st.s, w = 42 * st.s;
       for (let k = 0; k < 70; k++) {
-        const f = Math.random(), yy = st.y - h * f, half = w / 2 * f;
-        this.parts.push({ x: st.x + rnd(-half, half), y: yy, vx: rnd(-1.6, 1.6), vy: -rnd(1, 4), s: 2, c: f < .45 ? 0 : (Math.random() < .5 ? 4 : 7) });
+        const f = Math.random(), yy = st.y - h * f, half = w / 2 * (1 - f);
+        this.parts.push({ x: st.x + rnd(-half, half), y: yy, vx: rnd(-1.6, 1.6), vy: -rnd(1, 4), s: 2, c: f > .54 ? 0 : (Math.random() < .5 ? 4 : 7) });
       }
     }
 
+    /* 円すいチョコ：底がカカオ、先がいちご。(x,y) は底の中心 */
     drawCone(ctx, x, y, s, rot, alpha = 1) {
-      const h = 64 * s, w = 42 * s;
+      const h = 64 * s, w = 44 * s, e = w * .14;
       ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = alpha;
-      // カカオ（底側）
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-w / 2, -h); ctx.lineTo(w / 2, -h); ctx.closePath();
+      // 胴（カカオ）
+      ctx.beginPath(); ctx.moveTo(-w / 2, 0); ctx.lineTo(0, -h); ctx.lineTo(w / 2, 0); ctx.ellipse(0, 0, w / 2, e, 0, 0, Math.PI); ctx.closePath();
       ctx.fillStyle = '#5c3024'; ctx.fill();
-      // いちご（先端側）とギザギザ
-      const bh = h * .5, n = 5;
-      ctx.beginPath(); ctx.moveTo(0, 0);
-      ctx.lineTo(-w / 2 * .5, -bh);
-      for (let k = 1; k <= n * 2; k++) {
-        const fx = -w / 2 * .5 + (w * .5) * (k / (n * 2));
-        ctx.lineTo(fx, -bh + (k % 2 ? -h * .075 : 0));
-      }
+      // 先（いちご）とギザギザの境目
+      const bh = h * .46, hw = w / 2 * (1 - bh / h), n = 4;
+      ctx.beginPath(); ctx.moveTo(0, -h); ctx.lineTo(-hw, -bh);
+      for (let k = 1; k <= n * 2; k++) ctx.lineTo(-hw + 2 * hw * (k / (n * 2)), -bh + (k % 2 ? h * .085 : 0));
       ctx.closePath(); ctx.fillStyle = PAL.pink[0]; ctx.fill();
-      // 溝
-      ctx.strokeStyle = 'rgba(40,14,10,.28)'; ctx.lineWidth = Math.max(.8, s);
-      for (const f of [-.3, -.1, .1, .3]) { ctx.beginPath(); ctx.moveTo(0, -1); ctx.lineTo(f * w, -h + 2); ctx.stroke(); }
+      // 溝（放射状の筋）
+      ctx.strokeStyle = 'rgba(40,14,10,.3)'; ctx.lineWidth = Math.max(.8, s * 1.1);
+      for (const f of [-.3, -.1, .1, .3]) { ctx.beginPath(); ctx.moveTo(0, -h + 2); ctx.lineTo(f * w, e * Math.sqrt(1 - (2 * f) ** 2) - 1); ctx.stroke(); }
       // 光
-      ctx.fillStyle = 'rgba(255,255,255,.28)';
-      ctx.beginPath(); ctx.moveTo(-1, -3); ctx.lineTo(-w * .36, -h + 3); ctx.lineTo(-w * .26, -h + 3); ctx.closePath(); ctx.fill();
-      // 底のだ円
-      ctx.beginPath(); ctx.ellipse(0, -h, w / 2, w * .13, 0, 0, Math.PI * 2);
-      ctx.fillStyle = '#7b4632'; ctx.fill(); ctx.strokeStyle = '#3a1d16'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.3)';
+      ctx.beginPath(); ctx.moveTo(-1.5, -h + 4); ctx.lineTo(-w * .33, -2); ctx.lineTo(-w * .22, -1); ctx.closePath(); ctx.fill();
       ctx.restore();
     }
 
@@ -363,10 +357,11 @@
       // ポインターの位置に、落とす前のコーン
       if (this.o.ghost && this.ptr.inside && fine) {
         const gy = this.surfAt(this.ptr.x);
-        if (this.ptr.y < gy - 50) {
+        if (this.ptr.y < gy - 70) {
           ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(58,30,24,.35)'; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(this.ptr.x, this.ptr.y + 4); ctx.lineTo(this.ptr.x, gy - 4); ctx.stroke(); ctx.setLineDash([]);
-          this.drawCone(ctx, this.ptr.x, this.ptr.y, .8 * this.o.coneScale, Math.sin(now * .004) * .12, .9);
+          const gs = .8 * this.o.coneScale, by = this.ptr.y + 40 * gs;
+          ctx.beginPath(); ctx.moveTo(this.ptr.x, by + 8); ctx.lineTo(this.ptr.x, gy - 4); ctx.stroke(); ctx.setLineDash([]);
+          this.drawCone(ctx, this.ptr.x, by, gs, Math.sin(now * .004) * .1, .9);
         }
       }
     }
@@ -422,7 +417,7 @@
       c.addEventListener('pointerdown', e => {
         const [x, y] = pos(e);
         const gy = this.surfAt(x);
-        if (y < gy - 40) this.drop(x, y, rnd(.85, 1.15), 1.5); else this.drop(x, null, rnd(.85, 1.15), 3);
+        if (y < gy - 70) this.drop(x, y + 34, rnd(.85, 1.15), 1.5); else this.drop(x, null, rnd(.85, 1.15), 3);
         this.lastUser = performance.now();
         if (e.pointerType !== 'mouse') this.ptr.inside = false;
         onDrop && onDrop();
@@ -469,7 +464,8 @@
       const origDrop = fvMoon.drop.bind(fvMoon);
       fvMoon.drop = (x, y, s, vy) => origDrop(x, y == null ? (copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 30) : Math.max(y, copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 30), s, vy);
     }
-    const startFV = () => { fvMoon.start(); fvMoon.bindPointer(() => hint.classList.add('is-off')); };
+    const placeHint = () => { if (innerWidth < 700) hint.style.top = (copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top + 14) + 'px'; else hint.style.top = ''; };
+    const startFV = () => { placeHint(); fvMoon.start(); fvMoon.bindPointer(() => hint.classList.add('is-off')); };
     (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 400))]) : Promise.resolve()).then(startFV);
 
     let lastY = scrollY, rw = innerWidth;
@@ -477,7 +473,7 @@
       const y = scrollY, d = Math.abs(y - lastY); lastY = y;
       if (y < innerHeight && fvMoon.surf) { fvMoon.quake = Math.min(18, fvMoon.quake + d * .08); fvMoon.shake = Math.min(6, fvMoon.shake + d * .015); fvMoon.wake(); }
     }, { passive: true });
-    addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; fvMoon.build(); if (reduce) fvMoon.draw(0); });
+    addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; placeHint(); fvMoon.build(); if (reduce) fvMoon.draw(0); });
   }
 
   /* ---------- フッターの月面 ---------- */
