@@ -252,7 +252,7 @@
       gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform2f(u.dyeTexel, dye.tx, dye.ty);
       gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, 0);
       blit(dye.write); dye.swap();
-      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .05); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
+      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .08); gl.uniform4f(u.bias, bias[0], bias[1], bias[2], 1); blit(dye.write); dye.swap();
     }
 
     let dripAmt = 0;
@@ -278,22 +278,23 @@
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, statTex, 0);
     const stat = { fb: statFb, w: SN, h: SN };
     // 集計は「前のフレームの終わりに描き、次のフレームの頭で読む」。描画が済んだあとに読むので待ちが出にくい
-    let statPending = false;
+    let statPending = 0;
     function drawStats() {
       const u = use('stats'); gl.uniform2f(u.texel, 1 / SN, 1 / SN);
       gl.uniform1i(u.uDye, dye.read.attach(0)); gl.uniform1f(u.top, DRIP / H);
       blit(stat);
     }
     function pollStats() {
-      if (!statPending) return;
-      statPending = false;
+      if (!statPending || ++statPending < 4) return;
+      statPending = 0;
       gl.bindFramebuffer(gl.FRAMEBUFFER, stat.fb);
       gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, statBuf);
       tally(); rebalance();
     }
     function readStats(sync) {
       drawStats();
-      if (sync) { statPending = true; pollStats(); } else statPending = true;
+      statPending = 1;
+      if (sync) { statPending = 4; pollStats(); }
     }
     // 目標の比率（はじめは日付の配合）。なぞった色は少しずつ目標に取り込むが、どの色も15%は残す
     let target = todayMix.slice(), bias = [1, 1, 1], touched = 0;
@@ -402,7 +403,7 @@
       for (let i = 0; i < subs; i++) step(dt);
       render();
       statClock += dt * subs;
-      if (statClock > 1) { statClock = 0; readStats(); }
+      if (statClock > .5 && !statPending) { statClock = 0; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);
     }

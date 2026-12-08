@@ -200,11 +200,13 @@
       if (this.clips.length) {
         const cg = .3 * this.scale;
         for (const c of this.clips) {
+          c.age = (c.age || 0) + 1;
           if (c.rest) { c.rest++; continue; }
-          c.vy += cg; c.vx *= .97; c.vy *= .95; c.x += c.vx; c.y += c.vy; c.a += c.va;
+          c.vy += cg; c.vx *= .97; c.vy *= .985; c.x += c.vx; c.y += c.vy; c.a += c.va;
           if (c.y >= c.f) { c.y = c.f; c.rest = 1; c.a = (Math.random() - .5) * .5; }
         }
-        this.clips = this.clips.filter(c => c.rest < 150);
+        // 空中でも床でも、約1.2秒で消す（途中で止まって見えないように）
+        this.clips = this.clips.filter(c => c.age < 72 && c.rest < 30);
       }
     }
     draw(now) {
@@ -276,7 +278,7 @@
       const calm = this.o.intro && !reduce ? lerp(1.4, .6, clamp(age / 2000)) : .6;
       // 髪：色ごとにまとめて直線で描く
       const B = this.buckets; for (const v of B.values()) v.length = 0;
-      const band1 = hy - ry * .28, bw1 = 1 / (ry * .2), band2 = hy + ry * 1.5, bw2 = 1 / (ry * .5);
+      const band1 = hy - ry * .28, bw1 = 1 / (ry * .34), band2 = hy + ry * 1.5, bw2 = 1 / (ry * .8);
       const tt = now * .0004, order = this.order, S = this.S;
       for (let oi = 0; oi < order.length; oi++) {
         const s = order[oi]; if (s >= S) continue;
@@ -286,7 +288,7 @@
         const amp = 3.4 * this.scale * m, ph = this.ph[s];
         const lay = this.layer[s], tn = this.tone[s] * (lay ? 1 : .7), gloss = ((1 - Math.min(m, 1)) * .9 + .1) * (lay ? 1 : .5);
         let cur = -1, arr = null, px = X[b], py = Y[b];
-        const dq = (s * 7) % 16 - 7.5; // 色の段差が横じまにならないよう、毛ごとに量子化をずらす
+        const dq = ((s * 7) % 16 - 7.5) * 1.6; // 色の段差が横じまにならないよう、毛ごとに量子化をずらす
         for (let i = 1; i < vis; i++) {
           const k = b + i;
           let x = X[k], y = Y[k];
@@ -296,10 +298,10 @@
             x += -sy2 / dl * o; y += sx / dl * o;
           }
           const d1 = (y - band1) * bw1, d2 = (y - band2) * bw2;
-          const sh = (Math.exp(-d1 * d1) * .55 + Math.exp(-d2 * d2) * .22) * gloss;
+          const sh = (Math.exp(-d1 * d1) * .4 + Math.exp(-d2 * d2) * .14) * gloss;
           let r = this.CR[k] * tn, gg = this.CG[k] * tn, bb = this.CB[k] * tn;
           r += (250 - r) * sh; gg += (236 - gg) * sh; bb += (214 - bb) * sh;
-          const key = (lay << 12) | ((Math.min(255, r + dq) >> 4) << 8) | ((Math.min(255, gg + dq) >> 4) << 4) | (Math.min(255, bb + dq) >> 4);
+          const key = (lay << 12) | ((clamp(r + dq, 0, 255) >> 4) << 8) | ((clamp(gg + dq, 0, 255) >> 4) << 4) | (clamp(bb + dq, 0, 255) >> 4);
           if (key !== cur) { cur = key; arr = B.get(key); if (!arr) { arr = []; B.set(key, arr); } arr.push(NaN, px, py); }
           arr.push(x, y);
           px = x; py = y;
@@ -325,15 +327,17 @@
       }
       // 切った毛（一筆で）
       if (this.clips.length) {
-        ctx.globalAlpha = .7; ctx.lineWidth = 1;
+        ctx.lineWidth = 1;
         ctx.strokeStyle = `rgb(${a[0] * .85 | 0},${a[1] * .85 | 0},${a[2] * .85 | 0})`;
-        ctx.beginPath();
-        for (const c of this.clips) {
-          if (c.rest > 100) continue;
-          const ca = Math.cos(c.a) * c.l * .5, sa = Math.sin(c.a) * c.l * .5;
-          ctx.moveTo(c.x - ca, c.y - sa); ctx.lineTo(c.x + ca, c.y + sa);
+        for (const [lo, hi, al] of [[0, 36, .7], [36, 56, .4], [56, 99, .15]]) {
+          ctx.globalAlpha = al; ctx.beginPath();
+          for (const c of this.clips) {
+            const g = c.age || 0; if (g < lo || g >= hi) continue;
+            const ca = Math.cos(c.a) * c.l * .5, sa = Math.sin(c.a) * c.l * .5;
+            ctx.moveTo(c.x - ca, c.y - sa); ctx.lineTo(c.x + ca, c.y + sa);
+          }
+          ctx.stroke();
         }
-        ctx.stroke();
       }
       ctx.globalAlpha = 1;
     }
@@ -505,11 +509,11 @@
     $('#resName').textContent = c.ja; $('#resLatin').textContent = c.la;
     $('#resTone').textContent = c.tone; $('#resMood').textContent = c.mood; $('#resText').textContent = c.text;
     $('#resFade').style.background = `linear-gradient(90deg,${fadeOf(c).join(',')})`;
-    result.hidden = false; resWait.hidden = true; result.dataset.i = best;
+    result.hidden = false; resWait.hidden = true; result.dataset.i = best; quiz.closest('.diag-grid').classList.add('is-done');
     mini.dye(c.hex, performance.now(), reduce); if (reduce) mini.draw(0);
     result.classList.remove('is-in'); void result.offsetWidth; result.classList.add('is-in');
   }
-  $('#resRetry').addEventListener('click', () => { qi = 0; score = {}; hist.length = 0; result.hidden = true; resWait.hidden = false; renderQuiz(); mini.dye(NATURAL, performance.now(), reduce); if (reduce) mini.draw(0); $('.quiz-opt', quiz).focus(); });
+  $('#resRetry').addEventListener('click', () => { qi = 0; score = {}; hist.length = 0; result.hidden = true; resWait.hidden = false; quiz.closest('.diag-grid').classList.remove('is-done'); renderQuiz(); mini.dye(NATURAL, performance.now(), reduce); if (reduce) mini.draw(0); $('.quiz-opt', quiz).focus(); });
   $('#resReserve').addEventListener('click', () => { setColor(Number(result.dataset.i)); });
   renderQuiz();
 
@@ -619,7 +623,10 @@
   new IntersectionObserver(es => es.forEach(e => { inReserve = e.isIntersecting; setDock(); }), { rootMargin: '0px 0px -10% 0px' }).observe($('#reserve'));
   new IntersectionObserver(es => es.forEach(e => { inFvArea = e.isIntersecting; setDock(); }), { rootMargin: '0px 0px -60% 0px' }).observe(fv);
   addEventListener('scroll', () => header.classList.toggle('is-solid', scrollY > 40), { passive: true });
-  menuBtn.addEventListener('click', () => { const o = menuBtn.getAttribute('aria-expanded') !== 'true'; menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く'); document.body.classList.toggle('nav-open', o); });
+  const closeNav = () => { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'メニューを開く'); document.body.classList.remove('nav-open'); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+  matchMedia('(min-width:1001px)').addEventListener('change', e => { if (e.matches) closeNav(); });
+  menuBtn.addEventListener('click', () => { const o = menuBtn.getAttribute('aria-expanded') !== 'true'; document.documentElement.style.setProperty('--hh', header.getBoundingClientRect().bottom + 'px'); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く'); document.body.classList.toggle('nav-open', o); });
   gnav.addEventListener('click', e => { if (e.target.closest('a')) { menuBtn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('nav-open'); } });
 
   // 見出し・写真の出現（写真は幕が上がる、時間軸は左から）
