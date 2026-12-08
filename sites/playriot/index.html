@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/game-shinkai.webp">
+<link rel="preload" as="image" href="assets/img/game-neko.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -53,9 +53,11 @@
   </div>
 
   <div class="fv-monitor" id="fvMonitor">
-    <div class="fv-bezel" aria-hidden="true"><span class="fv-led"></span><span class="fv-vent"></span></div>
-    <div class="fv-screen" id="fvScreen" role="img" aria-label="試遊台の画面"></div>
-    <div class="fv-glass" aria-hidden="true"></div>
+    <div class="fv-frame">
+      <div class="fv-screen" id="fvScreen" role="img" aria-label="試遊台の画面"></div>
+      <div class="fv-glass" aria-hidden="true"></div>
+      <span class="fv-led" aria-hidden="true"></span><span class="fv-vent" aria-hidden="true"></span>
+    </div>
     <div class="fv-cap" id="fvCap" aria-live="polite">
       <p class="fv-cap-state" id="capState">棚から1本、抜いています…</p>
       <p class="fv-cap-title"><b id="capTitle">　</b><span id="capMeta"></span></p>

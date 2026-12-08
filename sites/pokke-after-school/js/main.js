@@ -96,7 +96,7 @@
     curT = t;
     const m = Math.round(t / 5) * 5;
     clockEl.textContent = hhmm(Math.min(m, 1140));
-    labelEl.textContent = (t >= 1140 ? 'またあした' : slotOf(t)) + (live || t !== base ? '' : '（16時ごろのようす）');
+    labelEl.textContent = (t >= 1135 ? 'またあした' : slotOf(t)) + (live || t !== base ? '' : '（16時ごろのようす）');
     range.value = t;
     range.style.setProperty('--fill', ((t - 850) / 290 * 100) + '%');
     range.setAttribute('aria-valuetext', `${hhmm(m)} ${slotOf(t)}`);

@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#121a33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Kurenaido&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/fv-bowl.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -144,10 +144,10 @@
           <g class="clock-ticks"></g>
         </svg>
         <ol class="clock-pts">
-          <li style="--a:0"><time>23:00</time>火入れ</li>
-          <li style="--a:.3333"><time>5:00</time>追い骨</li>
-          <li style="--a:.6667"><time>11:00</time>白く濁る</li>
-          <li style="--a:1"><time>17:00</time>炊き上がり・開店</li>
+          <li style="--a:0"><span class="cp"><time>23:00</time>火入れ</span></li>
+          <li style="--a:.3333"><span class="cp"><time>5:00</time>追い骨</span></li>
+          <li style="--a:.6667"><span class="cp"><time>11:00</time>白く濁る</span></li>
+          <li style="--a:1"><span class="cp"><time>17:00</time>炊き上がり・開店</span></li>
         </ol>
         <p class="clock-now"><span id="clockH">0</span><small>時間目</small></p>
       </figure>
@@ -282,11 +282,11 @@
         </ul>
         <div class="katasa">
           <p class="katasa-t">麺の硬さ、四段階</p>
-          <div class="katasa-btns" role="radiogroup" aria-label="麺の硬さ">
-            <button type="button" role="radio" aria-checked="false" data-d="芯がわずかに残る歯ごたえ。替え玉にいちばん合います。">バリカタ</button>
-            <button type="button" role="radio" aria-checked="true" data-d="店のおすすめ。スープの絡みがちょうどいい硬さです。">カタ<small>おすすめ</small></button>
-            <button type="button" role="radio" aria-checked="false" data-d="いつもの茹で加減。迷ったらこちらでも。">ふつう</button>
-            <button type="button" role="radio" aria-checked="false" data-d="やわらかめ。飲んだあとの胃にやさしい一杯に。">やわ</button>
+          <div class="katasa-btns" role="group" aria-label="麺の硬さ">
+            <button type="button" aria-pressed="false" data-d="芯がわずかに残る歯ごたえ。替え玉にいちばん合います。">バリカタ</button>
+            <button type="button" aria-pressed="true" data-d="店のおすすめ。スープの絡みがちょうどいい硬さです。">カタ<small>おすすめ</small></button>
+            <button type="button" aria-pressed="false" data-d="いつもの茹で加減。迷ったらこちらでも。">ふつう</button>
+            <button type="button" aria-pressed="false" data-d="やわらかめ。飲んだあとの胃にやさしい一杯に。">やわ</button>
           </div>
           <p class="katasa-d" id="katasaD" aria-live="polite">店のおすすめ。スープの絡みがちょうどいい硬さです。</p>
         </div>

@@ -72,7 +72,8 @@
         if (b.y > 4) {   // photo box starts below the top (SP): feather its upper edge into the fog
           const fg = tctx.createLinearGradient(0, b.y, 0, b.y + 110);
           fg.addColorStop(0, '#e8f2f2'); fg.addColorStop(1, 'rgba(232,242,242,0)');
-          tctx.fillStyle = fg; tctx.fillRect(0, b.y - 2, W, 112);
+          tctx.fillStyle = '#e8f2f2'; tctx.fillRect(0, 0, W, b.y);   // blur bleed above the box caused a step
+          tctx.fillStyle = fg; tctx.fillRect(0, b.y, W, 110);
         }
       }
       // milky condensation, a touch denser toward the bottom (steam gathers low)
@@ -375,6 +376,108 @@
   }
 
   /* =========================================================
+     Small fogged panes in the body (same beads, same finger-streaked wipe as the FV)
+     host: an element with backdrop blur; its CSS mask is the fog density map
+     ========================================================= */
+  const FING = [-.86, -.5, -.12, .3, .7];
+  function brushSprite() {
+    const b = document.createElement('canvas'); b.width = b.height = 96;
+    const c = b.getContext('2d'), g = c.createRadialGradient(48, 48, 0, 48, 48, 48);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.55, 'rgba(0,0,0,.95)'); g.addColorStop(.8, 'rgba(0,0,0,.45)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(0, 0, 96, 96); return b;
+  }
+  function GlassPane(host) {
+    const w = Math.max(10, host.offsetWidth), h = Math.max(10, host.offsetHeight);
+    const brush = brushSprite();
+    const m = document.createElement('canvas'); m.width = w; m.height = h;
+    const mc = m.getContext('2d'); mc.fillStyle = '#000'; mc.fillRect(0, 0, w, h);
+    const bead = document.createElement('canvas'); bead.className = 'pane-beads';
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    bead.width = w * dpr; bead.height = h * dpr; host.appendChild(bead);
+    const bc = bead.getContext('2d'); bc.scale(dpr, dpr);
+    const drop = (x, y, r) => {
+      bc.fillStyle = 'rgba(23,53,64,.14)'; bc.beginPath(); bc.arc(x, y + r * .25, r, 0, 6.283); bc.fill();
+      bc.fillStyle = 'rgba(255,255,255,.5)'; bc.beginPath(); bc.arc(x, y, r * .86, 0, 6.283); bc.fill();
+      bc.fillStyle = 'rgba(255,255,255,.95)'; bc.beginPath(); bc.arc(x - r * .32, y - r * .36, r * .3, 0, 6.283); bc.fill();
+    };
+    // condensation: thousands of micro beads + a few grown drops, as on the FV glass
+    for (let i = 0, n = w * h / 140; i < n; i++) {
+      const x = Math.random() * w, y = Math.random() * h, r = Math.pow(Math.random(), 3.2) * 2.6 + .35;
+      bc.fillStyle = 'rgba(40,80,90,.08)'; bc.beginPath(); bc.arc(x, y + r * .35, r, 0, 6.283); bc.fill();
+      bc.fillStyle = 'rgba(255,255,255,.6)'; bc.beginPath(); bc.arc(x - r * .25, y - r * .3, r * .55, 0, 6.283); bc.fill();
+    }
+    for (let i = 0, n = Math.round(w * h / 9000); i < n; i++) drop(Math.random() * w, Math.random() * h, rand(2.2, 4.2));
+    let pend = false;
+    const apply = () => {
+      pend = false;
+      const u = `url(${m.toDataURL()})`;
+      host.style.webkitMaskImage = u; host.style.maskImage = u;
+    };
+    apply();
+    function wipe(x0, y0, x1, y1, r) {
+      const d = Math.hypot(x1 - x0, y1 - y0), steps = Math.max(1, Math.ceil(d / (r * .25)));
+      const nx = d ? -(y1 - y0) / d : 0, ny = d ? (x1 - x0) / d : 1;
+      mc.globalCompositeOperation = 'destination-out';
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+        mc.drawImage(brush, x - r * .78, y - r * .78, r * 1.56, r * 1.56);
+        for (let k = 0; k < FING.length; k++) {
+          const o = FING[k] * r, rr = r * (k % 2 ? .24 : .3);
+          mc.drawImage(brush, x + nx * o - rr, y + ny * o - rr, rr * 2, rr * 2);
+        }
+        // water pushed to the edge of the stroke collects into beads
+        if (Math.random() < .35) { const a = rand(.3, 2.8); drop(x + Math.cos(a) * r * .95, y + Math.sin(a) * r * .95, rand(1, 2.6)); }
+      }
+      mc.globalCompositeOperation = 'source-over';
+      if (!pend) { pend = true; requestAnimationFrame(apply); }
+    }
+    // animate a palm along a polyline
+    function sweep(pts, r, dur, done) {
+      const seg = []; let L = 0;
+      for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+      const at = dist => { let acc = 0; for (let i = 0; i < seg.length; i++) { if (acc + seg[i] >= dist) { const t = (dist - acc) / seg[i]; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t]; } acc += seg[i]; } return pts[pts.length - 1]; };
+      let prev = pts[0], doneD = 0; const t0 = performance.now();
+      const tick = now => {
+        const k = reduce ? 1 : clamp((now - t0) / dur, 0, 1), target = L * easeIO(k);
+        while (doneD < target) { const dd = Math.min(target, doneD + r * .5), p = at(dd); wipe(prev[0], prev[1], p[0], p[1], r); prev = p; doneD = dd; }
+        if (k < 1) requestAnimationFrame(tick); else if (done) done();
+      };
+      requestAnimationFrame(tick);
+    }
+    return { wipe, sweep, w, h };
+  }
+
+  function bodyGlass() {
+    // 1) the total is wiped out of a fogged pane when it scrolls into view
+    const fw = $('#fogwipe'), g1 = fw && $('.fogwipe-glass', fw);
+    if (g1) {
+      const io = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        const p = GlassPane(g1), { w, h } = p, r = h * .34;
+        p.sweep([[-r * .4, h * .3], [w + r * .4, h * .26], [w + r * .2, h * .72], [-r * .4, h * .78]], r, 1500);
+      }, { rootMargin: '0px 0px -25% 0px' });
+      io.observe(fw);
+    }
+    // 2) frosted partition over the doctor photo: one finger stroke already wiped, hover/drag to wipe more
+    const fr = $('.doc-frost');
+    if (fr) {
+      const io = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return; io.disconnect();
+        const p = GlassPane(fr), { w, h } = p, r = Math.max(16, w * .13);
+        p.sweep([[w * .15, h * .3], [w * .95, h * .36], [w * .3, h * .5], [w * 1.05, h * .55]], r, 1400);
+        let last = null;
+        fr.addEventListener('pointermove', e => {
+          if (e.pointerType !== 'mouse' && !e.buttons) return;
+          const b = fr.getBoundingClientRect(), x = (e.clientX - b.left) * w / b.width, y = (e.clientY - b.top) * h / b.height;
+          if (last) p.wipe(last[0], last[1], x, y, r * .8); last = [x, y];
+        });
+        fr.addEventListener('pointerleave', () => { last = null; });
+      }, { rootMargin: '0px 0px -15% 0px' });
+      io.observe(fr);
+    }
+  }
+
+  /* =========================================================
      Page
      ========================================================= */
   function header() {
@@ -415,12 +518,9 @@
       vio: { label: '全身＋VIO（顔を除く）5回', total: 109800, list: '全身の範囲に加えて、VIO（ビキニライン・Iライン・Oライン）' },
       all: { label: '全身＋顔＋VIO 5回', total: 139800, list: '全身の範囲に加えて、VIOと顔（額・頬・鼻下・あご・もみあげ）' }
     };
-    const plan = $('#plan'), tot = $('#prTotal'), per = $('#prPer'), lab = $('#prLabel'), list = $('#bmList'), fog = $('#fogwipe');
+    const plan = $('#plan'), tot = $('#prTotal'), per = $('#prPer'), lab = $('#prLabel'), list = $('#bmList');
     let cur = 79800, anim = 0;
     const fmt = n => Math.round(n).toLocaleString('ja-JP');
-    // the total is wiped out of a fogged pane when it scrolls into view
-    if (reduce) fog.classList.add('done');
-    else new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { fog.classList.add('go'); o.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' }).observe(fog);
     $$('input[name="plan"]').forEach(r => r.addEventListener('change', () => {
       const p = P[r.value]; if (!p) return;
       plan.dataset.plan = r.value; lab.textContent = p.label; list.textContent = p.list;
@@ -457,5 +557,5 @@
     });
   }
 
-  header(); reveals(); plans(); form(); FogGlass();
+  header(); reveals(); plans(); form(); bodyGlass(); FogGlass();
 })();

@@ -75,7 +75,7 @@
         float h(float n){return fract(sin(n*127.1)*43758.5453);}
         void main(){float x=vUv.x+.018*sin(vUv.y*9.+1.3)+.01*sin(vUv.y*23.);
           vec3 c=x<cut.x?vec3(1,0,0):(x<cut.y?vec3(0,1,0):vec3(0,0,1));
-          float s=0.;for(int i=0;i<5;i++){float p=.08+float(i)*.21+.04*h(float(i));s+=1.-smoothstep(.0015,.006,abs(x-p-.012*sin(vUv.y*14.+float(i))));}
+          float s=0.;for(int i=0;i<5;i++){float p=.08+float(i)*.21+.04*h(float(i));s+=1.-smoothstep(.003,.009,abs(x-p-.012*sin(vUv.y*14.+float(i))));}
           c*=1.-clamp(s,0.,1.)*.92;gl_FragColor=vec4(c,1.);}`,
       splat: `${HEAD}uniform sampler2D uTarget;uniform float aspect;uniform vec3 color;uniform vec2 point;uniform float radius;
         void main(){vec2 p=vUv-point;p.x*=aspect;vec3 s=exp(-dot(p,p)/radius)*color;gl_FragColor=vec4(texture2D(uTarget,vUv).xyz+s,1.);}`,
@@ -101,7 +101,7 @@
         void main(){float L=texture2D(uCurl,vL).x;float R=texture2D(uCurl,vR).x;float T=texture2D(uCurl,vT).x;float B=texture2D(uCurl,vB).x;float C=texture2D(uCurl,vUv).x;
           vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+1e-4;f*=curl*C;f.y*=-1.;
           vec2 v=texture2D(uVelocity,vUv).xy+f*dt;
-          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*2.2)*vec2(1./aspect,1.)*60.;
+          vec2 p=vUv-swirlC;p.x*=aspect;float r=length(p);v+=swirl*dt*vec2(-p.y,p.x)/(r+.08)*exp(-r*r*3.)*vec2(1./aspect,1.)*240.;
           float col=.55+.45*sin(vUv.x*31.+sin(vUv.x*7.+time*.4)*2.);v.y-=melt*dt*col*(1.-smoothstep(.75,1.,vUv.y))*120.;
           gl_FragColor=vec4(clamp(v,-1000.,1000.),0.,1.);}`,
       pressure: `${HEAD}uniform sampler2D uPressure;uniform sampler2D uDivergence;
@@ -114,8 +114,13 @@
       display: `${HEAD}uniform sampler2D uDye;uniform vec2 res;uniform vec2 dyeTexel;uniform float fvBottom;uniform float drip;uniform float time;uniform float dpr;
         uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
         float h1(float n){return fract(sin(n*91.7)*45758.5);}
-        vec3 shade(vec2 uv){vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);vec4 v=vec4(d,cr);vec4 w=pow(v+1e-4,vec4(5.));w/=w.x+w.y+w.z+w.w;
-          return w.x*c0+w.y*c1+w.z*c2+w.w*c3;}
+        vec3 shade(vec2 uv){vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);vec4 v=vec4(d,cr);vec4 n=v/(v.x+v.y+v.z+v.w+1e-4);vec4 w=pow(n+1e-4,vec4(4.));w/=w.x+w.y+w.z+w.w;
+          vec3 col=w.x*c0+w.y*c1+w.z*c2+w.w*c3;
+          float m1=max(max(n.x,n.y),max(n.z,n.w));float m2=n.x+n.y+n.z+n.w-m1-min(min(n.x,n.y),min(n.z,n.w));m2-=(n.x+n.y+n.z+n.w-m1-m2>m2?0.:0.);
+          vec4 q=n;float a1=max(max(q.x,q.y),max(q.z,q.w));
+          float s2=max(max(q.x<a1?q.x:0.,q.y<a1?q.y:0.),max(q.z<a1?q.z:0.,q.w<a1?q.w:0.));
+          float vein=1.-smoothstep(.12,.34,a1-s2);
+          return mix(col,c3,vein*.92);}
         float hgt(vec2 uv){vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);return max(max(d.x,d.y),max(d.z,cr));}
         void main(){vec2 px=vUv*res;
           /* 垂れ：下端のしずく */
@@ -189,19 +194,19 @@
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, statTex, 0);
     const stat = { fb: statFb, w: SN, h: SN }, statBuf = new Uint8Array(SN * SN * 4);
 
-    let W = 0, H = 0, FVH = 0, DRIP = 0, dpr = 1, vel, dye, divg, curlT, pres, aspect = 1;
+    let W = 0, H = 0, FVH = 0, DRIP = 0, dpr = 1, vel, dye, divg, curlT, pres, aspect = 1, lowQ = false;
     const mobile = () => innerWidth < 760;
 
     function resize(keep) {
       const r = fv.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, mobile() ? 1.5 : 1.75);
+      dpr = lowQ ? .6 : Math.min(window.devicePixelRatio || 1, mobile() ? 1.5 : 1.75);
       FVH = r.height; DRIP = mobile() ? 120 : 190;
       W = r.width; H = FVH + DRIP;
       canvas.style.height = H + 'px';
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       aspect = W / H;
       if (keep && vel) return;
-      const simRes = mobile() ? 96 : 140, dyeRes = mobile() ? 420 : 760;
+      const simRes = lowQ ? 72 : mobile() ? 96 : 128, dyeRes = lowQ ? 360 : mobile() ? 420 : 720;
       const sw = Math.round(aspect >= 1 ? simRes * aspect : simRes), sh = Math.round(aspect >= 1 ? simRes : simRes / aspect);
       const dw = Math.round(aspect >= 1 ? dyeRes * aspect : dyeRes), dh = Math.round(aspect >= 1 ? dyeRes : dyeRes / aspect);
       const f = linear ? gl.LINEAR : gl.NEAREST;
@@ -236,7 +241,7 @@
       let u = use('curl'); gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform1i(u.uVelocity, vel.read.attach(0)); blit(curlT);
       u = use('vorticity'); gl.uniform2f(u.texel, vel.tx, vel.ty);
       gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uCurl, curlT.attach(1));
-      gl.uniform1f(u.curl, 18); gl.uniform1f(u.dt, dt); gl.uniform2f(u.swirlC, swirlC[0], swirlC[1]);
+      gl.uniform1f(u.curl, 3.5); gl.uniform1f(u.dt, dt); gl.uniform2f(u.swirlC, swirlC[0], swirlC[1]);
       gl.uniform1f(u.swirl, swirlAmt); gl.uniform1f(u.aspect, aspect); gl.uniform1f(u.melt, melt); gl.uniform1f(u.time, time);
       blit(vel.write); vel.swap();
       u = use('divergence'); gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform1i(u.uVelocity, vel.read.attach(0)); blit(divg);
@@ -250,7 +255,7 @@
       gl.uniform2f(u.texel, vel.tx, vel.ty); gl.uniform2f(u.dyeTexel, dye.tx, dye.ty);
       gl.uniform1i(u.uVelocity, vel.read.attach(0)); gl.uniform1i(u.uSource, dye.read.attach(1)); gl.uniform1f(u.dissipation, 0);
       blit(dye.write); dye.swap();
-      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, .06); blit(dye.write); dye.swap();
+      u = use('sharpen'); gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform1i(u.uTarget, dye.read.attach(0)); gl.uniform1f(u.k, 0.); blit(dye.write); dye.swap();
     }
 
     let dripAmt = 0;
@@ -304,8 +309,8 @@
         const dx = x - pointer.x, dy = y - pointer.y;
         pointer.moved += Math.hypot(dx * aspect, dy);
         const r = mobile() ? .0016 : .0011;
-        splatVel(x, y, dx * 5200, dy * 5200, r);
-        if (pointer.moved > .02) splatDye(x, y, selected, r * .55, .5);
+        splatVel(x, y, dx * 3400, dy * 3400, r * 1.8);
+        if (pointer.moved > .02) splatDye(x, y, selected, r * .8, .75);
         pointer.x = x; pointer.y = y; lastInput = time;
       } else if (e.pointerType === 'mouse' && e.target.closest('.fv') && !blocked(e.target) && y > DRIP / H) {
         // ホバーだけでも、わずかに揺れる
@@ -333,16 +338,19 @@
     function hideHint() { hint.classList.add('is-used'); }
 
     /* ---- ループ ---- */
-    let swirlT = 0, swirlPeak = 1.5, last = performance.now(), running = false, visible = true, raf = 0, statClock = 0, ambient = 0, scrollP = 0;
+    let frames = 0, slow = 0, swirlT = 0, swirlPeak = 1.5, last = performance.now(), running = false, visible = true, raf = 0, statClock = 0, ambient = 0, scrollP = 0;
     function updateSwirlCenter() {
       const cr = cupEl.getBoundingClientRect(), r = canvas.getBoundingClientRect();
       swirlC = [(cr.left + cr.width / 2 - r.left) / r.width, 1 - (cr.top + cr.height * .45 - r.top) / r.height];
     }
     function frame(nowT) {
       raf = 0;
-      const dt = Math.min((nowT - last) / 1000, 1 / 30); last = nowT; time += dt;
+      const raw = (nowT - last) / 1000, dt = Math.min(raw, 1 / 20); last = nowT; time += dt;
+      // 遅い端末では解像度を落として作り直す（開幕のうちに一度だけ）
+      frames++; if (frames > 3 && frames < 12) slow += raw > .055 ? 1 : 0;
+      if (frames === 12 && slow >= 6 && !lowQ) { lowQ = true; resize(false); swirlT = 0; }
       // 開幕：帯がねじれて渦になる（約2秒）
-      swirlT += dt;
+      swirlT += Math.min(raw, .1);
       swirlAmt = swirlPeak * Math.max(0, Math.sin(Math.min(swirlT / 2.2, 1) * Math.PI));
       // 何もしていないときは、ゆっくり自動でかきまぜる
       if (time - lastInput > 5 && swirlT > 2.2) {
@@ -353,7 +361,7 @@
           splatVel(x, y, Math.cos(a) * 340, Math.sin(a) * 340, .006);
         }
       }
-      melt = scrollP * 1.4 + .04;
+      melt = scrollP * 1.2 + .015;
       dripAmt += ((.3 + scrollP * .7) - dripAmt) * .06;
       step(dt);
       render();

@@ -291,7 +291,6 @@
     board = rail.top - r.top - (mobile ? 12 : 16);
     const pad = mobile ? 12 : 40, left = pad, right = W - pad;
     seed = 11; spines = [];
-    const tallMax = mobile ? Math.min(220, board - (S.y + S.h) - 300) : Math.min(300, board - 90);
     if (mobile) {
       const gap = 2, sw = (right - left - gap * (GAMES.length - 1)) / GAMES.length;
       const tall = clamp(board - $('.fv-cta').getBoundingClientRect().bottom + r.top - 26, 120, 210);
@@ -307,7 +306,8 @@
         if (x + fw > total) break;
         items.push({ w: fw, game: null }); x += fw + 3;
       }
-      const tall = clamp(board - 40 - (fv.querySelector('.fv-cta').getBoundingClientRect().bottom - r.top), 170, 300);
+      const lim = Math.max($('.fv-cta').getBoundingClientRect().bottom, $('#fvCap').getBoundingClientRect().bottom) - r.top;
+      const tall = clamp(board - 22 - lim, 150, 300);
       items.forEach((it, i) => {
         const g = it.game;
         spines.push({ x: left + items.slice(0, i).reduce((s, q) => s + q.w + 3, 0), w: it.w, h: (g ? tall * (.9 + rnd() * .1) : tall * (.62 + rnd() * .34)),
@@ -651,7 +651,7 @@
   renderKeep();
   build(); layoutShelf(); onScroll();
   setRun();
-  const first = () => spines.find(s => s.game && s.game.id === 'shinkai');
+  const first = () => spines.find(s => s.game && s.game.id === 'neko');
   const start = () => { if (!reduce) setTimeout(() => pull(first(), { first: true }), Math.max(0, 1050 - (performance.now() - t0))); else pull(first(), { first: true }); };
   // 書体が届いたら背表紙を描き直す（届かなくても始める）
   const fontsOk = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('20px "DotGothic16"'), new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
