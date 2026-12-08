@@ -378,7 +378,7 @@ p{text-wrap:pretty}
 .flow li::before{content:counter(f,cjk-decimal);position:absolute;left:0;top:14px;width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:700 1rem/1 var(--mincho);color:var(--gold)}
 .flow b{display:block;font:700 1rem/1.6 var(--mincho);letter-spacing:.06em}
 .form{background:var(--kinari);color:var(--ink);padding:36px;border-radius:2px;display:grid;gap:18px}
-.f-row.f-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-row.f-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .form label{display:grid;gap:6px;font-size:.84rem;font-weight:700;letter-spacing:.06em}
 .form input[type=date],.form input[type=text],.form input[type=tel],.form select{width:100%;min-height:50px;padding:10px 12px;border:1px solid rgba(36,30,26,.3);border-radius:2px;background:#fffdf8;font-size:1rem;font-weight:500}
 .form input:focus-visible,.form select:focus-visible{outline:3px solid var(--shu);outline-offset:1px}
