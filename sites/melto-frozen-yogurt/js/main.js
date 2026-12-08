@@ -71,12 +71,14 @@
       void main(){vUv=aPos*.5+.5;vL=vUv-vec2(texel.x,0.);vR=vUv+vec2(texel.x,0.);vT=vUv+vec2(0.,texel.y);vB=vUv-vec2(0.,texel.y);gl_Position=vec4(aPos,0.,1.);}`;
     const HEAD = 'precision highp float;precision highp sampler2D;varying vec2 vUv;varying vec2 vL;varying vec2 vR;varying vec2 vT;varying vec2 vB;';
     const FS = {
-      init: `${HEAD}uniform vec3 cut;uniform float aspect;
-        float h(float n){return fract(sin(n*127.1)*43758.5453);}
-        void main(){float x=vUv.x+.018*sin(vUv.y*9.+1.3)+.01*sin(vUv.y*23.);
-          vec3 c=x<cut.x?vec3(1,0,0):(x<cut.y?vec3(0,1,0):vec3(0,0,1));
-          float s=0.;for(int i=0;i<5;i++){float p=.08+float(i)*.21+.04*h(float(i));s+=1.-smoothstep(.003,.009,abs(x-p-.012*sin(vUv.y*14.+float(i))));}
-          c*=1.-clamp(s,0.,1.)*.92;gl_FragColor=vec4(c,1.);}`,
+      init: `${HEAD}uniform vec3 cut;uniform float aspect;uniform vec2 center;
+        void main(){vec2 p=vUv-center;p.x*=aspect;float r=length(p);
+          float a=fract(atan(p.x,p.y)/6.2831853+.5+.035*sin(r*18.)+.02*sin(r*41.+1.));
+          vec3 c=a<cut.x?vec3(1,0,0):(a<cut.y?vec3(0,1,0):vec3(0,0,1));
+          float e=min(min(abs(a-cut.x),abs(a-cut.y)),min(a,1.-a))*6.2831853*r;
+          float line=1.-smoothstep(.004,.011,e);
+          float ring=0.;for(int i=0;i<3;i++){float rr=.2+float(i)*.27;ring+=1.-smoothstep(.003,.009,abs(r-rr-.01*sin(a*37.)));}
+          c*=1.-clamp(line+ring*.85,0.,1.)*.95;gl_FragColor=vec4(c,1.);}`,
       splat: `${HEAD}uniform sampler2D uTarget;uniform float aspect;uniform vec3 color;uniform vec2 point;uniform float radius;
         void main(){vec2 p=vUv-point;p.x*=aspect;vec3 s=exp(-dot(p,p)/radius)*color;gl_FragColor=vec4(texture2D(uTarget,vUv).xyz+s,1.);}`,
       splatDye: `${HEAD}uniform sampler2D uTarget;uniform float aspect;uniform vec3 color;uniform vec2 point;uniform float radius;uniform float amount;
@@ -206,7 +208,7 @@
       divg = fbo(sw, sh, gl.NEAREST); curlT = fbo(sw, sh, gl.NEAREST); pres = dfbo(sw, sh, gl.NEAREST);
       // 初期化：日付の配合で3本の帯
       let u = use('init');
-      gl.uniform3f(u.cut, todayMix[0] / 100, (todayMix[0] + todayMix[1]) / 100, 1);
+      gl.uniform3f(u.cut, todayMix[0] / 100, (todayMix[0] + todayMix[1]) / 100, 1); gl.uniform1f(u.aspect, aspect); gl.uniform2f(u.center, swirlC[0], swirlC[1]);
       blit(dye.write); dye.swap();
     }
 
@@ -351,7 +353,7 @@
       const raw = (nowT - last) / 1000, dt = Math.min(raw, 1 / 20); last = nowT; time += dt;
       // 遅い端末では解像度を落として作り直す（開幕のうちに一度だけ）
       frames++; if (frames > 3 && frames < 12) slow += raw > .055 ? 1 : 0;
-      if (frames === 12 && slow >= 6 && !lowQ) { lowQ = true; resize(false); swirlT = 0; }
+      if (frames === 12 && slow >= 6 && !lowQ) { lowQ = true; updateSwirlCenter(); resize(false); swirlT = 0; }
       // 開幕：帯がねじれて渦になる（約2秒）
       swirlT += Math.min(raw, .1);
       swirlAmt = swirlPeak * Math.max(0, Math.sin(Math.min(swirlT / 2.2, 1) * Math.PI));
@@ -393,16 +395,16 @@
     let rw = innerWidth;
     addEventListener('resize', () => {
       if (Math.abs(innerWidth - rw) < 2) { resize(true); updateSwirlCenter(); return; } // 高さだけの変化（アドレスバーの伸縮など）では作り直さない // スマホのアドレスバー伸縮では作り直さない
-      rw = innerWidth; resize(false); updateSwirlCenter(); if (reduce) prewarm();
+      rw = innerWidth; resize(false); updateSwirlCenter(); resize(false); if (reduce) prewarm();
     });
 
     function prewarm() {
       // 静止画用：渦を巻き終えた状態まで先に計算する
-      for (let i = 0; i < 130; i++) { swirlAmt = 1.5 * Math.sin(Math.min(i / 130, 1) * Math.PI); time += 1 / 60; step(1 / 60); }
+      for (let i = 0; i < 70; i++) { swirlAmt = 1.2 * Math.sin(Math.min(i / 70, 1) * Math.PI); time += 1 / 60; step(1 / 60); }
       swirlAmt = 0; staticFrame();
     }
 
-    resize(false); updateSwirlCenter(); onScroll();
+    resize(false); updateSwirlCenter(); resize(false); onScroll();
     if (cupEl.querySelector('img').complete) updateSwirlCenter(); else cupEl.querySelector('img').addEventListener('load', updateSwirlCenter);
     if (reduce) prewarm(); else { render(); setRun(); }
     fv.classList.add('gl-on');

@@ -275,10 +275,13 @@
         for (const [key, arr] of B) {
           if ((key >> 12) !== lay || !arr.length) continue;
           ctx.strokeStyle = `rgb(${((key >> 8) & 15) * 17},${((key >> 4) & 15) * 17},${(key & 15) * 17})`;
-          ctx.beginPath();
+          // 1本のパスが長すぎると描画が急に重くなるので、小分けにする
+          ctx.beginPath(); let nseg = 0;
           for (let i = 0; i < arr.length;) {
-            if (arr[i] !== arr[i]) { ctx.moveTo(arr[i + 1], arr[i + 2]); i += 3; }
-            else { ctx.lineTo(arr[i], arr[i + 1]); i += 2; }
+            if (arr[i] !== arr[i]) {
+              if (nseg > 240) { ctx.stroke(); ctx.beginPath(); nseg = 0; }
+              ctx.moveTo(arr[i + 1], arr[i + 2]); i += 3;
+            } else { ctx.lineTo(arr[i], arr[i + 1]); i += 2; nseg++; }
           }
           ctx.stroke();
         }

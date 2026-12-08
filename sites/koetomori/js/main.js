@@ -230,7 +230,11 @@
   }
 
   function measure() {
-    const br = box.getBoundingClientRect(), wr = win.getBoundingClientRect(), pr = $('.fv-pick').getBoundingClientRect();
+    // 箱はスクロールで傾くので、transform の影響を受けない offset 系で測る
+    const pk = $('.fv-pick');
+    const br = { width: box.clientWidth, height: box.clientHeight, top: 0, left: 0 };
+    const wr = { top: win.offsetTop, left: win.offsetLeft, width: win.offsetWidth, height: win.offsetHeight };
+    const pr = { top: win.offsetTop + pk.offsetTop };
     W = Math.round(br.width); H = Math.round(br.height);
     const mobile = W < 760;
     dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.25);
@@ -277,7 +281,7 @@
     const heap = Math.min(WIN.h * .2, W < 760 ? 56 : 80), x0 = WIN.x + 18, x1 = WIN.x + WIN.w - 18;
     P.forEach(q => {
       const x = x0 + Math.random() * (x1 - x0), u = (x - (x0 + x1) / 2) / ((x1 - x0) / 2);
-      q.hx = x; q.hy = WIN.pick - 8 - Math.random() * heap * Math.max(.06, 1 - u * u);
+      q.hx = x; q.hy = WIN.pick - 16 - Math.random() * heap * Math.max(.06, 1 - u * u);
     });
     ready = true; idleDrawn = false; maxV = 99;
   }
@@ -375,6 +379,16 @@
       ctx.beginPath();
       for (let i = 0; i < N; i++) { if (tones[i] !== b) continue; const q = P[i], z = q.sz; ctx.rect(q.x - z / 2, q.y - z / 2, z, z); }
       ctx.fillStyle = PAL[b][st]; ctx.fill();
+    }
+    // 刻印：粒だけだと字がつぶれるので、焼き上がりに型押しの文字を重ねる
+    const ink = (state === 'baked' || reduce ? 1 : state === 'form' ? clamp((now - stateT - 700) / 500) : 0) * (1 - seg(e, 0, .1));
+    if (ink > .02) {
+      const f = FRIENDS[cur], len = [...f.word].length, fs = S * (len <= 3 ? .155 : len <= 4 ? .13 : .1), ty = CY + S * .29;
+      ctx.font = `400 ${fs}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      ctx.globalAlpha = ink * .85; ctx.fillStyle = '#fbe2b2'; ctx.fillText(f.word, CX - fs * .04, ty - fs * .05);
+      ctx.globalAlpha = ink; ctx.lineWidth = fs * .08; ctx.strokeStyle = '#5a2f0c'; ctx.strokeText(f.word, CX, ty);
+      ctx.fillStyle = '#6e3c12'; ctx.fillText(f.word, CX, ty);
+      ctx.globalAlpha = 1;
     }
     // 湯気
     if (!reduce && state === 'form' && bake > .1 && bake < .95 && Math.random() < .6) {

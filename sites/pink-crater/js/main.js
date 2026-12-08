@@ -503,8 +503,8 @@
   if (foot) {
     const fm = new Moon(foot, {
       sky: null, chocoFill: '#3a1e18', ground: (x, W, H) => H * .56 + Math.sin(x / W * 9) * 6 + Math.sin(x / W * 23) * 3,
-      crust: () => 34, zig: [16, 28, 5, 10], maxParts: 900, maxStuck: innerWidth < 700 ? 4 : 9, coneScale: innerWidth < 700 ? .8 : 1, splash: .7, minSurf: .2,
-      autoRange: [.06, .94], autoGap: [1600, 3200], pre: [{ x: .15, R: 30 }, { x: .5, R: 26 }, { x: .82, R: 34 }]
+      crust: () => 34, zig: [16, 28, 5, 10], maxParts: 900, maxStuck: innerWidth < 700 ? 4 : 9, coneScale: innerWidth < 700 ? .9 : 1.25, splash: .7, minSurf: .2,
+      autoRange: [.06, .94], autoGap: [1200, 2400], intro: [{ t: 150, x: .28, s: 1, vy: 3 }, { t: 800, x: .72, s: 1.1, vy: 3 }], pre: [{ x: .15, R: 30 }, { x: .5, R: 26 }, { x: .82, R: 34 }]
     });
     let started = false;
     new IntersectionObserver(es => { if (es[0].isIntersecting && !started) { started = true; fm.start(); fm.bindPointer(); fm.lastUser = -1e9; fm.nextAuto = 0; } }, { rootMargin: '200px' }).observe(foot);
