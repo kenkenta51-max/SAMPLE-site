@@ -17,6 +17,8 @@
   const now = new Date();
   const dayIndex = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
   const todayMix = PRESETS[dayIndex % PRESETS.length];
+  // FVでは日替わりの配合を半分だけ効かせ、どの色も画面の4分の1前後は残す
+  const fvMix = todayMix.map(v => v * .5 + 100 / 6);
   $('#today').textContent = `${now.getMonth() + 1}月${now.getDate()}日`;
 
   /* ---------- ヘッダー・メニュー ---------- */
@@ -211,7 +213,7 @@
       divg = fbo(sw, sh, gl.NEAREST); curlT = fbo(sw, sh, gl.NEAREST); pres = dfbo(sw, sh, gl.NEAREST);
       // 初期化：日付の配合で3本の帯
       let u = use('init');
-      gl.uniform3f(u.cut, todayMix[0] / 100, (todayMix[0] + todayMix[1]) / 100, 1); gl.uniform1f(u.aspect, aspect); gl.uniform2f(u.center, swirlC[0], swirlC[1]);
+      gl.uniform3f(u.cut, fvMix[0] / 100, (fvMix[0] + fvMix[1]) / 100, 1); gl.uniform1f(u.aspect, aspect); gl.uniform2f(u.center, swirlC[0], swirlC[1]);
       blit(dye.write); dye.swap();
     }
 
@@ -270,14 +272,14 @@
     /* ---- 画面に見えている色の割合 ---- */
     const nums = $$('.mixcard-rows .num'), bars = $$('.mixcard-rows .bar i'), word = $('#mixWord');
     let shown = todayMix.slice(), current = todayMix.slice();
-    // 小さなFBOで色ごとの面積を集計。WebGL2 は PBO とフェンスで非同期に読む（1秒ごと）
+    // 小さなFBOで色ごとの面積を集計（1秒ごと）
     const statTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, statTex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SN, SN, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     const statFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, statFb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, statTex, 0);
     const stat = { fb: statFb, w: SN, h: SN };
-    // 集計は「前のフレームの終わりに描き、次のフレームの頭で読む」。描画が済んだあとに読むので待ちが出にくい
+    // 集計は小さなFBO（24×24）に描き、3フレーム後に読む。描画が流れきってから読むので GPU を待たせにくい
     let statPending = 0;
     function drawStats() {
       const u = use('stats'); gl.uniform2f(u.texel, 1 / SN, 1 / SN);
@@ -297,11 +299,11 @@
       if (sync) { statPending = 4; pollStats(); }
     }
     // 目標の比率（はじめは日付の配合）。なぞった色は少しずつ目標に取り込むが、どの色も15%は残す
-    let target = todayMix.slice(), bias = [1, 1, 1], touched = 0;
+    let target = fvMix.slice(), bias = [1, 1, 1], touched = 0;
     function rebalance() {
       if (touched > 0) {
         target = target.map((t, i) => t + (current[i] - t) * .25);
-        target = target.map(t => Math.max(18, t)); const ts = target.reduce((a, b) => a + b, 0); target = target.map(t => t / ts * 100);
+        target = target.map(t => Math.max(24, t)); const ts = target.reduce((a, b) => a + b, 0); target = target.map(t => t / ts * 100);
         touched--;
       }
       // 積分的に効かせる：足りない色ほど境目で勝ちやすくなり、目標の面積へ戻っていく
@@ -403,7 +405,7 @@
       for (let i = 0; i < subs; i++) step(dt);
       render();
       statClock += dt * subs;
-      if (statClock > .5 && !statPending) { statClock = 0; readStats(); }
+      if (statClock > 1 && !statPending) { statClock = 0; readStats(); }
       updateCard();
       if (running) raf = requestAnimationFrame(frame);
     }

@@ -249,7 +249,7 @@ legend{font-weight:900;font-size:14px;margin-bottom:10px;padding:0}
 .shop-main{grid-column:1/11;grid-row:1;aspect-ratio:16/9;overflow:hidden;border-radius:0 40px 40px 0}
 .shop-main img,.shop-sub img{width:100%;height:100%;object-fit:cover}
 .shop-sub{grid-column:8/13;grid-row:2;align-self:start;margin:40px var(--gut) 0 30px;aspect-ratio:4/3;border-radius:30px;overflow:hidden;box-shadow:0 0 0 8px var(--cream);z-index:1}
-.shop-card{grid-column:2/8;grid-row:2;margin-top:-120px;position:relative;z-index:2;background:var(--r);color:var(--cream);border-radius:34px;padding:clamp(28px,3.6vw,52px)}
+.shop-card{grid-column:2/8;grid-row:2;margin-top:-120px;align-self:start;position:relative;z-index:2;background:var(--r);color:var(--cream);border-radius:34px;padding:clamp(28px,3.6vw,52px)}
 .shop-title{font-family:var(--pop);font-weight:400;font-size:clamp(28px,2.8vw,40px);line-height:1.4;margin-bottom:16px}
 .shop-card>p{font-size:15.5px;line-height:2}
 .shop-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px;padding-top:20px;border-top:2px dotted rgba(255,251,232,.5)}
