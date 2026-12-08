@@ -338,7 +338,7 @@
     function hideHint() { hint.classList.add('is-used'); }
 
     /* ---- ループ ---- */
-    let frames = 0, slow = 0, swirlT = 0, swirlPeak = 1.5, last = performance.now(), running = false, visible = true, raf = 0, statClock = 0, ambient = 0, scrollP = 0;
+    let ambientN = 0, frames = 0, slow = 0, swirlT = 0, swirlPeak = 1.5, last = performance.now(), running = false, visible = true, raf = 0, statClock = 0, ambient = 0, scrollP = 0;
     function updateSwirlCenter() {
       const cr = cupEl.getBoundingClientRect(), r = canvas.getBoundingClientRect();
       swirlC = [(cr.left + cr.width / 2 - r.left) / r.width, 1 - (cr.top + cr.height * .45 - r.top) / r.height];
@@ -359,6 +359,8 @@
           ambient = 0;
           const x = .1 + Math.random() * .8, y = DRIP / H + Math.random() * (1 - DRIP / H), a = Math.random() * Math.PI * 2;
           splatVel(x, y, Math.cos(a) * 340, Math.sin(a) * 340, .006);
+          // 混ざりすぎて白っぽくなったら、少ない色をひとすくい足す
+          if (++ambientN % 3 === 0) { const k = current.indexOf(Math.min(...current)); splatDye(x, y, k, mobile() ? .006 : .004, .9); }
         }
       }
       melt = scrollP * 1.2 + .015;
