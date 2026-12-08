@@ -454,3 +454,18 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .plate-title { grid-column: 1; grid-row: 1 / span 2; } .plate-date, .plate-sub { grid-column: 2; } @media (max-width: 759px) { .plate-title, .plate-date, .plate-sub { grid-column: 1; grid-row: auto; } .plate-title { order: -1; } }
 @media (max-width: 759px) { .pc-title { font-size: 23px; } .postcard > * { min-width: 0; } .postcard { grid-template-columns: minmax(0, 1fr); } }
 .cm { font-family: var(--f-body); font-size: .62em; margin: 0 .02em 0 -.08em; vertical-align: .05em; }
+/* about（再構成） */
+.about-grid { align-items: start; }
+.about-left { grid-column: 1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+.about-left .note-book { grid-column: auto; grid-row: auto; }
+.about-info { grid-column: 2; display: block; }
+.about-info .map { margin-top: 24px; }
+.about-info .pix-map { display: block; }
+.map-legend { margin-top: 10px !important; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; grid-column: auto; }
+.map-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1.5px solid var(--ink); vertical-align: -1px; }
+@media (max-width: 1000px) {
+  .about-left, .about-info { grid-column: 1; }
+}
+@media (max-width: 759px) {
+  .about-left { grid-template-columns: 1fr; }
+}

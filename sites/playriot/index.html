@@ -79,7 +79,7 @@
       <div class="plate">
         <p class="plate-date">12月 第2週</p>
         <h2 class="plate-title" id="shelfTitle">今週の棚</h2>
-        <p class="plate-sub">新しく入った8本。値札の下の数字は、店員が遊んだ時間です。</p>
+        <p class="plate-sub">新しく入った8本。値札の横に、店員が遊んだ時間も書いています。</p>
       </div>
       <div class="shelf-ctrl">
         <p class="shelf-count" aria-hidden="true"><b id="shelfNow">1</b>/8</p>
@@ -118,7 +118,7 @@
         <legend>遊びかた</legend>
         <div class="chip-row" id="condChips"></div>
       </fieldset>
-      <p class="genre-hit" aria-live="polite"><b id="hitCount">16</b>本 見つかりました</p>
+      <p class="genre-hit" aria-live="polite"><b id="hitCount">18</b>本 見つかりました</p>
     </div>
     <div class="genre-result">
       <div class="mini-shelf" id="miniShelf" aria-hidden="true"></div>
@@ -132,8 +132,8 @@
   <div class="wrap event-grid">
     <div class="event-poster">
       <p class="event-kicker">毎月第2土曜　19:00–22:00</p>
-      <h2 class="event-title" id="eventTitle"><span>閉店前の</span><span>奥の部屋で、</span><span>試遊会。</span></h2>
-      <p class="event-lead">店の奥の6畳に、モニター3台とこたつ机。その月の入荷から店員が4本を選び、みんなで順番に触ります。買わなくても大丈夫。気に入った1本が見つかったら、その場で取り置きできます。</p>
+      <h2 class="event-title" id="eventTitle"><span>土曜の夜は、</span><span>奥の部屋で</span><span>試遊会。</span></h2>
+      <p class="event-lead">店の奥の6畳にこたつを出して、モニターを1台。その月の入荷から店員が4本を選び、コントローラーを回して順番に触ります。買わなくても大丈夫。気に入った1本が見つかったら、その場で取り置きできます。</p>
       <dl class="event-rule">
         <div><dt>参加費</dt><dd>500円（駄菓子と飲みもの付き）</dd></div>
         <div><dt>定員</dt><dd>各回12人・先着順</dd></div>
@@ -142,7 +142,7 @@
     </div>
     <figure class="event-photo">
       <img src="assets/img/event-play.webp" alt="試遊会でコントローラーを握る参加者たちの手元" width="1400" height="875" loading="lazy">
-      <figcaption>11月の回。2人用パズルで、知らない人同士が同じ所でつまずく。</figcaption>
+      <figcaption>11月の回。2人用パズルを4人で交代しながら。初対面でも、同じ所でつまずくと笑います。</figcaption>
     </figure>
     <div class="event-table-wrap">
       <table class="event-table">
@@ -155,7 +155,7 @@
           <tr><td><b>3/13</b><small>土</small></td><td>春休み前、ことばのいらないゲーム<small>海外から入った無言のパズル4本</small></td><td><span class="seat">12席</span></td></tr>
         </tbody>
       </table>
-      <p class="event-note">申し込みはレジかお電話で。前日までのキャンセルは連絡なしでも大丈夫です。</p>
+      <p class="event-note">申し込みはレジかお電話で。行けなくなったら、当日でもお電話ひとつで大丈夫です。</p>
     </div>
   </div>
 </section>
@@ -193,6 +193,8 @@
           <dd>下取りした分だけ、棚のいちばん右の段に「二周目」として並べています。</dd>
           <dt>ゲーム機本体は？</dt>
           <dd>本体は扱っていません。対応機種は値札の裏に書いてあります。</dd>
+          <dt>発売前の予約はできますか？</dt>
+          <dd>店員が遊べていないものは並べない決まりなので、予約は受けていません。入荷したらお知らせでご案内します。</dd>
         </dl>
       </div>
     </div>
@@ -203,18 +205,27 @@
 <section class="about" id="about" aria-labelledby="aboutTitle">
   <div class="wrap about-grid">
     <figure class="about-photo about-photo--in">
-      <img src="assets/img/shop-interior.webp" alt="背表紙がぎっしり並ぶ店内の棚と有孔ボードの壁" width="1400" height="875" loading="lazy">
+      <img src="assets/img/shop-interior.webp" alt="木の棚に背表紙がぎっしり並ぶ店内と、有孔ボードの壁" width="1400" height="875" loading="lazy">
     </figure>
     <div class="about-text">
       <h2 class="about-title" id="aboutTitle">2005年の小さな棚から、<br>いまの128本まで。</h2>
-      <p>はじめは、商店街の文具店の一角に置かせてもらった、棚ひとつ分のゲームでした。遊んだ人がつくった、名前の知られていないゲーム。遊んでおもしろかったものだけ、自分の言葉でPOPを書いて並べていました。</p>
+      <p>はじめは、商店街の文具店の一角に置かせてもらった、棚ひとつ分のゲームでした。ひとりや数人でつくられた、名前の知られていないゲーム。遊んでおもしろかったものだけ、自分の言葉でPOPを書いて並べていました。</p>
       <p>いまは向かいの小さな空き店舗に移って、棚は8本、タイトルは128本になりました。並べる基準は変わっていません。店員の誰かがエンディングまで遊んだもの（終わりのないゲームは10時間以上）だけを置いています。</p>
       <p class="about-sign">店長　宵田</p>
     </div>
-    <div class="about-info">
+    <div class="about-left">
       <figure class="about-photo about-photo--out">
         <img src="assets/img/shop-front.webp" alt="夜の商店街に明かりがともる店の入口" width="1400" height="875" loading="lazy">
       </figure>
+      <div class="note-book">
+        <h3 class="note-title">レジ横の来店ノートから</h3>
+        <ul>
+          <li>「POPに『3面で泣いた』って書いてあったので買った。4面で泣いた。」<small>— 11月・会社員</small></li>
+          <li>「試遊会で隣だった人と、今は毎週オンラインで遊んでいます。」<small>— 9月・宵町在住</small></li>
+        </ul>
+      </div>
+    </div>
+    <div class="about-info">
       <dl class="info-table">
         <div><dt>住所</dt><dd>宵町商店街 3-8-2（文具ひかり堂の向かい）</dd></div>
         <div><dt>営業</dt><dd>14:00–24:00（土日は12:00から）</dd></div>
@@ -222,24 +233,19 @@
         <div><dt>アクセス</dt><dd>宵町駅 北口から商店街をまっすぐ、徒歩4分</dd></div>
         <div><dt>電話</dt><dd>03-0000-0000（取り置き・試遊会の受付）</dd></div>
       </dl>
-      <svg class="pix-map" viewBox="0 0 48 24" role="img" aria-label="宵町駅北口から商店街をまっすぐ進み、右手、文具店の向かいが店です">
-        <rect width="48" height="24" fill="#efe6d3"/>
-        <rect x="0" y="10" width="48" height="4" fill="#cdb995"/>
-        <rect x="2" y="15" width="8" height="7" fill="#3e5a50"/><rect x="3" y="16" width="6" height="2" fill="#efe6d3"/>
-        <rect x="13" y="4" width="5" height="5" fill="#d8ccb4"/><rect x="20" y="4" width="4" height="5" fill="#d8ccb4"/><rect x="26" y="4" width="6" height="5" fill="#d8ccb4"/>
-        <rect x="13" y="15" width="4" height="6" fill="#d8ccb4"/><rect x="19" y="15" width="6" height="6" fill="#d8ccb4"/><rect x="27" y="15" width="4" height="6" fill="#d8ccb4"/>
-        <rect x="35" y="3" width="6" height="6" fill="#d2401f"/><rect x="37" y="5" width="2" height="2" fill="#efe6d3"/>
-        <rect x="10" y="12" width="1" height="1" fill="#201e1a"/><rect x="13" y="12" width="1" height="1" fill="#201e1a"/><rect x="16" y="12" width="1" height="1" fill="#201e1a"/><rect x="19" y="12" width="1" height="1" fill="#201e1a"/><rect x="22" y="12" width="1" height="1" fill="#201e1a"/><rect x="25" y="12" width="1" height="1" fill="#201e1a"/><rect x="28" y="12" width="1" height="1" fill="#201e1a"/><rect x="31" y="12" width="1" height="1" fill="#201e1a"/><rect x="34" y="12" width="1" height="1" fill="#201e1a"/><rect x="37" y="10" width="1" height="1" fill="#201e1a"/>
-      </svg>
-      <p class="map-legend"><span class="ml-st">■</span>宵町駅 北口　<span class="ml-sh">■</span>PLAYRIOT（文具店の向かい）</p>
-    </div>
-    <div class="note-book">
-      <h3 class="note-title">レジ横の来店ノートから</h3>
-      <ul>
-        <li>「POPに『3面で泣いた』って書いてあったので買った。4面で泣いた。」<small>— 11月・会社員</small></li>
-        <li>「下取りに出すつもりだったのに、7日のうちにハマってしまった。」<small>— 10月・大学生</small></li>
-        <li>「試遊会で隣だった人と、今は毎週オンラインで遊んでいます。」<small>— 9月・宵町在住</small></li>
-      </ul>
+      <figure class="map">
+        <svg class="pix-map" viewBox="0 0 48 24" role="img" aria-label="宵町駅北口から商店街をまっすぐ進むと、左手に店、向かいに文具ひかり堂があります">
+          <rect width="48" height="24" fill="#efe6d3"/>
+          <rect x="0" y="10" width="48" height="4" fill="#cdb995"/>
+          <rect x="2" y="15" width="8" height="7" fill="#3e5a50"/><rect x="3" y="16" width="6" height="2" fill="#efe6d3"/>
+          <rect x="13" y="4" width="5" height="5" fill="#d8ccb4"/><rect x="20" y="4" width="4" height="5" fill="#d8ccb4"/><rect x="26" y="4" width="6" height="5" fill="#d8ccb4"/><rect x="43" y="4" width="4" height="5" fill="#d8ccb4"/>
+          <rect x="13" y="15" width="4" height="6" fill="#d8ccb4"/><rect x="19" y="15" width="6" height="6" fill="#d8ccb4"/><rect x="27" y="15" width="4" height="6" fill="#d8ccb4"/><rect x="43" y="15" width="4" height="6" fill="#d8ccb4"/>
+          <rect x="35" y="3" width="6" height="6" fill="#d2401f"/><rect x="37" y="5" width="2" height="2" fill="#efe6d3"/>
+          <rect x="34" y="15" width="8" height="6" fill="#e7ae36"/><rect x="35" y="16" width="6" height="1" fill="#201e1a"/>
+          <rect x="10" y="12" width="1" height="1" fill="#201e1a"/><rect x="13" y="12" width="1" height="1" fill="#201e1a"/><rect x="16" y="12" width="1" height="1" fill="#201e1a"/><rect x="19" y="12" width="1" height="1" fill="#201e1a"/><rect x="22" y="12" width="1" height="1" fill="#201e1a"/><rect x="25" y="12" width="1" height="1" fill="#201e1a"/><rect x="28" y="12" width="1" height="1" fill="#201e1a"/><rect x="31" y="12" width="1" height="1" fill="#201e1a"/><rect x="34" y="12" width="1" height="1" fill="#201e1a"/><rect x="37" y="10" width="1" height="1" fill="#201e1a"/>
+        </svg>
+        <figcaption class="map-legend"><span><i style="background:#3e5a50"></i>宵町駅 北口</span><span><i style="background:#d2401f"></i>PLAYRIOT</span><span><i style="background:#e7ae36"></i>文具ひかり堂</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
