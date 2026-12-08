@@ -57,11 +57,6 @@
           <a class="blk blk--go blk--cta" href="#trial">⚑ 無料体験（60分）を予約する</a>
           <a class="fv-sub" href="#works">先に、作品であそんでみる<span aria-hidden="true">↓</span></a>
         </div>
-        <ul class="fv-facts">
-          <li><b>6</b>名までの<br>少人数クラス</li>
-          <li><b>3</b>コース<br>小1〜小6</li>
-          <li><b>1</b>人1台<br>パソコン貸し出し</li>
-        </ul>
       </div>
     </div>
 
@@ -79,7 +74,12 @@
           <span class="stage-hint" id="stageHint">マスをクリックすると、かべを置けるよ</span>
         </div>
       </div>
-      <p class="sticky-note" aria-hidden="true">これ、ぼくがつくった！<br><small>かべを置いて、じゃましてみて</small></p>
+      <div class="stage-under"><ul class="fv-facts">
+          <li><b>6</b>名までの<br>少人数クラス</li>
+          <li><b>3</b>コース<br>小1〜小6</li>
+          <li><b>1</b>人1台<br>パソコン貸し出し</li>
+        </ul>
+      <p class="sticky-note" aria-hidden="true">これ、ぼくがつくった！<br><small>かべを置いて、じゃましてみて</small></p></div>
     </div>
   </div>
   <p class="fv-scroll" aria-hidden="true"><span></span>スクロール</p>
@@ -88,10 +88,17 @@
 <!-- ============ 作品 ============ -->
 <section class="sec works" id="works" aria-labelledby="works-h">
   <div class="sec-in">
+    <div class="works-top">
     <div class="sh">
       <p class="sh-blk blk blk--event">つくれる作品</p>
       <h2 id="works-h">まずは、<em>ミラ</em>をゴールまで<br>動かしてみて。</h2>
       <p class="sh-lead">教室の1回目でやるのと同じ問題です。ブロックをえらんで「じっこう」。うまくいかなかったら、どこで まがればいいか考えよう。</p>
+    </div>
+    <ol class="howto" aria-label="あそびかた">
+      <li><b>1</b><span>ブロックを<br>おして、つなぐ</span></li>
+      <li><b>2</b><span>▶ じっこう で<br>ミラが動く</span></li>
+      <li><b>3</b><span>ぶつかったら<br>1つずつ直す</span></li>
+    </ol>
     </div>
 
     <div class="play" id="play">
@@ -105,7 +112,7 @@
       </div>
       <div class="play-body">
         <div class="palette" aria-label="ブロック置き場">
-          <p class="col-label">ブロック<small>おすと、右に つながる</small></p>
+          <p class="col-label">ブロック<small>おすと、<span class="pc">右に</span><span class="sp">下に</span> つながる</small></p>
           <button type="button" class="blk blk--motion pb" data-add="f">まえに すすむ</button>
           <button type="button" class="blk blk--motion pb" data-add="r">みぎを むく ↻</button>
           <button type="button" class="blk blk--motion pb" data-add="l">ひだりを むく ↺</button>
@@ -209,7 +216,7 @@
           <tr><th scope="row">身につくこと</th><td>マウス操作、順番に考える、まちがいを直す</td><td>くりかえし・条件分岐・変数を使って、ルールのあるゲームを作る</td><td>センサーで現実のものを動かす。ブロックを自分で定義して整理する</td></tr>
           <tr><th scope="row">つくる作品の例</th><td>うごく紙しばい、ねこのおさんぽ</td><td>迷路ゲーム、ジャンプゲーム、クイズ</td><td>線をたどるロボット、ブロックくずし</td></tr>
           <tr><th scope="row">キーボード</th><td>使わなくてOK</td><td>ローマ字入力を少しずつ</td><td>変数名や数字を自分で入力</td></tr>
-          <tr><th scope="row">月謝（税込）</th><td><b>12,100</b>円</td><td><b>14,300</b>円</td><td><b>16,500</b>円</td></tr>
+          <tr><th scope="row">月謝（税込）</th><td><b>12<span class="cma">,</span>100</b>円</td><td><b>14<span class="cma">,</span>300</b>円</td><td><b>16<span class="cma">,</span>500</b>円</td></tr>
         </tbody>
       </table>
     </div>
@@ -258,7 +265,7 @@
 <!-- ============ 講師 ============ -->
 <section class="sec teachers" id="teachers" aria-labelledby="teachers-h">
   <div class="sec-in">
-    <div class="sh sh--side">
+    <div class="sh sh--wide">
       <p class="sh-blk blk blk--looks">講師</p>
       <h2 id="teachers-h">答えは言わない。<br>「どうしたい？」を聞く。</h2>
       <p class="sh-lead">手が止まった子のキーボードを、講師がかわりに打つことはしません。何をしたかったのか、どこまで動いたのかを聞いて、次の一手を本人が選べるようにします。</p>
@@ -367,26 +374,28 @@
 <!-- ============ 料金・時間割 ============ -->
 <section class="sec price" id="price" aria-labelledby="price-h">
   <div class="sec-in">
-    <div class="sh sh--side">
+    <div class="price-grid">
+      <div class="fees">
+    <div class="sh sh--stack">
       <p class="sh-blk blk blk--var">料金・時間割</p>
       <h2 id="price-h">教材費もパソコン代も、<br>月謝に込み。</h2>
       <p class="sh-lead">追加でかかるのは入会金だけ。教材の買い足しや、パソコンの購入をお願いすることはありません。料金はすべて税込です。</p>
     </div>
-    <div class="price-grid">
-      <div class="fees">
         <table class="fee-table">
           <caption class="sr-only">コースごとの月謝</caption>
           <thead><tr><th scope="col">コース</th><th scope="col">授業</th><th scope="col">月謝</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><i class="sw" style="--c:#2a5bf0"></i>はじめる<small>小1・2</small></th><td>60分×4回</td><td><b>12,100</b>円</td></tr>
-            <tr><th scope="row"><i class="sw" style="--c:#ff8c1a"></i>つくる<small>小3・4</small></th><td>75分×4回</td><td><b>14,300</b>円</td></tr>
-            <tr><th scope="row"><i class="sw" style="--c:#0fa37f"></i>うごかす<small>小5・6</small></th><td>90分×4回</td><td><b>16,500</b>円</td></tr>
+            <tr><th scope="row"><i class="sw" style="--c:#2a5bf0"></i>はじめる<small>小1・2</small></th><td>60分×4回</td><td><b>12<span class="cma">,</span>100</b>円</td></tr>
+            <tr><th scope="row"><i class="sw" style="--c:#ff8c1a"></i>つくる<small>小3・4</small></th><td>75分×4回</td><td><b>14<span class="cma">,</span>300</b>円</td></tr>
+            <tr><th scope="row"><i class="sw" style="--c:#0fa37f"></i>うごかす<small>小5・6</small></th><td>90分×4回</td><td><b>16<span class="cma">,</span>500</b>円</td></tr>
           </tbody>
         </table>
         <ul class="fee-notes">
           <li><span>入会金</span><p><b>11,000円</b>（入会時のみ）</p></li>
           <li><span>月謝に含むもの</span><p>教材費・パソコン貸し出し・作品の保存</p></li>
           <li><span>お休みしたとき</span><p>同じ月のうちに、ほかの曜日へ振替できます（月2回まで）</p></li>
+          <li><span>入会までの流れ</span><p>無料体験 → 1週間以内にメールで申込 → 翌週から通常授業。初回は講師が隣について、操作をおさらいします。</p></li>
+          <li><span>保護者への連絡</span><p>授業のあとに、作品のリンクと講師の一言をメールでお送りします。発表会の後には希望制で10分の面談があります。</p></li>
         </ul>
       </div>
       <div class="week" aria-labelledby="week-h">

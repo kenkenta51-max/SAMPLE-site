@@ -342,16 +342,16 @@
   function onomatopoeia(txt, x, y, col, size) {
     const half = txt.length * size * .5, hh = size * .7;
     const sr = stage.getBoundingClientRect();
-    let minY = header.getBoundingClientRect().bottom - sr.top + hh + 12;
+    let minY = header.getBoundingClientRect().bottom - sr.top + hh + 50;
     const lead = $('.fv-lead').getBoundingClientRect();
-    if (mobile) minY = Math.max(minY, $('.fv-modes').getBoundingClientRect().bottom - sr.top + hh + 6);
+    if (mobile) minY = Math.max(minY, $('.fv-modes').getBoundingClientRect().bottom - sr.top + hh + 96);
     y = Math.max(y, minY);
     x = clamp(x, half + 8, W - half - 8);
     if (!mobile) {
       const lr = lead.right - sr.left, lt = lead.top - sr.top, lb = lead.bottom - sr.top;
       if (x - half < lr + 10 && y + hh > lt && y - hh < lb) x = lr + 10 + half;
     }
-    spawn('text', x, y, { txt, vx: rnd(-30, 30), vy: -150, life: 1.15, col, size, rot: rnd(-.25, .25), vrot: 0 });
+    spawn('text', x, y, { txt, vx: rnd(-30, 30), vy: -80, life: 1.15, col, size, rot: rnd(-.25, .25), vrot: 0 });
   }
 
   /* --- 叩く --- */
@@ -361,6 +361,7 @@
     const now = performance.now();
     lastInteract = now;
     if (!opts.demo) {
+      stage.classList.add('played');
       play[mode](i, .45 + vel * .55);
       if (!S.on && now - lastHint > 4000) {
         if (lastHint < 0) toast('いまは音がオフです。右上の「音」で鳴らせます');

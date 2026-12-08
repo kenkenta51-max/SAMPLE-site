@@ -540,3 +540,64 @@ a.blk:active,button.blk:active{transform:translateY(1px)}
   .fee-table td{white-space:nowrap}
   .fee-table td b{font-size:24px}
 }
+
+/* ---------- 審査後の修正 ---------- */
+h1,h2,h3,p,li,dd,dt,b,summary,figcaption,td,th{word-break:auto-phrase;text-wrap:pretty}
+.hd{z-index:60}
+.stack{position:relative;z-index:1}
+.fv-copy{position:relative;z-index:2}
+.fv-lead{text-shadow:0 0 6px var(--paper),0 0 2px var(--paper)}
+.cma{font-family:var(--f);font-weight:700;letter-spacing:-.05em;margin:0 .02em 0 -.04em;font-size:.8em}
+.coin-count b{color:var(--motion);font-weight:400}
+/* FV右下：実績を迷路窓の下へ */
+.stage-under{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-top:26px}
+.stage-under .fv-facts{margin-top:4px}
+.stage-under .sticky-note{margin:0;flex:none}
+/* 作品の見出し＋あそびかた */
+.works-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.howto{display:flex;flex-direction:column;align-items:flex-start;filter:drop-shadow(0 4px 0 rgba(20,33,77,.16))}
+.howto li{display:flex;align-items:center;gap:14px;background:var(--motion);color:#fff;font-weight:900;font-size:16px;line-height:1.4;padding:12px 22px 19px 14px;margin-top:-7px;
+  clip-path:polygon(0 4px,4px 0,14px 0,20px 6px,36px 6px,42px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 11px),calc(100% - 4px) calc(100% - 7px),42px calc(100% - 7px),36px calc(100% - 1px),20px calc(100% - 1px),14px calc(100% - 7px),4px calc(100% - 7px),0 calc(100% - 11px))}
+.howto li:nth-child(2){background:var(--go);margin-left:28px}
+.howto li:nth-child(3){background:var(--looks);margin-left:56px}
+.howto b{font-family:var(--px);font-weight:400;font-size:28px;background:#fff;color:var(--ink);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.howto span br{display:none}
+/* 講師：見出しを大きく横いっぱいに */
+.sh--wide{max-width:none}
+.sh--wide h2{font-size:clamp(32px,5vw,72px);line-height:1.25}
+.sh--wide .sh-lead{margin-left:auto;max-width:34em;border-left:4px solid var(--looks);padding-left:20px}
+/* 料金：見出しを表の上に縦積み */
+.sh--stack{margin-bottom:36px}
+.sh--stack h2{font-size:clamp(28px,3.2vw,44px)}
+.price-grid{margin-top:0;align-items:end}
+.course-chart{margin-top:28px}
+.sec.courses{padding-top:clamp(64px,6vw,96px)}
+.stage-foot{align-items:center}
+@media (max-width:1080px){.works-top{grid-template-columns:1fr}.howto{flex-direction:row;flex-wrap:wrap}.howto li{margin:0!important}}
+@media (max-width:900px){.stage-under{justify-content:flex-start}}
+@media (max-width:640px){
+  .howto{display:none}
+  .sh--wide .sh-lead{margin-left:0}
+  .stage-under{display:none}
+  .ft-nav{gap:0 4px}
+  .ft-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px 0 0}
+  .logo{min-height:44px}
+  .stage-btn{min-height:44px;min-width:44px;justify-content:center}
+  .stage-bar{padding-block:4px}
+  .hd-cta{min-height:44px;padding:.55em .9em calc(.55em + 7px)}
+  .pb,.prog-list .blk{min-height:44px}
+  .tool,.lv,.slots button{min-height:44px}
+  .lp-n{min-width:32px;min-height:32px}
+  .lp-close{min-height:44px;padding:0 12px}
+  .trial-form{padding:18px 14px}
+  .cal{gap:2px}
+  .cal button{min-height:46px;min-width:44px}
+  .ifb summary{flex-wrap:wrap;padding-right:40px;position:relative}
+  .ifb summary::after{position:absolute;right:14px;top:12px}
+  .fv-lead{text-shadow:none}
+}
+@media (max-width:640px){
+  .ft-nav a{min-width:44px;justify-content:center}
+  .skip{min-height:44px;display:flex;align-items:center}
+  .lp-n{min-width:44px;min-height:44px}
+}

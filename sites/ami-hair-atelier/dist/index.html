@@ -1,75 +1,457 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3ed">
-  <meta name="description" content="Amiの世界観を体験する美容室Webサイト。ヘアスタイル、ヘアカラー診断、デモ予約を楽しめます。">
-  <title>Ami — 髪から、わたしらしく。</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="usability.css">
-  <link rel="stylesheet" href="atelier.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美容室 アミ｜表参道の、鏡の前で色と長さを決めるサロン</title>
+<meta name="description" content="表参道の路地にある4席の美容室「アミ」。3つの質問で似合う髪色を診断、長さ別のスタイル、料金の見積もり、スタイリスト紹介、初めての方への流れ、Web予約までをご案内します。">
+<meta property="og:title" content="美容室 アミ｜髪から、わたしらしく。">
+<meta property="og:description" content="鏡の中の髪を、とかして、染めて、切ってみる。表参道の4席の美容室アミ。似合う色の診断と、料金の見積もりつき。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/medium.webp">
+<meta name="theme-color" content="#f1ebe0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="#" aria-label="Ami ホーム">Ami<span>HAIR & A LITTLE HAPPINESS</span></a>
-  <nav aria-label="メインナビゲーション"><a href="#concept">私たちのこと</a><a href="#styles">スタイル</a><a href="#menu">メニュー</a><a href="#staff">スタッフ</a></nav>
-  <button class="header-book" data-book>ご予約 <span>↗</span></button>
+<a class="skip" href="#diagnosis">本文へ移動</a>
+
+<header class="header" id="header">
+  <a class="brand" href="#top" aria-label="美容室 アミ トップへ">
+    <span class="brand-mark">Ami</span>
+    <span class="brand-sub">美容室 アミ<small>表参道・4席</small></span>
+  </a>
+  <nav class="gnav" id="gnav" aria-label="メインメニュー">
+    <ul>
+      <li><a href="#diagnosis">色の診断</a></li>
+      <li><a href="#length">長さ</a></li>
+      <li><a href="#menu">料金</a></li>
+      <li><a href="#first">初めての方へ</a></li>
+      <li><a href="#staff">スタッフ</a></li>
+      <li><a href="#access">アクセス</a></li>
+    </ul>
+  </nav>
+  <a class="header-reserve" href="#reserve">予約する</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><i></i><i></i></button>
 </header>
-<main>
-<section class="hero" aria-labelledby="hero-title">
- <div class="hero-copy">
-  <p class="eyebrow"><span class="line"></span> YOUR HAIR, YOUR OWN STORY</p>
-  <h1 id="hero-title">髪から、<br>わたしらしく。</h1>
-  <p class="hero-en">A little change.<br><em>A new you.</em></p>
-  <p class="hero-description">ふと鏡を見たとき、少しうれしくなる。<br>そんな毎日を、あなたの髪から。</p>
-  <div class="hero-actions" aria-label="サイトの楽しみ方"><a class="button hero-diagnosis" href="#diagnosis">似合うカラーを診断する <span aria-hidden="true">↗</span></a><a class="text-link hero-menu-link" href="#menu">メニュー・料金を見る <span aria-hidden="true">↓</span></a></div>
- </div>
- <div class="hero-visual">
-  <div class="hero-photo photo p0" role="img" aria-label="木と植物に囲まれたサロンで、ブラウンの髪を丁寧にカットする施術風景のイメージ"></div>
-  <div class="hero-sticker"><span>Find your</span><em>new mood.</em><span>HAIR SALON AMI</span></div>
-  <div class="hero-caption"><span>01 — SOFT CHESTNUT</span><button id="motion-toggle" aria-pressed="false" aria-label="写真の動きを停止">Ⅱ</button></div>
- </div>
- <div class="hero-bottom"><span>SCROLL TO DISCOVER <span class="down">↓</span></span><span>A space to be yourself.</span><span class="demo-pill">DEMO EXPERIENCE</span></div>
-</section>
-<div class="marquee" aria-hidden="true"><div>Find your own beauty. <span>✳</span> A little change, a new you. <span>✳</span> Find your own beauty. <span>✳</span> A little change, a new you. <span>✳</span></div></div>
 
-<section id="concept" class="concept section reveal">
- <div class="concept-image"><div class="photo p3" role="img" aria-label="丸い鏡と木の家具がある、自然光の入るサロンのイメージ"></div><span class="image-note">A MOMENT JUST FOR YOU</span><div class="concept-snapshot snapshot-craft" aria-hidden="true"></div><div class="concept-snapshot snapshot-hair photo p2" aria-hidden="true"></div></div>
- <div class="concept-copy"><p class="eyebrow">01 / OUR PHILOSOPHY</p><h2>飾りすぎない。<br>でも、心がときめく。</h2><p>好きな服を選ぶように、髪も自由に。<br>今の気分も、いつもの自分も、大切にしながら。<br>あなたにしっくりくるスタイルを、一緒に探す。</p><p>柔らかな光と、木のぬくもり。<br>ここで過ごす時間が、日常の小さなご褒美に。</p><span class="script">Just the way you are.</span></div>
-</section>
+<main id="top">
+<!-- ============ FV ============ -->
+<section class="fv" id="fv" aria-labelledby="fvTitle">
+  <div class="fv-stage" id="fvStage">
+    <h1 class="fv-title" id="fvTitle"><span>髪から、</span><span>わたしらしく。</span></h1>
+    <p class="fv-lead">表参道の路地、窓のある4席のサロン。<br>まずは鏡の前で、なりたい気分の話から。</p>
 
-<section id="styles" class="styles section reveal">
- <div class="section-heading"><div><p class="eyebrow">02 / STYLE COLLECTION</p><h2>次のわたしに、出会う。</h2></div><p class="side-note">気になるスタイルをタップ。<br>新しい自分を、想像してみて。</p></div>
- <div class="gallery-toolbar"><div class="tabs" id="style-filters" role="group" aria-label="ヘアスタイルの絞り込み"><button class="active" data-filter="all" aria-pressed="true">すべて</button><button data-filter="long" aria-pressed="false">ロング</button><button data-filter="bob" aria-pressed="false">ボブ</button></div><div class="gallery-controls"><button id="gallery-prev" aria-label="前のスタイル">←</button><button id="gallery-next" aria-label="次のスタイル">→</button></div></div>
- <div class="style-gallery" id="style-gallery">
-  <button class="style-card" data-style="0" data-length="long"><div class="photo p0"><span class="photo-plus">↗</span></div><div class="card-meta"><span>01 / NATURAL</span><span>LONG</span></div><h3>Soft chestnut</h3><p>光にほどける、柔らかなブラウン。</p></button>
-  <button class="style-card" data-style="1" data-length="bob"><div class="photo p1"><span class="photo-plus">↗</span></div><div class="card-meta"><span>02 / EFFORTLESS</span><span>BOB</span></div><h3>Airy beige</h3><p>軽やかに、自分のペースで。</p></button>
-  <button class="style-card" data-style="2" data-length="long"><div class="photo p2"><span class="photo-plus">↗</span></div><div class="card-meta"><span>03 / ROMANTIC</span><span>LONG</span></div><h3>Rose brown</h3><p>さりげない甘さを、ひとさじ。</p></button>
- </div><p class="swipe-hint">SWIPE TO EXPLORE <span>⟷</span></p>
-</section>
+    <div class="mirror" id="mirror">
+      <div class="mirror-glass">
+        <img class="mirror-bg" src="assets/img/mirror-bg.webp" alt="" width="900" height="1400">
+        <canvas id="hairCanvas" aria-label="鏡の中の後ろ姿。数千本の髪をカーソルでとかし、色を選ぶと染まり、スクロールすると毛先が切れていきます" role="img"></canvas>
+        <div class="mirror-sheen" aria-hidden="true"></div>
+        <div class="cutline" id="cutline" aria-hidden="true"><span class="cutline-scissors"><svg viewBox="0 0 40 24" width="34" height="20"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="6" r="4.5"/><circle cx="6" cy="18" r="4.5"/><path d="M10 8 38 18M10 16 38 6"/></g></svg></span><span class="cutline-label" id="cutLabel">ここで切る</span></div>
+      </div>
+      <span class="mirror-frame" aria-hidden="true"></span>
+      <div class="comb" id="comb" aria-hidden="true"><svg viewBox="0 0 120 34" width="84" height="24"><path d="M4 4h112v9H4z" fill="#c9a66b"/><path d="M8 13v17M14 13v17M20 13v17M26 13v17M32 13v17M38 13v17M44 13v17M50 13v17M56 13v17M62 13v14M68 13v14M74 13v14M80 13v14M86 13v14M92 13v14M98 13v14M104 13v14M110 13v14" stroke="#c9a66b" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    </div>
 
-<section id="diagnosis" class="diagnosis section reveal">
- <div class="diagnosis-head"><p class="eyebrow">03 / FIND YOUR COLOR</p><h2 class="diagnosis-title">ヘアカラー診断</h2><p class="diagnosis-tagline">色が変わる。<em>気分が変わる。</em></p><div class="color-story" aria-label="診断で出会える3つのヘアカラーの参考写真"><figure class="color-print color-print-main"><div class="photo p0" role="img" aria-label="柔らかなチェスナットブラウンのロングヘア"></div><figcaption>Soft chestnut</figcaption></figure><figure class="color-print color-print-beige"><div class="photo p1" role="img" aria-label="透明感のあるエアリーベージュのボブ"></div><figcaption>Airy beige</figcaption></figure><figure class="color-print color-print-rose"><div class="photo p2" role="img" aria-label="華やかなローズブラウンのヘアスタイル"></div><figcaption>Rose brown</figcaption></figure><span class="color-story-note" aria-hidden="true">Find your<br><em>own color.</em></span></div><p class="diagnosis-intro">3つの質問から、今のあなたに似合う色を。<br>小さな冒険を、ここから始めてみませんか。</p><span class="diagnosis-small">約30秒 / 質問に基づくおすすめカラー提案</span></div>
- <div class="quiz-shell" id="quiz-shell"><p class="quiz-section-label">ヘアカラー診断 <span>3 QUESTIONS</span></p><div class="quiz-decoration">Your<br><em>palette.</em></div><div id="quiz-content"></div></div>
-</section>
+    <p class="fv-hint" id="fvHint" aria-hidden="true"><i></i><span class="is-fine">カーソルで、髪をとかす</span><span class="is-touch">指でなぞって、髪をとかす</span></p>
 
-<section id="menu" class="menu-section section reveal">
- <div class="section-heading"><div><p class="eyebrow">04 / MENU & CARE</p><h2>あなたの「なりたい」に。</h2></div><p class="side-note">選ぶ時間も、心地よく。<br>メニューを選んで、ご予約へ。</p></div>
- <div class="menu-layout"><div class="menu-list" id="menu-list"></div><aside class="selection-panel"><div id="selection-visual" class="selection-visual menu-image-0" aria-hidden="true"><span class="selection-visual-label">CUT + COLOR</span></div><span class="eyebrow">YOUR SELECTION</span><h3 id="selected-menu-title">カット ＋ カラー</h3><label for="hair-length">髪の長さ</label><select id="hair-length"><option value="0">ショート・ボブ（追加なし）</option><option value="1100">ミディアム（＋¥1,100）</option><option value="2200">ロング（＋¥2,200）</option></select><label class="check-option"><input type="checkbox" id="treatment"> 集中トリートメント <span>＋¥3,300</span></label><div class="selection-total"><div><span>税込合計</span><strong id="total-price">¥12,100</strong></div><span id="total-time">約120分</span></div><button class="button dark" id="menu-book">このメニューで予約する <span>↗</span></button><small>表示料金・施術時間はすべてデモ用の仮設定です。</small></aside></div>
-</section>
+    <div class="fv-color" role="group" aria-labelledby="fvColorTitle">
+      <p class="fv-color-title" id="fvColorTitle">鏡の中で、色をためす</p>
+      <ul class="chips" id="chips"></ul>
+      <p class="fv-color-note" id="fvColorNote" aria-live="polite"></p>
+    </div>
 
-<section id="staff" class="staff-section section reveal">
- <div class="section-heading"><div><p class="eyebrow">05 / PEOPLE AT AMI</p><h2>あなたの話を、聞かせて。</h2></div><p class="side-note">好きなものも、小さなお悩みも。<br>一緒に、あなたらしいスタイルへ。</p></div>
- <div class="staff-grid"><article><button class="staff-image photo p4" data-staff="0" aria-label="スタイリスト Aoiのプロフィールを見る"><span class="photo-plus">＋</span></button><div class="staff-label"><h3>Aoi <span>アオイ</span></h3><span>STYLIST</span></div><p>柔らかなカラー / 顔まわりのデザイン</p><button class="text-link" data-staff="0">プロフィールを見る <span>↗</span></button></article><article><button class="staff-image photo p5" data-staff="1" aria-label="スタイリスト Renのプロフィールを見る"><span class="photo-plus">＋</span></button><div class="staff-label"><h3>Ren <span>レン</span></h3><span>STYLIST</span></div><p>ナチュラルなボブ / 扱いやすいカット</p><button class="text-link" data-staff="1">プロフィールを見る <span>↗</span></button></article><div class="staff-message"><span class="asterisk">✳</span><h3>Good hair.<br><em>Good day.</em></h3><p>髪が整うと、<br>いつもの日がちょっと好きになる。</p><small>スタッフ名・プロフィール・写真は<br>デモ用の架空の設定です。</small></div></div>
+    <div class="fv-length" aria-hidden="true">
+      <p class="fv-length-title">スクロールで、長さを切る</p>
+      <ol class="ruler" id="ruler">
+        <li data-len="0"><b>ロング</b>肩甲骨の下</li>
+        <li data-len="1"><b>ミディアム</b>鎖骨のあたり</li>
+        <li data-len="2"><b>ボブ</b>あごの下</li>
+      </ol>
+    </div>
+
+    <div class="fv-cta">
+      <a class="btn btn--olive" href="#reserve" id="fvReserve">この色と長さで相談する</a>
+      <a class="fv-sub-link" href="#diagnosis">似合う色を3問で診断</a>
+    </div>
+  </div>
 </section>
 
-<section class="visit section reveal" id="visit"><div><p class="eyebrow">06 / YOUR NEXT LITTLE CHANGE</p><h2>次のときめきを、<br>予約しよう。</h2><p>どんなスタイルにするか、迷っていても大丈夫。<br>まずは、あなたの気分を聞かせてください。</p><button class="button light" data-book>空き状況を見てみる <span>↗</span></button></div><div class="visit-info"><span class="visit-logo">Ami</span><p>HAIR & A LITTLE HAPPINESS</p><dl><dt>OPEN</dt><dd>10:00 – 19:00 / 火曜定休</dd><dt>ACCESS</dt><dd>表参道駅 徒歩5分（仮設定）</dd></dl><small>このサイトはデザイン体験用のデモです。<br>実在店舗の営業情報ではありません。</small></div></section>
+<!-- ============ 診断 ============ -->
+<section class="diagnosis" id="diagnosis" aria-labelledby="diagTitle">
+  <div class="wrap diag-grid">
+    <div class="diag-head">
+      <h2 class="h2" id="diagTitle">似合う色を、<br>3つの質問で。</h2>
+      <p class="diag-lead">手首の血管の色、よく着る服、色持ちの好み。<br>カウンセリングで最初に伺う3つを、ここで先に。<br>結果は右の鏡に、そのまま染めて見せます。</p>
+      <div class="quiz" id="quiz" aria-live="polite"></div>
+    </div>
+    <div class="diag-mirror">
+      <div class="mini-mirror">
+        <div class="mirror-glass">
+          <img class="mirror-bg" src="assets/img/mirror-bg.webp" alt="" width="900" height="1400" loading="lazy">
+          <canvas id="miniCanvas" role="img" aria-label="診断結果の色に染まる、鏡の中の髪"></canvas>
+        </div>
+        <span class="mirror-frame" aria-hidden="true"></span>
+      </div>
+      <div class="result" id="result" hidden>
+        <p class="result-kicker">あなたに似合いそうな色</p>
+        <p class="result-name"><span id="resName"></span><em id="resLatin"></em></p>
+        <dl class="result-spec">
+          <div><dt>明るさ</dt><dd id="resTone"></dd></div>
+          <div><dt>印象</dt><dd id="resMood"></dd></div>
+          <div><dt>色の抜け方</dt><dd><span class="fade" id="resFade"></span><small>入れた日 → 4週 → 8週</small></dd></div>
+        </dl>
+        <p class="result-text" id="resText"></p>
+        <div class="result-actions">
+          <a class="btn btn--olive" href="#reserve" id="resReserve">この色で予約する</a>
+          <button class="text-btn" type="button" id="resRetry">もう一度診断する</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 長さ ============ -->
+<section class="length" id="length" aria-labelledby="lenTitle">
+  <div class="wrap">
+    <div class="len-head">
+      <h2 class="h2" id="lenTitle">伸びてきても、<br>形がくずれにくい長さを。</h2>
+      <p>カットの目安は「切った日」ではなく「2か月後」。<br>毛先が肩に当たってはねる位置、えり足の伸びる速さまで見て、長さを決めます。</p>
+    </div>
+    <div class="len-board">
+      <div class="len-scale" aria-hidden="true"><span>あご</span><span>鎖骨</span><span>肩甲骨</span></div>
+      <article class="len-item len-item--bob">
+        <figure><img src="assets/img/short.webp" alt="あご下で内側に丸くおさまる、ベージュブラウンのボブの後ろ姿" width="1100" height="1375" loading="lazy"></figure>
+        <h3>ボブ<span>あごの下〜首のつけ根</span></h3>
+        <dl>
+          <div><dt>次のカット</dt><dd>6〜8週</dd></div>
+          <div><dt>朝の手入れ</dt><dd>乾かすだけ、約5分</dd></div>
+          <div><dt>担当の得意</dt><dd>蓮見</dd></div>
+        </dl>
+        <p>えり足を短く締めて、表面を長めに残す。伸びても重さが下に落ちるので、はねずに丸く戻ります。</p>
+      </article>
+      <article class="len-item len-item--mid">
+        <figure><img src="assets/img/medium.webp" alt="鎖骨にかかるチェスナットブラウンのミディアムヘア、毛先に軽い動きのある後ろ姿" width="1100" height="1375" loading="lazy"></figure>
+        <h3>ミディアム<span>鎖骨〜肩下5cm</span></h3>
+        <dl>
+          <div><dt>次のカット</dt><dd>8〜10週</dd></div>
+          <div><dt>朝の手入れ</dt><dd>アイロン1回、約8分</dd></div>
+          <div><dt>担当の得意</dt><dd>青井・小野</dd></div>
+        </dl>
+        <p>いちばん「はねる」長さ。肩に当たる毛先だけ段を入れて、外はねを“くせ”ではなく“動き”に見せます。</p>
+      </article>
+      <article class="len-item len-item--long">
+        <figure><img src="assets/img/long.webp" alt="背中の中ほどまでのローズブラウンのロングヘア、ゆるいウェーブの後ろ姿" width="1100" height="1375" loading="lazy"></figure>
+        <h3>ロング<span>肩甲骨より下</span></h3>
+        <dl>
+          <div><dt>次のカット</dt><dd>10〜12週</dd></div>
+          <div><dt>朝の手入れ</dt><dd>オイルとブラシ、約10分</dd></div>
+          <div><dt>担当の得意</dt><dd>小野</dd></div>
+        </dl>
+        <p>長さは残し、傷んだ毛先の2〜3cmだけを。顔まわりに一本、細い段を入れると、結んでも下ろしても決まります。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ カラー見本帳 ============ -->
+<section class="palette" id="palette" aria-labelledby="palTitle">
+  <div class="wrap pal-grid">
+    <div class="pal-visual">
+      <figure class="pal-photo"><img src="assets/img/swatch.webp" alt="リネンの上に並べた、ベージュからブラウン、ローズ、オリーブまでの髪色見本の毛束" width="1400" height="933" loading="lazy"></figure>
+      <figure class="pal-photo pal-photo--small"><img src="assets/img/color.webp" alt="美容師の手が刷毛で、ひと束の髪にブラウンのカラー剤を塗っている手元" width="1400" height="933" loading="lazy"></figure>
+    </div>
+    <div class="pal-body">
+      <h2 class="h2" id="palTitle">色が抜けていく<br>2か月後まで、色に入れる。</h2>
+      <p class="pal-lead">カラーは、入れた日がいちばん濃く、そこから少しずつ明るくなります。アミでは毛束見本で「8週後の色」まで見てから決めます。いまの季節によく選ばれている6色です。</p>
+      <table class="pal-table">
+        <caption class="sr-only">季節のカラー見本（色名、明るさ、色の抜け方、似合う印象）</caption>
+        <thead><tr><th scope="col">色名</th><th scope="col">明るさ</th><th scope="col">抜け方<small>入れた日→8週</small></th><th scope="col">似合う印象</th></tr></thead>
+        <tbody id="palRows"></tbody>
+      </table>
+      <p class="pal-note">明るさは日本ヘアカラー協会のレベルスケールに準じた目安です。白髪の量や、前回の色によって変わります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ メニューと料金 ============ -->
+<section class="menu" id="menu" aria-labelledby="menuTitle">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2 class="h2" id="menuTitle">メニューと料金</h2>
+      <p>表示はすべて税込みです。長さの追加料金と指名料のほかに、当日かかる料金はありません。</p>
+    </div>
+    <div class="menu-grid">
+      <div class="price-list">
+        <section class="price-group" aria-labelledby="pgCut">
+          <h3 id="pgCut">カット</h3>
+          <dl>
+            <div><dt>カット<small>シャンプー・ブロー込み</small></dt><dd><span class="t">60分</span>¥6,600</dd></div>
+            <div><dt>前髪カット<small>ご来店から3週間以内は無料</small></dt><dd><span class="t">15分</span>¥1,650</dd></div>
+            <div><dt>中学生以下のカット</dt><dd><span class="t">45分</span>¥4,400</dd></div>
+          </dl>
+        </section>
+        <section class="price-group" aria-labelledby="pgColor">
+          <h3 id="pgColor">カラー</h3>
+          <dl>
+            <div><dt>カット＋カラー<small>いちばん多いご予約です</small></dt><dd><span class="t">120分</span>¥13,200</dd></div>
+            <div><dt>フルカラー</dt><dd><span class="t">90分</span>¥8,800</dd></div>
+            <div><dt>根元のリタッチ<small>伸びた3cmまで</small></dt><dd><span class="t">75分</span>¥6,600</dd></div>
+            <div><dt>顔まわりのハイライト<small>カラーに追加</small></dt><dd><span class="t">＋30分</span>＋¥5,500</dd></div>
+          </dl>
+        </section>
+        <section class="price-group" aria-labelledby="pgPerm">
+          <h3 id="pgPerm">パーマ・縮毛矯正</h3>
+          <dl>
+            <div><dt>カット＋パーマ</dt><dd><span class="t">150分</span>¥14,300</dd></div>
+            <div><dt>カット＋縮毛矯正<small>前髪のみは¥8,800</small></dt><dd><span class="t">210分</span>¥22,000</dd></div>
+          </dl>
+        </section>
+        <section class="price-group" aria-labelledby="pgCare">
+          <h3 id="pgCare">ケア</h3>
+          <dl>
+            <div><dt>集中トリートメント<small>施術に追加</small></dt><dd><span class="t">＋20分</span>＋¥4,400</dd></div>
+            <div><dt>ヘッドスパ</dt><dd><span class="t">30分</span>¥4,950</dd></div>
+          </dl>
+        </section>
+        <p class="price-foot">ミディアム（鎖骨〜肩下）は＋¥1,100、ロング（肩甲骨より下）は＋¥2,200。指名料は担当ごとに異なります。</p>
+      </div>
+
+      <form class="karte" id="karte" aria-labelledby="karteTitle">
+        <p class="karte-title" id="karteTitle">見積もりカルテ<span>選ぶと、合計と終わる時間が出ます</span></p>
+        <fieldset>
+          <legend>メニュー</legend>
+          <div class="opt-list" id="optMenu"></div>
+        </fieldset>
+        <fieldset>
+          <legend>いまの長さ</legend>
+          <div class="seg" id="optLen"></div>
+        </fieldset>
+        <fieldset>
+          <legend>追加</legend>
+          <div class="opt-list opt-list--check" id="optAdd"></div>
+        </fieldset>
+        <fieldset>
+          <legend>担当</legend>
+          <div class="seg seg--staff" id="optStaff"></div>
+        </fieldset>
+        <div class="karte-total">
+          <div><span>税込合計</span><strong id="kPrice">¥13,200</strong></div>
+          <div><span>所要時間</span><strong id="kTime">約120分</strong></div>
+          <p id="kEnd">10:00に始めると、12:00ごろ仕上がります。</p>
+        </div>
+        <a class="btn btn--olive btn--wide" href="#reserve" id="kReserve">この内容で予約へ進む</a>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 初めての方へ ============ -->
+<section class="first" id="first" aria-labelledby="firstTitle">
+  <div class="wrap">
+    <div class="first-head">
+      <h2 class="h2 h2--v" id="firstTitle"><span>初めての方へ、</span><span>当日の120分。</span></h2>
+      <div class="first-intro">
+        <p>カット＋カラーの日を例に、ご予約から仕上がりまでを時間どおりに並べました。<br>なりたい写真がなくても大丈夫です。「伸ばしかけ」「朝が苦手」など、言葉で十分です。</p>
+        <figure><img src="assets/img/salon-craft.webp" alt="窓辺の席で、美容師がコームで髪をすくい、毛先にはさみを入れている後ろ姿" width="1400" height="933" loading="lazy"></figure>
+      </div>
+    </div>
+    <ol class="timeline">
+      <li><span class="tl-time">前日まで</span><h3>Webで予約</h3><p>メニューと担当を選ぶだけ。日時の変更は前日の19時まで、このサイトのフォームから無料でできます。</p></li>
+      <li><span class="tl-time">0分</span><h3>鏡の前で、話を聞く</h3><p>約15分。髪の悩み、家での乾かし方、次の美容室までの期間。毛束見本を髪に当てて、色を決めます。</p></li>
+      <li><span class="tl-time">15分</span><h3>カット</h3><p>乾いた状態で全体の量を見てから、濡らして形を切ります。長さは途中でもう一度確認します。</p></li>
+      <li><span class="tl-time">50分</span><h3>カラーを塗る・置く</h3><p>根元と毛先で薬の強さを分けて塗り、20〜25分置きます。その間はお茶と雑誌、またはそのまま休憩を。</p></li>
+      <li><span class="tl-time">90分</span><h3>流して、ケア</h3><p>シャンプー台は個室風の奥の席です。トリートメントを追加した方は、ここで20分延びます。</p></li>
+      <li><span class="tl-time">100分</span><h3>乾かし方まで、仕上げ</h3><p>家で再現できるよう、ドライヤーの当て方を一緒に。次のカットの目安日をお伝えして終わりです。</p></li>
+    </ol>
+    <ul class="first-notes">
+      <li><b>キャンセル</b>前日19時まで無料。当日は施術料金の50%をいただきます。</li>
+      <li><b>お子さま連れ</b>平日の10時・11時枠のみ、奥の席でご一緒いただけます。</li>
+      <li><b>お支払い</b>現金・各種カード・交通系IC・QRコード決済。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ スタッフ ============ -->
+<section class="staff" id="staff" aria-labelledby="staffTitle">
+  <div class="wrap">
+    <div class="staff-head">
+      <h2 class="h2" id="staffTitle">3人で、4つの席を。</h2>
+      <p>カットもカラーも、最初の相談から最後のブローまで、同じ人が担当します。</p>
+    </div>
+    <div class="staff-list">
+      <article class="person person--lead">
+        <figure><img src="assets/img/staff1.webp" alt="窓辺の席で、お客さまの髪をブローしている青井の仕事中の姿" width="1100" height="1375" loading="lazy"></figure>
+        <div class="person-body">
+          <p class="person-role">店主・カラー担当</p>
+          <h3>青井 ゆかり<span>あおい ゆかり</span></h3>
+          <p class="person-quote">「赤みを消して」より「どんな日に見られたいか」を先に聞きます。色は、その答えから逆算します。</p>
+          <dl>
+            <div><dt>美容師歴</dt><dd>14年</dd></div>
+            <div><dt>得意</dt><dd>透明感のあるブラウン、白髪をぼかすハイライト</dd></div>
+            <div><dt>指名料</dt><dd>¥1,100</dd></div>
+            <div><dt>出勤</dt><dd>水・木・金・土</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="person">
+        <figure><img src="assets/img/staff2.webp" alt="作業台の前で、シザーをタオルで拭く蓮見の手元" width="1100" height="1375" loading="lazy"></figure>
+        <div class="person-body">
+          <p class="person-role">カット担当</p>
+          <h3>蓮見 恒<span>はすみ わたる</span></h3>
+          <p class="person-quote">乾かすだけでまとまるボブを、18年切ってきました。くせ毛の方ほど、相談してください。</p>
+          <dl>
+            <div><dt>美容師歴</dt><dd>18年</dd></div>
+            <div><dt>得意</dt><dd>ボブ、くせを生かすカット</dd></div>
+            <div><dt>指名料</dt><dd>¥550</dd></div>
+            <div><dt>出勤</dt><dd>月・木・金・土・日</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article class="person">
+        <figure><img src="assets/img/staff3.webp" alt="コームで髪をすくい、毛先を整える小野の手元" width="1100" height="1375" loading="lazy"></figure>
+        <div class="person-body">
+          <p class="person-role">スタイリスト</p>
+          <h3>小野 ひなた<span>おの ひなた</span></h3>
+          <p class="person-quote">ロングの「ただ伸ばしているだけ」を卒業したい方へ。長さを残したまま、軽くします。</p>
+          <dl>
+            <div><dt>美容師歴</dt><dd>6年</dd></div>
+            <div><dt>得意</dt><dd>ロングのレイヤー、パーマ</dd></div>
+            <div><dt>指名料</dt><dd>なし</dd></div>
+            <div><dt>出勤</dt><dd>月・水・金・土・日</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ お客さまの声 ============ -->
+<section class="voice" id="voice" aria-labelledby="voiceTitle">
+  <div class="wrap voice-grid">
+    <h2 class="h2 h2--v" id="voiceTitle"><span>鏡の前で</span><span>聞いた、ひとこと。</span></h2>
+    <div class="voice-list">
+      <blockquote class="voice-main">
+        <p>白髪を隠すために暗くしていた色を、ハイライトで「ぼかす」方へ。2か月たっても境目が目立たなくて、根元が気にならない朝が増えました。</p>
+        <footer>40代・会社員／根元のリタッチ＋顔まわりのハイライト／担当 青井</footer>
+      </blockquote>
+      <blockquote>
+        <p>くせ毛で毎朝アイロンが必要だったのに、いまは乾かすだけ。伸びてきても丸いままです。</p>
+        <footer>30代・看護師／カット／担当 蓮見</footer>
+      </blockquote>
+      <blockquote>
+        <p>伸ばしかけを相談したら「今日は切らない日」にしてくれた。毛先2cmだけで、ちゃんとまとまった。</p>
+        <footer>20代・大学院生／カット＋トリートメント／担当 小野</footer>
+      </blockquote>
+      <blockquote>
+        <p>4席しかないので、隣の話し声が気にならない。カラーを置いている間に、少し眠ってしまいました。</p>
+        <footer>50代・自営業／カット＋カラー／担当 青井</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ アクセス ============ -->
+<section class="access" id="access" aria-labelledby="accessTitle">
+  <div class="wrap access-grid">
+    <div class="access-info">
+      <h2 class="h2" id="accessTitle">表参道の、<br>路地を一本入って。</h2>
+      <dl class="info">
+        <div><dt>住所</dt><dd>東京都渋谷区神宮前4丁目（路地の奥）1階</dd></div>
+        <div><dt>駅から</dt><dd>表参道駅 A2出口から徒歩5分。青山通りを渡って2本目の路地を左、オリーブの鉢が目印です。</dd></div>
+        <div><dt>営業時間</dt><dd>平日 10:00–20:00（最終受付 カット19:00／カラー18:00）<br>土日祝 9:00–19:00</dd></div>
+        <div><dt>定休日</dt><dd>火曜日</dd></div>
+        <div><dt>席</dt><dd>セット面4席・シャンプー台2台（うち1台は半個室）</dd></div>
+      </dl>
+    </div>
+    <div class="access-visual">
+      <svg class="map" viewBox="0 0 560 400" role="img" aria-label="表参道駅A2出口から、青山通りを渡り2本目の路地を左に入った先にあるアミまでの道順の略図">
+        <rect width="560" height="400" fill="#ebe3d4"/>
+        <g fill="none" stroke="#fbf8f2" stroke-linecap="round">
+          <path d="M-10 250 H570" stroke-width="34"/>
+          <path d="M120 -10 V410" stroke-width="18"/>
+          <path d="M300 250 V-10" stroke-width="10"/>
+          <path d="M420 250 V-10" stroke-width="10"/>
+          <path d="M420 120 H250" stroke-width="10"/>
+          <path d="M120 330 H570" stroke-width="12"/>
+        </g>
+        <g font-family="Zen Kaku Gothic New, sans-serif" font-size="13" fill="#5d5a48">
+          <text x="440" y="242">青山通り</text>
+          <text x="128" y="40" transform="rotate(90 128 40)">表参道</text>
+        </g>
+        <path d="M152 272 C 220 272 300 268 420 262 L420 140 L282 122" fill="none" stroke="#4d5a35" stroke-width="2.4" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <g><circle cx="140" cy="272" r="12" fill="#2f3622"/><text x="140" y="276.5" text-anchor="middle" font-size="11" fill="#f1ebe0" font-family="Zen Kaku Gothic New, sans-serif">A2</text></g>
+        <g transform="translate(268 104)"><path d="M0 18 v-8 a10 10 0 0 1 20 0 v8z" fill="none" stroke="#a9834d" stroke-width="2"/><circle cx="10" cy="-6" r="0" /></g>
+        <text x="258" y="92" font-family="Shippori Mincho, serif" font-size="16" fill="#2b2a22">アミ</text>
+        <text x="160" y="300" font-family="Zen Kaku Gothic New, sans-serif" font-size="12" fill="#5d5a48">表参道駅 A2出口</text>
+        <text x="432" y="190" font-family="Zen Kaku Gothic New, sans-serif" font-size="12" fill="#5d5a48">2本目を左</text>
+        <text x="400" y="380" font-family="Zen Kaku Gothic New, sans-serif" font-size="11" fill="#8a8670">徒歩5分・略図</text>
+      </svg>
+      <figure class="access-photo"><img src="assets/img/interior.webp" alt="漆喰の壁に真鍮枠のアーチ型の鏡が並ぶ、朝の光が入るアミの店内" width="1400" height="933" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 予約 ============ -->
+<section class="reserve" id="reserve" aria-labelledby="reserveTitle">
+  <div class="wrap reserve-grid">
+    <div class="reserve-head">
+      <h2 class="h2" id="reserveTitle">鏡の前の席を、<br>予約する。</h2>
+      <p>空きがあれば、翌日から2か月先まで。鏡の中でためした色と、カルテの内容が入った状態で始まります。</p>
+      <div class="reserve-pick" id="reservePick">
+        <span class="reserve-swatch" id="rsSwatch"></span>
+        <p><b id="rsColor">ソフトチェスナット</b><span id="rsMenu">カット＋カラー／ボブ</span></p>
+      </div>
+    </div>
+    <form class="reserve-form" id="reserveForm" novalidate>
+      <div class="f-row">
+        <label for="fMenu">メニュー</label>
+        <select id="fMenu" name="menu"></select>
+      </div>
+      <div class="f-row f-row--2">
+        <div><label for="fColor">色</label><select id="fColor" name="color"></select></div>
+        <div><label for="fStaff">担当</label><select id="fStaff" name="staff"></select></div>
+      </div>
+      <div class="f-row f-row--2">
+        <div><label for="fDate">ご希望日</label><input id="fDate" name="date" type="date" required></div>
+        <div><label for="fTime">時間</label>
+          <select id="fTime" name="time" required>
+            <option value="">選ぶ</option><option>10:00</option><option>11:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="f-row f-row--2">
+        <div><label for="fName">お名前</label><input id="fName" name="name" type="text" autocomplete="name" placeholder="例）山田 花" required></div>
+        <div><label for="fTel">電話番号</label><input id="fTel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="例）090-0000-0000" required></div>
+      </div>
+      <div class="f-row">
+        <label for="fNote">髪について、ひとこと<small>（任意）</small></label>
+        <textarea id="fNote" name="note" rows="3" placeholder="例）伸ばしかけ。朝は5分で終わらせたい。"></textarea>
+      </div>
+      <p class="f-error" id="fError" role="alert"></p>
+      <button class="btn btn--olive btn--wide" type="submit">この内容で予約をリクエスト</button>
+      <p class="f-done" id="fDone" role="status" hidden></p>
+    </form>
+  </div>
+</section>
 </main>
-<footer><a class="brand" href="#">Ami</a><p>© Ami Hair Salon — Concept website</p><p>写真はすべてAI生成のイメージです。予約・決済は発生しません。</p><a href="#">BACK TO TOP ↑</a></footer>
-<div class="mobile-bar"><a href="#diagnosis">カラー診断 <span>✳</span></a><button data-book>デモ予約する <span>↗</span></button></div>
 
-<dialog id="detail-dialog" class="detail-dialog"><button class="close-dialog" data-close aria-label="閉じる">×</button><div id="detail-content"></div></dialog>
-<dialog id="booking-dialog" class="booking-dialog" aria-labelledby="booking-title"><button class="close-dialog" data-close aria-label="予約画面を閉じる">×</button><p class="eyebrow">A LITTLE CHANGE STARTS HERE</p><h2 id="booking-title">ご予約</h2><p class="booking-demo">デモ予約 / 実際の予約・送信・請求は発生しません。</p><div id="booking-progress"></div><div id="booking-content"></div></dialog>
-<div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
-</body></html>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <a class="brand brand--foot" href="#top"><span class="brand-mark">Ami</span><span class="brand-sub">美容室 アミ<small>表参道・4席</small></span></a>
+    <p class="footer-addr">東京都渋谷区神宮前4丁目　平日10:00–20:00／土日祝9:00–19:00／火曜定休</p>
+    <nav aria-label="フッターメニュー"><a href="#diagnosis">色の診断</a><a href="#menu">料金</a><a href="#staff">スタッフ</a><a href="#reserve">予約</a></nav>
+    <p class="footer-note">架空のブランド／店舗によるデザインサンプルです。写真は生成画像で、実在の人物・店舗ではありません。</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a href="#diagnosis">色を診断</a>
+  <a class="dock-main" href="#reserve">予約する</a>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
