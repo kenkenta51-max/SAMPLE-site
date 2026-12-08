@@ -150,7 +150,7 @@
   let cur = 0, state = 'idle', stateT = 0, bake = 0, bakeTarget = 0, dinged = false;
   let pT = 0, p = 0, running = false, visible = true, raf = 0;
   let px = -9999, py = -9999, pActive = false, lastAct = 0;
-  const steam = [];
+  const steam = [], crumbs = [];
 
   function svgString(id, mode) {
     const sym = document.getElementById(id);
@@ -404,6 +404,16 @@
       ctx.globalAlpha = s.life * .7; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * (1.6 - s.life), 0, 6.283); ctx.fill();
     }
     ctx.globalAlpha = 1;
+    // こぼれたかけら
+    for (let i = crumbs.length - 1; i >= 0; i--) {
+      const c = crumbs[i];
+      c.vy += .35; c.x += c.vx; c.y += c.vy;
+      if (c.y > c.floor) { c.y = c.floor; c.vy *= -.3; c.vx *= .6; c.life -= .02; }
+      c.life -= .004;
+      if (c.life <= 0) { crumbs.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.min(1, c.life * 2); ctx.fillStyle = PAL[c.c][STEPS]; ctx.fillRect(c.x - c.z / 2, c.y - c.z / 2, c.z, c.z);
+    }
+    ctx.globalAlpha = 1;
   }
 
   function loop(now) {
@@ -425,9 +435,18 @@
   }
 
   // 操作
+  let lpx = 0, lpy = 0;
   box.addEventListener('pointermove', e => {
     const r = box.getBoundingClientRect();
     px = e.clientX - r.left; py = e.clientY - r.top; pActive = true;
+    // 速くこすると、ふちからかけらがこぼれる
+    const sp = Math.hypot(px - lpx, py - lpy); lpx = px; lpy = py;
+    if (!reduce && state === 'baked' && sp > 5 && Math.hypot(px - CX, py - CY) < S * .5 && crumbs.length < 160) {
+      for (let i = 0, n = Math.min(4, sp / 6 | 0); i < n; i++) {
+        crumbs.push({ x: px + (Math.random() - .5) * 20, y: py + (Math.random() - .5) * 20, vx: (Math.random() - .5) * 3, vy: -Math.random() * 3,
+          z: 2 + Math.random() * 4, c: Math.random() < .6 ? 0 : 1, life: 1, floor: CY + S * .5 + Math.random() * 16 });
+      }
+    }
   });
   box.addEventListener('pointerleave', () => { pActive = false; px = py = -9999; });
   box.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') { pActive = false; px = py = -9999; } });

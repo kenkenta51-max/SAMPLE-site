@@ -26,6 +26,7 @@ ul,ol{list-style:none}
 .sp{display:none}
 
 /* ---------- 共通パーツ ---------- */
+.h2,h3,.lead,.fv-lead,.log p,.tl-note,.q p,.pin p,.faq summary,.faq details p,.prof-lines button,.prof-dl dd,.tbl td,.colors-now span,.nots-p{word-break:auto-phrase;text-wrap:pretty}
 .h2{font-family:var(--disp);font-weight:400;font-size:clamp(28px,3.4vw,50px);line-height:1.32;letter-spacing:.01em}
 .lead{font-size:clamp(15px,1.25vw,17px);font-weight:700;line-height:1.95;color:var(--ink-2);max-width:34em}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 26px;border:3px solid var(--ink);border-radius:999px;background:#fff;box-shadow:4px 4px 0 var(--ink);font-weight:900;font-size:16px;text-decoration:none;line-height:1.2;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -404,6 +405,8 @@ ul,ol{list-style:none}
   .faq summary{font-size:15.5px;padding:14px 46px 14px 14px;gap:12px}
   .faq details p{padding:0 18px 18px 18px;font-size:15px}
   .buy::before{width:16px;border-right-width:3px}
+  .buy .wrap{padding-left:14px}
+  .order-total small{display:block;margin:0}
   .order{padding:24px 20px;box-shadow:6px 6px 0 var(--ink)}
   .ft-grid{grid-template-columns:1fr}
   .ft-nav{justify-content:flex-start}

@@ -152,7 +152,8 @@
       let cvx = 0, cvy = 0, comb = false;
       if (p.on && now - p.t < 120) { cvx = clamp(p.x - p.px, -40, 40); cvy = clamp(p.y - p.py, -40, 40); comb = Math.abs(cvx) + Math.abs(cvy) > .3; }
       if (p.on) { p.px = lerp(p.px, p.x, .5); p.py = lerp(p.py, p.y, .5); }
-            const tr = this.target, cut = this.cutY, wind = this.wind;
+            const irx = 1 / (rx * 1.04), iry = 1 / (ry * 1.04);
+      const tr = this.target, cut = this.cutY, wind = this.wind;
       for (let s = 0; s < S; s++) {
         const b = s * N, L = this.sl[s], len = this.len[s];
         X[b] = this.rx0[s]; Y[b] = this.ry0[s];
@@ -182,6 +183,8 @@
           let ex = x - X[k - 1], ey = y - Y[k - 1]; const d = Math.sqrt(ex * ex + ey * ey) || 1;
           x = X[k - 1] + ex / d * L; y = Y[k - 1] + ey * L / d;
           // 頭との衝突
+          // 頭の上半分は丸みに沿わせる
+          if (y < hy + ry * .15) { const qx = (x - hx) * irx, qy = (y - hy) * iry, q = qx * qx + qy * qy; if (q < 1) { const sq = 1 / Math.sqrt(q || 1e-4); x = hx + (x - hx) * sq; y = hy + (y - hy) * sq; } }
           X[k] = x; Y[k] = y;
           // 染まる（根元から毛先へ）
           if (dyeActive && now > this.dyeT[s] + i * 70) {
@@ -358,13 +361,13 @@
   // 開幕：自動でひとすじ、とかして見せる
   function autoComb(now) {
     const t = (now - hair.t0 - 1500) / 1500;
-    if (t < 0 || t > 1 || hair.userTouched) return;
+    if (t < 0 || hair.autoDone) return;
+    if (t > 1 || hair.userTouched) { hair.autoDone = true; if (!hair.userTouched) hair.ptr.on = false; mirror.classList.remove('is-auto'); if (!hair.userTouched) mirror.classList.remove('is-combing'); return; }
     const e = easeIO(t);
     const x = hair.hx + Math.sin(e * Math.PI * 1.5) * hair.rx * .9;
     const y = hair.hy - hair.ry * .2 + e * (hair.Lmax * .95);
     hair.combAt(x, y);
     if (fine) { comb.style.transform = `translate(${x}px,${y}px) translate(-50%,-30%) rotate(${Math.cos(e * Math.PI * 1.5) * .35}rad)`; mirror.classList.add('is-combing', 'is-auto'); }
-    if (t > .97) { hair.ptr.on = false; mirror.classList.remove('is-combing', 'is-auto'); }
   }
   glass.addEventListener('pointerdown', () => { hair.userTouched = true; mirror.classList.remove('is-auto'); });
   glass.addEventListener('pointermove', () => { if (performance.now() - hair.t0 > 600) hair.userTouched = true; });
