@@ -469,3 +469,4 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 @media (max-width: 759px) {
   .about-left { grid-template-columns: 1fr; }
 }
+.about-left .about-photo--out { grid-column: auto; } .about-left .about-photo--out img { aspect-ratio: 4 / 5; }
