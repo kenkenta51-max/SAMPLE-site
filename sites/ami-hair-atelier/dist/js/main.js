@@ -83,7 +83,7 @@
       this.scale = rx / 105;
       const N = this.N = small ? 10 : 12;
       const S = this.S = Math.round((small ? this.o.countSm : this.o.count) * (this.o.mul || 1));
-      this.Lmax = Math.min(H * .66, rx * 4.2);
+      this.Lmax = Math.min(H * .64, rx * 5);
       this.bobY = this.hy + ry * 1.12; this.midY = this.hy + ry * 2.05;
       this.floorY = H - 8;
       this.shY = this.hy + ry * 1.5; this.shK = .5;
@@ -95,16 +95,16 @@
       this.tone = new Float32Array(S); this.layer = new Uint8Array(S); this.dyeT = new Float32Array(S).fill(1e12);
             const order = [];
       for (let s = 0; s < S; s++) {
-        // 頭頂の上半分に根元を散らす（つむじ寄りに多く）
-        const th = -Math.PI + .05 + Math.random() * (Math.PI - .1);
-        const r = Math.random() < .25 ? Math.random() * .6 : .78 + Math.random() * .22;
-        const x0 = this.hx + Math.cos(th) * rx * r, y0 = this.hy + Math.sin(th) * ry * r;
-        // 外向き＋下向きに生える
-        let ddx = Math.cos(th) * .8, ddy = Math.sin(th) * .55 + .65; const dl = Math.hypot(ddx, ddy) || 1; ddx /= dl; ddy /= dl;
+        // 頭皮全体に根元を散らす（えり足は少なめ）
+        let x0, y0, th, r;
+        do { th = Math.random() * Math.PI * 2; r = Math.sqrt(Math.random()); x0 = this.hx + Math.cos(th) * rx * r; y0 = this.hy + Math.sin(th) * ry * r; } while (y0 > this.hy + ry * .55 && Math.random() < .8);
+        // つむじから外へ、そして下へ
+        const ccx = this.hx, ccy = this.hy - ry * .45;
+        let ddx = (x0 - ccx) / rx * .55, ddy = (y0 - ccy) / ry * .35 + .55; const dl = Math.hypot(ddx, ddy) || 1; ddx /= dl; ddy /= dl;
         this.rx0[s] = x0; this.ry0[s] = y0; this.dx[s] = ddx; this.dy[s] = ddy;
         this.sl[s] = this.Lmax / (N - 1) * (.9 + Math.random() * .16);
-        this.len[s] = N; this.messy[s] = .35 + Math.random() * .4; this.ph[s] = Math.random() * 6.28;
-        this.tone[s] = .72 + Math.random() * .5;
+        this.len[s] = N; this.messy[s] = .25 + Math.random() * .35; this.ph[s] = Math.random() * 6.28;
+        this.tone[s] = .62 + Math.random() * .42;
         this.layer[s] = Math.random() < .55 ? 1 : 0;
         order.push(s);
         const base = s * N, col = this.target;
