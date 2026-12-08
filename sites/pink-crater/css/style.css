@@ -138,16 +138,18 @@ br.sp{display:none}
 .mrow-cut b + br + b, .mrow-cut p br + b{color:var(--cream)}
 .mrow-price{font-family:var(--latin);font-size:clamp(30px,2.6vw,40px);line-height:1;text-align:right}
 .mrow-price small{display:block;margin-top:10px;font-family:var(--sans);font-size:12px;font-weight:700;opacity:.75;letter-spacing:.04em}
-.menu-foot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:56px;margin-top:64px}
-.cone-photo{margin-bottom:28px}
-.cone-photo img{border-radius:20px;aspect-ratio:3/2;object-fit:cover}
+.menu-foot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:40px 56px;margin-top:64px;align-items:stretch}
+.cone-photo{display:flex;flex-direction:column}
+.cone-photo img{border-radius:20px;flex:1;min-height:0;width:100%;height:100%;object-fit:cover}
+.size-note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:22px 28px;border-radius:20px;background:rgba(255,242,230,.07)}
+.size-note h3{margin:0}
+.size-note .note{flex-basis:100%}
 .cone-photo figcaption{margin-top:10px;font-size:13px;opacity:.8}
 .menu-foot h3{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.3;margin-bottom:14px;display:flex;align-items:baseline;gap:14px}
 .menu-foot h3 small{font-family:var(--sans);font-size:13px;font-weight:700;opacity:.7}
 .size-note p{font-size:15px}
 .size-note p b{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;border-radius:50%;background:var(--pink);color:var(--choco);font-family:var(--latin);font-weight:400;font-size:14px}
-.size-note p + p{margin-top:8px}
-.size-note .note{margin-top:16px;font-size:13px;opacity:.78}
+.size-note .note{margin-top:0;font-size:13px;opacity:.78}
 .topping-table table{width:100%;border-collapse:collapse;font-size:15px}
 .topping-table tr{border-top:1px solid rgba(255,242,230,.22)}
 .topping-table tr:last-child{border-bottom:1px solid rgba(255,242,230,.22)}
@@ -231,7 +233,7 @@ br.sp{display:none}
 .process p{margin-top:6px;font-size:14px;opacity:.85}
 
 /* ---------- 冬の限定 ---------- */
-.season{position:relative;background:var(--pink-ice);color:var(--choco);padding:var(--sec) 0}
+.season{position:relative;background:var(--pink-ice);color:var(--choco);padding:calc(var(--sec) * .55) 0}
 .season-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:72px;align-items:center}
 .season-photo{position:relative}
 .season-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
@@ -249,7 +251,7 @@ br.sp{display:none}
 .calendar em{font-style:normal;margin-left:10px;font-size:11.5px;font-weight:900;background:var(--choco);color:var(--pink-ice);padding:2px 10px;border-radius:999px;white-space:nowrap}
 
 /* ---------- お店 ---------- */
-.shop{position:relative;background:var(--cream);color:var(--choco);padding:var(--sec) 0}
+.shop{position:relative;background:var(--cream);color:var(--choco);padding:calc(var(--sec) * .7) 0 calc(var(--sec) * .5)}
 .shop-head{display:flex;flex-direction:column;align-items:center;text-align:center}
 .shop-title{display:flex;flex-direction:column;align-items:center;gap:14px;font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.2vw,58px);line-height:1.25}
 .shop-title .pin{width:34px;height:44px;animation:bob 1.8s ease-in-out infinite}
@@ -285,6 +287,7 @@ br.sp{display:none}
 /* ---------- FAQ ---------- */
 .faq{background:var(--cream);color:var(--choco);padding:0 0 var(--sec)}
 .faq-grid{display:grid;grid-template-columns:300px 1fr;gap:56px;border-top:2px solid var(--choco);padding-top:56px}
+.faq-title .nw{display:inline-block}
 .faq-title{font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.3;position:sticky;top:100px;align-self:start}
 .faq-list details{border-bottom:1px solid rgba(58,30,24,.22)}
 .faq-list summary{list-style:none;display:flex;align-items:center;gap:16px;min-height:64px;padding:12px 0;font-weight:900;font-size:16.5px;cursor:pointer}
@@ -295,7 +298,7 @@ br.sp{display:none}
 .faq-list details p{padding:0 0 22px 50px;font-size:15px}
 
 /* ---------- 予約 ---------- */
-.order{position:relative;background:var(--choco);color:var(--cream);padding:var(--sec) 0 40px}
+.order{position:relative;background:var(--choco);color:var(--cream);padding:calc(var(--sec) * .6) 0 40px}
 .order-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
 .order-title{font-family:var(--disp);font-weight:400;font-size:clamp(32px,4vw,56px);line-height:1.3}
 .order-head p{margin-top:18px;font-size:15px}
@@ -315,6 +318,7 @@ br.sp{display:none}
 .seg span{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--choco);border-radius:14px;font-size:14.5px;font-weight:900;cursor:pointer}
 .seg input:checked + span{background:var(--choco);color:var(--cream)}
 .seg input:focus-visible + span{outline:3px solid var(--pink-d);outline-offset:2px}
+.f-labname{margin-top:8px;font-size:14px;font-weight:900;color:var(--pink-d)}
 .f-total{display:flex;align-items:baseline;justify-content:flex-end;gap:12px;margin:6px 0 16px;font-weight:900}
 .f-total b{font-family:var(--latin);font-weight:400;font-size:32px}
 .f-msg{margin-top:14px;font-size:14px;font-weight:700;min-height:1.6em}
@@ -355,8 +359,7 @@ br.sp{display:none}
   .shop-photo{grid-column:1/-1;grid-row:auto}
   .shop-map,.shop-info{grid-column:span 6}
   .menu-foot{grid-template-columns:1fr}
-  .size-note{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;align-items:start}
-  .cone-photo{grid-row:1/6;margin-bottom:0}
+  .cone-photo img{aspect-ratio:3/2;height:auto}
 }
 
 /* ---------- スマホ ---------- */
@@ -405,15 +408,15 @@ br.sp{display:none}
   .mrow-price small{margin-top:0}
   .cut{width:54px;height:76px}
   .menu-foot{gap:40px;margin-top:48px}
-  .size-note{display:block}
-  .cone-photo{margin-bottom:24px}
+  .size-note{padding:18px;gap:10px 20px}
   .topping-table th{white-space:normal;font-size:14px;padding-right:10px}
   .topping-table td{font-size:12.5px}
   .lab{padding-top:72px}
   .lab-grid{gap:28px}
   .lab-stage{position:sticky;top:64px;z-index:3;flex-direction:row;justify-content:center;gap:16px;background:var(--pink);padding:10px 0 12px;margin-inline:-20px;box-shadow:0 2px 0 rgba(58,30,24,.12)}
   .lab-cup{width:150px}
-  .lab-drop{margin-top:0;align-self:center;flex-direction:column;gap:4px;min-height:84px;width:auto;padding:0 16px;border-radius:20px;font-size:13px;text-align:center}
+  .lab-drop{margin-top:0;align-self:center;min-height:46px;padding:0 16px;background:transparent;border:2px solid var(--choco);font-size:13px;gap:8px}
+  .lab-drop svg{width:11px;height:14px}
   .lab-tip{display:none}
   .lab-title{font-size:44px}
   .ratio{gap:10px;font-size:12.5px}

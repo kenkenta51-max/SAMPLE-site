@@ -116,6 +116,7 @@
       this.sky.width = this.c.width; this.sky.height = this.c.height;
       const s = this.sky.getContext('2d'); s.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       if (o.sky) { s.fillStyle = o.sky; s.fillRect(0, 0, W, H); }
+      if (o.farRidge) o.farRidge(s, W, H);
       if (o.halftone) {
         s.fillStyle = 'rgba(242,114,159,.5)';
         const hz = typeof o.halftone === 'function' ? o.halftone(W, H) : { cx: W * .98, cy: H * .12, R: Math.min(W * .6, H), y0: 92, y1: H * .75 };
@@ -131,7 +132,7 @@
       // 最初からあるクレーターと、刺さったままのコーン
       o.pre.forEach(p => this.impactAt(p.x * W, p.R * (W < 700 ? .7 : 1), 0, true));
       this.settle(400);
-      o.preStuck.forEach(p => { const x0 = p.x * W, i = this.col(x0); this.stuck.push({ x: x0, y: this.surf[i] + 12 * p.s, rot: p.rot, s: p.s * o.coneScale, born: -1 }); });
+      o.preStuck.forEach(p => { const x0 = p.x * W, i = this.col(x0); this.stuck.push({ x: x0, y: this.surf[i] + 12 * p.s, rot: p.rot, s: p.s * o.coneScale, born: -1, keep: !!p.keep }); });
     }
 
     col(x) { return clamp((x / this.o.cw) | 0, 0, this.cols - 1); }
@@ -248,7 +249,7 @@
           this.stuck.push({ x: c.x, y: s0 + D + 8 * c.s, rot: c.rot * .6 + rnd(-.1, .1), s: c.s, born: now });
           this.shake = Math.min(14, this.shake + c.vy * .45 * c.s);
           this.cones.splice(k, 1);
-          if (this.stuck.length > this.o.maxStuck) this.shatter(this.stuck.shift());
+          if (this.stuck.length > this.o.maxStuck) { const k = this.stuck.findIndex(t => !t.keep); if (k >= 0) this.shatter(this.stuck.splice(k, 1)[0]); }
           this.o.onImpact && this.o.onImpact(c);
         }
       }
@@ -586,6 +587,9 @@
     const o = document.createElement('option'); o.textContent = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; oTime.appendChild(o);
   }
   oTime.selectedIndex = 14;
+  const labNameEl = $('#oLabName');
+  const syncLabName = () => { const on = oShake.value === 'lab' && labPick; labNameEl.hidden = !on; if (on) labNameEl.textContent = `配合：${labPick.name}（M ${yen(labPick.price)}）`; };
+  oShake.addEventListener('change', () => syncLabName());
   const curPrice = () => (oShake.value === 'lab' && labPick ? labPick.price : PRICES[oShake.value] || 0);
   function total() {
     const s = $('input[name="size"]:checked').value === 'S' ? 100 : 0;
@@ -594,8 +598,8 @@
   $$('#orderForm select, #orderForm input[name="size"]').forEach(el => el.addEventListener('change', total));
   $('#labToOrder').addEventListener('click', () => {
     labPick = labName();
-    oLab.hidden = false; oLab.textContent = `ラボの配合：${labPick.name}　${yen(labPick.price)}`;
-    oShake.value = 'lab'; total();
+    oLab.hidden = false; oLab.textContent = `ラボの配合　${yen(labPick.price)}`;
+    oShake.value = 'lab'; total(); syncLabName();
   });
   $('#orderForm').addEventListener('submit', e => {
     e.preventDefault();

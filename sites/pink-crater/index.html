@@ -132,13 +132,7 @@
     </ul>
 
     <div class="menu-foot">
-      <div class="size-note">
-        <figure class="cone-photo"><img src="assets/img/cones.webp" width="1400" height="933" loading="lazy" alt="先がいちご色、底がチョコ色の小さな円すいチョコが並び、ひとつが割れている"><figcaption>クレーターコーン。先がいちご、底がミルクチョコ。</figcaption></figure>
-        <h3>サイズ</h3>
-        <p><b>M</b>400ml　表示価格</p>
-        <p><b>S</b>300ml　各¥100引き</p>
-        <p class="note">カカオが多いほど価格が上がるのは、カカオ分70%のチョコをたっぷり使うためです。</p>
-      </div>
+      <figure class="cone-photo"><img src="assets/img/cones.webp" width="1400" height="933" loading="lazy" alt="先がいちご色、底がチョコ色の小さな円すいチョコが並び、ひとつが割れている"><figcaption>クレーターコーン。先がいちご、底がミルクチョコ。</figcaption></figure>
       <div class="topping-table">
         <h3>のせるもの<small>2つまで</small></h3>
         <table>
@@ -151,6 +145,12 @@
             <tr><th>塩バニラアイス</th><td>境目にひとすくい沈める</td><td>¥120</td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="size-note">
+        <h3>サイズ</h3>
+        <p><b>M</b>400ml　表示価格</p>
+        <p><b>S</b>300ml　各¥100引き</p>
+        <p class="note">カカオが多いほど価格が上がるのは、カカオ分70%のチョコをたっぷり使うためです。</p>
       </div>
     </div>
   </div>
@@ -224,7 +224,7 @@
           <clipPath id="dcup"><path d="M22 22 L49 328 L211 328 L238 22Z"/></clipPath>
           <g clip-path="url(#dcup)">
             <rect x="0" y="40" width="260" height="300" fill="#f2729f"/>
-            <path d="M0 190 L18 172 L34 188 L52 166 L70 186 L88 162 L104 184 L124 160 L142 184 L160 164 L178 186 L196 166 L214 188 L232 170 L260 186 L260 340 L0 340Z" fill="#4a261d"/>
+            <path d="M0 188 L24.0 187.2 L32.8 168.3 L41.7 187.8 L50.5 168.6 L59.3 189.1 L68.2 165.4 L77.0 186.1 L85.8 170.0 L94.7 187.3 L103.5 166.4 L112.3 191.0 L121.2 167.8 L130.0 190.2 L138.8 167.9 L147.7 189.2 L156.5 165.9 L165.3 189.2 L174.2 170.2 L183.0 188.6 L191.8 169.4 L200.7 189.4 L209.5 165.4 L218.3 189.8 L227.2 168.5 L236 188 L260 188 L260 340 L0 340Z" fill="#4a261d"/>
           </g>
           <path d="M20 20 L48 330 L212 330 L240 20" fill="none" stroke="#fff2e6" stroke-width="2.5"/>
         </svg>
@@ -374,6 +374,7 @@
           <option value="雪山の月">雪山の月（冬の限定）　¥780</option>
           <option value="lab" id="oLabOpt" hidden>ラボの配合</option>
         </select>
+        <p class="f-labname" id="oLabName" hidden></p>
       </div>
       <div class="f-row f-row-2">
         <fieldset>

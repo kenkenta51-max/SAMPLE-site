@@ -524,12 +524,14 @@
 
   /* ================= 箱の色 ================= */
   const colorsSec = $('#colors'), colorToy = $('.colors-toy'), colorName = $('#colorName'), colorNote = $('#colorNote');
-  $$('input[name="color"]').forEach(r => r.addEventListener('change', () => {
+  function applyColor(r, hop) {
     colorsSec.style.setProperty('--box', r.dataset.c);
     colorName.textContent = r.value; colorNote.textContent = r.dataset.note;
-    syncOrderColor(r.value);
-    if (!reduce) { colorToy.classList.remove('hop'); void colorToy.getBoundingClientRect(); colorToy.classList.add('hop'); }
-  }));
+    if (hop && !reduce) { colorToy.classList.remove('hop'); void colorToy.getBoundingClientRect(); colorToy.classList.add('hop'); }
+  }
+  $$('input[name="color"]').forEach(r => r.addEventListener('change', () => { applyColor(r, true); syncOrderColor(r.value); }));
+  // 注文フォームで色を変えたら、色のセクションも同じ色にする（双方向）
+  function syncSectionColor(v) { const r = $(`input[name="color"][value="${v}"]`); if (r && !r.checked) { r.checked = true; applyColor(r, false); } }
 
   /* ================= 注文（デモ） ================= */
   const form = $('#order'), total = $('#total'), msg = $('#orderMsg'), buyToy = $('#buyToy');
@@ -541,7 +543,7 @@
     buyToy.style.setProperty('--box', COL[form.oc.value]);
     return sum;
   };
-  form.addEventListener('change', () => { calc(); msg.textContent = ''; });
+  form.addEventListener('change', e => { if (e.target.name === 'oc') syncSectionColor(e.target.value); calc(); msg.textContent = ''; });
   form.addEventListener('submit', e => {
     e.preventDefault();
     const sum = calc();
