@@ -94,7 +94,7 @@ a{color:inherit}
 .fv-modes button[aria-checked="true"]{background:var(--yellow)}
 .fv-modes button:active{transform:translateY(4px);box-shadow:none}
 .fv-tip{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:clamp(80px,12vh,110px);font-family:var(--round);font-weight:800;font-size:13px;background:var(--ink);color:var(--cream);padding:4px 16px;border-radius:99px;opacity:0;transition:opacity .5s 3.6s;white-space:nowrap}
-.is-ready .fv-tip{opacity:calc(1 - var(--out,0) * 3)}
+.is-ready.tip-on .fv-tip{opacity:calc(1 - var(--out,0) * 3)}
 .fv-tip .sp,.fv-lead-txt .sp{display:none}
 .is-ready.played .fv-tip{opacity:0}
 .is-live .fv-lead,.is-live .fv-modes,.is-live .fv-tip{transition:opacity .15s linear,transform .15s linear}
@@ -199,9 +199,10 @@ a{color:inherit}
 .dim-txt::before{content:"";width:46px;height:10px;border:2px solid var(--ink);border-top:0;border-bottom-width:2px}
 .item--drum .dim-txt{left:auto;right:clamp(14px,2vw,28px)}
 .item-body{position:relative;padding:clamp(40px,5vw,80px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
-.item-body{background-image:url(../assets/img/board.webp);background-size:cover;background-position:center;background-blend-mode:multiply}
+.item-body{isolation:isolate}
+.item-body::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../assets/img/board.webp) center/cover;mix-blend-mode:multiply;opacity:.38;pointer-events:none}
 .item--xylo .item-body{background-color:#f6cf45}
-.item--drum .item-body{background-color:#d0442d;color:#fff8ec}
+.item--drum .item-body{background-color:#c23824;color:#fff8ec}
 .item--drum .item-body .item-desc,.item--drum .item-body .spec{text-shadow:0 1px 2px rgba(90,15,5,.35)}
 .item--shaker .item-body{background-color:#8fd0a3}
 .item-onoma{font-family:var(--disp);font-size:clamp(72px,9vw,140px);line-height:1;color:var(--oc,var(--yellow));-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;margin:0 0 10px calc(clamp(24px,5vw,80px) * -1 - .9em);position:relative;z-index:2;filter:drop-shadow(0 5px 0 var(--ink))}

@@ -551,8 +551,21 @@
     box.innerHTML = html;
     f.addEventListener('submit', e => {
       e.preventDefault();
-      const date = (f.querySelector('input[name="date"]:checked') || {}).value || '';
+      const miss = [];
+      [['name', 'お名前'], ['tel', '電話番号']].forEach(([k, label]) => {
+        const el = f[k], ng = !el.value.trim() || (k === 'tel' && !/^[0-9０-９\-－ ]{10,14}$/.test(el.value.trim()));
+        el.setAttribute('aria-invalid', ng ? 'true' : 'false');
+        if (ng) miss.push(label);
+      });
       done.hidden = false;
+      if (miss.length) {
+        done.className = 'res-err';
+        done.textContent = `${miss.join('と')}を入力してください（電話番号は数字とハイフンで10〜14桁）。`;
+        f[miss[0] === 'お名前' ? 'name' : 'tel'].focus();
+        return;
+      }
+      done.className = 'res-done';
+      const date = (f.querySelector('input[name="date"]:checked') || {}).value || '';
       done.textContent = `${date} ${f.time.value} で受け付けました……と表示するデモです。このサンプルでは実際の予約・送信は行われません。`;
     });
   }

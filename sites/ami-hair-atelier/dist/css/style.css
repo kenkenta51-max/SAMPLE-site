@@ -118,7 +118,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
    診断：漆喰の壁と、アーチの鏡
    ========================================================= */
 .diagnosis{padding:var(--sec) 0;position:relative}
-.diag-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.diag-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(40px,6vw,96px);align-items:start}
 .diag-lead{margin:28px 0 40px;color:var(--ink-2);font-size:14.5px}
 .quiz{border-top:1px solid var(--ink);padding-top:28px;min-height:360px}
 .quiz-step{font-size:12px;letter-spacing:.2em;color:var(--ink-2)}
@@ -132,11 +132,12 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .quiz .text-btn{margin-top:20px}
 .quiz-done{font-family:var(--head);font-size:19px;line-height:1.9}
 .quiz-done b{color:var(--olive)}
-.diag-mirror{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.diag-mirror{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:end}
 .arch--diag{aspect-ratio:2/3}
 .arch--diag img{object-position:38% 20%}
-.result{position:relative;padding-left:84px}
-.diag-swatch{position:absolute;left:0;top:0;width:60px;aspect-ratio:150/530;background:url(../assets/img/swatch-sprite.webp) 0 0/500% 100% no-repeat;background-position-x:var(--sx,0%);-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);opacity:0;transform:translateY(-16px);transition:opacity .6s,transform .9s var(--ease)}
+.result{position:relative}
+.result-kicker,.result-name{padding-right:64px}
+.diag-swatch{position:absolute;right:0;top:-6px;width:40px;aspect-ratio:150/530;background:url(../assets/img/swatch-sprite.webp) 0 0/500% 100% no-repeat;background-position-x:var(--sx,0%);-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);opacity:0;transform:translateY(-16px);transition:opacity .6s,transform .9s var(--ease)}
 .diag-swatch.is-on{opacity:1;transform:none}
 .diag-cap{position:absolute;left:7px;right:7px;bottom:0;padding:26px 16px 12px;font-size:12px;letter-spacing:.1em;color:var(--pale);background:linear-gradient(transparent,rgba(23,26,21,.78))}
 .result{padding-bottom:8px}
@@ -254,7 +255,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .opt{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:10px;min-height:44px;padding:4px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-size:13.5px}
 .opt input{appearance:none;width:14px;height:14px;margin:0;border:1px solid var(--ink-2);border-radius:50%;display:grid;place-items:center}
 .opt-list--check .opt input{border-radius:2px}
-@media (min-width:1200px){#optMenu{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}}
+
 .opt input:checked{border-color:var(--olive);background:var(--olive);box-shadow:inset 0 0 0 3px #eef0e9}
 .opt input:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
 .opt-price{font-family:var(--head);font-weight:700;white-space:nowrap;text-align:right;line-height:1.3}
@@ -652,15 +653,14 @@ button{background:none;border:0;padding:0;cursor:pointer}
 @media (max-width:1000px){
   .menu-grid{grid-template-columns:1fr}
   .menu-title{writing-mode:horizontal-tb;border-right:0;border-bottom:3px double var(--ink);padding:0 0 18px}
-  .menu-title span+span{padding:0 0 0 .3em}
+  .menu-title span+span{padding:0}
   .menu-title span{display:inline}
 }
 @media (max-width:760px){
   .fv-title{top:76px}
   .reserve::before{background:rgba(14,16,18,.62)}
   .reserve-head{padding-top:0}
-  .result{padding-left:72px}
-  .diag-swatch{width:52px}
+  .diag-swatch{width:44px}
 }
 /* 縦長タブレット（768×1024 / 820×1180 など）：見出し → 写真 → 色見本・予約 の縦積み */
 @media (min-width:761px) and (max-width:1100px) and (max-aspect-ratio:1/1){

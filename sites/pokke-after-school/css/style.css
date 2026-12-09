@@ -99,9 +99,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fv-sky{position:absolute;inset:0;z-index:0;overflow:hidden;background:#3b7fd0}
 .fv-sky img{width:100%;height:100%;object-fit:cover;object-position:center 78%;transform:scale(calc(1.04 + var(--dusk) * .06));transform-origin:50% 100%}
 /* 空が夕方→藍へ暮れていく（スクロール） */
-.fv-sky::before,.fv-sky::after{content:"";position:absolute;inset:0;pointer-events:none}
-.fv-sky::before{background:linear-gradient(180deg,rgba(255,150,80,0) 0%,rgba(255,140,70,.75) 70%,rgba(255,190,110,.9) 100%);opacity:clamp(0,calc(var(--dusk) * 2.2),1);mix-blend-mode:soft-light}
-.fv-sky::after{background:linear-gradient(180deg,#1c2b5e 0%,rgba(28,43,94,.55) 55%,rgba(240,130,80,.35) 100%);opacity:clamp(0,calc((var(--dusk) - .35) * 1.6),.85)}
+.fv-sky::before,.fv-sky::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
+.fv-sky::before{background:linear-gradient(180deg,rgba(120,120,170,.35) 0%,rgba(245,140,85,.72) 55%,rgba(255,186,118,.9) 100%);opacity:clamp(0,calc(var(--dusk) * 2.4),.95)}
+.fv-sky::after{background:linear-gradient(180deg,#1c2b5e 0%,rgba(28,43,94,.7) 55%,rgba(240,130,80,.3) 100%);opacity:clamp(0,calc((var(--dusk) - .5) * 1.9),.85)}
 .fv-pin::after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;opacity:calc(var(--dusk) * .8);
   background:linear-gradient(170deg,rgba(255,150,70,.3) 0%,rgba(230,110,70,.26) 45%,rgba(30,50,120,.45) 100%);mix-blend-mode:multiply}
 

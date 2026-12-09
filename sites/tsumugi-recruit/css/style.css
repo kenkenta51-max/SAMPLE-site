@@ -981,3 +981,6 @@ br.sp{display:none}
   .day::before{background:linear-gradient(180deg,rgba(236,242,246,.25) 0,rgba(236,242,246,.6) 30%,rgba(236,242,246,.94) 46%)}
   .faq-cap{position:static;padding:24px 22px 0;position:relative}
 }
+.entry-spool{max-width:none}
+.entry-spool img{aspect-ratio:3/2}
+.entry-spool figcaption{font-size:14px}

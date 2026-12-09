@@ -486,6 +486,7 @@
   function intro() {
     stage.classList.add('is-ready');
     setTimeout(() => stage.classList.add('is-live'), 3200);
+    setTimeout(() => stage.classList.add('tip-on'), reduce ? 0 : 4400);
     if (reduce) { sticks.forEach(s => { s.rise = 0; s.target = 0; }); renderStatic(); return; }
     sticks.forEach(s => { s.rise = s.hidden; s.target = s.hidden; });
     sticks.forEach((s, i) => setTimeout(() => {
