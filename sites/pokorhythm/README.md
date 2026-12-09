@@ -4,4 +4,4 @@
 
 - `index.html` / `css/style.css` / `js/main.js` / `assets/img/*.webp`
 - FV: Canvas 2D（板のばね物理・音の粒と木くずの粒子）＋ Web Audio（初期は音オフ）。A〜Hキーでも演奏可
-- 写真: `assets/img/` の生成画像（Codex）と、旧サイトの楽器切り抜き4点
+- 写真: `assets/img/` の生成画像（Codex）。v2 で「木工室の朝の光」のトーンに統一（窓の斜光・青緑の影・f/8・フィルム粒子）。各セクションはフルブリード写真＋木（メープル／ウォルナット）・板の色・クラフト紙の地で場面転換
