@@ -324,7 +324,8 @@
       drawShown();
     }
     // まぜている間とまぜた直後の数秒は「忙しい」：集計を細かくし、カードの数字も速く追わせる
-    function busy() { return pointer.down || time - stirAt < 4 || time - lastInput < 1.2; }
+    // 「ぐるっとまぜる」は渦が収まるまで約3秒＋1.5秒、指やマウスでなぞったあとは1.5秒
+    function busy() { return pointer.down || time - stirAt < 4.5 || time - lastInput < 1.5; }
     function pollStats() {
       if (!statPending || ++statPending < (lowFps || busy() ? 2 : 4)) return;
       statPending = 0;
@@ -368,7 +369,7 @@
       current = fl;
     }
     function updateCard(raw = 1) {
-      const k = 1 - Math.exp(-raw * (busy() || lowFps ? 22 : 9));
+      const k = 1 - Math.exp(-raw * (busy() || lowFps ? 22 : 14));
       shown = shown.map((v, i) => v + (current[i] - v) * k);
       const r = shown.map(Math.round); const d = 100 - r.reduce((a, b) => a + b, 0); r[r.indexOf(Math.max(...r))] += d;
       // 表示の下限：丸めたあとで各色19%以上に。足りない分はいちばん多い色から借りる
@@ -396,7 +397,7 @@
         pointer.moved += Math.hypot(dx * aspect, dy);
         const r = mobile() ? .0016 : .0011;
         const f = Math.min(1, .03 / (Math.hypot(dx, dy) + 1e-6)); splatVel(x, y, dx * 3400 * f, dy * 3400 * f, r * 1.8);
-        if (pointer.moved > .02) splatDye(x, y, selected, r * 1.5, current[selected] > 55 ? .35 : .85);
+        if (pointer.moved > .02) splatDye(x, y, selected, r * 1.5, current[selected] > 54 ? .12 : current[selected] > 48 ? .35 : .85);
         pointer.x = x; pointer.y = y; lastInput = time; touched = 3;
       } else if (e.pointerType === 'mouse' && e.target.closest('.fv') && !blocked(e.target) && y > DRIP / H) {
         // ホバーだけでも、わずかに揺れる
@@ -419,7 +420,7 @@
       lastInput = time; hideHint();
       if (reduce) staticFrame();
     }
-    function stir() { target = fvMix.slice(); touched = 0; stirAt = time; swirlT = 0; swirlPeak = 1.2; lastInput = time; hideHint(); refill(false); refillAt = time + 1.6; if (reduce) { for (let i = 0; i < 90; i++) { swirlAmt = .9; time += 1 / 60; step(1 / 60); } swirlAmt = 0; staticFrame(); } }
+    function stir() { target = fvMix.slice(); touched = 0; stirAt = time; swirlT = 0; swirlPeak = 1.2; lastInput = time; hideHint(); refill(false); refillAt = 1.6; if (reduce) { while (blobQ.length) blob(...blobQ.shift()); for (let i = 0; i < 90; i++) { swirlAmt = .9; time += 1 / 60; step(1 / 60); } swirlAmt = 0; staticFrame(); } }
     /* 少ない色を、ひとすくいずつ足す。「ぐるっとまぜる」では3分の1に近づくまで、ふだんは18%を割りそうな色だけ */
     let refillAt = -1, lastRescue = -9;
     // 多すぎる色が見えているマス（集計の格子）を選んで、そこへ足す
@@ -436,16 +437,21 @@
     }
     function refill(sync) {
       if (sync) { readStats(true); }
-      const r = .0225 * Math.min(aspect, 1.6), over = current.indexOf(Math.max(...current));
+      // 小さめのしずくを数多く（1つで画面の割合が大きく跳ねないように）
+      const r = .0225 * Math.min(aspect, 1.6) * .55, over = current.indexOf(Math.max(...current));
       current.forEach((c, k) => {
         const def = 100 / 3 - c; if (def < 4) return;
-        const n = Math.min(9, Math.ceil(def / 3));
-        for (let i = 0; i < n; i++) blob(k, r, current[over] > 38 ? over : -1);
+        const n = Math.min(16, Math.ceil(def / 1.6));
+        for (let i = 0; i < n; i++) blobQ.push([k, r, current[over] > 38 ? over : -1]);
       });
     }
+    // 足す色は一度に落とさず、1コマ1〜2個ずつ（画面の割合が急に跳ねないように）
+    const blobQ = [];
+    function drainBlobs() { for (let i = 0; i < (lowFps ? 2 : 1) && blobQ.length; i++) blob(...blobQ.shift()); }
     function rescue() {
-      const m = Math.min(...current); if (m >= 23 || time - lastRescue < (m < 20 ? .35 : .6)) return;
-      lastRescue = time; blob(current.indexOf(m), .0225 * Math.min(aspect, 1.6) * .7, current.indexOf(Math.max(...current)));
+      // 小さなしずくを細かい間隔で（1回で割合が跳ねないように）
+      const m = Math.min(...current); if (m >= 23 || time - lastRescue < (m < 20 ? .16 : .28)) return;
+      lastRescue = time; blob(current.indexOf(m), .0225 * Math.min(aspect, 1.6) * .42, current.indexOf(Math.max(...current)));
     }
     const hint = $('#fvHint');
     function hideHint() { hint.classList.add('is-used'); }
@@ -466,7 +472,8 @@
       frames++; if (frames > 3 && frames < 12) slow += raw > .055 ? 1 : 0;
       if (frames === 12 && slow >= 6 && !lowQ) { lowQ = true; updateSwirlCenter(); resize(false); swirlT = 0; }
       // 開幕：帯がねじれて渦になる（約2秒）
-      swirlT += dt * subs;
+      // 渦の進み具合は実時間で数える（遅い端末で渦がいつまでも続き、色の割合が揺れ続けないように）
+      swirlT += Math.max(dt * subs, Math.min(raw, .1));
       swirlAmt = swirlPeak * Math.max(0, Math.sin(Math.min(swirlT / 1.8, 1) * Math.PI));
       // 何もしていないときは、ゆっくり自動でかきまぜる
       if (time - lastInput > 5 && swirlT > 2.2) {
@@ -479,18 +486,21 @@
           if (++ambientN % 3 === 0) { const k = current.indexOf(Math.min(...current)); splatDye(x, y, k, mobile() ? .006 : .004, .9); }
         }
       }
-      if (refillAt > 0 && time > refillAt) { refillAt = -1; refill(false); }
+      // 足し直しは、まぜてから実時間で約1.6秒後（渦と同じ時計）
+      if (refillAt > 0 && swirlT > refillAt) { refillAt = -1; refill(false); }
+      drainBlobs();
       if (swirlT > 2.2 || pointer.down) rescue();
       melt = scrollP * 1.2 + .015;
       dripAmt += ((.3 + scrollP * .7) - dripAmt) * .06;
       for (let i = 0; i < subs; i++) step(dt);
       render();
-      // 集計は実時間で0.4秒ごと（最初は約0.5秒後）。遅い端末でも数字と補正が古くならないようにする
+      // 集計の間隔：遅い端末は毎コマ、ふつうはまぜている間0.12秒・放置中0.2秒（実時間）
       statClock += Math.min(raw, .25);
       lowFps = raw > .045;
       // 遅い端末（1コマ45ms超）は、描いた直後のその場で数える（待たないので数字が遅れない）
       if (lowFps) { statClock = 0; statPending = 0; readStats(true); }
-      else if (statClock > (busy() ? .12 : .35) && !statPending) { statClock = 0; readStats(); }
+      // ふつうの端末も、待たずにその場で数える（40×32と32×32なので一瞬）。まぜている間は0.12秒、放置中は0.2秒ごと
+      else if (statClock > (busy() ? .12 : .2)) { statClock = 0; statPending = 0; readStats(true); }
       updateCard(raw);
       if (running) raf = requestAnimationFrame(frame);
     }
