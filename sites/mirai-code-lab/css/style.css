@@ -1006,7 +1006,7 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
 /* 641〜900px：FV右上の空きに作者の写真を置く */
 @media (min-width:641px) and (max-width:900px){
   .ws{position:relative}
-  .fv-kid-sp{display:block;position:absolute;right:0;top:60px;width:clamp(180px,30vw,250px);aspect-ratio:4/5;height:auto;object-fit:cover;object-position:28% 30%;border:5px solid #fff;outline:3px solid var(--ink);border-radius:4px;transform:rotate(4deg);box-shadow:8px 8px 0 rgba(20,33,77,.5);z-index:2}
+  .fv-kid-sp{display:block;position:absolute;right:0;top:0;width:clamp(170px,27vw,220px);aspect-ratio:4/5;height:auto;object-fit:cover;object-position:28% 30%;border:5px solid #fff;outline:3px solid var(--ink);border-radius:4px;transform:rotate(4deg);box-shadow:8px 8px 0 rgba(20,33,77,.5);z-index:2}
   .stage-under{grid-template-columns:auto minmax(0,1fr);align-items:center}
   .fv-kid img{display:none}
   .fv-kid .sticky-note{margin:0}
@@ -1028,3 +1028,37 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
 /* 小さなアイコンのコントラスト（3:1以上） */
 .stack .blk--hat .flag{color:#14603a}
 .stage-btn.stop{background:#d63c3c}
+/* 作品の帯：子どもの上半身からロボットまで。狭い幅ではロボット（右下）を必ず入れる */
+.shelf-main img{object-position:50% 22%}
+@media (max-width:900px){.shelf-main img{height:auto;aspect-ratio:3/2;object-position:96% 60%}}
+@media (max-width:640px){.shelf-main img{aspect-ratio:4/3;object-position:97% 70%}}
+
+/* 講師：教室の写真を強くぼかし、橙をかぶせて敷く（ステージの中） */
+.teachers{background:
+  url(../assets/img/ground.webp) repeat-x 0 100%/auto 150px,
+  linear-gradient(180deg,rgba(255,140,26,.9) 0%,rgba(255,140,26,.84) 55%,rgba(255,140,26,.95) 100%),
+  url(../assets/img/teachers-bg.webp) center 40%/cover no-repeat,
+  var(--orange)}
+@media (max-width:640px){.teachers{background-size:auto 96px,auto,cover,auto}}
+
+/* 作品：上部の青に、エディタの方眼（ドットのマス目） */
+.works{background:
+  linear-gradient(rgba(255,255,255,.07) 3px,transparent 3px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(255,255,255,.07) 3px,transparent 3px) 0 0/48px 48px,
+  var(--cobalt)}
+
+/* 教室：下半分に教室の床（タイルと走行コースのテープ） */
+.room{background:
+  linear-gradient(180deg,#fff 0%,#fff 46%,rgba(255,255,255,.55) 62%,rgba(255,255,255,0) 80%),
+  linear-gradient(#d9e5f7 2px,transparent 2px) 0 0/64px 64px,
+  linear-gradient(90deg,#d9e5f7 2px,transparent 2px) 0 0/64px 64px,
+  #f1f6ff}
+
+/* 料金：下の空色に雲と地面（このあと夜の発表会へ） */
+.price{padding-bottom:clamp(190px,15vw,240px)!important;background:
+  url(../assets/img/ground.webp) repeat-x 0 100%/auto 150px,
+  url(../assets/img/cloud-a.webp) no-repeat 6% calc(100% - 190px)/clamp(180px,16vw,260px) auto,
+  url(../assets/img/cloud-b.webp) no-repeat 64% calc(100% - 240px)/clamp(110px,10vw,160px) auto,
+  url(../assets/img/cloud-b.webp) no-repeat 92% calc(100% - 170px)/clamp(90px,8vw,130px) auto,
+  var(--kitpaper)}
+@media (max-width:640px){.price{padding-bottom:150px!important;background-size:auto 96px,150px auto,96px auto,0 0,auto;background-position:0 100%,4% calc(100% - 110px),80% calc(100% - 128px),0 0,0 0}}

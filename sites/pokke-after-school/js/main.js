@@ -91,12 +91,15 @@
     return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, w: a.width, h: a.height, top: a.top - b.top };
   };
 
-  let curT = live ? nowM : 960, base = curT;
+  let curT = live ? nowM : 960, base = curT, touched = false;
+  range.addEventListener('input', () => { touched = true; }, true);
+  range.addEventListener('pointerdown', () => { touched = true; });
   const setTime = (t, burst) => {
     curT = t;
     const m = Math.round(t / 5) * 5;
     clockEl.textContent = hhmm(Math.min(m, 1140));
-    labelEl.textContent = (t >= 1135 ? 'またあした' : slotOf(t)) + (live || t !== base ? '' : '（16時ごろのようす）');
+    labelEl.textContent = t >= 1135 ? 'またあした' : slotOf(t);
+    if (!live && !touched && t === base) labelEl.insertAdjacentHTML('beforeend', '<small class="now-note">（16時ごろのようす）</small>');
     range.value = t;
     range.style.setProperty('--fill', ((t - 850) / 290 * 100) + '%');
     // 空の色：16時までは昼、17時台で夕焼け、19時で藍
