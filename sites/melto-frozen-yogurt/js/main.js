@@ -369,7 +369,7 @@
         pointer.moved += Math.hypot(dx * aspect, dy);
         const r = mobile() ? .0016 : .0011;
         const f = Math.min(1, .03 / (Math.hypot(dx, dy) + 1e-6)); splatVel(x, y, dx * 3400 * f, dy * 3400 * f, r * 1.8);
-        if (pointer.moved > .02) splatDye(x, y, selected, r * 1.5, .85);
+        if (pointer.moved > .02) splatDye(x, y, selected, r * 1.5, current[selected] > 55 ? .35 : .85);
         pointer.x = x; pointer.y = y; lastInput = time; touched = 3;
       } else if (e.pointerType === 'mouse' && e.target.closest('.fv') && !blocked(e.target) && y > DRIP / H) {
         // ホバーだけでも、わずかに揺れる
@@ -417,7 +417,7 @@
       });
     }
     function rescue() {
-      const m = Math.min(...current); if (m >= 21 || time - lastRescue < .8) return;
+      const m = Math.min(...current); if (m >= 23 || time - lastRescue < (m < 20 ? .35 : .6)) return;
       lastRescue = time; blob(current.indexOf(m), .0225 * Math.min(aspect, 1.6) * .7, current.indexOf(Math.max(...current)));
     }
     const hint = $('#fvHint');
@@ -453,7 +453,7 @@
         }
       }
       if (refillAt > 0 && time > refillAt) { refillAt = -1; refill(false); }
-      if (swirlT > 2.2) rescue();
+      if (swirlT > 2.2 || pointer.down) rescue();
       melt = scrollP * 1.2 + .015;
       dripAmt += ((.3 + scrollP * .7) - dripAmt) * .06;
       for (let i = 0; i < subs; i++) step(dt);

@@ -3,7 +3,7 @@
    キウイの緑 / いちごの赤 / マンゴーの黄 / ヨーグルトの白
    ========================================================= */
 :root{
-  --g:#0f5a3a; --g2:#0b4a2f; --r:#e2382b; --y:#ffd23f; --cream:#ffffff; --cream2:#e8f2ea; --wall:#0c3a2a; --lime:#c6df63; --mint:#d6ecdc; --pink:#f2a3a6;
+  --g:#0f5a3a; --g2:#0b4a2f; --r:#e2382b; --y:#ffd23f; --cream:#ffffff; --cream2:#e8f2ea; --wall:#0c3a2a; --lime:#c6df63; --mint:#d6ecdc; --pink:#f2a3a6; --rd:#c3281d;
   --drip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 90' preserveAspectRatio='none'%3E%3Cpath d='M0 0H600V6C590 6 586 14 586 30 586 44 572 44 572 30 572 16 560 8 520 8 500 8 494 18 494 52 494 70 470 70 470 52 470 22 452 10 400 10 370 10 362 16 362 26 362 36 348 36 348 26 348 14 330 8 280 8 250 8 240 20 240 64 240 86 214 86 214 64 214 22 200 10 160 10 130 10 118 18 118 36 118 50 100 50 100 36 100 18 80 8 40 8 20 8 12 14 12 22 12 30 0 30 0 22Z'/%3E%3C/svg%3E");
   --ink:#0b3a26; --mute:#4c6b5c;
   --c0:var(--g); --c1:var(--r); --c2:var(--y);
@@ -136,7 +136,7 @@ li[data-k="0"]{--c:var(--g)}li[data-k="1"]{--c:var(--r)}li[data-k="2"]{--c:var(-
 .band{position:relative;z-index:2;padding:0 clamp(22px,2.6vw,44px) clamp(40px,4vw,64px);color:#fff;background:var(--bc)}
 .band::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:clamp(50px,5vw,80px);background:var(--bc);-webkit-mask:var(--drip) 0 0/100% 100% no-repeat;mask:var(--drip) 0 0/100% 100% no-repeat}
 .band--r::after{transform:scaleX(-1)}
-.band--g{--bc:var(--g)}.band--r{--bc:var(--r)}.band--y{--bc:var(--y);color:var(--ink)}
+.band--g{--bc:var(--g)}.band--r{--bc:var(--rd)}.band--y{--bc:var(--y);color:var(--ink)}
 .band-photo{margin:0 calc(clamp(22px,2.6vw,44px)*-1);height:clamp(280px,26vw,400px);overflow:hidden;position:relative}
 .band-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease)}
 .band:hover .band-photo img{transform:scale(1.1)}
@@ -192,9 +192,9 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 .sizes legend{grid-column:1/-1}
 .sizes label,.tops label{position:relative;cursor:pointer}
 .sizes input,.tops input{position:absolute;opacity:0;width:1px;height:1px}
-.sizes span{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:baseline;min-height:64px;padding:10px 16px;border-radius:18px;box-shadow:inset 0 0 0 2px var(--g);font-size:13px;transition:background .2s,color .2s}
+.sizes span{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;align-items:baseline;min-height:64px;padding:10px 16px;border-radius:18px;box-shadow:inset 0 0 0 2px var(--g);font-size:13px;transition:background .2s,color .2s}
 .sizes b{font-family:var(--lat);font-size:28px;font-weight:800;grid-row:1/3;align-self:center}
-.sizes em{font-style:normal;font-size:16px}
+.sizes em{font-style:normal;font-size:16px;white-space:nowrap}
 .sizes input:checked+span{background:var(--g);color:#fff}
 .sizes input:focus-visible+span,.tops input:focus-visible+span{outline:3px solid var(--r);outline-offset:3px}
 .tops{display:flex;flex-wrap:wrap;gap:8px}
@@ -215,7 +215,7 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 /* =========================================================
    メニュー：マンゴーの黄色の地
    ========================================================= */
-.menu{position:relative;z-index:1;padding:clamp(80px,8vw,120px) 0 clamp(150px,12vw,190px);background:var(--y)}
+.menu{position:relative;z-index:1;padding:clamp(80px,8vw,120px) 0 clamp(150px,12vw,190px);background:var(--y) url(../assets/img/tex-mango.webp) center/720px auto repeat}
 .menu::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:56px;background:radial-gradient(60px 46px at 50% 100%,var(--y) 98%,transparent) 0 100%/120px 56px repeat-x}
 .board{position:relative;background:var(--g);color:#fff;border-radius:40px;padding:clamp(36px,5vw,72px)}
 .board::after{content:"";position:absolute;left:8%;right:8%;top:calc(100% - 2px);height:90px;background:var(--g);-webkit-mask:var(--drip) 0 0/100% 100% no-repeat;mask:var(--drip) 0 0/100% 100% no-repeat;transform:scaleY(.15);transform-origin:top;transition:transform 1.6s .3s var(--ease)}
@@ -242,7 +242,7 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 /* =========================================================
    仕込み：朝の厨房（全幅写真）→ キウイの果肉の黄緑
    ========================================================= */
-.day{position:relative;padding:0 0 clamp(100px,10vw,160px);background:var(--lime)}
+.day{position:relative;padding:0 0 clamp(100px,10vw,160px);background:var(--lime) url(../assets/img/tex-kiwi.webp) center top/640px auto repeat}
 .day-hero{position:relative;height:clamp(460px,52vw,720px);overflow:hidden}
 .day-hero img{width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 59px) no-repeat,var(--drip) 0 100%/100% 60px no-repeat;mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 59px) no-repeat,var(--drip) 0 100%/100% 60px no-repeat}
 .day-title{position:absolute;left:var(--gut);bottom:clamp(90px,9vw,130px);font-family:var(--pop);font-weight:400;font-size:clamp(30px,3.9vw,58px);line-height:1.5;max-width:calc(100% - var(--gut)*2)}
@@ -276,20 +276,21 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 .shop-main{position:relative;height:clamp(560px,52vw,820px);overflow:hidden}
 .shop-main img{width:100%;height:100%;object-fit:cover}
 .shop-main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,22,15,.55),rgba(4,22,15,0) 55%)}
-.shop-card{position:absolute;left:var(--gut);bottom:clamp(40px,5vw,72px);z-index:2;width:min(560px,calc(100% - var(--gut)*2));background:var(--r);color:#fff;border-radius:34px;padding:clamp(28px,3.4vw,48px);box-shadow:10px 10px 0 rgba(0,0,0,.25)}
+.shop-card{position:absolute;left:var(--gut);bottom:clamp(40px,5vw,72px);z-index:2;width:min(560px,calc(100% - var(--gut)*2));background:var(--rd);color:#fff;border-radius:34px;padding:clamp(28px,3.4vw,48px);box-shadow:10px 10px 0 rgba(0,0,0,.25)}
 .shop-title{font-family:var(--pop);font-weight:400;font-size:clamp(28px,2.8vw,40px);line-height:1.4;margin-bottom:16px}
-.shop-card>p{font-size:15.5px;line-height:2}
+.shop-card>p{font-size:16px;line-height:2}
 .shop-facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px;padding-top:20px;border-top:2px dotted rgba(255,255,255,.5)}
 .shop-facts li{display:flex;align-items:baseline;gap:4px}
 .shop-facts b{font-family:var(--lat);font-size:46px;font-weight:800;line-height:1;color:var(--y)}
-.shop-facts span{font-size:13px;margin-left:6px;opacity:.92}
+.shop-facts span{font-size:14px;margin-left:6px}
 .shop-card{transform:translateY(40px);opacity:0;transition:transform .9s var(--bounce),opacity .5s}
 .shop-card.is-in{transform:none;opacity:1}
 
 /* =========================================================
    アレルギー：表（画像なし）。キウイの淡い果肉色
    ========================================================= */
-.allergy{padding:clamp(70px,7vw,110px) 0;background:var(--mint)}
+.allergy{position:relative;padding:clamp(90px,8vw,130px) 0 clamp(70px,7vw,110px);background:#cfe7d6 url(../assets/img/tex-tile.webp) center top/1400px auto repeat}
+.allergy::before{content:"";position:absolute;left:0;right:0;top:0;height:clamp(40px,4vw,64px);background:var(--wall);-webkit-mask:var(--drip) 0 0/100% 100% no-repeat;mask:var(--drip) 0 0/100% 100% no-repeat}
 .allergy-grid{display:grid;grid-template-columns:1fr;gap:24px}
 .allergy-head{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:12px clamp(28px,4vw,64px);align-items:center;margin-bottom:12px}
 .allergy-head h2{font-family:var(--pop);font-weight:400;font-size:26px;line-height:1.4;padding-left:16px;border-left:6px solid var(--g)}
@@ -311,11 +312,11 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 /* =========================================================
    投稿：いちごの赤の地に、写真を重ねる
    ========================================================= */
-.posts{position:relative;padding:clamp(90px,9vw,140px) 0 clamp(110px,10vw,160px);background:var(--r);color:#fff;overflow:clip}
+.posts{position:relative;padding:clamp(90px,9vw,140px) 0 clamp(110px,10vw,160px);background:var(--rd);color:#fff;overflow:clip}
 .posts-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .posts-head p{max-width:520px;justify-self:end;margin-top:4px}
 .posts-title{font-family:var(--pop);font-weight:400;font-size:clamp(52px,9.4vw,150px);line-height:1;letter-spacing:-.01em;color:#fff;white-space:nowrap}
-.posts-head p{font-size:15px;line-height:1.95;padding-bottom:12px}
+.posts-head p{font-size:16px;line-height:1.95;padding-bottom:12px}
 .post-grid{position:relative;display:grid;grid-template-columns:1.15fr 1fr 1fr 1.05fr;grid-template-rows:auto auto;gap:22px;margin-top:36px}
 .post{position:relative;border-radius:24px;overflow:hidden;background:#fff;color:var(--ink);display:flex;flex-direction:column;box-shadow:8px 8px 0 rgba(90,8,14,.3)}
 .post img{width:100%;flex:1;min-height:0;object-fit:cover}
@@ -325,8 +326,8 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 .post--tall img{aspect-ratio:4/5}
 .post--g img,.post--r img{aspect-ratio:1}
 .post--g{margin-top:70px}
-.post--night{grid-column:4;grid-row:1/3;align-self:start;rotate:2deg;margin-top:30px}
-.post--night img{aspect-ratio:4/5}
+.post--night{grid-column:4;grid-row:1/3;align-self:stretch;rotate:2deg;margin-top:30px}
+.post--night img{aspect-ratio:auto;min-height:280px}
 .post--photo{grid-column:2/4;grid-row:2}
 .post--photo img{aspect-ratio:21/9}
 .post{transform:scale(.94);opacity:0;transition:transform .8s var(--bounce),opacity .5s}
@@ -336,7 +337,7 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 /* =========================================================
    アクセス：夜の商店街の店先
    ========================================================= */
-.access{position:relative;padding:clamp(300px,33vw,500px) 0 clamp(150px,12vw,200px);color:#fff;background:#0e1a15;overflow:clip}
+.access{position:relative;padding:clamp(300px,33vw,500px) 0 clamp(64px,6vw,96px);color:#fff;background:#0e1a15;overflow:clip}
 .access-bg{position:absolute;left:0;right:0;top:0;height:min(43vw,760px)}
 .access-bg img{width:100%;height:100%;object-fit:cover}
 .access-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,26,21,0) 40%,rgba(14,26,21,.7) 75%,#0e1a15 100%)}
@@ -354,18 +355,19 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 /* =========================================================
    フッター：とけた3色のマーブル
    ========================================================= */
-.footer{position:relative;color:var(--ink);background:#d9cfc0;padding:clamp(140px,13vw,200px) 0 0;overflow:clip}
+.footer{position:relative;color:var(--ink);background:#d9cfc0;padding:0;overflow:clip}
 .footer-bg{position:absolute;inset:0}
 .footer-bg img{width:100%;height:100%;object-fit:cover}
-.footer-grid{position:relative;z-index:1}
-.footer-copy{width:min(620px,100%);background:#fff;border-radius:40px 40px 40px 8px;padding:clamp(30px,4vw,52px);box-shadow:12px 12px 0 rgba(0,0,0,.18)}
-.footer-big{font-family:var(--pop);font-size:clamp(52px,6.4vw,96px);line-height:1.1;color:var(--r);margin-bottom:16px}
+.footer-grid{position:relative;z-index:1;width:100%;max-width:none;margin:0}
+.footer-copy{display:grid;grid-template-columns:auto minmax(0,460px);align-items:end;gap:10px clamp(30px,5vw,80px);background:#fff;padding:clamp(70px,7vw,110px) max(var(--gut),calc(50% - 620px)) clamp(110px,10vw,150px);-webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 79px) no-repeat,var(--drip) 0 100%/100% 80px no-repeat;mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 79px) no-repeat,var(--drip) 0 100%/100% 80px no-repeat}
+.footer-copy .footer-big{grid-row:1/4;margin:0}
+.footer-big{font-family:var(--pop);font-size:clamp(52px,8vw,128px);line-height:1.1;color:var(--r);margin-bottom:16px}
 .footer-big{transform:translateY(30px) rotate(4deg);opacity:0;transition:transform 1s var(--bounce),opacity .5s;transform-origin:left bottom}
 .footer-big.is-in{transform:none;opacity:1}
 .footer-copy>p:not(.footer-big){font-size:15.5px;line-height:2}
 .footer-cta{display:inline-flex;align-items:center;min-height:52px;margin-top:22px;padding:0 26px;border-radius:99px;background:var(--g);color:#fff;transition:transform .2s var(--bounce),background .2s}
 .footer-cta:hover{transform:translateY(-3px) rotate(-2deg);background:var(--r)}
-.footer-bottom{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:clamp(90px,9vw,140px);padding:20px 26px;background:#fff;border-radius:24px 24px 0 0}
+.footer-bottom{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;margin-top:clamp(240px,26vw,400px);padding:20px 26px;background:#fff;border-radius:24px 24px 0 0}
 .logo--foot{font-size:26px}
 .footer-note{font-size:12.5px;flex:1;min-width:240px}
 .copy{font-family:var(--lat);font-size:12px;opacity:.7}
@@ -374,14 +376,46 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
    タブレット
    ========================================================= */
 @media (max-width:1100px){
-  .gnav{display:none}
   .header-cta{margin-left:auto}
+  .menu-btn{display:grid;place-items:center;align-content:center;gap:6px;width:44px;height:44px;border-radius:50%;background:var(--cream2);flex:none}
+  .menu-btn i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--g);transition:transform .3s}
+  .nav-open .menu-btn i:first-child{transform:translateY(4.25px) rotate(45deg)}
+  .nav-open .menu-btn i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
+  .gnav{display:block;position:fixed;top:88px;left:auto;right:max(14px,calc(50% - 680px));width:min(360px,calc(100% - 20px));background:#fff;border-radius:26px;box-shadow:0 0 0 2px var(--g);padding:10px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+  .nav-open .gnav{opacity:1;visibility:visible;transform:none}
+  .gnav ul{flex-direction:column}
+  .gnav a{min-height:52px;font-size:17px;padding:0 18px}
+  .fv-lead{display:none}
   .board-grid{grid-template-columns:1fr 1fr}
   .board-side{grid-column:1/-1}
   .post-grid{grid-template-columns:1fr 1fr 1fr}
-  .post--night{grid-column:3;grid-row:1}
-  .post--g{grid-column:2;grid-row:1}
-  .post--r{display:none}
+  .post--tall{grid-column:1;grid-row:1/3}
+  .post--g{grid-column:2;grid-row:1;margin-top:0}
+  .post--r{grid-column:2;grid-row:2}
+  .post--night{grid-column:3;grid-row:1/3;margin-top:0}
+  .post--photo{grid-column:1/-1;grid-row:3}
+}
+
+/* タブレット縦：注文カードを下に回して、カップと果物を見せる */
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
+  .fv-cup{top:46%;width:min(56vw,44vh)}
+  .stir-zone{top:46%;width:min(56vw,44vh)}
+  .mixcard{left:24px;right:24px;top:auto;bottom:24px;width:auto;padding:16px 20px 16px}
+  .mixcard-word{min-height:0;margin:4px 0 8px}
+  .mixcard-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mixcard-rows li{margin:0}
+  .mixcard-note{display:none}
+  .mixcard-actions{grid-template-columns:1fr 1fr;max-width:none}
+  .fv-hint{right:auto;left:50%;translate:-50% 0;bottom:auto;top:calc(46% + min(28vw,22vh) + 4px)}
+  .ff--kiwi{left:auto;right:6%;top:16%}
+  .ff--berry2{left:auto;right:8%;top:58%}
+  .ff--mango{left:68%;top:64%}
+  .ff--mango2{left:20%;top:64%}
+  .ff--berry{left:8%;top:54%}
+}
+/* 横長の小さめの画面：カップを左へ寄せ、カードと重ねない */
+@media (min-width:761px) and (max-width:1180px) and (orientation:landscape){
+  .fv-cup,.stir-zone{left:42%;width:min(40vw,58vh)}
 }
 
 /* =========================================================
@@ -393,14 +427,7 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
   .header{top:10px;left:10px;right:10px;height:56px;padding:0 6px 0 18px;gap:10px}
   .logo{font-size:26px}
   .header-cta{min-height:44px;padding:0 16px;font-size:13px}
-  .menu-btn{display:grid;place-items:center;align-content:center;gap:6px;width:44px;height:44px;border-radius:50%;background:var(--cream2);flex:none}
-  .menu-btn i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--g);transition:transform .3s}
-  .nav-open .menu-btn i:first-child{transform:translateY(4.25px) rotate(45deg)}
-  .nav-open .menu-btn i:last-child{transform:translateY(-4.25px) rotate(-45deg)}
-  .gnav{display:block;position:fixed;top:76px;left:10px;right:10px;background:#fff;border-radius:26px;box-shadow:0 0 0 2px var(--g);padding:10px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
-  .nav-open .gnav{opacity:1;visibility:visible;transform:none}
-  .gnav ul{flex-direction:column}
-  .gnav a{min-height:52px;font-size:17px;padding:0 18px}
+  .gnav{top:76px;left:10px;right:10px;width:auto}
 
   .fv{height:100svh;min-height:640px;max-height:none}
   .fv-fluid{height:calc(100% + 120px)}
@@ -514,7 +541,7 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
   .post--photo img{aspect-ratio:3/2}
   .post p{padding:10px 12px 14px;font-size:13px}
 
-  .access{padding:300px 0 130px}
+  .access{padding:300px 0 64px}
   .access-bg{height:380px}
   .access-bg img{object-position:50% 50%}
   .access-grid{grid-template-columns:1fr}
@@ -523,12 +550,15 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
   .info div{grid-template-columns:5.4em 1fr;gap:10px;font-size:14.5px}
   .map{border-radius:26px;box-shadow:0 0 0 3px var(--y),6px 6px 0 var(--y)}
 
-  .footer{padding-top:120px}
+  .footer-copy{grid-template-columns:1fr;padding:56px 20px 90px;-webkit-mask-size:100% calc(100% - 49px),100% 50px;mask-size:100% calc(100% - 49px),100% 50px}
+  .footer-copy .footer-big{grid-row:auto}
   .footer-big{font-size:52px}
-  .footer-bottom{margin-top:90px}
+  .footer-bottom{margin-top:260px}
 }
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
 }
+.mix-bg picture{display:block;height:100%}
+.footer-copy .footer-cta{justify-self:start}
