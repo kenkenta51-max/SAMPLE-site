@@ -569,7 +569,7 @@ h1,h2,h3,.lede,.fv-lead,.day p,.steps p,.trouble-steps p,.qa summary,figcaption{
 
 /* ---------- mechanism: hard white exam-room light ---------- */
 .mech{background:#fff;padding:130px 0 0;overflow:hidden}
-.mech::before{content:"";position:absolute;left:0;top:0;width:62%;height:900px;background:url(../assets/img/mechlight.webp) left top/cover no-repeat;opacity:.55;pointer-events:none;-webkit-mask:linear-gradient(90deg,#000 55%,transparent),linear-gradient(180deg,#000 50%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 55%,transparent) intersect,linear-gradient(180deg,#000 50%,transparent)}
+.mech::before{content:"";position:absolute;left:0;top:0;width:62%;height:900px;background:url(../assets/img/mechlight.webp) left top/cover no-repeat;opacity:.34;filter:saturate(.45);pointer-events:none;-webkit-mask:linear-gradient(90deg,#000 55%,transparent),linear-gradient(180deg,#000 50%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 55%,transparent) intersect,linear-gradient(180deg,#000 50%,transparent)}
 .mech>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start;position:relative}
 .mech .sec-head{grid-column:1;grid-row:1;margin:40px 0 56px}
 .mech .h-mech{font-size:clamp(26px,2.5vw,38px)}
