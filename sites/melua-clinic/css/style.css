@@ -729,7 +729,7 @@ h1,h2,h3,.lede,.fv-lead,.day p,.steps p,.trouble-steps p,.qa summary,figcaption{
 /* flow: blind light on the clinic wall and floor (photo) behind the timeline */
 .flow{position:relative;overflow-x:clip}
 .flow::after{content:"";position:absolute;left:0;right:0;top:min(52vw,700px);bottom:0;pointer-events:none;z-index:0;
-  background:url(../assets/img/flowlight.webp) 85% top/cover no-repeat;opacity:.6;
+  background:url(../assets/img/flowlight.webp) 85% top/cover no-repeat;opacity:.7;
   -webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
 .flow>.wrap{position:relative;z-index:1}
 .flow .steps li::before{background:#eef1f0}
@@ -770,7 +770,7 @@ h1,h2,h3,.lede,.fv-lead,.day p,.steps p,.trouble-steps p,.qa summary,figcaption{
 /* ===== v5 ===== */
 /* faq: a low-key exam-room corner behind the heading column */
 .faq{overflow-x:clip}
-.faq::before{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:url(../assets/img/faqwall.webp) center 30%/cover no-repeat;opacity:.62;filter:saturate(.7);pointer-events:none;
+.faq::before{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:url(../assets/img/faqwall.webp) center 30%/cover no-repeat;opacity:.72;filter:saturate(.7);pointer-events:none;
   -webkit-mask:linear-gradient(90deg,#000 40%,transparent);mask:linear-gradient(90deg,#000 40%,transparent)}
 .faq>.wrap{position:relative}
 .faq .sec-head{background:rgba(255,255,255,.88);padding:28px 30px;margin-left:-30px}
@@ -798,3 +798,15 @@ h1,h2,h3,.lede,.fv-lead,.day p,.steps p,.trouble-steps p,.qa summary,figcaption{
   .res-grid{padding-top:400px}
   .mech::before{width:100%;height:600px}
 }
+
+/* ===== v6: FAQ heading as a full-width line ===== */
+@media (min-width:961px){
+  .faq-grid{grid-template-columns:4fr 8fr;row-gap:56px}
+  .faq .sec-head{grid-column:1/-1;position:static;margin:0;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:6px 40px;background:rgba(255,255,255,.9);padding:30px 36px;margin-left:-36px}
+  .faq .faq-count{grid-column:1/-1;margin:0}
+  .faq h2.h-faq{font-size:clamp(36px,3.9vw,58px);white-space:nowrap;line-height:1.3}
+  .faq h2.h-faq br{display:none}
+  .faq .sec-head .lede{margin:0 0 8px;justify-self:end;text-align:right}
+  .faq .qa{grid-column:2}
+}
+.res-tel small{display:block}

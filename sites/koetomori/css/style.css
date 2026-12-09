@@ -545,8 +545,8 @@ ul,ol{list-style:none}
 .fv-dough i{position:absolute;inset:0;background:var(--dough) url(../assets/img/dough.webp) 30% 40%/cover;
   -webkit-mask:radial-gradient(16px at 50% 16px,#000 97%,transparent) 0 0/32px 32px repeat-x,linear-gradient(#000 0 0) 0 16px/100% 100% no-repeat;
   mask:radial-gradient(16px at 50% 16px,#000 97%,transparent) 0 0/32px 32px repeat-x,linear-gradient(#000 0 0) 0 16px/100% 100% no-repeat}
-.fv-snap{position:absolute;z-index:3;margin:0;width:clamp(150px,13vw,190px);aspect-ratio:1;right:calc(56px + min(46%,680px) - 70px);top:26px;transform:rotate(-6deg);pointer-events:none}
-.fv-snap span{position:absolute;inset:0;border-radius:50%;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#7aa url(../assets/img/morning.webp) 62% 58%/360% auto}
+.fv-snap{position:absolute;z-index:3;margin:0;width:180px;aspect-ratio:1;right:calc(56px + min(46%,680px) - 70px);top:26px;transform:rotate(-6deg);pointer-events:none}
+.fv-snap span{position:absolute;inset:0;border-radius:50%;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#7aa url(../assets/img/morning.webp) -398px -200px/684px auto}
 .fv-snap::after{content:"";position:absolute;inset:9px;border-radius:50%;border:2px dashed rgba(255,255,255,.75);pointer-events:none}
 .fv-facts{z-index:5}
 .fv-crumbs{filter:drop-shadow(3px 4px 0 rgba(42,29,20,.45));z-index:4}
