@@ -188,7 +188,9 @@
       const sy = q * q * 900, sx = q * sgn * 90, sr = q * sgn * 26;
       const x = b.x + sx, y = b.y + sy, r = b.r + sr;
       b.el.style.transform = (x || y || r) ? `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg)` : '';
-      b.el.style.opacity = q > 0 && b.idx !== 2 && b.idx !== 3 ? (1 - q * .9).toFixed(3) : (q > 0 ? (1 - q * .6).toFixed(3) : '');
+      // 落ちきる前（地面のドット絵に重なる前）に消す
+      b.el.style.opacity = q > 0 ? Math.max(0, 1 - q * (b.idx < 2 ? 2.6 : 1.8)).toFixed(3) : '';
+      b.el.style.visibility = q > .62 ? 'hidden' : (b.mode === 'wait' ? b.el.style.visibility : '');
     }
     stageEl.style.transform = p > 0 ? `translateY(${(-p * 70).toFixed(1)}px) rotate(${(p * 2.5).toFixed(2)}deg)` : '';
   }
@@ -588,7 +590,7 @@
     const shake = st.crash && st.crash < 18 ? Math.sin(st.crash * 2) * 3 : 0;
     const hop = st.win ? -Math.abs(Math.sin(st.win * .3)) * s * .2 : 0;
     drawPix(pc, ROBO, st.ax * s + s * .14 + shake, st.ay * s + s * .12 + hop, s * .06, Math.round(((st.ad % 360) + 360) % 360) === 270);
-    if (st.win) { pc.font = `900 ${s * .3}px "Zen Maru Gothic",sans-serif`; pc.fillStyle = INK; pc.fillText('クリア！', cx - s * .45, Math.max(s * .3, cy - s * .55)); }
+    if (st.win) { pc.font = `${s * .3}px "Dela Gothic One",sans-serif`; pc.fillStyle = INK; pc.fillText('クリア！', cx - s * .45, Math.max(s * .3, cy - s * .55)); }
   }
   addEventListener('resize', () => sizeP());
   resetBot(); setLevel(0);

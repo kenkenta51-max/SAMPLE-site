@@ -99,6 +99,9 @@
     labelEl.textContent = (t >= 1135 ? 'またあした' : slotOf(t)) + (live || t !== base ? '' : '（16時ごろのようす）');
     range.value = t;
     range.style.setProperty('--fill', ((t - 850) / 290 * 100) + '%');
+    // 空の色：16時までは昼、17時台で夕焼け、19時で藍
+    const tod = t < 960 ? 0 : t < 1080 ? (t - 960) / 120 * .6 : .6 + (Math.min(t, 1140) - 1080) / 60 * .35;
+    pin.style.setProperty('--tod', tod.toFixed(3));
     range.setAttribute('aria-valuetext', `${hhmm(m)} ${slotOf(t)}`);
     bye.classList.toggle('on', t >= 1130);
     cubbies.forEach(c => {

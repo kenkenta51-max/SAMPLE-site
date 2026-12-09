@@ -13,13 +13,13 @@
   --wood-l:#e4b672;
   --ink:#1f3a9e;
   --ink-d:#162a74;
-  --red:#e0533b;
+  --red:#c13a24;
   --yel:#f3c33c;
   --grn:#3f8f62;
   --txt:#2a2b3d;
   --sub:#5b5a6e;
   --line:rgba(31,58,158,.22);
-  --round:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  --round:"Klee One","Hiragino Maru Gothic ProN",sans-serif;
   --hand:"Klee One","Hiragino Mincho ProN",serif;
   --mark:"Yusei Magic","Klee One",sans-serif;
   --hd:72px;
@@ -54,7 +54,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
 .logo-pocket{width:34px;height:34px;flex:none}
-.logo-word{font-weight:900;font-size:28px;letter-spacing:-.02em;line-height:1}
+.logo-word{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:28px;letter-spacing:-.02em;line-height:1}
 .logo-word i{font-style:normal;color:var(--red)}
 .logo-jp{font-size:11px;font-weight:700;letter-spacing:.14em;margin-left:4px;padding-top:6px}
 .gnav ul{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:700}
@@ -97,11 +97,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .fv{position:relative;height:165vh;background:var(--sky)}
 .fv-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--dusk:0}
 .fv-sky{position:absolute;inset:0;z-index:0;overflow:hidden;background:#3b7fd0}
-.fv-sky img{width:100%;height:100%;object-fit:cover;object-position:center 78%;transform:scale(calc(1.04 + var(--dusk) * .06));transform-origin:50% 100%}
+.fv-sky img{filter:saturate(calc(1 + var(--tod,0) * .3)) brightness(calc(1 - var(--tod,0) * .25));width:100%;height:100%;object-fit:cover;object-position:center 78%;transform:scale(calc(1.04 + var(--dusk) * .06));transform-origin:50% 100%}
 /* 空が夕方→藍へ暮れていく（スクロール） */
 .fv-sky::before,.fv-sky::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
-.fv-sky::before{background:linear-gradient(180deg,rgba(120,120,170,.35) 0%,rgba(245,140,85,.72) 55%,rgba(255,186,118,.9) 100%);opacity:clamp(0,calc(var(--dusk) * 2.4),.95)}
-.fv-sky::after{background:linear-gradient(180deg,#1c2b5e 0%,rgba(28,43,94,.7) 55%,rgba(240,130,80,.3) 100%);opacity:clamp(0,calc((var(--dusk) - .5) * 1.9),.85)}
+.fv-sky::before{background:linear-gradient(180deg,rgba(120,120,170,.35) 0%,rgba(245,140,85,.72) 55%,rgba(255,186,118,.9) 100%);opacity:clamp(0,calc(max(var(--dusk),var(--tod,0)) * 2.4),.95)}
+.fv-sky::after{background:linear-gradient(180deg,#1c2b5e 0%,rgba(28,43,94,.7) 55%,rgba(240,130,80,.3) 100%);opacity:clamp(0,calc((max(var(--dusk),var(--tod,0)) - .5) * 1.9),.85)}
 .fv-pin::after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;opacity:calc(var(--dusk) * .8);
   background:linear-gradient(170deg,rgba(255,150,70,.3) 0%,rgba(230,110,70,.26) 45%,rgba(30,50,120,.45) 100%);mix-blend-mode:multiply}
 
@@ -123,7 +123,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tack-a{left:14px}.tack-b{right:14px;background:radial-gradient(circle at 35% 30%,#8fa6ff,#2f53c6 55%,#1a2f86)}
   box-shadow:inset 0 0 0 3px var(--ink),0 2px 0 rgba(0,0,0,.08)}
 .board-now{display:flex;align-items:center;gap:14px;font-weight:900;color:var(--red);font-size:15px;font-family:var(--round)}
-.board-now b{margin-right:2px;font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:26px;background:var(--ink);color:#fff;border-radius:8px;padding:0 12px;letter-spacing:.06em;line-height:1.45;font-variant-numeric:tabular-nums}
+.board-now b{margin-right:2px;font-family:var(--hand);font-weight:600;font-size:26px;background:var(--ink);color:#fff;border-radius:8px;padding:0 12px;letter-spacing:.06em;line-height:1.45;font-variant-numeric:tabular-nums}
 .board-ttl{font-family:var(--mark);font-weight:400;color:var(--ink);line-height:1.22;margin:12px 0 10px;letter-spacing:.02em}
 .board-ttl span{display:block}
 .board-ttl .l1{font-size:clamp(26px,6.2cqi,46px)}
@@ -188,11 +188,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .strip-track input::-moz-range-progress{height:8px;border-radius:8px;background:var(--ink)}
 .strip-track input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:var(--red);border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .strip-track input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--red);border:4px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.strip-ticks{position:absolute;left:13px;right:13px;top:28px;height:30px;font-size:12px;font-weight:900;color:var(--ink)}
+.strip-ticks{position:absolute;left:13px;right:13px;top:28px;height:30px;font-size:12.5px;font-weight:600;color:var(--ink)}
 .strip-ticks li{position:absolute;left:calc(var(--at) * 100%);transform:translateX(-50%);white-space:nowrap;line-height:1.2;text-align:center;font-variant-numeric:tabular-nums}
 .strip-ticks li:first-child{transform:none}
 .strip-ticks li:last-child{transform:translateX(-100%)}
-.strip-ticks span{display:block;font-size:10.5px;font-weight:700;color:var(--sub)}
+.strip-ticks span{display:block;font-size:12px;font-weight:600;color:#2e3350}
 
 @media (max-width:759px){
   .fv{height:150vh}
@@ -225,7 +225,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .kimi-say{font-size:12px}.kimi-say span{font-size:11.5px;padding:3px 10px}
   .strip{left:10px;right:10px;bottom:8px;height:68px;gap:10px;padding:0 12px}
   .strip-lbl{font-size:13px}.strip-lbl small{display:none}
-  .strip-ticks{font-size:10px}
+  .strip-ticks{font-size:12px}
   .strip-ticks li span{display:none}
   .strip-ticks li:nth-child(2),.strip-ticks li:nth-child(4),.strip-ticks li:nth-child(6){display:none}
 }
@@ -235,6 +235,24 @@ button,input,select,textarea{font:inherit;color:inherit}
   .board-lead br{display:none}
 }
 
+
+/* 768〜1199px：時間割の目盛りが重ならないよう間引く */
+@media (min-width:760px) and (max-width:1199px){
+  .strip-ticks li:nth-child(2),.strip-ticks li:nth-child(4),.strip-ticks li:nth-child(6){display:none}
+  .strip{gap:18px}
+  .strip-lbl small{display:none}
+  .kimi-say{font-size:clamp(11px,1.25vw,14px)}
+  .kimi-say span{white-space:nowrap;font-size:clamp(10.5px,1.15vw,13px);padding:3px 10px}
+  .board-now{flex-wrap:nowrap;white-space:nowrap;font-size:13px;gap:8px}
+  .board-now b{font-size:20px;padding:0 8px}
+  .board-lead{font-size:13px;letter-spacing:0}
+  .board-meta{font-size:11.5px;letter-spacing:0}
+  .cubby-cap{font-size:11px;padding:3px 8px 4px}.cubby-cap em{font-size:10px}
+}
+@media (min-width:760px) and (max-width:900px){
+  .board-lead br{display:none}
+  .board-meta{display:none}
+}
 
 /* ================= sections ================= */
 .sec{position:relative;padding:130px 0;overflow:hidden}
@@ -280,10 +298,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .about-photo img{aspect-ratio:3/2;object-fit:cover;border-radius:6px 0 0 6px}
 .about-photo figcaption{color:#2a3d6e;padding-left:170px}
 .about-photo .cutout{position:absolute;left:-150px;bottom:-56px;width:min(290px,46%);height:auto;border-radius:0!important;filter:drop-shadow(0 18px 18px rgba(20,50,100,.32));z-index:2;--rot:-6deg;transform:rotate(-6deg)}
-.facts{grid-column:2/4;display:grid;grid-template-columns:repeat(5,1fr);margin-top:90px;background:rgba(255,255,255,.72);border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(31,58,158,.25)}
+.facts{grid-column:2/4;display:grid;grid-template-columns:repeat(5,1fr);margin-top:90px;background:rgba(255,255,255,.9);border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(31,58,158,.25)}
 .facts div{padding:20px 18px;border-left:1.5px dashed var(--line)}
 .facts div:first-child{border-left:0}
-.facts dt{font-family:var(--round);font-weight:900;color:var(--red);font-size:13px;letter-spacing:.1em}
+.facts dt{font-family:var(--round);font-weight:600;color:#a8311c;font-size:14px;letter-spacing:.1em}
 .facts dd{font-weight:600;font-size:15px;line-height:1.7;margin-top:4px;color:var(--txt)}
 
 /* ---------- day｜14:30〜 窓から差す昼の光 ---------- */
@@ -291,7 +309,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .day::before{content:"";position:absolute;inset:-10% -20% auto -10%;height:120%;pointer-events:none;filter:blur(10px);opacity:.75;
   background:
     linear-gradient(118deg,transparent 0 14%,rgba(255,255,255,.62) 14% 24%,transparent 24% 25.2%,rgba(255,255,255,.62) 25.2% 35%,transparent 35% 52%,rgba(255,255,255,.5) 52% 62%,transparent 62% 63.2%,rgba(255,255,255,.5) 63.2% 73%,transparent 73%);
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 55%,transparent 62%,#000 75%,#000 100%);mask-image:linear-gradient(180deg,#000 0%,#000 35%,transparent 55%,transparent 62%,#000 75%,#000 100%)}
+  -webkit-mask-image:linear-gradient(180deg,transparent 8%,#000 18%,#000 35%,transparent 55%,transparent 62%,#000 75%,#000 100%);mask-image:linear-gradient(180deg,transparent 8%,#000 18%,#000 35%,transparent 55%,transparent 62%,#000 75%,#000 100%)}
 .day .h2{color:#18307f}
 .day-photos{display:grid;grid-template-columns:repeat(12,1fr);margin-top:48px;position:relative}
 .dp-a{grid-column:1/9;grid-row:1}
@@ -310,7 +328,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tt thead th{background:var(--ink);color:#fff;font-family:var(--round);font-size:13px;font-weight:900;letter-spacing:.1em;padding:10px 18px;border:0}
 .tt tbody th{width:96px;font-family:var(--round);font-weight:900;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums;border-right:3px solid var(--ink);background:#eaf4fb}
 .tt td:nth-child(2){border-right:1.5px dashed #d3deeb;width:46%}
-.tt td b{display:block;color:var(--red);font-size:16.5px;font-weight:600}
+.tt td b{display:block;color:#a8311c;font-size:17px;font-weight:600}
 .tt td:last-child{color:var(--sub);font-size:14px}
 .tt tbody tr:last-child>*{border-bottom:0}
 .tt tbody tr.now th{background:var(--yel)}
@@ -375,7 +393,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ledger p{margin-top:8px;font-size:15.5px;color:#2a1c14}
 .safety-foot{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;margin-top:64px;align-items:center}
 .honest{background:#fff;border-radius:10px;padding:34px 40px;border-left:8px solid var(--red);box-shadow:0 20px 30px -22px rgba(100,30,0,.6)}
-.honest h3{font-family:var(--round);font-weight:900;font-size:19px;color:var(--red)}
+.honest h3{font-family:var(--mark);font-weight:400;font-size:22px;color:var(--red)}
 .honest li{position:relative;padding-left:22px;margin-top:12px;font-size:15.5px}
 .honest li::before{content:"";position:absolute;left:2px;top:.75em;width:9px;height:9px;border-radius:50%;border:2px solid var(--red)}
 .safety-photo{margin:0 calc(-1 * max(40px,(100vw - 1100px) / 2)) 0 0}
@@ -399,11 +417,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .staff-list p{margin-top:8px;font-size:15px;line-height:1.85}
 
 /* ---------- place｜17:30 西日の部屋 ---------- */
-.place{padding:0 0 120px;background:linear-gradient(180deg,#c9785c 0%,#d9866a 50%,#e28c6c 100%)}
+.place{padding:0 0 64px;background:linear-gradient(180deg,#c9785c 0%,#d9866a 50%,#e28c6c 100%)}
 .scene-room{height:min(96vh,900px)}
 .scene-room .scene-img{object-position:center 55%}
-.scene-room::after{background:linear-gradient(270deg,rgba(20,14,10,.6) 0%,rgba(20,14,10,.25) 30%,rgba(20,14,10,0) 50%),linear-gradient(0deg,#c9785c 0%,rgba(201,120,92,0) 20%)}
-.scene-room .scene-copy{margin:auto max(40px,calc((100% - 1100px) / 2)) 120px auto;text-align:right}
+.scene-room::after{background:radial-gradient(60% 50% at 100% 10%,rgba(20,14,10,.55),rgba(20,14,10,0) 75%),linear-gradient(0deg,#c9785c 0%,rgba(201,120,92,0) 20%)}
+.scene-room .scene-copy{margin:120px max(40px,calc((100% - 1100px) / 2)) auto auto;text-align:right}
 .scene-room .h2{font-size:clamp(48px,6.6vw,100px);line-height:1.1}
 .place-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;margin-top:80px;align-items:start}
 .place .sec-lead{color:#2a1610;font-size:17.5px;margin-top:0;line-height:2}
@@ -421,13 +439,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .plan-dot{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--red);flex:none}
 .plan-facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-top:1.5px dashed var(--line)}
 .plan-facts div{padding:12px 10px 0 0}
-.plan-facts dt{font-family:var(--round);font-size:12px;font-weight:900;color:var(--red);letter-spacing:.08em}
+.plan-facts dt{font-family:var(--round);font-size:14px;font-weight:600;color:#a8311c;letter-spacing:.08em}
 .plan-facts dd{font-size:14px;font-weight:600;line-height:1.6}
 
 /* ---------- price｜18:00 残照から藍へ ---------- */
-.price{background:linear-gradient(180deg,#e28c6c 0%,#e8a283 16%,#c6b9b0 34%,#9fb6d0 50%,#5878b0 72%,#2c3d73 100%)}
-.price .h2{color:#1c2b5e}
-.price .sec-lead{color:#2c2030;margin-left:auto;margin-right:0;text-align:left;max-width:560px}
+.price{padding-top:96px;color:#eef1fa;background:
+  radial-gradient(140% 520px at 50% 0%,#e28c6c 0%,rgba(226,140,108,.55) 38%,rgba(226,140,108,0) 75%),
+  linear-gradient(180deg,#3b4f8c 0%,#2f4380 40%,#2c3d73 100%)}
+.price .tag{background:#fff}
+.price .ptable caption{color:#fff}
+.calc{box-shadow:inset 0 0 0 2px rgba(255,255,255,.22),0 30px 40px -28px rgba(0,0,20,.9)!important;background:#16224d!important}
+.price .h2{color:#fff;text-shadow:0 2px 14px rgba(40,20,40,.35)}
+.price .sec-lead{color:#f3ecf0;margin-left:auto;margin-right:0;text-align:left;max-width:560px}
 .price-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;margin-top:48px;align-items:start}
 .ptable{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden}
 .ptable caption{text-align:left;font-family:var(--round);font-weight:900;color:#1c2b5e;font-size:17px;padding-bottom:12px}
@@ -466,19 +489,23 @@ button,input,select,textarea{font:inherit;color:inherit}
 .steps li::before{content:counter(s);grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--yel);color:var(--ink);font-family:var(--round);font-weight:900;font-size:18px;position:relative;z-index:1}
 .steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:48px;bottom:-18px;border-left:3px dotted var(--ink)}
 .steps li:last-child::before{background:var(--red);color:#fff}
-.steps b{display:block;font-family:var(--round);font-weight:900;font-size:17px;color:var(--ink);line-height:1.5}
+.steps b{display:block;font-family:var(--mark);font-weight:400;font-size:19px;color:var(--ink);line-height:1.5}
 .steps span{display:block;font-size:14.5px;color:var(--sub);line-height:1.75}
-.vacancy{display:flex;flex-direction:column;justify-content:center;gap:18px;background:var(--yel);border-radius:12px;padding:34px 34px;transform:rotate(1.5deg);box-shadow:0 30px 40px -30px rgba(10,20,60,.7)}
+.vacancy{align-self:center;display:flex;flex-direction:column;justify-content:center;gap:18px;background:var(--yel);border-radius:12px;padding:34px 34px;transform:rotate(1.5deg);box-shadow:0 30px 40px -30px rgba(10,20,60,.7)}
 .vacancy ul{flex-direction:column;gap:10px!important}
 .vacancy li{justify-content:space-between;border-bottom:1.5px dashed rgba(31,58,158,.3);padding-bottom:8px}
 .vacancy-ttl{font-family:var(--round);font-weight:900;color:var(--ink);font-size:16px;line-height:1.5}
 .vacancy-ttl small{display:block;font-size:12px;color:var(--sub);font-weight:700}
 .vacancy ul{display:flex;gap:36px;flex-wrap:wrap}
 .vacancy li{display:flex;align-items:baseline;gap:10px;font-weight:600;font-size:14.5px}
-.vacancy li b{font-family:var(--round);font-size:22px;color:var(--red);font-weight:900}
+.vacancy li b{font-family:var(--mark);font-weight:400;font-size:24px;color:#1f3a9e}
 
 /* ---------- news｜18:30 藍色の連絡帳 ---------- */
 .news{background:linear-gradient(180deg,#2c3d73 0%,#24356a 50%,#1f2f62 100%);color:#e8ecf8}
+.news::before,.faq::before{content:"";position:absolute;inset:-40px;pointer-events:none;background-size:cover;filter:blur(14px) brightness(.55) saturate(1.1);opacity:.42}
+.news::before{background-image:url(../assets/img/street-night.webp);background-position:20% 40%}
+.faq::before{background-image:url(../assets/img/room-afternoon.webp);background-position:0% 30%;filter:blur(16px) brightness(.32) saturate(.9) hue-rotate(-10deg);opacity:.5}
+.news>.wrap,.faq>.wrap{position:relative;z-index:1}
 .news .h2{color:#fff}
 .news-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;align-items:start}
 .news-grid>div>p:not(.tag){margin-top:20px;color:#d2d9ef}
@@ -506,13 +533,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .faq details{background:#f5f7fc;border-radius:10px;overflow:hidden;color:var(--txt)}
 .faq summary{list-style:none;cursor:pointer;padding:20px 56px 20px 24px;font-family:var(--round);font-weight:900;color:var(--ink);font-size:16px;line-height:1.6;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"Q";color:var(--red);margin-right:10px;font-size:18px}
+.faq summary::before{content:"Q";font-family:var(--mark);color:var(--red);margin-right:10px;font-size:18px}
 .faq summary::after{content:"";position:absolute;right:22px;top:50%;width:12px;height:12px;margin-top:-8px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg);transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
 .faq details p{padding:0 24px 22px 50px;font-size:15.5px;color:var(--txt)}
 
 /* ---------- visit｜19:00 夜の住宅街 ---------- */
-.visit{padding:0 0 70px;background:linear-gradient(180deg,#151d38 0%,#18234a 100%);color:#e8ecf8}
+.visit{padding:0 0 70px !important;background:linear-gradient(180deg,#151d38 0%,#18234a 100%);color:#e8ecf8}
 .scene-night{height:min(92vh,860px)}
 .scene-night .scene-img{object-position:center 50%}
 .scene-night::after{background:linear-gradient(270deg,rgba(8,12,34,.55) 0%,rgba(8,12,34,.2) 34%,rgba(8,12,34,0) 52%),linear-gradient(0deg,#151d38 0%,rgba(21,29,56,0) 22%)}
@@ -523,7 +550,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 .visit-info>p:not(.tag){color:#dde2f2;font-size:17px}
 .access{margin-top:32px;border-top:1.5px dashed rgba(255,255,255,.3)}
 .access div{display:grid;grid-template-columns:84px 1fr;padding:12px 0;border-bottom:1.5px dashed rgba(255,255,255,.3);font-size:15px}
-.access dt{font-family:var(--round);font-weight:900;color:var(--yel)}
+.access dt{font-family:var(--round);font-weight:600;color:var(--yel)}
+.visit-map{margin-top:40px;transform:rotate(-1deg)}
+.visit-map svg{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 30px 50px -30px rgba(0,0,10,.9)}
+.vm-walk{fill:none;stroke:#f3c33c;stroke-width:4;stroke-dasharray:2 9;stroke-linecap:round}
+.visit-map text{font-family:"Klee One",sans-serif;font-weight:600;text-anchor:middle}
+.vm-st{font-size:17px;fill:#1c2b5e}.vm-home{font-size:15px;fill:#fff}.vm-p{font-size:17px;fill:#fff}
+.vm-min{font-size:20px;fill:#f3c33c}.vm-s{font-size:14px;fill:#c9d1ec}
 .form{background:#fff;color:var(--txt);border-radius:14px;padding:36px 36px 32px;display:grid;gap:18px;box-shadow:0 40px 60px -30px rgba(0,0,10,.9)}
 .fld{border:0;padding:0;margin:0;display:grid;gap:6px}
 .fld label,.fld legend{font-family:var(--round);font-weight:900;font-size:14px;color:var(--ink);padding:0}
@@ -571,6 +604,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- responsive ---------- */
 @media (max-width:959px){
   .sec{padding:96px 0}
+  .about,.play,.place,.visit{padding-top:0!important}
   .wrap{padding:0 22px}
   .scene{height:auto;min-height:0}
   .about-grid,.staff-grid{grid-template-columns:22px 1fr 22px}
@@ -601,6 +635,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:759px){
   body{font-size:15.5px}
   .sec{padding:80px 0}
+  .about,.play,.place,.visit{padding-top:0!important}
+  .price{padding-top:72px}
   .h2{font-size:30px}
   .h2-wide{font-size:31px;line-height:1.35}
   .h3{font-size:22px}
