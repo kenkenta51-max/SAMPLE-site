@@ -335,7 +335,7 @@
     cloth = new Cloth(nCv, { labels: LABELS, inset: .03 / 1.06 + .014, len: .56, lenSp: .5 });
   } catch (e) { door.classList.add('no-gl'); }
   steam = new Steam(sCv, {
-    count: 130, size: 120, alpha: .06, emit: [-.62, -.25, .1, .42, .7],
+    count: 160, size: 120, alpha: .075, emit: [-.62, -.25, .1, .42, .7],
     src: () => { const [x, y, dw] = imgPt(.495, .49); return { cx: x, cy: y, rx: dw * .2, ry: dw * .06, hem: prog < .3 ? doorIn.clientHeight * (innerWidth < 760 ? .5 : .56) : 0 }; }
   });
 
@@ -486,7 +486,7 @@
     }, { threshold: .5 });
     io.observe(cmp);
   }
-  range.addEventListener('pointerdown', () => { range.dataset.touched = 1; });
+  ['pointerdown', 'keydown', 'input', 'touchstart'].forEach(ev => range.addEventListener(ev, () => { range.dataset.touched = 1; }, { passive: true }));
 
   /* ---------- 全部のせ ---------- */
   const topFig = $('#topFig');
