@@ -951,6 +951,10 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
 @media (max-width:640px){
   .fv-kid-sp{display:block;position:absolute;right:0;top:-2px;width:104px;height:104px;object-fit:cover;object-position:28% 30%;border:4px solid #fff;outline:3px solid var(--ink);border-radius:4px;transform:rotate(4deg);box-shadow:5px 5px 0 rgba(20,33,77,.5);z-index:2}
   .ws{position:relative}
+  .stage-under{display:block}
+  .fv-kid{display:block}
+  .fv-kid img{display:none}
+  .fv-kid .sticky-note{margin:0 0 0 4px}
 }
 
 /* 作品：ロボットの帯を低くし、足元とロボットに寄せる */

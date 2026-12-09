@@ -147,8 +147,9 @@
   function landed(b) {
     if (!b.landed) {
       b.landed = true;
-      if (b.idx === 2) setMouth(1);
-      if (b.idx === 3) setMouth(2);
+      // 落ちる順番が前後しても、口は狭まらない
+      if (B(3).landed) setMouth(2);
+      else if (b.idx === 2) setMouth(1);
     }
     snapFx(b);
   }
