@@ -334,7 +334,7 @@ br.sp{display:none}
 .copy-done{margin-top:10px;font-size:13px;font-weight:700;min-height:1.6em}
 
 /* ---------- FAQ ---------- */
-.faq{position:relative;background:var(--night) url(../assets/img/sky-cocoa.webp) 50% 50%/cover;color:var(--cream);padding:calc(var(--sec) * .8) 0 var(--sec)}
+.faq{position:relative;background:var(--night) url(../assets/img/sky-deep.webp) 50% 50%/cover;color:var(--cream);padding:calc(var(--sec) * .8) 0 var(--sec)}
 .faq::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),rgba(28,13,10,.6) 30%,rgba(28,13,10,.6) 70%,var(--night));pointer-events:none}
 .faq-grid{position:relative;display:grid;grid-template-columns:340px 1fr;gap:64px}
 .faq-side{position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;gap:14px}
@@ -383,7 +383,7 @@ br.sp{display:none}
 .f-msg.is-err{color:#b3134f}
 
 /* ---------- フッター ---------- */
-.footer{position:relative;background:var(--night) url(../assets/img/sky-cocoa.webp) 50% 20%/cover;color:var(--cream);padding:72px 0 0}
+.footer{position:relative;background:var(--night) url(../assets/img/sky-low.webp) 50% 20%/cover;color:var(--cream);padding:72px 0 0}
 .footer::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),rgba(28,13,10,.6) 40%);pointer-events:none}
 .foot-canvas{position:relative;display:block;width:100%;height:220px;margin-top:-20px;cursor:crosshair;touch-action:pan-y}
 .foot-in{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:20px 48px;align-items:start}
