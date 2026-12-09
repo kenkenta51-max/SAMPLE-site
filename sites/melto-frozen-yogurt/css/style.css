@@ -397,6 +397,9 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 }
 @media (min-width:761px) and (max-width:1100px){
   .fruits-head{grid-template-columns:1fr}
+  .sizes span{padding:8px 10px;column-gap:6px;font-size:12px}
+  .sizes b{font-size:22px}
+  .sizes em{font-size:14px}
   .fruits-lead{max-width:none}
   .day-grid{grid-template-columns:1fr}
   .day-photos{max-width:460px}
