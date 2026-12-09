@@ -61,9 +61,11 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 
 /* 場面の続き：直前の写真をぼかして下まで流す */
 .haze { position: relative; isolation: isolate; }
-.haze::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--haze) var(--haze-pos, 50% 50%) / cover no-repeat; filter: blur(var(--haze-blur, 10px)) brightness(var(--haze-b, .34)) saturate(.9); transform: scale(1.06);
+.haze::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--haze) var(--haze-pos, 50% 50%) / cover no-repeat; filter: blur(var(--haze-blur, 10px)) brightness(var(--haze-b, .34)) saturate(.9);
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 80%, transparent); pointer-events: none; }
 
+.hz-shelf { --haze: url(../assets/img/bg-shelfwall.webp); } .hz-event { --haze: url(../assets/img/event-room.webp); } .hz-register { --haze: url(../assets/img/register.webp); } .hz-night { --haze: url(../assets/img/shop-night.webp); } .hz-wagon { --haze: url(../assets/img/wagon.webp); }
+.staff, .event, .about, .buy, .genre, .notify, .ft { overflow-x: clip; }
 .haze--bleed::before { left: calc(50% - 50vw); right: calc(50% - 50vw); top: -60px; bottom: -80px; }
 
 /* ---------------- ヘッダー ---------------- */

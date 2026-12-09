@@ -886,3 +886,26 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
 .month-photos{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px)}
 .month-photos figure:nth-child(2){margin-top:44px!important;transform:rotate(1.2deg)!important}
 @media (max-width:640px){.month-photos{grid-template-columns:1fr}.month-photos figure:nth-child(2){margin-top:0!important}}
+/* --- 調整2 --- */
+:root{--grass:#3ac635}
+.teacher-photo{display:block;margin-top:0;grid-template-columns:none}
+.course-panel{margin-top:clamp(-70px,-4vw,-30px)}
+.pin--1{--y:83%}
+.rule{grid-template-columns:minmax(0,1fr) auto!important;align-items:center;gap:32px 56px}
+.rule-h{font-size:clamp(22px,2.2vw,30px);line-height:1.5}
+.rule-code{margin-right:clamp(0px,6vw,96px)}
+.stage-cv,.play-stage canvas{background:#f4f9ff}
+/* 体験：夕焼けの空 → 下にゴールの絵 */
+.trial{background:#fc6f2b}
+.trial.sec{padding-bottom:0;padding-left:0;padding-right:0}
+.trial>.sec-in{padding-left:var(--pad);padding-right:var(--pad);box-sizing:content-box}
+.goal-bg{position:relative;inset:auto;z-index:0;margin-top:clamp(-220px,-12vw,-80px)}
+.goal-bg img{width:100%;height:auto;object-fit:initial}
+.trial .sec-in{z-index:1}
+.ft{padding-top:28px}
+@media (max-width:900px){.rule{grid-template-columns:1fr!important}.rule-code{margin-right:0}}
+@media (max-width:640px){.goal-bg{margin-top:-40px}.goal-bg img{width:180%;max-width:none;margin-left:-80%}}
+@media (max-width:640px){
+  .fv-sub{display:none}
+  .fv-world img{object-position:90% 100%}
+}

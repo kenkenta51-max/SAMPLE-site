@@ -354,7 +354,7 @@
   }
   function draw(time) {
     const s = cell, W = MW * s, H = MH * s, t = time / 1000;
-    mctx.fillStyle = '#fffaf0'; mctx.fillRect(0, 0, W, H);
+    mctx.fillStyle = '#f4f9ff'; mctx.fillRect(0, 0, W, H);
     mctx.fillStyle = 'rgba(20,33,77,.07)';
     for (let x = 1; x < MW; x++) mctx.fillRect(Math.round(x * s), 0, 1, H);
     for (let y = 1; y < MH; y++) mctx.fillRect(0, Math.round(y * s), W, 1);
@@ -565,11 +565,11 @@
   }
   function drawP() {
     const { L, W, H, g } = lvData(), s = pCv._s || 40, st = pState;
-    pc.fillStyle = '#fffaf0'; pc.fillRect(0, 0, W * s, H * s);
+    pc.fillStyle = '#f4f9ff'; pc.fillRect(0, 0, W * s, H * s);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const ch = L.map[y][x];
       if (ch === '#') { pc.fillStyle = '#e9ecf6'; pc.fillRect(x * s, y * s, s, s); pc.fillStyle = 'rgba(20,33,77,.07)'; pc.fillRect(x * s + s * .12, y * s + s * .12, s * .76, s * .76); }
-      else { if ((x + y) % 2) { pc.fillStyle = '#fbefd0'; pc.fillRect(x * s, y * s, s, s); } }
+      else { if ((x + y) % 2) { pc.fillStyle = '#e4f0ff'; pc.fillRect(x * s, y * s, s, s); } }
       if (ch !== '#') {
         // 道のまわりを ブロックで ふちどる
         [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([dx, dy]) => {

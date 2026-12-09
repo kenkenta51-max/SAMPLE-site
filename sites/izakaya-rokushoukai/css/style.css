@@ -238,7 +238,7 @@ p{text-wrap:pretty}
 .seat-dl dt{font-size:.8rem;letter-spacing:.16em;color:var(--amber)}
 .seat-dl dd{font:400 1.45rem/1.4 var(--mincho)}
 .seat-dl dd small{display:block;font:500 .76rem/1.6 var(--sans);color:var(--mutedL)}
-.plan{grid-row:1 / span 2;grid-column:2;background:#14100c;padding:22px 22px 18px;border:1px solid rgba(228,166,90,.2);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.plan{grid-row:1 / span 2;grid-column:2;align-self:end;background:#14100c;padding:22px 22px 18px;border:1px solid rgba(228,166,90,.2);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
 .plan svg{width:100%;height:auto;display:block}
 .plan figcaption{font-size:.84rem;color:var(--mutedL);margin-top:10px}
 .pl-wall{fill:rgba(239,229,208,.03);stroke:rgba(239,229,208,.45);stroke-width:2}
@@ -259,7 +259,7 @@ p{text-wrap:pretty}
 /* ---------- 食べ方：カウンター席で ---------- */
 .howto{padding:150px 0;color:var(--kinari)}
 .howto .scene-bg img{object-position:50% 50%;transform:scaleX(-1)}
-.howto .scene-bg::after{background:linear-gradient(180deg,var(--soot) 0,rgba(13,11,9,.25) 14%,rgba(13,11,9,.35) 50%,rgba(13,11,9,.3) 86%,var(--soot)),linear-gradient(90deg,rgba(13,11,9,0) 30%,rgba(13,11,9,.6) 62%,rgba(13,11,9,.85))}
+.howto .scene-bg::after{background:linear-gradient(180deg,var(--soot) 0,rgba(13,11,9,.25) 14%,rgba(13,11,9,.35) 50%,rgba(13,11,9,.3) 86%,var(--soot)),linear-gradient(90deg,rgba(13,11,9,.32) 0,rgba(13,11,9,.3) 30%,rgba(13,11,9,.6) 62%,rgba(13,11,9,.85))}
 .howto-grid{display:grid;grid-template-columns:2fr .62fr;gap:64px;align-items:start}
 .howto-head{position:sticky;top:120px;grid-column:2;grid-row:1;display:flex;flex-direction:row-reverse;gap:22px;align-items:flex-start}
 .howto-head .h-v{font-size:clamp(2.3rem,3.6vw,3.3rem);color:#fff}
@@ -269,7 +269,7 @@ p{text-wrap:pretty}
 .step:nth-child(2){grid-template-columns:1fr 1.45fr;grid-template-areas:"body img"}
 .step img{grid-area:img;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:0 30px 50px -18px rgba(0,0,0,.9)}
 .step--main img{aspect-ratio:3/2}
-.step-body{grid-area:body;position:relative;padding-top:58px}
+.step-body{grid-area:body;position:relative;padding-top:58px;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.85)}
 .bowl-ico{position:absolute;left:66px;top:6px;width:58px}
 .bi-line{fill:none;stroke:var(--kinari);stroke-width:2.5;stroke-linecap:round}
 .bi-soup{fill:#e7d6b1}
@@ -324,9 +324,10 @@ p{text-wrap:pretty}
 .course-note{margin-top:16px;font-size:.84rem;color:var(--mutedL)}
 
 /* ---------- 声：乾杯のテーブル ---------- */
-.voice{padding:150px 0 170px}
+.voice{padding:130px 0 150px;min-height:100vh;display:flex;align-items:center}
+.voice .wrap{width:100%}
 .voice .scene-bg img{object-position:50% 40%;filter:blur(1.5px) saturate(.9);transform:scale(1.04)}
-.voice .scene-bg::after{background:linear-gradient(180deg,var(--soot) 0,rgba(13,11,9,.45) 18%,rgba(13,11,9,.4) 70%,var(--soot)),linear-gradient(90deg,rgba(13,11,9,.92) 0,rgba(13,11,9,.6) 38%,rgba(13,11,9,.2) 70%)}
+.voice .scene-bg::after{background:linear-gradient(180deg,var(--soot) 0,rgba(13,11,9,.2) 14%,rgba(13,11,9,.4) 70%,var(--soot)),linear-gradient(90deg,rgba(13,11,9,.92) 0,rgba(13,11,9,.6) 38%,rgba(13,11,9,.2) 70%)}
 .voice-grid{display:grid;grid-template-columns:.9fr 1.6fr;gap:64px;align-items:center}
 .voice-num{display:flex;align-items:baseline;gap:6px;font:400 clamp(5rem,10vw,9rem)/1 var(--mincho);color:#fff;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 6px 40px rgba(0,0,0,.8)}
 .voice-num span{font-feature-settings:"palt"}
@@ -350,9 +351,10 @@ p{text-wrap:pretty}
 
 /* ---------- FAQ：のれんの裏 ---------- */
 .faq{position:relative;padding:130px 0;background:#0f1530;overflow:hidden;isolation:isolate}
-.faq-noren{position:absolute;inset:0 -2% 0;z-index:-1;display:flex;gap:10px;padding:0 0 22%}
+.faq-noren{position:absolute;inset:0 -2% 0;z-index:-1;display:flex;gap:10px;padding:16px 0 22%}
+.faq-noren::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-radius:8px;background:linear-gradient(180deg,#a7784a,#6e4824 60%,#4b2f17);box-shadow:0 6px 14px rgba(0,0,0,.5);z-index:1}
 .faq-noren i{flex:1;background:linear-gradient(90deg,rgba(0,0,0,.28),transparent 18%,transparent 82%,rgba(0,0,0,.3)),linear-gradient(180deg,#1b2650,#16204a 70%,#121a3c);box-shadow:inset 0 -3px 0 rgba(239,229,208,.12)}
-.faq::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--soot) 0,transparent 12%),radial-gradient(ellipse 50% 60% at 50% 100%,rgba(228,140,60,.2),transparent 70%),linear-gradient(0deg,#0d0b09 0,transparent 30%)}
+.faq::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 60% at 50% 100%,rgba(228,140,60,.2),transparent 70%),linear-gradient(0deg,#0d0b09 0,transparent 30%)}
 .faq-grid{display:grid;grid-template-columns:auto 1fr;gap:72px;align-items:start}
 .faq-grid .h-v{font-size:clamp(2.2rem,3.4vw,3rem)}
 .faq-list details{border-top:1px solid rgba(239,229,208,.22);background:rgba(10,14,30,.35)}
@@ -366,8 +368,8 @@ p{text-wrap:pretty}
 
 /* ---------- 店舗情報：店の前の路地 ---------- */
 .info{padding:150px 0;color:var(--kinari)}
-.info .scene-bg img{object-position:70% 60%}
-.info .scene-bg::after{background:linear-gradient(180deg,var(--soot) 0,rgba(13,11,9,.3) 16%,rgba(13,11,9,.3) 70%,var(--soot)),linear-gradient(90deg,rgba(13,11,9,.15),rgba(13,11,9,.5) 45%,rgba(13,11,9,.88) 62%)}
+.info .scene-bg img{object-position:70% 60%;transform:scaleX(-1);filter:brightness(1.3)}
+.info .scene-bg::after{background:linear-gradient(180deg,var(--soot) 0,rgba(13,11,9,.1) 16%,rgba(13,11,9,.1) 70%,var(--soot)),linear-gradient(90deg,transparent 30%,rgba(13,11,9,.6) 55%)}
 .info-grid{display:grid;grid-template-columns:.8fr 1.3fr;gap:72px;align-items:start}
 .info-photo{position:sticky;top:110px;transform:rotate(-1.5deg)}
 .info-photo img{width:100%;aspect-ratio:2/3;object-fit:cover;outline:10px solid #e8dcc2;box-shadow:0 40px 60px -16px rgba(0,0,0,.9)}

@@ -502,8 +502,8 @@
           s.lineTo(W, base); s.closePath(); s.fillStyle = col; s.fill();
         };
         // 夜の遠景：遠いほど暗く沈む
-        ridge('rgba(92,38,56,.92)', H * .24, 26, 1, 46);
-        ridge('#8a3a58', H * .13, 18, 3, 34);
+        ridge('rgba(74,30,46,.94)', H * .24, 26, 1, 46);
+        ridge('#76304c', H * .13, 18, 3, 34);
         s.fillStyle = 'rgba(60,20,30,.35)';
         [[.62, .66, 40], [.78, .6, 28], [.9, .64, 52]].forEach(([fx, fy, r]) => { s.beginPath(); s.ellipse(W * fx, H * fy, r, r * .22, 0, 0, Math.PI * 2); s.fill(); });
       },

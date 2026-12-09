@@ -278,8 +278,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .about-txt p+p{margin-top:22px}
 .about-photo{grid-column:3/5;margin:0}
 .about-photo img{aspect-ratio:3/2;object-fit:cover;border-radius:6px 0 0 6px}
-.about-photo figcaption{color:#2a3d6e}
-.about-photo .cutout{position:absolute;left:-120px;bottom:-70px;width:min(270px,44%);height:auto;border-radius:0!important;filter:drop-shadow(0 18px 18px rgba(20,50,100,.32));z-index:2;--rot:-6deg;transform:rotate(-6deg)}
+.about-photo figcaption{color:#2a3d6e;padding-left:170px}
+.about-photo .cutout{position:absolute;left:-150px;bottom:-56px;width:min(290px,46%);height:auto;border-radius:0!important;filter:drop-shadow(0 18px 18px rgba(20,50,100,.32));z-index:2;--rot:-6deg;transform:rotate(-6deg)}
 .facts{grid-column:2/4;display:grid;grid-template-columns:repeat(5,1fr);margin-top:90px;background:rgba(255,255,255,.72);border-radius:10px;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(31,58,158,.25)}
 .facts div{padding:20px 18px;border-left:1.5px dashed var(--line)}
 .facts div:first-child{border-left:0}
@@ -610,7 +610,8 @@ button,input,select,textarea{font:inherit;color:inherit}
   .scene-walk .scene-copy{margin:76px 0 0 16px}
   .tate{font-size:27px;line-height:1.45;letter-spacing:.02em}
   .scene-walk .scene-cap,.scene-ground .scene-cap,.scene-night .scene-cap{left:16px;right:16px;bottom:22px;font-size:13px;max-width:none}
-  .about-grid{margin-top:56px}
+  .about-grid{margin-top:56px;padding:0}
+  .about-photo figcaption{padding-left:0;padding-right:22px}
   .about-photo{margin-top:96px}
   .about-photo .cutout{left:auto;right:16px;bottom:auto;top:-82px;width:136px}
   .day{padding-top:80px}
@@ -676,6 +677,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .scene-night{height:132vw;min-height:500px}
   .scene-night .scene-img{object-position:30% 50%}
   .scene-night .scene-copy{margin:80px 20px 0 auto}
+  .scene-night::after{background:linear-gradient(180deg,rgba(8,12,34,.6) 0%,rgba(8,12,34,.15) 45%,rgba(8,12,34,0) 60%),linear-gradient(0deg,#151d38 0%,rgba(21,29,56,0) 22%)}
   .scene-night .h2{font-size:34px}
   .form{padding:26px 20px}
   .fld.two{grid-template-columns:1fr}
