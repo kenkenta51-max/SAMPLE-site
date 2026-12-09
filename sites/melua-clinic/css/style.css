@@ -542,7 +542,7 @@ h1,h2,h3,.lede,.fv-lead,.day p,.steps p,.trouble-steps p,.qa summary,figcaption{
 .note-a span{display:block}
 
 /* ---------- worry: the washbasin at home, on the tile wall ---------- */
-.worry{background:#edf0ef url(../assets/img/tile.webp) center top/max(100%,1500px) auto no-repeat;padding:150px 0 130px;overflow:hidden}
+.worry{background:#edf0ef url(../assets/img/tile.webp) center top/max(100%,1500px) auto no-repeat;padding:150px 0 130px;overflow-x:clip}
 .worry::after{content:"";position:absolute;left:0;right:0;top:min(62vw,880px);height:420px;background:linear-gradient(rgba(237,240,239,0),#edf0ef 70%);pointer-events:none;z-index:0}
 .worry::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,249,249,.72),rgba(247,249,249,.28) 60%,rgba(247,249,249,.1));pointer-events:none}
 .worry>*{position:relative;z-index:1}
@@ -617,7 +617,7 @@ h1,h2,h3,.lede,.fv-lead,.day p,.steps p,.trouble-steps p,.qa summary,figcaption{
 .clinic .cl-a img{aspect-ratio:3/2}
 .cl-b{width:64%;margin:-120px 0 0 auto;position:relative;background:#fff;padding:10px 10px 0}
 .clinic .cl-b img{aspect-ratio:4/3}
-.cl-a figcaption{max-width:52%}
+.cl-a figcaption{max-width:33%}
 
 /* ---------- flow: down the corridor ---------- */
 .flow{padding:0 0 140px;background:var(--paper)}
@@ -709,3 +709,61 @@ h1,h2,h3,.lede,.fv-lead,.day p,.steps p,.trouble-steps p,.qa summary,figcaption{
 .price-bg,.flow-bg{z-index:0}
 .price::before,.flow-band::before{z-index:1}
 .price>.wrap,.flow-band>.wrap{z-index:2}
+
+/* ===== v4: review fixes ===== */
+/* worry: sticky head restored (overflow clip, not hidden); morning tile → night tile */
+.worry{overflow:visible;overflow-x:clip;
+  background:
+    linear-gradient(180deg,rgba(170,181,192,0) calc(max(66.67vw,1000px) - 260px),rgba(160,171,183,.96) max(66.67vw,1000px),rgba(142,154,168,0) calc(max(66.67vw,1000px) + 240px)),
+    url(../assets/img/tile.webp) center top/max(100%,1500px) auto no-repeat,
+    url(../assets/img/tilenight.webp) center bottom/max(100%,1500px) auto no-repeat,
+    #9aa6b3}
+.worry::after{display:none}
+.worry::before{height:1000px;bottom:auto}
+.worry-head{background:rgba(255,255,255,.9);padding:30px 32px 32px;margin-left:-32px;top:110px}
+.worry-close{box-shadow:0 1px 0 rgba(15,35,38,.08)}
+
+/* clinic: caption stays clear of the overlapping lobby photo */
+.cl-a figcaption{padding-right:12px}
+
+/* flow: blind-striped hard light across the timeline */
+.flow{position:relative;overflow-x:clip}
+.flow::after{content:"";position:absolute;left:0;right:0;top:min(52vw,700px);height:1200px;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(-62deg,rgba(255,255,255,0) 0 46px,rgba(255,255,255,.85) 46px 74px),linear-gradient(180deg,#e4e9e8,#eef1f0);
+  -webkit-mask:linear-gradient(100deg,transparent 4%,#000 30%,#000 64%,transparent 92%),linear-gradient(180deg,#000 55%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(100deg,transparent 4%,#000 30%,#000 64%,transparent 92%) intersect,linear-gradient(180deg,#000 55%,transparent);opacity:.9}
+.flow>.wrap{position:relative;z-index:1}
+.flow .steps li::before{background:#eef1f0}
+
+/* reserve: the summer wall runs behind the form; headline sits on the wall */
+.reserve{padding:0 0 110px}
+.res-bg{height:100%;object-position:50% 40%}
+.reserve::after{top:auto;bottom:0;height:40%;background:linear-gradient(180deg,rgba(243,245,244,0),rgba(243,245,244,.55))}
+.res-grid{padding-top:min(22vw,300px)}
+.res-text{background:none;padding:0}
+.reserve .slip{border-top-color:rgba(15,35,38,.35)}
+.reserve .slip::before,.reserve .slip::after{display:none}
+.reserve .h-res{font-size:clamp(40px,4.4vw,64px);white-space:nowrap;line-height:1.3;text-shadow:0 0 24px rgba(255,255,255,.7)}
+.reserve .h-res span{white-space:normal;color:var(--ink);font-size:.34em}
+.res-card{margin-top:40px;background:rgba(255,255,255,.96);padding:12px 36px 30px}
+.res-card .promise{margin-top:0}
+.res-form{box-shadow:0 1px 0 rgba(15,35,38,.08)}
+
+@media (max-width:960px){.worry-head{margin-left:0;padding:24px}}
+@media (max-width:640px){
+  .worry{background:
+    linear-gradient(180deg,rgba(237,240,239,0) 0,rgba(237,240,239,0) 700px,#e3e8e8 900px,#8e9aa8 calc(100% - 980px),rgba(142,154,168,0) calc(100% - 820px)),
+    url(../assets/img/tile.webp) 70% top/auto 1000px no-repeat,
+    url(../assets/img/tilenight.webp) 50% bottom/auto 1000px no-repeat,#9aa6b3}
+  .worry-head{padding:22px 20px;margin:0 -4px}
+  .flow::after{top:560px;height:1600px}
+  .res-bg{object-position:62% 30%}
+  .res-grid{padding-top:220px}
+  .reserve .h-res{font-size:34px;white-space:normal}
+  .res-card{padding:6px 20px 24px;margin-top:28px}
+  .pr-total{flex-wrap:nowrap;align-items:baseline;gap:4px}
+  .pr-total .pr-small{writing-mode:vertical-rl;font-size:11px;align-self:center}
+  .pr-total b{font-size:44px}
+  .pr-unit{display:inline-flex;flex-direction:column;line-height:1.25;font-size:15px}
+  .pr-unit small{font-size:10.5px;white-space:nowrap}
+}
