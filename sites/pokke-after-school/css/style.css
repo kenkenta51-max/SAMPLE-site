@@ -684,7 +684,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .ft-night{padding-top:56px}
   .ft-geta{grid-template-columns:repeat(4,1fr);gap:7px;row-gap:12px}
   .ft-geta li{height:66px}
-  .ft-geta li:nth-child(n+9):not(.kimi){display:none}
+  .ft-geta li:nth-child(n+8):not(.kimi){display:none}
   .ft-row{flex-direction:column;align-items:flex-start}
   .plan{padding:14px}.plan-facts{grid-template-columns:1fr 1fr 1fr}.plan-facts dd{font-size:12.5px}
 }

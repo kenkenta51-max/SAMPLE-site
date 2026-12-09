@@ -169,7 +169,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .length .wrap{position:relative}
 .len-head{margin-bottom:clamp(64px,7vw,100px)}
 .len-head .h2{font-size:clamp(32px,4.4vw,64px);line-height:1.4;letter-spacing:.04em}
-.len-head p{color:var(--pale-2);font-size:14.5px;margin-top:24px;max-width:40em}
+.len-head p{color:rgba(230,231,223,.88);font-size:14.5px;margin-top:24px;max-width:40em}
 .len-board{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 clamp(24px,4vw,64px);position:relative;height:1000px}
 .len-tape{position:relative}
 .tape-cap{font-size:11.5px;letter-spacing:.12em;color:var(--pale-2);position:absolute;top:-34px;left:0;white-space:nowrap}
@@ -381,7 +381,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .reserve-swatch.is-none{background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(29,31,25,.25) 5px 6px) !important}
 .reserve-pick p{display:flex;flex-direction:column;line-height:1.6;font-size:12.5px;color:rgba(230,231,223,.86)}
 .reserve-pick b{font-family:var(--head);font-size:18px;font-weight:700;color:var(--pale)}
-.reserve-form{display:grid;gap:18px;position:relative;color:var(--pale);background:var(--glass) var(--glass-tex) center/cover;border-radius:999px 999px 0 0;padding:clamp(130px,14vw,190px) clamp(24px,5vw,72px) clamp(32px,4vw,52px);box-shadow:0 0 0 7px #b39255,0 0 0 8px #7a5d2a,0 40px 60px -40px rgba(0,0,0,.6)}
+.reserve-form{display:grid;gap:18px;position:relative;color:var(--pale);background:linear-gradient(rgba(10,12,10,.42),rgba(10,12,10,.42)),var(--glass) var(--glass-tex) center/cover;border-radius:999px 999px 0 0;padding:clamp(130px,14vw,190px) clamp(24px,5vw,72px) clamp(32px,4vw,52px);box-shadow:0 0 0 7px #b39255,0 0 0 8px #7a5d2a,0 40px 60px -40px rgba(0,0,0,.6)}
 .reserve-form::before{content:"鏡の前の席";position:absolute;left:0;right:0;top:clamp(64px,7vw,96px);text-align:center;font-family:var(--head);font-size:clamp(17px,1.6vw,21px);font-weight:700;letter-spacing:.32em;color:#ecd59f}
 .f-row{display:grid;gap:6px}
 .f-row--2{grid-template-columns:1fr 1fr;gap:18px}
