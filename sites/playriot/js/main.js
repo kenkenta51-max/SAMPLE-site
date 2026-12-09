@@ -365,21 +365,23 @@
   }
 
   /* --- 抜く --- */
-  let busy = false, queued = false;
+  let busy = false, queued = 0; const recent = [];
   const pullBtn = $('#pullRandom'), pullLbl = pullBtn.querySelector('span');
   function pullUI(on) {
     pullBtn.classList.toggle('is-wait', on); pullBtn.setAttribute('aria-busy', on);
-    pullLbl.textContent = on ? (queued ? '次の1本も抜きます…' : '画面を組み直しています…') : '今夜の1本を引き抜く';
+    pullLbl.textContent = on ? (queued > 0 ? `次の${queued}本も抜きます…` : '画面を組み直しています…') : '今夜の1本を引き抜く';
   }
   function settle() {
     phase = 'idle'; busy = false; pullUI(false);
-    if (queued) { queued = false; setTimeout(randomPull, 260); }
+    if (queued > 0) { queued--; setTimeout(randomPull, 260); }
   }
   async function pull(s, opts = {}) {
     if (!s || !s.game || (cur && s === cur && phase !== 'boot')) return;
     if (busy && !opts.force) return;
-    busy = true; pullUI(true);
+    busy = true;
     const g = s.game;
+    recent.unshift(g.id); recent.length = Math.min(recent.length, 3);
+    pullUI(true);
     const old = cur; prev = old; cur = s;
     spines.forEach(q => q.btn && q.btn.setAttribute('aria-pressed', q === s));
     caption(g, opts.first ? '今週のスタッフおすすめ' : '棚から抜きました');
@@ -628,9 +630,12 @@
 
   function choose(s) { if (!s || s === cur) return; if (phase === 'idle' || phase === 'boot') { cacheCur(); pull(s); } }
   function randomPull() {
-    if (phase !== 'idle' && phase !== 'boot' || busy) { queued = true; pullUI(true); return; }
-    const cand = spines.filter(s => s.game && s !== cur);
-    choose(cand[(Math.random() * cand.length) | 0]);
+    if (phase !== 'idle' && phase !== 'boot' || busy) { queued = Math.min(3, queued + 1); pullUI(true); return; }
+    // 直前に映した数本は候補から外す（同じタイトルが続かないように）
+    const cand = spines.filter(s => s.game && s !== cur && !recent.includes(s.game.id));
+    const pick = cand[(Math.random() * cand.length) | 0];
+    if (!pick) return;
+    choose(pick);
   }
 
   // 背表紙のホバー・フォーカス
