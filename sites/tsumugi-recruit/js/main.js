@@ -8,7 +8,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const AI = '#2b3f92', INK = '#17203d', PAPER = '#f4efe4', MUTED = '#5d6580', SHU = '#b4432b';
+  const AI = '#24407f', INK = '#14213d', PAPER = '#eef3f6', MUTED = '#4f5f78', SHU = '#b4432b';
 
   /* ---------- header ---------- */
   const hd = $('#hd'), menuBtn = $('#menuBtn');
@@ -382,13 +382,13 @@
         const rx = ctx.textAlign === 'center' ? lx - tw / 2 : ctx.textAlign === 'right' ? lx - tw + 7 : lx - 7;
         const sc = easeBack(clamp(appear * 1.2));
         ctx.save(); ctx.translate(rx + tw / 2, ly - fontS - 2 + th / 2); ctx.scale(sc, sc); ctx.translate(-(rx + tw / 2), -(ly - fontS - 2 + th / 2));
-        ctx.fillStyle = '#fffdf8'; ctx.fillRect(rx, ly - fontS - 2, tw, th);
-        ctx.strokeStyle = k === 'F' ? INK : '#cdc3ad'; ctx.lineWidth = 1; ctx.strokeRect(rx, ly - fontS - 2, tw, th);
+        ctx.fillStyle = '#f6f9fb'; ctx.fillRect(rx, ly - fontS - 2, tw, th);
+        ctx.strokeStyle = k === 'F' ? INK : '#a8bacb'; ctx.lineWidth = 1; ctx.strokeRect(rx, ly - fontS - 2, tw, th);
         ctx.restore(); ctx.fillStyle = INK;
         labelBoxes.push({ x: rx, y: ly - fontS - 2 - (above ? fontS + 4 : 0), w: tw + (k === 'M' && !mobile ? 0 : 0), h: th + fontS * (above ? 1 : 2.4) });
       }
       ctx.fillText(info.label, lx, ly + 2);
-      ctx.font = `500 ${fontS - 2}px "Zen Kaku Gothic New", sans-serif`; ctx.fillStyle = MUTED;
+      ctx.font = `500 ${fontS - 2}px "BIZ UDPMincho", serif`; ctx.fillStyle = MUTED;
       ctx.fillText(info.sub, lx, above ? ly - fontS - 8 : ly + fontS + 4);
       // 法定相続分（糸が張り終わってから）
       if (k !== 'F') {
@@ -434,7 +434,7 @@
       const left = tx + 120 > W;
       ctx.textAlign = left ? 'right' : 'left';
       const x = left ? S.x - r - (mobile ? 10 : 16) : tx;
-      ctx.fillStyle = AI; ctx.font = `700 ${mobile ? 10 : 11.5}px "Zen Kaku Gothic New", sans-serif`;
+      ctx.fillStyle = AI; ctx.font = `700 ${mobile ? 10 : 11.5}px "BIZ UDPMincho", serif`;
       ctx.fillText(info.sub, x, ty);
       ctx.fillStyle = INK; ctx.font = `700 ${mobile ? 13 : 16}px "Shippori Mincho B1", serif`;
       ctx.fillText(info.label, x, ty + (mobile ? 16 : 21));
@@ -584,7 +584,7 @@
   /* ======================================================================
      ページを縫う糸
      ====================================================================== */
-  const sewn = $('#sewn'), svg = $('#thread'), path = $('#threadPath'), base = $('#threadBase'), gKn = $('#threadKnots'), needleEl = $('#needle');
+  const sewn = $('#sewn'), svg = $('#thread'), path = $('#threadPath'), halo = $('#threadHalo'), base = $('#threadBase'), gKn = $('#threadKnots'), needleEl = $('#needle');
   let L = 0, samples = [], knotLens = [], curLen = 0, tgtLen = 0, thRaf = 0, knotEls = [];
   function buildThread() {
     const sr = sewn.getBoundingClientRect(), top = sr.top + scrollY, w = sr.width, h = sewn.offsetHeight;
@@ -605,7 +605,7 @@
       else d += ` C${px + amp * sgn} ${py + dy * .4} ${k.x + amp * sgn} ${k.y - dy * .4} ${k.x} ${k.y}`;
       px = k.x; py = k.y;
     });
-    path.setAttribute('d', d); base.setAttribute('d', d);
+    path.setAttribute('d', d); base.setAttribute('d', d); halo.setAttribute('d', d);
     L = path.getTotalLength();
     samples = [];
     for (let l = 0; l <= L; l += 6) { const p = path.getPointAtLength(l); samples.push([l, p.y]); }
@@ -616,7 +616,7 @@
       const ns = 'http://www.w3.org/2000/svg';
       const st = document.createElementNS(ns, 'line');
       st.setAttribute('x1', k.x); st.setAttribute('y1', k.y); st.setAttribute('x2', k.sx - 4); st.setAttribute('y2', k.y);
-      st.setAttribute('stroke', AI); st.setAttribute('stroke-width', '1.2'); st.setAttribute('stroke-dasharray', '3 4');
+      st.setAttribute('stroke', AI); st.setAttribute('class', 'thread-stitch' + (k.el.closest('[data-thread-light]') && !k.el.closest('.support-band') ? ' is-light' : '')); st.setAttribute('stroke-width', '1.2'); st.setAttribute('stroke-dasharray', '3 4');
       const c = document.createElementNS(ns, 'circle');
       const end = k.el.hasAttribute('data-knot-end');
       c.setAttribute('cx', k.x); c.setAttribute('cy', k.y); c.setAttribute('r', end ? 6 : 4); c.setAttribute('class', 'knot' + (end ? ' knot-end' : ''));
@@ -635,11 +635,11 @@
         const bd = vert
           ? `M${k.x} ${k.y} C${k.x} ${ry} ${k.x} ${ry} ${rx} ${ry} L${rx} ${ry + rr.height}`
           : `M${k.x} ${k.y} C${k.x} ${ry} ${k.x} ${ry} ${Math.min(rx, k.x + 30)} ${ry} L${rx + rw} ${ry}`;
-        br.setAttribute('d', bd); br.setAttribute('class', 'thread-branch');
+        br.setAttribute('d', bd); br.setAttribute('class', 'thread-branch' + (k.el.closest('[data-thread-light]') && !k.el.closest('.support-band') ? ' is-light' : ''));
         gKn.append(br);
         const bl = br.getTotalLength(); br.style.strokeDasharray = `${bl} ${bl}`; br.style.strokeDashoffset = reduce ? 0 : bl;
         const ek = document.createElementNS(ns, 'circle');
-        ek.setAttribute('cx', vert ? rx : rx + rw); ek.setAttribute('cy', vert ? ry + rr.height : ry); ek.setAttribute('r', 2.6); ek.setAttribute('class', 'thread-branch-end');
+        ek.setAttribute('cx', vert ? rx : rx + rw); ek.setAttribute('cy', vert ? ry + rr.height : ry); ek.setAttribute('r', 2.6); ek.setAttribute('class', 'thread-branch-end' + (br.classList.contains('is-light') ? ' is-light' : ''));
         gKn.append(ek);
         c.branch = br; c.branchEnd = ek;
       }
@@ -647,7 +647,7 @@
       knotEls.push(c);
       knotLens.push(lenAtY(k.y));
     });
-    base.style.strokeDasharray = ''; path.style.strokeDasharray = `${L} ${L}`;
+    base.style.strokeDasharray = ''; path.style.strokeDasharray = halo.style.strokeDasharray = `${L} ${L}`;
     if (reduce) { curLen = tgtLen = L; renderThread(); needleEl.style.display = 'none'; return; }
     onThreadScroll(true);
   }
@@ -673,7 +673,7 @@
     if (curLen !== tgtLen) thRaf = requestAnimationFrame(tickThread);
   }
   function renderThread() {
-    path.style.strokeDashoffset = (L - curLen).toFixed(1);
+    path.style.strokeDashoffset = halo.style.strokeDashoffset = (L - curLen).toFixed(1);
     knotEls.forEach((c, i) => {
       const on = curLen >= knotLens[i] - 2;
       c.classList.toggle('is-on', on);

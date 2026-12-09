@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ef4f87">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -70,29 +70,29 @@
       <use href="#bisc" width="200" height="200"/>
       <use href="#f-lion" width="200" height="200" x="-1.6" y="-1.6" color="#fbe2b2"/>
       <use href="#f-lion" width="200" height="200" color="#7e4818"/>
-      <text x="98.6" y="162.4" text-anchor="middle" font-family="Mochiy Pop One,Zen Maru Gothic,sans-serif" font-size="30" fill="#fbe2b2">ガオー</text>
-      <text x="100" y="164" text-anchor="middle" font-family="Mochiy Pop One,Zen Maru Gothic,sans-serif" font-size="30" fill="#6e3c12">ガオー</text>
+      <text x="98.6" y="162.4" text-anchor="middle" font-family="Mochiy Pop One,Kosugi Maru,sans-serif" font-size="30" fill="#fbe2b2">ガオー</text>
+      <text x="100" y="164" text-anchor="middle" font-family="Mochiy Pop One,Kosugi Maru,sans-serif" font-size="30" fill="#6e3c12">ガオー</text>
     </symbol>
     <symbol id="b-penguin" viewBox="0 0 200 200">
       <use href="#bisc" width="200" height="200"/>
       <use href="#f-penguin" width="200" height="200" x="-1.6" y="-1.6" color="#fbe2b2"/>
       <use href="#f-penguin" width="200" height="200" color="#7e4818"/>
-      <text x="98.6" y="162.4" text-anchor="middle" font-family="Mochiy Pop One,Zen Maru Gothic,sans-serif" font-size="26" fill="#fbe2b2">ペタペタ</text>
-      <text x="100" y="164" text-anchor="middle" font-family="Mochiy Pop One,Zen Maru Gothic,sans-serif" font-size="26" fill="#6e3c12">ペタペタ</text>
+      <text x="98.6" y="162.4" text-anchor="middle" font-family="Mochiy Pop One,Kosugi Maru,sans-serif" font-size="26" fill="#fbe2b2">ペタペタ</text>
+      <text x="100" y="164" text-anchor="middle" font-family="Mochiy Pop One,Kosugi Maru,sans-serif" font-size="26" fill="#6e3c12">ペタペタ</text>
     </symbol>
     <symbol id="b-elephant" viewBox="0 0 200 200">
       <use href="#bisc" width="200" height="200"/>
       <use href="#f-elephant" width="200" height="200" x="-1.6" y="-1.6" color="#fbe2b2"/>
       <use href="#f-elephant" width="200" height="200" color="#7e4818"/>
-      <text x="98.6" y="162.4" text-anchor="middle" font-family="Mochiy Pop One,Zen Maru Gothic,sans-serif" font-size="26" fill="#fbe2b2">なんで？</text>
-      <text x="100" y="164" text-anchor="middle" font-family="Mochiy Pop One,Zen Maru Gothic,sans-serif" font-size="26" fill="#6e3c12">なんで？</text>
+      <text x="98.6" y="162.4" text-anchor="middle" font-family="Mochiy Pop One,Kosugi Maru,sans-serif" font-size="26" fill="#fbe2b2">なんで？</text>
+      <text x="100" y="164" text-anchor="middle" font-family="Mochiy Pop One,Kosugi Maru,sans-serif" font-size="26" fill="#6e3c12">なんで？</text>
     </symbol>
     <symbol id="b-giraffe" viewBox="0 0 200 200">
       <use href="#bisc" width="200" height="200"/>
       <use href="#f-giraffe" width="200" height="200" x="-1.6" y="-1.6" color="#fbe2b2"/>
       <use href="#f-giraffe" width="200" height="200" color="#7e4818"/>
-      <text x="98.6" y="162.4" text-anchor="middle" font-family="Mochiy Pop One,Zen Maru Gothic,sans-serif" font-size="19" fill="#fbe2b2">むかしむかし</text>
-      <text x="100" y="164" text-anchor="middle" font-family="Mochiy Pop One,Zen Maru Gothic,sans-serif" font-size="19" fill="#6e3c12">むかしむかし</text>
+      <text x="98.6" y="162.4" text-anchor="middle" font-family="Mochiy Pop One,Kosugi Maru,sans-serif" font-size="19" fill="#fbe2b2">むかしむかし</text>
+      <text x="100" y="164" text-anchor="middle" font-family="Mochiy Pop One,Kosugi Maru,sans-serif" font-size="19" fill="#6e3c12">むかしむかし</text>
     </symbol>
     <symbol id="toy" viewBox="0 0 400 360">
       <path d="M140 80V54a24 24 0 0 1 24-24h72a24 24 0 0 1 24 24v26" fill="none" stroke="#2a1d14" stroke-width="28" stroke-linecap="round"/>
@@ -150,6 +150,7 @@
           <button type="button" data-i="3" aria-pressed="false"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-giraffe"/></svg><span>キラフ</span></button>
         </div>
       </div>
+      <img class="fv-crumbs" src="assets/img/fv-crumbs.webp" alt="" width="1200" height="800" aria-hidden="true">
       <p class="fv-bubble" id="fvBubble" aria-live="polite"></p>
       <button class="fv-sound" id="soundBtn" type="button" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-sound"/></svg><span>音を出す</span></button>
       <ul class="fv-facts" aria-label="特長">
@@ -190,17 +191,20 @@
 
 <!-- ============ ある一日 ============ -->
 <section class="day" id="day">
+  <div class="day-top">
   <div class="wrap">
     <div class="day-head">
-      <h2 class="h2">コエトモリは、<br>一日に何回鳴る？</h2>
+      <h2 class="h2 day-h"><span>コエトモリは、</span><span>一日に何回鳴る？</span></h2>
       <div class="day-ans">
         <p class="day-count"><span>この日は</span><b>23</b><span>回</span></p>
         <p class="lead">ある5さいの子のおうちで、試作品のコエトモリが鳴った時間を記録しました。押したのは子ども。聞いて、笑って、ときどき答えたのがおうちの人です。</p>
       </div>
     </div>
+  </div>
+  </div>
     <ol class="tl">
-      <li class="tl-item">
-        <figure class="tl-photo"><img src="assets/img/morning.webp" alt="朝のテーブルで、子どもの指がペンギン「ペタペタ」のビスケットボタンを押している" width="1400" height="933" loading="lazy"></figure>
+      <li class="tl-item tl--am">
+        <figure class="tl-photo"><img src="assets/img/morning.webp" alt="朝の青白い光が差す子ども部屋で、パジャマの子どもが床のコエトモリのビスケットボタンを指で押している" width="1600" height="1067" loading="lazy"></figure>
         <div class="tl-body">
           <p class="tl-time"><time>7:40</time>朝ごはんのあと<span class="tl-n" aria-label="この時間に6回"><i></i><i></i><i></i><i></i><i></i><i></i>6回</span></p>
           <h3>着がえの前の、3分のリズム。</h3>
@@ -212,8 +216,8 @@
           <p class="tl-note">コエトモリにマイクはありません。まねっこを聞いて「じょうず」と言うのは、おうちの人の役目です。</p>
         </div>
       </li>
-      <li class="tl-item">
-        <figure class="tl-photo"><img src="assets/img/evening.webp" alt="夕方のリビングで、子どもがピンクの箱を抱えて笑っている。奥の台所に親" width="1400" height="933" loading="lazy"></figure>
+      <li class="tl-item tl--pm">
+        <figure class="tl-photo"><img src="assets/img/evening.webp" alt="西日が長く差しこむ夕方のリビングで、床にうつぶせの子どもがコエトモリに顔を近づけて笑っている。奥の台所に大人" width="1600" height="1067" loading="lazy"></figure>
         <div class="tl-body">
           <p class="tl-time"><time>17:30</time>夕ごはんの支度中<span class="tl-n" aria-label="この時間に9回"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>9回</span></p>
           <h3>台所まで聞こえる「なんで？」。</h3>
@@ -225,8 +229,8 @@
           <p class="tl-note">モルゾの質問に正解はありません。答えを返すのは、おもちゃではなくおうちの人です。</p>
         </div>
       </li>
-      <li class="tl-item">
-        <figure class="tl-photo tl-photo--tall"><img src="assets/img/bedtime.webp" alt="ランプだけの寝室で、布団の中の子どもがベッドサイドのおもちゃを見つめている" width="1120" height="1400" loading="lazy"></figure>
+      <li class="tl-item tl--night">
+        <figure class="tl-photo"><img src="assets/img/night.webp" alt="ランプだけが灯る藍色の寝室で、布団から顔を半分出した子どもの枕元にコエトモリ" width="1600" height="1067" loading="lazy"></figure>
         <div class="tl-body">
           <p class="tl-time"><time>20:45</time>ねる前<span class="tl-n" aria-label="この時間に8回"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>8回</span></p>
           <h3>おはなしの続きは、親子で決める。</h3>
@@ -240,6 +244,8 @@
       </li>
     </ol>
     <div class="voices-of">
+      <figure class="vo-photo"><img src="assets/img/family.webp" alt="ミントグリーンの壁の子ども部屋で、大人と子ども2人が床に輪になって座り、真ん中のコエトモリを囲んで笑っている" width="2400" height="1029" loading="lazy"></figure>
+      <div class="wrap vo-in">
       <div class="voices-of-head">
         <h3 class="voices-of-h">試作品をつかった家族から</h3>
         <p>発売前に、3〜8さいの子がいる12家庭で2か月つかってもらいました。そのうち3家庭の声です。</p>
@@ -247,15 +253,16 @@
       <blockquote class="q q1"><p>質問されるのが好きな子なので、モルゾばかり押しています。答えがとんでもなくて、毎晩笑っています。</p><cite>Mさん（5さい・男の子）</cite></blockquote>
       <blockquote class="q q2"><p>画面がないので、寝る前に渡しても気持ちがラク。電池も<span class="nw">2か月</span>ほどもちました。</p><cite>Tさん（3さい・女の子）</cite></blockquote>
       <blockquote class="q q3"><p>取り合いになるかと思ったら、ペトリのリズムで兄弟いっしょに踊っていました。</p><cite>Sさん（4さい・7さい）</cite></blockquote>
+      </div>
     </div>
-  </div>
 </section>
 
 <!-- ============ 年齢と遊び方 ============ -->
 <section class="age" id="age">
   <div class="wrap">
     <div class="age-head">
-      <h2 class="h2">3さいは、まねっこ。<br>8さいは、お話づくり。</h2>
+      <figure class="age-photo"><img src="assets/img/height.webp" alt="黄色い壁の子ども部屋。白いドア枠に鉛筆で引いた背くらべの線が3本あり、いちばん上の線に子どもの手がふれている" width="1200" height="1600" loading="lazy"></figure>
+      <h2 class="h2 age-h"><span>3さいは、まねっこ。</span><span>8さいは、お話づくり。</span></h2>
       <p class="lead">同じ箱でも、年齢で遊び方が変わります。背面のスイッチを「ちいさい」から「おおきい」に切りかえると、質問とおはなしが少し長く、少しむずかしくなります（5さいごろが目安）。</p>
     </div>
     <div class="tbl-wrap">
@@ -304,7 +311,7 @@
       <p class="lead">毎日さわるものだから、口に入れたとき、落としたとき、夜に鳴ったときのことまで考えました。</p>
     </div>
     <div class="safe-fig">
-      <figure class="safe-photo"><img src="assets/img/product.webp" alt="コエトモリ本体の正面。ピンクの箱の窓に、ライオン「ガオー」、ペンギン「ペタペタ」、ゾウ「なんで？」、キリン「むかしむかし」と型押しされた丸いビスケットのボタンが4つ。左右にスピーカーの穴" width="1254" height="1254" loading="lazy"></figure>
+      <figure class="safe-photo"><img src="assets/img/product.webp" alt="水色の背景紙の上に置いたコエトモリ本体の正面。ピンクの箱の窓に、ライオン・ペンギン・ゾウ・キリンの顔を型押しした丸いビスケットのボタンが4つ。左右にスピーカーの穴" width="1400" height="1400" loading="lazy"></figure>
       <ol class="pins" aria-label="各部のくふう">
         <li class="pin p1"><b>1</b><h3>ボタンは、外して洗える</h3><p>食品容器にも使われるシリコーン。かじっても欠けにくい硬さです。</p></li>
         <li class="pin p2"><b>2</b><h3>角はぜんぶ、まるい</h3><p>角は半径8mm以上。指がはさまるすき間はつくっていません。</p></li>
@@ -324,13 +331,17 @@
 
 <!-- ============ 箱の色 ============ -->
 <section class="colors" id="colors" style="--box:#ef4f87">
+  <div class="colors-hero">
+    <img src="assets/img/shelf.webp" alt="ミント色の壁の棚に、ピンク・黄色・空色・赤・緑・すみれ色の6台のコエトモリが並んでいる" width="2400" height="1029" loading="lazy">
+    <h2 class="h2 colors-h"><span>どの色の箱に、</span><span>しよう。</span></h2>
+  </div>
   <div class="wrap colors-grid">
     <div class="colors-stage">
       <svg class="colors-toy" viewBox="0 0 400 360" role="img" aria-labelledby="colorName"><use href="#toy"/></svg>
       <div class="shelf" aria-hidden="true"></div>
     </div>
     <div class="colors-body">
-      <h2 class="h2">どの色の箱に、<br>しよう。</h2>
+      <p class="colors-k">6色・機能はおなじ</p>
       <p class="lead">機能はどの色も同じです。子どもに選ばせても、贈る人を思いうかべて選んでも。</p>
       <fieldset class="sw-list">
         <legend class="sr">箱の色をえらぶ</legend>
@@ -361,7 +372,7 @@
     </div>
     <div class="pack-grid">
       <figure class="pack-photo">
-        <img src="assets/img/contents.webp" alt="ピンクの本体のまわりに、どうぶつの絵カード、絵本、単3電池、別売りのくま「くまくま」とうさぎ「ぴょん」のビスケットを並べた写真" width="1400" height="1050" loading="lazy">
+        <img src="assets/img/contents.webp" alt="クラフト紙の上に、ピンクの本体を中心に、どうぶつの絵カード、絵本、単3電池、別売りのくまとうさぎのビスケットボタンを並べた写真" width="1600" height="1200" loading="lazy">
         <figcaption>箱の中身。左のくまとうさぎは、別売りの「なかまビスケット」です。</figcaption>
       </figure>
       <div class="label">
@@ -406,14 +417,12 @@
 
 <!-- ============ 購入 ============ -->
 <section class="buy" id="buy">
+  <figure class="buy-bg"><img src="assets/img/buynight.webp" alt="夜の子ども部屋。ランプの明かりの下、ベッドの上でふたを開けた丸い缶に、薄紙に包まれたコエトモリが入っている" width="2400" height="1029" loading="lazy"></figure>
   <div class="wrap buy-grid">
     <div class="buy-head">
       <h2 class="h2 h2--light">今夜の「おやすみ」から、<br>はじめよう。</h2>
       <p class="lead">ご注文から3日ほどでお届けします（送料無料）。ギフト包装（1台につき+300円）を選ぶと、ビスケット缶のような丸い缶に1台ずつ入れてお送りします。</p>
-      <figure class="buy-photo">
-        <img src="assets/img/gift.webp" alt="ビスケット缶のような丸い缶に、薄紙に包まれて入ったコエトモリ" width="1400" height="933" loading="lazy">
-        <svg class="buy-toy" id="buyToy" viewBox="0 0 400 360" aria-hidden="true" style="--box:#ef4f87"><use href="#toy"/></svg>
-      </figure>
+      <div class="buy-pick"><svg class="buy-toy" id="buyToy" viewBox="0 0 400 360" aria-hidden="true" style="--box:#ef4f87"><use href="#toy"/></svg><p>えらんだ色の箱が、<br>丸い缶に入って届きます。</p></div>
     </div>
     <form class="order" id="order" novalidate>
       <fieldset class="order-row">

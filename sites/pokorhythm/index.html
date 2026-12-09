@@ -8,11 +8,11 @@
 <meta property="og:title" content="ぽこりずむ｜カップから、ドレミがとびだした。">
 <meta property="og:description" content="たたいて、ふって、かさねる。6か月から遊べる木の楽器のおもちゃ。カップ箱に入った合奏セットは、名入れギフトにも。">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1f6b45">
+<meta name="theme-color" content="#3b2618">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='17' y='6' width='8' height='30' rx='4' fill='%23e8442f'/%3E%3Crect x='28' y='3' width='8' height='30' rx='4' fill='%23f4c430'/%3E%3Crect x='39' y='8' width='8' height='30' rx='4' fill='%2379bf8f'/%3E%3Cpath d='M10 26h44l-5 34H15z' fill='%231f6b45' stroke='%231f3a2c' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&family=Rampart+One&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=Rampart+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -47,6 +47,11 @@
 <section class="fv" id="top" aria-labelledby="fvTitle">
   <div class="fv-pin" id="fvPin">
     <div class="fv-stage" id="fvStage">
+      <picture class="fv-photo" aria-hidden="true">
+        <source media="(max-width:640px)" srcset="assets/img/fv-bench-sp.webp">
+        <img src="assets/img/fv-bench.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
+      </picture>
+      <i class="fv-sun" aria-hidden="true"></i>
       <canvas class="fv-back" id="fvBack" aria-hidden="true"></canvas>
       <div class="cup" id="cup">
         <div class="cup-rim"><span>WOODEN SOUND TOY ・ 6 NOTES</span></div>
@@ -91,8 +96,9 @@
 
 <!-- ============ ド：あわせる ============ -->
 <section class="sec sec-play" id="play" aria-labelledby="playTitle" data-note="0">
+  <div class="staff-bg" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head sec-head--staff">
       <button class="peg" type="button" data-peg="0" aria-label="この見出しの音（ド）を鳴らす"><span>ド</span></button>
       <h2 id="playTitle">3つの音を、<br class="sp-br">かさねてみよう。</h2>
       <p class="sec-lead">もっきん・たいこ・シェイカーを、8拍のマス目に並べます。木の玉をおすと音が入り、もう一度おすと消えます。ひとりで鳴らすより、ちょっとにぎやか。</p>
@@ -125,16 +131,16 @@
 <!-- ============ ミ：3つの楽器 ============ -->
 <section class="sec sec-lineup" id="lineup" aria-labelledby="lineupTitle" data-note="2">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head sec-head--big">
       <button class="peg" type="button" data-peg="2" aria-label="この見出しの音（ミ）を鳴らす"><span>ミ</span></button>
-      <h2 id="lineupTitle">ぽこ、とん、しゃか。</h2>
+      <h2 id="lineupTitle"><span>ぽこ、</span><span>とん、</span><span>しゃか。</span></h2>
       <p class="sec-lead">楽器は3つだけ。そのかわり、音の高さ・手ざわり・重さを、子どもの手に合わせて1つずつ決めています。</p>
     </div>
+  </div>
 
     <article class="item item--xylo">
       <figure class="item-fig">
-        <img src="assets/img/xylophone.webp" alt="クリーム・赤・黄・緑・ピーチ・クリームの6枚の板が、焦げ茶の木の台に真ちゅうの釘で留められたもっきん" width="1000" height="666" loading="lazy">
-        <svg class="dim" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 57H96M4 54v6M96 54v6"/></svg>
+        <img src="assets/img/xylo.webp" alt="作業台の上に置いたもっきん。焦げ茶の台に、生成り・赤・黄・ミント・ピーチ・生成りの6枚の板が真ちゅうの釘で留められ、横にフェルトのばちが2本" width="1536" height="1024" loading="lazy">
         <span class="dim-txt dim-w">幅 30cm</span>
       </figure>
       <div class="item-body">
@@ -155,7 +161,7 @@
 
     <article class="item item--drum">
       <figure class="item-fig">
-        <img src="assets/img/drum.webp" alt="赤い胴に綿のひもを張った小さな木の太鼓と、フェルトのばち" width="1000" height="1000" loading="lazy">
+        <img src="assets/img/drum.webp" alt="窓辺の棚に置いた、赤い胴に白い綿のひもを張った小さな木のたいこと、立てかけたフェルトのばち" width="1536" height="1024" loading="lazy">
         <span class="dim-txt dim-d">直径 17cm</span>
       </figure>
       <div class="item-body">
@@ -176,7 +182,7 @@
 
     <article class="item item--shaker">
       <figure class="item-fig">
-        <img src="assets/img/shaker.webp" alt="クリーム色に赤・黄・緑の水玉、真ん中に赤い帯のあるカプセル形の木のシェイカー" width="1000" height="1000" loading="lazy">
+        <img src="assets/img/shaker.webp" alt="メープルの削りくずの山の上に置いた、生成りに赤・黄・緑の水玉と赤い帯のカプセル形の木のシェイカー" width="1536" height="1024" loading="lazy">
         <span class="dim-txt dim-l">長さ 14cm</span>
       </figure>
       <div class="item-body">
@@ -194,17 +200,21 @@
         </div>
       </div>
     </article>
-  </div>
 </section>
 
 <!-- ============ ソ：何歳から ============ -->
 <section class="sec sec-age" id="age" aria-labelledby="ageTitle" data-note="3">
-  <div class="wrap">
-    <div class="sec-head">
-      <button class="peg" type="button" data-peg="3" aria-label="この見出しの音（ソ）を鳴らす"><span>ソ</span></button>
-      <h2 id="ageTitle">何歳から、<br class="sp-br">どうあそぶ？</h2>
-      <p class="sec-lead">対象年齢は目安です。月齢によって手の動きが変わるので、同じ楽器でも遊び方が少しずつ変わります。</p>
+  <div class="scene scene--age">
+    <img class="scene-img" src="assets/img/living.webp" alt="朝のリビングの床。ピーチ色のラグの上で、子どもがばちでもっきんをたたき、大人が赤いたいこを手のひらでたたいている" width="1536" height="1024" loading="lazy">
+    <div class="wrap scene-in">
+      <div class="sec-head sec-head--photo">
+        <button class="peg" type="button" data-peg="3" aria-label="この見出しの音（ソ）を鳴らす"><span>ソ</span></button>
+        <h2 id="ageTitle">何歳から、<br>どうあそぶ？</h2>
+        <p class="sec-lead">対象年齢は目安です。月齢によって手の動きが変わるので、同じ楽器でも遊び方が少しずつ変わります。</p>
+      </div>
     </div>
+  </div>
+  <div class="wrap rug">
 
     <ol class="ages">
       <li class="age" style="--h:1">
@@ -231,8 +241,7 @@
 
     <div class="age-photos">
       <figure class="ph ph-a"><img src="assets/img/child-shaker.webp" alt="赤ちゃんの小さな手が、水玉模様のカプセル形の木のシェイカーをにぎっている" width="1400" height="788" loading="lazy"><figcaption>8か月。にぎって、なめて、ふってみる。</figcaption></figure>
-      <figure class="ph ph-b"><img src="assets/img/child-xylo.webp" alt="木の床に座った子どもが、ばちでもっきんをたたいている手元" width="1400" height="788" loading="lazy"><figcaption>2歳。左から右へ、すべらせるのがお気に入り。</figcaption></figure>
-      <figure class="ph ph-c"><img src="assets/img/family.webp" alt="ラグの上で、大人が赤いたいこを手のひらでたたき、子どもがカプセル形のシェイカーを振っている" width="1400" height="933" loading="lazy"><figcaption>たいこは大人、シェイカーは子ども。</figcaption></figure>
+      <figure class="ph ph-b"><img src="assets/img/age-toddler.webp" alt="床に座った子どもが、フェルトのばちで6枚の板のもっきんをたたいている手元を真上から見たところ" width="1024" height="1536" loading="lazy"><figcaption>2歳。左から右へ、すべらせるのがお気に入り。</figcaption></figure>
     </div>
     <p class="caution"><b>おうちの方へ</b>口に入る大きさの部品はありませんが、ばちをくわえたまま歩くと危ないので、遊ぶときはそばで見守ってください。</p>
   </div>
@@ -240,12 +249,16 @@
 
 <!-- ============ ラ：素材と安全 ============ -->
 <section class="sec sec-material" id="material" aria-labelledby="materialTitle" data-note="4">
-  <div class="wrap">
-    <div class="sec-head">
+  <div class="scene scene--shed">
+    <img class="scene-img" src="assets/img/woodshed.webp" alt="山あいの乾燥小屋。桟木をはさんで積み上げたカエデとブナの板に、朝日が差し込んでいる" width="1536" height="1024" loading="lazy">
+    <p class="scene-cap">乾燥小屋。2年分の板が、屋根の下で順番を待っています。</p>
+    <div class="sec-head sec-head--tate">
       <button class="peg" type="button" data-peg="4" aria-label="この見出しの音（ラ）を鳴らす"><span>ラ</span></button>
-      <h2 id="materialTitle">なめても、<br class="sp-br">かじっても。<br>木と塗料のはなし。</h2>
-      <p class="sec-lead">赤ちゃんは、まず口で確かめます。だから、口に入る前提で素材を選んでいます。</p>
+      <h2 id="materialTitle"><span>なめても、</span><span>かじっても。</span><span class="sm">木と塗料のはなし。</span></h2>
     </div>
+  </div>
+  <div class="wrap">
+    <p class="sec-lead mat-lead">赤ちゃんは、まず口で確かめます。だから、口に入る前提で素材を選んでいます。</p>
 
     <div class="mat-grid">
       <div class="mat-diagram">
@@ -278,11 +291,8 @@
       </ol>
     </div>
 
-    <div class="mat-photos">
-      <figure class="ph"><img src="assets/img/wood.webp" alt="桟木をはさんで積み上げ、乾燥させているカエデとブナの板材" width="1400" height="788" loading="lazy"><figcaption>乾燥小屋。2年分の板が順番を待っています。</figcaption></figure>
-      <figure class="ph"><img src="assets/img/paint.webp" alt="棚に並べて乾かしている、赤・黄・緑・ピーチ・クリームに塗った板" width="1400" height="788" loading="lazy"><figcaption>塗りは2回。1回ごとに丸1日乾かします。</figcaption></figure>
-    </div>
-
+    <div class="mat-low">
+    <figure class="ph mat-paint"><img src="assets/img/paint.webp" alt="棚に並べて乾かしている、赤・黄・緑・ピーチ・クリームに塗った板" width="1400" height="788" loading="lazy"><figcaption>塗りは2回。1回ごとに丸1日乾かします。</figcaption></figure>
     <div class="check">
       <h3 class="check-ttl">出荷の前に、1台ずつ確かめること</h3>
       <table>
@@ -297,20 +307,25 @@
       </table>
       <p class="check-note">塗料は年に1度、欧州の玩具安全規格 EN71-3（重金属の溶け出し）に沿って第三者機関で検査しています。</p>
     </div>
+    </div>
   </div>
 </section>
 
 <!-- ============ ソ：工房 ============ -->
 <section class="sec sec-workshop" id="workshop" aria-labelledby="workshopTitle" data-note="3">
-  <div class="wrap">
-    <div class="sec-head">
-      <button class="peg" type="button" data-peg="3" aria-label="この見出しの音（ソ）を鳴らす"><span>ソ</span></button>
-      <h2 id="workshopTitle">削って、たたいて、<br>また削る。</h2>
-      <p class="sec-lead">工房は、岐阜県の山あいにある元保育園の木工室。3人のつくり手が、1日に12台ずつ組み立てています。</p>
+  <div class="scene scene--ws">
+    <img class="scene-img" src="assets/img/workshop.webp" alt="元保育園の教室を改装した木工室。背の高い窓から朝の光が差し込み、作業台の奥で職人が板を削っている" width="1536" height="1024" loading="lazy">
+    <div class="wrap scene-in">
+      <div class="sec-head sec-head--photo sec-head--light">
+        <button class="peg" type="button" data-peg="3" aria-label="この見出しの音（ソ）を鳴らす"><span>ソ</span></button>
+        <h2 id="workshopTitle">削って、たたいて、<br>また削る。</h2>
+        <p class="sec-lead">工房は、岐阜県の山あいにある元保育園の木工室。3人のつくり手が、1日に12台ずつ組み立てています。</p>
+      </div>
     </div>
-
+  </div>
+  <div class="staff-bg staff-bg--ws" aria-hidden="true"><i></i></div>
+  <div class="wrap">
     <div class="ws-hero">
-      <figure class="ph ph-wide"><img src="assets/img/workshop.webp" alt="作業台の上で、小さな鉋を使ってカエデの板の裏側を削る職人の手元" width="1400" height="788" loading="lazy"></figure>
       <ol class="steps">
         <li><b>選ぶ</b><span>節と割れのない部分だけを木取り</span></li>
         <li><b>乾かす</b><span>屋根の下で2年</span></li>
@@ -325,7 +340,7 @@
       <div class="tune-txt">
         <h3>調律を、ひと削りだけ体験</h3>
         <p>削る前の板は、ドより少し低い音。裏のアーチを深くすると音は下がり、板の端を削ると上がります。ここでは端を削って、ぴったりのドに近づけてください。削りすぎた板は、もとに戻せません。</p>
-        <figure class="ph ph-tune"><img src="assets/img/tuning.webp" alt="フェルトのばちで無塗装の板を軽くたたき、音を確かめる職人の手元" width="1400" height="788" loading="lazy"></figure>
+        <figure class="ph ph-tune"><img src="assets/img/tuning.webp" alt="アーチ状に削った無塗装のカエデの板を、フェルトのばちで軽くたたいて音を確かめる職人の手元" width="1536" height="1024" loading="lazy"></figure>
       </div>
       <div class="tune-tool" id="tune">
         <div class="tune-meter" aria-hidden="true">
@@ -352,15 +367,18 @@
 
 <!-- ============ ミ：ギフト ============ -->
 <section class="sec sec-gift" id="gift" aria-labelledby="giftTitle" data-note="2">
-  <div class="wrap">
-    <div class="sec-head">
-      <button class="peg" type="button" data-peg="2" aria-label="この見出しの音（ミ）を鳴らす"><span>ミ</span></button>
-      <h2 id="giftTitle">名前を入れて、<br>カップに詰めて。</h2>
-      <p class="sec-lead">3つそろいの合奏セットは、背の高いカップ型の箱にばちとシェイカーを詰め、台に組んだもっきんとたいこを添えてお届けします。ふたを開けると、ばちが上からのぞく形です。</p>
+  <div class="gift-scene">
+    <img class="scene-img" src="assets/img/gift.webp" alt="クラフト紙の上で、深緑のカップ型の箱から色つきのフェルト玉のばちとシェイカーがのぞき、横にもっきんとたいこ、紙ひもと荷札が並ぶ合奏セット" width="1536" height="1024" loading="lazy">
+    <div class="wrap gift-scene-in">
+      <div class="sec-head sec-head--tag">
+        <button class="peg" type="button" data-peg="2" aria-label="この見出しの音（ミ）を鳴らす"><span>ミ</span></button>
+        <h2 id="giftTitle">名前を入れて、<br>カップに詰めて。</h2>
+        <p class="sec-lead">3つそろいの合奏セットは、背の高いカップ型の箱にばちとシェイカーを詰め、台に組んだもっきんとたいこを添えてお届けします。ふたを開けると、ばちが上からのぞく形です。</p>
+      </div>
     </div>
-
+  </div>
+  <div class="wrap">
     <div class="gift-grid">
-      <figure class="ph gift-photo"><img src="assets/img/gift.webp" alt="木のテーブルの上で、深緑のカップ型の箱からフェルトのばちとシェイカーがのぞき、横にもっきんとたいこが並ぶ合奏セット" width="1400" height="933" loading="lazy"></figure>
       <div class="set-card">
         <p class="set-kicker">3つそろいの合奏セット</p>
         <p class="set-price">22,000<small>円（税込）</small></p>
@@ -425,12 +443,17 @@
 
 <!-- ============ ド：お店・購入 ============ -->
 <section class="sec sec-shop" id="shop" aria-labelledby="shopTitle" data-note="5">
-  <div class="wrap">
-    <div class="sec-head">
-      <button class="peg" type="button" data-peg="5" aria-label="この見出しの音（高いド）を鳴らす"><span>ド</span></button>
-      <h2 id="shopTitle">お店で鳴らして、<br>おうちに届く。</h2>
-      <p class="sec-lead">取り扱い店には、すべて見本を置いています。音を聞いてから選びたい方は、お近くのお店へ。</p>
+  <div class="scene scene--shop">
+    <img class="scene-img" src="assets/img/shop.webp" alt="木のおもちゃ屋の棚に、見本の楽器が並ぶ。手前の台で、親子が見本のもっきんを試しにたたいている" width="1536" height="1024" loading="lazy">
+    <div class="wrap scene-in">
+      <div class="sec-head sec-head--photo sec-head--light">
+        <button class="peg" type="button" data-peg="5" aria-label="この見出しの音（高いド）を鳴らす"><span>ド</span></button>
+        <h2 id="shopTitle">お店で鳴らして、<br>おうちに届く。</h2>
+        <p class="sec-lead">取り扱い店には、すべて見本を置いています。音を聞いてから選びたい方は、お近くのお店へ。</p>
+      </div>
     </div>
+  </div>
+  <div class="wrap">
 
     <div class="shop-grid">
       <form class="order" id="order" novalidate>
@@ -451,7 +474,6 @@
       </form>
 
       <div class="stores">
-        <figure class="ph"><img src="assets/img/shop.webp" alt="木のおもちゃ売り場の棚の前で、見本のもっきんを試し鳴らししている手元" width="1400" height="788" loading="lazy"></figure>
         <table class="store-tbl">
           <caption>取り扱い店（見本あり）</caption>
           <thead><tr><th scope="col">地域</th><th scope="col">お店</th><th scope="col">取り扱い</th></tr></thead>
@@ -466,13 +488,22 @@
       </div>
     </div>
 
+  </div>
+</section>
+
+</main>
+
+<div class="dusk">
+<img class="dusk-img" src="assets/img/window-dusk.webp" alt="" width="1536" height="1024" loading="lazy">
+<section class="coda" aria-label="このページのメロディ">
+  <div class="staff-bg staff-bg--coda" aria-hidden="true"><i></i></div>
+  <div class="wrap">
     <div class="melody">
       <p>スクロールしてきた見出しの音を、順番に鳴らすと……</p>
       <button type="button" id="melodyBtn" class="melody-btn"><span class="pegs" aria-hidden="true"><i data-n="0"></i><i data-n="2"></i><i data-n="3"></i><i data-n="4"></i><i data-n="3"></i><i data-n="2"></i><i data-n="1"></i><i data-n="5"></i></span>このページのメロディを鳴らす</button>
     </div>
   </div>
 </section>
-</main>
 
 <footer class="footer">
   <div class="wrap foot-in">
@@ -483,6 +514,7 @@
     <p class="foot-note">※ 架空のブランドによるデザインサンプルです。商品・店舗・人物はすべて架空のものです。</p>
   </div>
 </footer>
+</div>
 
 <script src="js/main.js" defer></script>
 </body>

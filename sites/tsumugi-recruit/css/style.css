@@ -1,20 +1,23 @@
 /* 税理士法人 つむぎ相続 採用サイト — 一本の藍の糸が、ページを縫う */
 :root{
-  --paper:#f4efe4; --paper2:#ece5d5; --paper3:#e3dac6;
-  --ink:#17203d; --ink2:#36405f; --muted:#5d6580;
-  --ai:#2b3f92; --ai2:#5068bd; --ai-soft:#dfe3f0;
-  --line:#cdc3ad; --shu:#b4432b;
+  --paper:#e3eaf0; --paper2:#d3e0e7; --paper3:#c2d4de;
+  --sheet:#f6f9fb;
+  --ink:#14213d; --ink2:#2f3d5c; --muted:#4f5f78;
+  --ai:#24407f; --ai2:#4d6fa8; --ai-soft:#cfdbea;
+  --kame:#d3e1e7; --asagi:#8fb6c6; --hanada:#3d6d8c; --kon:#1c2f55; --kachi:#121a2c;
+  --line:#a8bacb; --shu:#b4432b;
   --min:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --sans:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --sans:"BIZ UDPMincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --gut:clamp(30px,7vw,112px);
   --lane:calc(var(--gut)*.45);
+  --washi:url("../assets/img/washi-light.webp");
+  --washi2:url("../assets/img/washi.webp");
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;letter-spacing:.03em;font-feature-settings:"palt" 0;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{margin:0;background:var(--paper) var(--washi) 0 0/1664px auto;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.9;letter-spacing:.03em;font-feature-settings:"palt" 0;overflow-x:hidden}
+/* 地紋のノイズは廃止。地は楮紙の写真で出す */
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -31,7 +34,7 @@ ol,ul{list-style:none}
 
 /* ---------- header ---------- */
 .hd{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(18px,3.4vw,48px);transition:background .3s,box-shadow .3s,padding .3s}
-.hd.is-scrolled{background:rgba(244,239,228,.94);box-shadow:0 1px 0 var(--line);padding-top:10px;padding-bottom:10px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hd.is-scrolled{background:rgba(227,234,240,.95);box-shadow:0 1px 0 var(--line);padding-top:10px;padding-bottom:10px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
 .logo-seal{display:inline-grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--shu);color:var(--shu);font-family:var(--min);font-weight:800;font-size:19px;border-radius:5px;line-height:1;transform:rotate(-4deg);flex:none}
 .logo-txt{font-family:var(--min);font-weight:700;font-size:19px;letter-spacing:.1em;line-height:1.25}
@@ -135,7 +138,7 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
 
 /* ---------- 数字（明細書） ---------- */
 .numbers{background:var(--paper2)}
-.ledger{border:1.5px solid var(--ink);background:#fbf8f1;position:relative}
+.ledger{border:1.5px solid var(--ink);background:var(--sheet);position:relative}
 .ledger::before{content:"相続税申告書 第十一表の考え方で";position:absolute;right:0;top:-30px;background:var(--paper2);padding:0 10px;font-size:12px;letter-spacing:.12em;color:var(--muted)}
 .ledger-hd{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--ink);font-size:12px;letter-spacing:.2em;color:var(--muted)}
 .ledger-hd span{padding:9px 22px}
@@ -180,7 +183,7 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
 .people-tabs b{display:block;font-family:var(--min);font-size:18px;letter-spacing:.1em;color:inherit}
 .people-tabs small{font-size:12px;letter-spacing:.04em;opacity:.8}
 .people-tabs button[aria-selected="true"]{color:#fff}
-.people-tabs button[aria-selected="true"] img{filter:none;box-shadow:0 0 0 2px #f4efe4}
+.people-tabs button[aria-selected="true"] img{filter:none;box-shadow:0 0 0 2px #fff}
 .people-tabs button:hover img{filter:grayscale(.3)}
 .person{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
 .person[hidden]{display:none}
@@ -281,8 +284,8 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
 .guide-tabs{display:flex;gap:0;border-bottom:1.5px solid var(--ink)}
 .guide-tabs button{background:none;border:0;padding:14px 30px 12px;font-family:var(--min);font-weight:700;font-size:21px;letter-spacing:.08em;cursor:pointer;color:var(--muted);position:relative;border:1.5px solid transparent;border-bottom:0;margin-bottom:-1.5px}
 .guide-tabs button small{font-family:var(--sans);font-size:12px;margin-left:8px;color:var(--shu)}
-.guide-tabs button[aria-selected="true"]{color:var(--ink);background:#fbf8f1;border-color:var(--ink)}
-.guide-panel{background:#fbf8f1;border:1.5px solid var(--ink);border-top:0}
+.guide-tabs button[aria-selected="true"]{color:var(--ink);background:var(--sheet);border-color:var(--ink)}
+.guide-panel{background:var(--sheet);border:1.5px solid var(--ink);border-top:0}
 .guide-table{width:100%;border-collapse:collapse}
 .guide-table th,.guide-table td{text-align:left;vertical-align:top;padding:20px 28px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.9}
 .guide-table tr:last-child>*{border-bottom:0}
@@ -293,7 +296,7 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
 .entry-ph{margin-top:36px}
 .entry-ph img{width:100%;aspect-ratio:3/2;object-fit:cover}
 .entry-contact{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.9;color:var(--muted)}
-.form{background:#fbf8f1;border:1.5px solid var(--ink);padding:clamp(24px,3.4vw,44px);display:grid;gap:22px}
+.form{background:var(--sheet);border:1.5px solid var(--ink);padding:clamp(24px,3.4vw,44px);display:grid;gap:22px}
 .form fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 .form legend{font-weight:700;font-size:13.5px;letter-spacing:.1em;margin-bottom:10px;padding:0}
 .req{font-size:10.5px;color:#fff;background:var(--shu);padding:1px 6px;margin-left:8px;letter-spacing:.08em;border-radius:2px;vertical-align:2px;font-weight:700}
@@ -554,3 +557,271 @@ figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;letter-spacing:.0
 }
 .person-meta span{display:inline-block;margin-right:1.2em}
 .person-meta span:last-child{margin-right:0}
+
+/* =====================================================================
+   第2弾：藍の糸・楮紙・書類・北窓の光（背景を「世界」に）
+   ===================================================================== */
+:root{--bleed:max(var(--gut),(100vw - 1180px) / 2)}
+.thread-halo{fill:none;stroke:rgba(240,245,248,.8);stroke-width:4.5;stroke-linecap:round}
+.thread-branch.is-light,.thread-stitch.is-light{stroke:#cfe0ea}
+.thread-branch-end.is-light{fill:#cfe0ea}
+
+/* ---- FV：左は北窓の事務所、右は楮紙の上の相続関係図 ---- */
+.fv{background:transparent}
+.fv-photo{position:absolute;left:0;top:0;bottom:0;width:48%;margin:0;z-index:0;overflow:hidden;background:var(--kon)}
+.fv-photo img{width:100%;height:100%;object-fit:cover;object-position:38% 30%;transform:scale(1.04);animation:fvph 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes fvph{to{transform:none}}
+.fv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(236,242,246,.55) 0,rgba(236,242,246,0) 13%,rgba(14,24,48,0) 34%,rgba(14,24,48,.72) 56%,rgba(12,21,42,.93) 100%)}
+.fv-photo::before{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;z-index:1;background:repeating-linear-gradient(180deg,var(--ai) 0 9px,transparent 9px 16px);opacity:.9}
+.fv-inner{top:auto;bottom:96px;transform:none;width:min(560px,40vw);color:#fff}
+.fv-kicker{color:#bcd3e0}
+.fv-title{color:#fff;font-size:clamp(34px,3.6vw,54px);margin:16px 0 20px}
+.fv-title em{color:#a9cde3}
+.fv-title em::after{background:#a9cde3}
+.fv-lead{color:#dbe5ec;font-size:14.5px;line-height:2}
+.fv-jobs{border-top-color:rgba(255,255,255,.35);margin-top:24px}
+.fv-jobs a{background:rgba(12,22,44,.4);border-bottom-color:rgba(255,255,255,.35);color:#fff}
+.fv-jobs a+a{border-left-color:rgba(255,255,255,.35)}
+.fv-jobs small{color:#bcd0dc}
+.fv-jobs i{border-color:#fff}
+.fv-jobs i::before{border-color:#fff}
+.fv-jobs a:hover i{background:#fff}
+.fv-jobs a:hover i::before{border-color:var(--ink)}
+.fv-stats{color:#bcd0dc;bottom:28px}
+.fv-stats b{color:#fff}
+.fv-stats span+span::before{color:rgba(255,255,255,.3)}
+
+/* ---- 写真に重ねる見出し ---- */
+.sec-hd--photo{max-width:620px;margin-bottom:0}
+.sec-hd--photo .sec-label{color:#c4d8e4}
+.sec-hd--photo .sec-label::before{background:#c4d8e4}
+.sec-hd--photo .sec-title{color:#fff;font-size:clamp(40px,5vw,74px);line-height:1.38}
+.sec-hd--photo .sec-lead{color:#dfe8ee;max-width:560px}
+.work-hero,.env-hero,.entry-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;background:var(--kon)}
+.work-hero-bg,.env-hero-bg,.entry-hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.work-hero::after,.env-hero::after{content:"";position:absolute;inset:0;pointer-events:none}
+.work-hero .wrap,.env-hero .wrap,.entry-hero .wrap{z-index:1;width:calc(100% - var(--gut)*2)}
+
+/* ---- 仕事の流れ ---- */
+.work{padding-top:0;padding-bottom:0}
+.work-hero{min-height:min(60vw,780px);padding:clamp(140px,14vw,210px) 0 clamp(64px,7vw,110px)}
+.work-hero-bg{object-position:70% 50%}
+.work-hero::after{background:linear-gradient(90deg,rgba(11,20,40,.88) 0,rgba(11,20,40,.66) 36%,rgba(11,20,40,.08) 68%,rgba(11,20,40,0) 100%)}
+.work-hero .wrap{display:block}
+.work-hero+.wrap{display:block;padding-top:150px}
+.work .work-ph{position:absolute;right:0;top:-230px;width:min(380px,30vw);margin:0;z-index:3;background:var(--sheet);padding:10px 10px 4px;box-shadow:8px 8px 0 rgba(20,33,61,.18)}
+.work .work-ph figcaption{margin-top:6px;padding:0 4px 6px}
+.work-wide{position:relative;margin:clamp(80px,8vw,120px) 0 0}
+.work-wide img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:50% 62%}
+.work-wide figcaption{position:absolute;left:var(--bleed);bottom:clamp(22px,3vw,40px);margin:0;color:#fff;font-size:14px;line-height:1.8;max-width:420px;padding:14px 18px;background:rgba(11,20,40,.62);border-left:3px solid #a9cde3}
+.work-wide figcaption b{display:block;font-family:var(--min);font-size:19px;letter-spacing:.1em}
+.flow-axis i{background:var(--sheet)}
+
+/* ---- 数字：藍染めの布の上に、申告書の用紙 ---- */
+.numbers{background:var(--kon) url("../assets/img/ai-cloth.webp") center/cover;color:#fff}
+.numbers::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,38,.35),rgba(10,18,38,.1) 40%,rgba(10,18,38,.4))}
+.numbers .wrap{z-index:1}
+.numbers .sec-label{color:#c4d8e4}.numbers .sec-label::before{background:#c4d8e4}
+.numbers .sec-title{color:#fff}
+.numbers .sec-hd--form .sec-lead{color:#cbd9e3}
+.numbers .ledger{color:var(--ink);background:var(--sheet);box-shadow:12px 12px 0 rgba(4,10,24,.35)}
+.ledger::before{background:none;color:#cbd9e3}
+.lr--big{background:linear-gradient(90deg,transparent,rgba(36,64,127,.07))}
+
+/* ---- 職種：甕覗きの楮紙、写真を裁ち落として重ねる ---- */
+.jobs{background:var(--kame) var(--washi2) 0 0/1664px auto}
+.sec-hd--wide{max-width:none}
+.sec-hd--wide .sec-title{font-size:clamp(34px,4.3vw,64px);white-space:nowrap;line-height:1.35}
+.sec-hd--wide .sec-lead{max-width:600px;margin-left:auto;margin-top:28px}
+br.sp{display:none}
+.jobs-grid{gap:0 28px}
+.jobs-ph--a{grid-column:1/9;grid-row:1;margin-left:calc(-1 * var(--bleed))}
+.jobs-ph--a img{aspect-ratio:16/10}
+.jobs-ph--a figcaption{padding-left:var(--bleed)}
+.jobs-ph--b{grid-column:8/13;grid-row:1;align-self:end;z-index:2;transform:translateY(70px);background:var(--sheet);padding:10px 10px 4px;box-shadow:10px 10px 0 rgba(20,33,61,.16)}
+.jobs-ph--b figcaption{margin-top:6px;padding:0 4px 6px}
+.jobs-table{margin-top:120px;background:rgba(246,249,251,.86)}
+.jobs-table th:first-child,.jobs-table td:first-child{padding-left:22px}
+.jobs-table thead th:first-child{padding-left:22px}
+
+/* ---- 人：白い壁の事務所、人物を大きく ---- */
+.people{background:var(--sheet);color:var(--ink);overflow:hidden}
+.people .sec-label{color:var(--ai)}.people .sec-label::before{background:var(--ai)}
+.people .sec-lead{color:var(--ink2)}
+.people-ui{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px}
+.people-tabs{grid-column:2;grid-row:1;flex-direction:row;gap:22px;overflow:visible;padding:0}
+.people-tabs::before{left:30px;right:30px;top:42px;bottom:auto;width:auto;height:1.5px;background:var(--ai2)}
+.people-tabs button{flex-direction:column;text-align:center;gap:8px;min-width:0;flex:1;color:var(--muted)}
+.people-tabs img{border-color:var(--sheet);box-shadow:0 0 0 1.5px var(--ai2)}
+.people-tabs button[aria-selected="true"]{color:var(--ink)}
+.people-tabs button[aria-selected="true"] img{box-shadow:0 0 0 2px var(--ai)}
+.person{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;margin-top:-210px}
+.person-ph{margin-left:calc(-1 * var(--bleed))}
+.person-ph img{aspect-ratio:4/5;object-position:50% 25%}
+.person-body{padding-top:230px}
+.person-meta{color:var(--ai)}
+.person-qa dt{color:var(--ai)}
+.person-qa dd{color:var(--ink2)}
+
+/* ---- 1日：白い壁に落ちる朝の窓の影 ---- */
+.day{overflow:hidden;background:#dde5ea}
+.day-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
+.day::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(236,242,246,.15) 0,rgba(236,242,246,.55) 38%,rgba(236,242,246,.86) 62%)}
+.day .wrap{z-index:1}
+.day-list li{color:var(--ink2)}
+.day-blk{background:rgba(207,219,234,.9)}
+
+/* ---- キャリア：藍は染め重ねるほど深くなる ---- */
+.career{background:var(--sheet);padding-top:0}
+.career-hero{position:relative;margin:0 0 clamp(64px,7vw,110px)}
+.career-hero img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 50%}
+.career-hero figcaption{position:absolute;right:var(--bleed);bottom:-14px;margin:0;font-family:var(--min);font-weight:700;font-size:clamp(17px,1.6vw,22px);letter-spacing:.14em;color:var(--ink);background:var(--sheet);padding:10px 22px}
+.steps{gap:0;margin-bottom:110px}
+.steps li{border-left:0;background:var(--dye);color:var(--dyeT,var(--ink));padding:26px 22px 26px}
+.steps li:nth-child(1){--dye:#dbe7ec}
+.steps li:nth-child(2){--dye:#a9c7d5}
+.steps li:nth-child(3){--dye:#5f8dab;--dyeT:#fff}
+.steps li:nth-child(4){--dye:#2c4a76;--dyeT:#fff}
+.steps li:nth-child(5){--dye:#141d33;--dyeT:#fff}
+.steps li::before,.steps li::after{display:none}
+.steps li .steps-t{color:inherit;opacity:.8}
+.steps li p:last-child{color:inherit;opacity:.92}
+.support-band{position:relative}
+.support-ph{margin-left:calc(-1 * var(--bleed))}
+.support-ph img{aspect-ratio:4/3}
+.support-ph figcaption{padding-left:var(--bleed)}
+.support{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+
+/* ---- 環境：執務室の全景 ---- */
+.env{padding-top:0;background:#edf1f3}
+.env-hero{min-height:min(52vw,720px);padding:clamp(140px,14vw,200px) 0 clamp(60px,6vw,96px);margin-bottom:clamp(64px,7vw,100px)}
+.env-hero-bg{object-position:50% 55%}
+.env-hero::after{background:linear-gradient(0deg,rgba(11,20,40,.9) 0,rgba(11,20,40,.55) 34%,rgba(11,20,40,0) 62%),linear-gradient(90deg,rgba(11,20,40,.45),rgba(11,20,40,0) 55%)}
+.env-top{grid-template-columns:1fr;margin-bottom:0}
+.env-top .ot{padding-bottom:34px}
+.env-top .ot-chart{height:260px}
+.ot-bar{background:#bcd0de}
+.env-ph{margin-left:calc(-1 * var(--bleed))}
+.env-ph figcaption{padding-left:var(--bleed)}
+
+/* ---- 質問：楮紙（読み物なので写真は置かない） ---- */
+.faq{background:transparent}
+
+/* ---- 選考：白木綿の並縫い ---- */
+.select{overflow:hidden;background:#eef2f4}
+.select-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.select::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(242,246,248,.92) 0,rgba(242,246,248,.7) 55%,rgba(242,246,248,.35) 100%)}
+.select .wrap{z-index:1}
+.sel-n{background:var(--sheet)}
+
+/* ---- 募集要項 ---- */
+.guide{background:var(--kame) var(--washi2) 0 0/1664px auto}
+
+/* ---- エントリー：和紙を横切る糸と針 ---- */
+.entry{padding-top:0}
+.entry-hero{min-height:min(44vw,600px);align-items:center;background:var(--paper);margin-bottom:clamp(56px,6vw,90px);padding:120px 0 60px}
+.entry-hero-bg{object-position:70% 50%}
+.entry-hero .sec-title{font-size:clamp(40px,5vw,74px);line-height:1.4}
+.entry .sec-hd{display:block;margin-bottom:0;max-width:none}
+.entry-side .sec-lead{margin-top:0}
+.entry-wrap{align-items:start}
+
+/* ---- フッター：淡い雪花絞りの布 ---- */
+.ft{background:#c9dbe3 url("../assets/img/foot-shibori.webp") center/cover;color:var(--ink)}
+.ft-logo{color:var(--ink)}
+.ft-logo small{color:var(--ink2)}
+.ft-nav a:hover{color:var(--ai)}
+.ft-note{color:var(--ink2);border-top-color:rgba(20,33,61,.22)}
+.ft-copy{color:var(--ink2)}
+
+@media (max-width:1100px){
+  .people-ui{grid-template-columns:1fr}
+  .people-tabs{grid-column:1;overflow-x:auto}
+  .person{margin-top:0}
+  .person-body{padding-top:0}
+  .support{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  :root{--bleed:22px}
+  br.sp{display:inline}
+  .fv-photo{top:450px;width:100%}
+  .fv-photo::before{display:none}
+  .fv-photo img{object-position:30% 22%}
+  .fv-photo::after{background:linear-gradient(180deg,rgba(12,21,42,.62) 0,rgba(12,21,42,.8) 45%,rgba(12,21,42,.94) 100%)}
+  .fv-inner{width:auto;bottom:auto}
+  .fv-title{font-size:clamp(28px,8.2vw,34px)}
+  .fv-lead{font-size:13px}
+  .work-hero,.env-hero{min-height:0;padding:120px 0 44px}
+  .work-hero::after{background:linear-gradient(180deg,rgba(11,20,40,.45) 0,rgba(11,20,40,.85) 55%,rgba(11,20,40,.92))}
+  .sec-hd--photo .sec-title,.entry-hero .sec-title{font-size:clamp(30px,8.6vw,36px)}
+  .work-hero+.wrap{padding-top:0}
+  .work .work-ph{position:relative;top:auto;right:auto;width:84%;margin:-36px 0 36px auto}
+  .work-wide img{aspect-ratio:4/3}
+  .work-wide figcaption{position:static;max-width:none;margin:0;border-left:0}
+  .sec-hd--wide .sec-title{white-space:normal;font-size:clamp(27px,7.6vw,32px)}
+  .sec-hd--wide .sec-lead{margin-top:18px}
+  .jobs-ph--a{margin:0 -22px}
+  .jobs-ph--a figcaption{padding:0 22px}
+  .jobs-ph--b{grid-row:2;transform:none;width:78%;margin:-48px 0 0 auto}
+  .jobs-table{margin-top:28px;padding:0 14px}
+  .jobs-table th:first-child,.jobs-table td:first-child{padding-left:0}
+  .person-ph{margin:0 -22px}
+  .person-ph img{aspect-ratio:4/3}
+  .career-hero img{aspect-ratio:4/3}
+  .career-hero figcaption{right:22px;font-size:15px;padding:8px 14px}
+  .steps li{padding:20px 18px 22px}
+  .support-ph{margin:0 -22px}
+  .support-ph figcaption{padding:0 22px}
+  .env-hero{margin-bottom:56px}
+  .env-hero::after{background:linear-gradient(180deg,rgba(11,20,40,.35) 0,rgba(11,20,40,.85) 50%,rgba(11,20,40,.92))}
+  .env-ph{margin:0 -22px}
+  .env-ph figcaption{padding:0 22px}
+  .select::before{background:rgba(242,246,248,.84)}
+  .entry-hero{min-height:0;padding:110px 0 40px}
+  .entry-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(236,242,246,.82),rgba(236,242,246,.35))}
+}
+
+/* ---- 第2弾：調整 ---- */
+.fv-photo::after{background:linear-gradient(180deg,rgba(238,243,247,.78) 0,rgba(238,243,247,0) 12%,rgba(14,24,48,0) 24%,rgba(14,24,48,.5) 38%,rgba(14,24,48,.8) 54%,rgba(12,21,42,.93) 100%)}
+.fv-kicker,.fv-title,.fv-lead{text-shadow:0 1px 12px rgba(8,14,30,.45)}
+.people{background:transparent}
+.person{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.people-ui{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.select::before{background:rgba(242,246,248,.8)}
+.entry-hero .sec-hd--photo .sec-title{color:var(--ink)}
+.entry-hero .sec-hd--photo .sec-label{color:var(--ai)}
+.entry-hero .sec-hd--photo .sec-label::before{background:var(--ai)}
+.entry-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(236,242,246,.55),rgba(236,242,246,0) 50%)}
+.entry-side{position:sticky;top:110px}
+.ft::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(236,242,246,.55),rgba(236,242,246,.3))}
+.ft .wrap{z-index:1}
+.jobs figcaption,.career figcaption,.env-ph figcaption{color:var(--ink2)}
+@media (max-width:760px){.entry-side{position:static}}
+@media (max-width:1100px){
+  .people-ui,.person{grid-template-columns:1fr}
+  .people-tabs{grid-column:1;grid-row:auto}
+  .person{grid-row:auto;gap:28px}
+}
+@media (max-width:760px){
+  .people-tabs{flex-direction:row;overflow-x:auto;gap:6px;margin:0 -22px;padding:0 22px 6px}
+  .people-tabs button{min-width:84px;flex:0 0 auto}
+  .people-tabs::before{top:38px}
+  .jobs-ph--a,.jobs-ph--b{grid-column:1/-1}
+  .select::before{background:rgba(242,246,248,.88)}
+}
+@media (min-width:761px){
+  .hd .logo{transition:background .3s;padding:8px 14px 8px 10px;margin:-8px 0 -8px -10px}
+  .hd:not(.is-scrolled) .logo{background:rgba(238,243,247,.88)}
+}
+.select::before{background:rgba(242,246,248,.87)}
+.day::before{background:linear-gradient(180deg,rgba(236,242,246,.2) 0,rgba(236,242,246,.62) 36%,rgba(236,242,246,.9) 58%)}
+.entry-hero::after{background:linear-gradient(90deg,rgba(236,242,246,.75),rgba(236,242,246,.4) 45%,rgba(236,242,246,0) 65%)}
+@media (prefers-reduced-motion:reduce){.fv-photo img{animation:none;transform:none}}
+@media (max-width:760px){
+  .fv-photo::after{background:linear-gradient(180deg,rgba(12,21,42,.66) 0,rgba(12,21,42,.82) 45%,rgba(12,21,42,.94) 100%)}
+  .entry-hero::after{background:linear-gradient(90deg,rgba(236,242,246,.85),rgba(236,242,246,.5))}
+}
+.select::before,.day::before{z-index:1}
+.select .wrap,.day .wrap{z-index:2}
+.select::before{background:linear-gradient(180deg,rgba(242,246,248,.55) 0,rgba(242,246,248,.78) 40%,rgba(242,246,248,.8))}
+.day::before{background:linear-gradient(180deg,rgba(236,242,246,.1) 0,rgba(236,242,246,.45) 36%,rgba(236,242,246,.76) 58%)}
