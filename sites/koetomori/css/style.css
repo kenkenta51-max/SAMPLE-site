@@ -5,7 +5,7 @@
   --yellow:#ffd23f; --bis:#e3a95e; --bis-d:#b8772f; --bis-l:#f3d29b;
   --sky:#43c4e8; --green:#31b86b; --red:#f0544f; --purple:#8c5bc4;
   --hd:68px;
-  --dough:#e6c48f; --baked:#b8742f; --am:#bfe0f5; --pm:#f39a4e; --night:#1b2150; --mint:#a9dcc6; --aqua:#8fd3d0; --wall:#f4c63f; --kraft:#b88a58;
+  --dough:#e6c48f; --baked:#b8742f; --am:#bfe0f5; --pm:#f39a4e; --night:#1b2150; --mint:#a9dcc6; --aqua:#02b1d6; --wall:#f4c63f; --kraft:#b88a58;
   --disp:"Mochiy Pop One","Kosugi Maru",sans-serif;
   --body:"Kosugi Maru","Hiragino Maru Gothic ProN",sans-serif;
 }
@@ -209,7 +209,7 @@ ul,ol{list-style:none}
 .tbl-note{margin-top:18px;font-size:13px;color:var(--ink)}
 
 /* ---------- 安全：水色の背景紙の物撮りスタジオ ---------- */
-.safe{position:relative;padding:110px 0 110px;background:linear-gradient(180deg,#a6dedb 0%,var(--aqua) 60%,#7cc6c3 100%);border-top:4px solid var(--ink)}
+.safe{position:relative;padding:110px 0 110px;background:linear-gradient(180deg,#00a9cf 0%,var(--aqua) 55%,#00bade 100%);border-top:4px solid var(--ink)}
 .safe-head{display:grid;gap:18px;max-width:760px;margin-bottom:10px}
 .safe-head .h2{font-size:clamp(32px,4.2vw,64px)}
 .safe-head .lead{color:var(--ink)}
@@ -229,7 +229,7 @@ ul,ol{list-style:none}
 .nots{display:grid;grid-template-columns:auto 1fr;gap:14px 36px;align-items:center;margin-top:80px;padding:30px 36px;background:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink)}
 .nots-h{font-family:var(--disp);font-size:20px;color:var(--pink-d)}
 .nots ul{display:flex;flex-wrap:wrap;gap:10px}
-.nots li{padding:4px 14px;border:2px solid var(--ink);border-radius:999px;font-size:14px;background:#eaf7f6}
+.nots li{padding:4px 14px;border:2px solid var(--ink);border-radius:999px;font-size:14px;background:#e3f6fb}
 .nots s{text-decoration-thickness:3px;text-decoration-color:var(--pink)}
 .nots-p{grid-column:2;font-size:14.5px;color:var(--ink-2)}
 
