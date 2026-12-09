@@ -346,6 +346,8 @@
       const k = 1 - Math.exp(-raw * 9);
       shown = shown.map((v, i) => v + (current[i] - v) * k);
       const r = shown.map(Math.round); const d = 100 - r.reduce((a, b) => a + b, 0); r[r.indexOf(Math.max(...r))] += d;
+      // 表示の下限：丸めたあとで各色19%以上に。足りない分はいちばん多い色から借りる
+      for (let i = 0; i < 3; i++) if (r[i] < 19) { const m = r.indexOf(Math.max(...r)); r[m] -= 19 - r[i]; r[i] = 19; }
       r.forEach((v, i) => { nums[i].textContent = v; bars[i].style.transform = `scaleX(${v / 100})`; });
       word.textContent = describe(current.map(v => v / 10));
     }
