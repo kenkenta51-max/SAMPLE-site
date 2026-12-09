@@ -47,15 +47,15 @@
   const byId = Object.fromEntries(ALL.map(g => [g.id, g]));
 
   const STAFF = [
-    { name: '宵田', role: '店長', shelf: '物語と、夜ふかしの棚', count: 64, word: '夜の1時に始めて、気づいたら朝になっている物語を探しています。',
+    { name: '宵田', role: '店長', photo: 'staff-yoida', alt: '脚立のそばで、棚にゲームのパッケージを差していく店長の宵田', shelf: '物語と、夜ふかしの棚', count: 64, word: '夜の1時に始めて、気づいたら朝になっている物語を探しています。',
       av: ['..HHHH..', '.HHHHHH.', '.HFFFFH.', '.GGFFGG.', '.FFFFFF.', '..FMMF..', '..SSSS..', '.SSSSSS.', 'SSSSSSSS', 'SSSSSSSS'],
       pal: { H: '#201e1a', F: '#efc49b', G: '#201e1a', M: '#b5482c', S: '#2a4ba8' },
       picks: [['yofuka', '依頼人が全員うそをつく探偵もの。メモ帳を手元に置いて遊んでください。'], ['toudai', '嵐の夜に届く手紙を、灯台の明かりで読み解く。最後の1通で、声が出ました。'], ['noise', '森の音だけを頼りに道を探す。目を閉じたくなる、ふしぎな5時間。']] },
-    { name: '遊佐', role: 'アクション担当', shelf: 'アクションと、手に汗の棚', count: 88, word: 'うまくなっていくのが、自分の指でわかるゲームが好きです。',
+    { name: '遊佐', role: 'アクション担当', photo: 'staff-yusa', alt: '試遊台のブラウン管に向かって、コントローラーを握る遊佐', shelf: 'アクションと、手に汗の棚', count: 88, word: 'うまくなっていくのが、自分の指でわかるゲームが好きです。',
       av: ['..CCCC..', '.CCCCCCC', '.HFFFFH.', '.FEFFEF.', '.FFFFFF.', '..FMMF..', '..SSSS..', '.SSSSSS.', 'SSSSSSSS', 'SSSSSSSS'],
       pal: { C: '#d2401f', H: '#201e1a', F: '#e8b48a', E: '#201e1a', M: '#7a2e1c', S: '#e7ae36' },
       picks: [['bancho', 'ボタン2つだけの殴り合い。説明書を読まずに始められます。'], ['yuki', '天井から雪玉が降ってくる2人対戦。反射神経より、読み合いで勝てます。'], ['shuden', '終電までに家に着けるかを競うレース。閉店前によく遊んでいます。']] },
-    { name: '小森', role: 'のんびり担当', shelf: 'のんびりと、ふたり用の棚', count: 51, word: '勝ち負けより、隣の人と笑えたかどうかで選んでいます。',
+    { name: '小森', role: 'のんびり担当', photo: 'staff-komori', alt: 'レジカウンターで、黄色い値札にひとことを書く小森', shelf: 'のんびりと、ふたり用の棚', count: 51, word: '勝ち負けより、隣の人と笑えたかどうかで選んでいます。',
       av: ['..HHHH..', '.HHHHHH.', 'HHFFFFHH', 'HFEFFEFH', 'HFFFFFFH', 'HHFMMFHH', '..SSSS..', '.SSSSSS.', 'SSSSSSSS', 'SSSSSSSS'],
       pal: { H: '#6b4a32', F: '#f2cfa6', E: '#201e1a', M: '#b5482c', S: '#4c9f82' },
       picks: [['pocket', '手のひらサイズの宇宙を育てる。放っておいても星が増えていきます。'], ['sento', '銭湯の地下にダンジョン。湯上がりで体力が全回復するのが妙にうれしい。'], ['amayado', '雨がやむまでの間に遊ぶ2人用カード。ルールは5分で覚えられます。']] }
@@ -154,13 +154,14 @@
   /* ---------------- 店員の推し ---------------- */
   $('#staffList').innerHTML = STAFF.map(s => `
     <article class="st">
-      <div class="st-who">
+      <figure class="st-photo">
+        <img src="assets/img/${s.photo}.webp" alt="${s.alt}" width="1024" height="1536" loading="lazy" decoding="async">
         <div class="st-av">${avatarSVG(s.av, s.pal)}</div>
-        <div>
-          <h3 class="st-name">${s.name}<small>${s.role}</small></h3>
-          <p class="st-shelf">${s.shelf}</p>
-          <p class="st-count">今年遊んだ本数<b>${s.count}</b>本</p>
-        </div>
+      </figure>
+      <div class="st-who">
+        <h3 class="st-name">${s.name}<small>${s.role}</small></h3>
+        <p class="st-shelf">${s.shelf}</p>
+        <p class="st-count">今年遊んだ本数<b>${s.count}</b>本</p>
         <p class="st-word">${s.word}</p>
       </div>
       <ol class="st-picks">${s.picks.map(([id, why]) => { const g = byId[id]; return `
@@ -215,8 +216,8 @@
      ================================================================ */
   const fv = $('#fv'), cv = $('#fvCanvas'), ctx = cv.getContext('2d');
   const scrEl = $('#fvScreen'), spinesEl = $('#fvSpines'), tagEl = $('#fvTag'), railInfo = $('#railInfo');
-  const SCREEN_BG = '#171b1c';
-  const FILL = ['#cdb995', '#bfa77f', '#3e5a50', '#efe6d3', '#8a7356', '#d9c9a8', '#2b2925', '#a8bcb0'];
+  const SCREEN_BG = '#0b1112';
+  const FILL = ['#3b4a52', '#26343a', '#4f6b73', '#c9d4d2', '#1d2a44', '#7a2f25', '#2b2925', '#8fa8a6', '#5a5f3a', '#d9c27a'];
   let W = 0, H = 0, dpr = 1, mobile = false;
   let S = { x: 0, y: 0, w: 0, h: 0 }, GW = 80, GH = 50, cell = 6;
   let board = 0, spines = [], cur = null, prev = null;
@@ -250,10 +251,10 @@
       const chars = [...s.game.title.replace('10', '①')], avail = h - w * .55 - (mobile ? 6 : w * .62 + 10);
       const fs = Math.floor(Math.min(w * (mobile ? .46 : .42), avail / (chars.length * 1.08 + .3)));
       o.fillStyle = s.t; o.textAlign = 'center'; o.textBaseline = 'middle';
-      o.font = `${fs}px "DotGothic16","Zen Kaku Gothic New",sans-serif`;
+      o.font = `${fs}px "DotGothic16","IBM Plex Sans JP",sans-serif`;
       let y = 1.5 + w * .55 + fs * .95;
       chars.forEach(ch => {
-        if (ch === '①') { o.font = `${Math.round(fs * .62)}px "DotGothic16",sans-serif`; o.fillText('10', w / 2, y); o.font = `${fs}px "DotGothic16","Zen Kaku Gothic New",sans-serif`; }
+        if (ch === '①') { o.font = `${Math.round(fs * .62)}px "DotGothic16",sans-serif`; o.fillText('10', w / 2, y); o.font = `${fs}px "DotGothic16","IBM Plex Sans JP",sans-serif`; }
         else o.fillText(ch, w / 2, y);
         y += fs * 1.08;
       });
@@ -420,9 +421,9 @@
   }
   function drawShelf(now) {
     // 棚板
-    ctx.fillStyle = '#201e1a'; ctx.fillRect(0, board, W, mobile ? 12 : 16);
-    ctx.fillStyle = '#3e5a50'; ctx.fillRect(0, board + 2, W, mobile ? 8 : 11);
-    ctx.fillStyle = 'rgba(243,238,227,.25)'; ctx.fillRect(0, board + 2, W, 2);
+    ctx.fillStyle = '#050808'; ctx.fillRect(0, board, W, mobile ? 12 : 16);
+    ctx.fillStyle = '#56656a'; ctx.fillRect(0, board + 2, W, mobile ? 8 : 11);
+    ctx.fillStyle = 'rgba(230,239,236,.55)'; ctx.fillRect(0, board + 2, W, 2);
     const intro = now - t0;
     for (const s of spines) {
       // 差し込み（読み込み時）
@@ -437,10 +438,10 @@
         // 空いたスロット（影だけ）
         const sh = s.h * .96;
         ctx.save(); ctx.translate(s.x + s.w, board); if (s.lean > .001) ctx.rotate(s.lean);
-        ctx.fillStyle = 'rgba(32,30,26,.1)'; ctx.fillRect(-s.w, -sh, s.w, sh);
-        ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(32,30,26,.55)'; ctx.lineWidth = 1.5; ctx.strokeRect(-s.w + 1, -sh + 1, s.w - 2, sh - 2); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(-s.w, -sh, s.w, sh);
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(230,239,236,.6)'; ctx.lineWidth = 1.5; ctx.strokeRect(-s.w + 1, -sh + 1, s.w - 2, sh - 2); ctx.setLineDash([]);
         if (s === cur && !s.returning && s.lean < .05) {
-          const fs = Math.min(15, s.w * .36); ctx.font = `${fs}px "DotGothic16",monospace`; ctx.fillStyle = '#d2401f'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          const fs = Math.min(15, s.w * .36); ctx.font = `${fs}px "DotGothic16",monospace`; ctx.fillStyle = '#f2d13c'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.globalAlpha = 1 - s.lean / .05;
           ['試', '遊', '中'].forEach((ch, j) => ctx.fillText(ch, -s.w / 2, -sh * .5 + (j - 1) * fs * 1.25));
           ctx.fillText('▲', -s.w / 2, -sh + fs * 1.2); ctx.globalAlpha = 1;
@@ -449,6 +450,7 @@
         continue;
       }
       if (s.drop > 0) { y -= s.drop; s.drop *= .82; if (s.drop < .3) s.drop = 0; }
+      if (!s.cnv || !s.cnv.width || !s.cnv.height) continue;
       ctx.globalAlpha = a;
       if (s.lean > .001) {
         ctx.save(); ctx.translate(s.x + s.w, board); ctx.rotate(s.lean); ctx.drawImage(s.cnv, -s.w, y - board, s.w, s.h); ctx.restore();
@@ -472,6 +474,7 @@
   const pixC = document.createElement('canvas'), pixX = pixC.getContext('2d');
   function drawImagePix(g, cols) {
     const im = imgs[g.id];
+    if (!S.w || !S.h || !cols || !im.naturalWidth) return;
     if (cols >= GW * 8) { ctx.imageSmoothingEnabled = true; ctx.drawImage(im, S.x, S.y, S.w, S.h); return; }
     const rows = Math.max(2, Math.round(cols * S.h / S.w));
     pixC.width = cols; pixC.height = rows; pixX.imageSmoothingEnabled = true; pixX.drawImage(im, 0, 0, cols, rows);
