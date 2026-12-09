@@ -825,3 +825,145 @@ br.sp{display:none}
 .select .wrap,.day .wrap{z-index:2}
 .select::before{background:linear-gradient(180deg,rgba(242,246,248,.55) 0,rgba(242,246,248,.78) 40%,rgba(242,246,248,.8))}
 .day::before{background:linear-gradient(180deg,rgba(236,242,246,.1) 0,rgba(236,242,246,.45) 36%,rgba(236,242,246,.76) 58%)}
+
+/* =====================================================================
+   第2弾・レビュー対応
+   ===================================================================== */
+/* 紙・藍・朱のコントラストを強める */
+:root{--ink:#0f1a33;--ink2:#26324d}
+.lr--big dd b{color:var(--shu)}
+.sec-title--num .num{color:var(--shu)}
+.fv-title em{color:#b9d6ea}
+
+/* FV：ロゴの白板をやめ、写真の上端を暗く締めて白抜き */
+@media (min-width:761px){
+  .hd .logo{padding:0;margin:0;background:none!important}
+  .hd:not(.is-scrolled) .logo-txt{color:#fff;text-shadow:0 1px 8px rgba(6,12,28,.5)}
+  .hd:not(.is-scrolled) .logo-txt small{color:#d3e1ea}
+  .hd:not(.is-scrolled) .logo-txt i{color:#b9d6ea}
+  .hd:not(.is-scrolled) .logo-seal{background:#f6f9fb}
+  .fv-photo::after{background:linear-gradient(180deg,rgba(10,18,36,.62) 0,rgba(10,18,36,0) 14%,rgba(14,24,48,0) 24%,rgba(14,24,48,.5) 38%,rgba(14,24,48,.8) 54%,rgba(12,21,42,.93) 100%)}
+}
+
+/* 見出しの型：積み上げ（数字・選考） */
+.sec-hd--stack{display:block;max-width:none}
+.sec-hd--stack .sec-title{white-space:nowrap}
+.sec-hd--stack .sec-lead{max-width:640px;margin:22px 0 0 auto}
+.numbers .sec-hd--stack .sec-title{font-size:clamp(34px,4.6vw,66px)}
+.select .sec-hd--stack .sec-title--num{justify-content:flex-start}
+
+/* 職種：面談室の全面写真 */
+.jobs{background:var(--kon);overflow:hidden}
+.jobs-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;z-index:0}
+.jobs::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,18,38,.72) 0,rgba(10,18,38,.35) 22%,rgba(10,18,38,.2) 34%,rgba(10,18,38,.82) 52%,rgba(10,18,38,.92) 100%)}
+.jobs .wrap{z-index:2}
+.jobs .sec-label{color:#c4d8e4}.jobs .sec-label::before{background:#c4d8e4}
+.jobs .sec-title{color:#fff;text-shadow:0 2px 16px rgba(6,12,28,.4)}
+.jobs .sec-lead{color:#e3ebf1;text-shadow:0 1px 10px rgba(6,12,28,.6)}
+.jobs-grid{grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(180px,22vw,320px)}
+.jobs-cap{grid-column:1/8;grid-row:1;align-self:end;color:#d7e2ea;font-size:13px;letter-spacing:.06em;padding-left:14px;border-left:2px solid #b9d6ea;margin-bottom:24px}
+.jobs-ph--b{grid-column:8/13;grid-row:1;transform:none}
+.jobs-ph--b figcaption{color:var(--ink2)}
+.jobs-table{background:var(--sheet);margin-top:56px}
+
+/* 人：白い壁に窓の影、縦組みの見出し */
+.people{background:#e9eef1}
+.people-bg{position:absolute;left:0;top:0;width:100%;height:70%;object-fit:cover;object-position:50% 40%;z-index:0}
+.people::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;z-index:1;background:linear-gradient(180deg,rgba(233,238,241,0) 50%,#e9eef1)}
+.people .wrap{z-index:2}
+.sec-hd--tate2{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:0 48px}
+.sec-hd--tate2>div{display:grid;grid-template-columns:auto;gap:0}
+.sec-hd--tate2 .sec-title{writing-mode:vertical-rl;font-size:clamp(32px,3.2vw,46px);line-height:1.7;letter-spacing:.14em}
+.sec-hd--tate2 .sec-lead{align-self:end;max-width:460px;padding:14px 18px;background:rgba(246,249,251,.86)}
+.person{margin-top:-120px}
+.person-body{padding-top:150px}
+
+/* 1日：朝の執務室 */
+.day-bg{object-position:50% 45%}
+.day::before{background:linear-gradient(180deg,rgba(236,242,246,.25) 0,rgba(236,242,246,.55) 30%,rgba(236,242,246,.86) 52%,rgba(236,242,246,.9) 100%)}
+
+/* キャリア：下半分は白い壁に落ちる窓の影 */
+.career{padding-bottom:0}
+.support-band{background:#e7edf0 url("../assets/img/wall-window.webp") center 30%/cover;padding:clamp(80px,8vw,120px) 0}
+.support-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(236,242,246,0) 0,rgba(236,242,246,.35) 45%,rgba(236,242,246,.82) 58%)}
+.support-band .wrap{z-index:1}
+.steps{margin-bottom:0}
+.career .steps{margin-bottom:clamp(70px,7vw,100px)}
+
+/* 環境：書庫の写真、下半分は申告書の用紙 */
+.env{background:#f1f4f6 url("../assets/img/ledger.webp") 0 0/1200px auto}
+.env-hero-bg{object-position:50% 40%}
+.env-hero::after{background:linear-gradient(90deg,rgba(11,20,40,.88) 0,rgba(11,20,40,.6) 40%,rgba(11,20,40,.05) 75%),linear-gradient(0deg,rgba(11,20,40,.5),rgba(11,20,40,0) 40%)}
+.env-hero-cap{position:absolute;right:var(--bleed);bottom:22px;z-index:1;margin:0;font-size:12.5px;color:#e3ebf1;max-width:280px;line-height:1.7;text-shadow:0 1px 8px rgba(6,12,28,.7)}
+.env-grid{grid-template-columns:1fr;margin-top:40px}
+.env-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;background:rgba(246,249,251,.9);padding:8px 28px 20px}
+.env-list>div:first-child,.env-list>div:nth-child(2){border-top:1.5px solid var(--ink)}
+.env-top .ot{background:rgba(246,249,251,.9);padding:26px 28px 44px}
+
+/* 質問：夜の書庫 */
+.faq{background:#0d1528;color:#fff;overflow:hidden}
+.faq-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;z-index:0}
+.faq::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,14,30,.55) 0,rgba(8,14,30,.78) 40%,rgba(8,14,30,.9) 100%)}
+.faq .wrap{z-index:2}
+.faq .sec-label{color:#c4d8e4}.faq .sec-label::before{background:#c4d8e4}
+.faq .sec-title{color:#fff}
+.faq .sec-lead{color:#d3dfe8}
+.faq-list details{border-bottom-color:rgba(255,255,255,.2)}
+.faq-list details:first-child{border-top-color:rgba(255,255,255,.6)}
+.faq-list summary{color:#fff}
+.faq-list summary::before{color:#b9d6ea}
+.faq-list summary::after{background:linear-gradient(#fff,#fff) center/14px 1.5px no-repeat,linear-gradient(#fff,#fff) center/1.5px 14px no-repeat}
+.faq-list details p{color:#d9e3ea}
+.faq-list details p::before{color:#f08a6e}
+
+/* 募集要項：申告書の用紙 */
+.guide{background:#f1f4f6 url("../assets/img/ledger.webp") 0 0/1400px auto}
+.guide-tabs button[aria-selected="true"]{background:#fff}
+.guide-panel{background:#fff}
+
+/* エントリー：藍の布の上に申込用紙 */
+.entry{padding-bottom:0}
+.entry-hero{margin-bottom:0}
+.entry-low{position:relative;background:var(--kon) url("../assets/img/ai-cloth.webp") center/cover;padding:clamp(72px,7vw,110px) 0 clamp(90px,9vw,130px);color:#fff}
+.entry-low::before{content:"";position:absolute;inset:0;background:rgba(8,16,34,.45)}
+.entry-low .wrap{z-index:1}
+.entry-side .sec-lead{color:#e3ebf1}
+.entry-contact{color:#c9d6e0;border-top-color:rgba(255,255,255,.3)}
+.entry-spool{margin-top:34px;max-width:300px}
+.entry-spool img{width:100%;aspect-ratio:4/5;object-fit:cover;border:8px solid var(--sheet)}
+.entry-spool figcaption{color:#d3dfe8;font-family:var(--min);font-size:15px;letter-spacing:.12em}
+.entry .form{color:var(--ink);box-shadow:12px 12px 0 rgba(4,10,24,.35)}
+
+@media (max-width:1100px){
+  .env-list{grid-template-columns:1fr}
+  .env-list>div:nth-child(2){border-top:0}
+}
+@media (max-width:760px){
+  .sec-hd--stack .sec-title{white-space:normal}
+  .numbers .sec-hd--stack .sec-title{font-size:clamp(26px,7.4vw,32px)}
+  .sec-hd--stack .sec-lead{margin:18px 0 0}
+  .jobs-grid{margin-top:200px}
+  .jobs-cap{grid-column:1/-1;margin-bottom:16px}
+  .jobs-ph--b{grid-column:1/-1;grid-row:2;width:84%;margin:0 0 0 auto}
+  .jobs-table{padding:0 14px}
+  .people-bg,.people::before{height:44%}
+  .sec-hd--tate2{grid-template-columns:auto minmax(0,1fr);gap:0 18px}
+  .sec-hd--tate2 .sec-title{font-size:26px}
+  .sec-hd--tate2 .sec-lead{font-size:13.5px;padding:10px 12px}
+  .person{margin-top:0}.person-body{padding-top:0}
+  .support-band::before{background:rgba(236,242,246,.8)}
+  .env-hero-cap{position:static;padding:14px 0 0;max-width:none}
+  .env-list{padding:4px 16px 14px}
+  .env-top .ot{padding:20px 14px 40px}
+  .faq::before{background:rgba(8,14,30,.82)}
+  .entry-spool{max-width:220px}
+  .entry-hero-bg{object-position:100% 50%}
+  /* FV：写真を帯で見せ、その下に見出し */
+  .fv-canvas{height:400px}
+  .fv-hint{top:374px}
+  .fv-photo{top:400px;bottom:0;background:var(--kon)}
+  .fv-photo img{height:250px;object-position:30% 26%;animation:none;transform:none}
+  .fv-photo::after{background:linear-gradient(180deg,rgba(12,21,42,0) 0,rgba(12,21,42,0) 150px,rgba(28,47,85,1) 250px)}
+  .fv-inner{padding-top:612px}
+}
+@media (max-width:760px){.env-hero-cap{display:none}}

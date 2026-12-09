@@ -451,8 +451,6 @@ button{background:none;border:0;padding:0;cursor:pointer}
   .tl-time{top:-14px;background:#a49a7c}
   .diag-mirror{grid-template-columns:minmax(0,1fr)}
   .arch--diag{width:min(340px,100%);margin:0 auto}
-  .fv-bar{width:min(520px,50vw)}
-  .fv-photo img{object-position:74% 40%}
   .pal-body{grid-template-columns:1fr}
   .pal-lead{grid-row:auto}
   .pal-note{grid-column:auto}
@@ -502,7 +500,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
   .header-reserve{display:none}
 
   .fv{min-height:640px;max-height:none;background:var(--plaster) var(--tex) center/900px auto}
-  .fv-photo img{bottom:auto;height:calc(100% - 196px);object-position:50% 100%;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+  .fv-photo img{top:168px;bottom:auto;height:calc(100% - 168px - 200px);object-position:63% 45%;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 92%,transparent)}
   .fv-inner{width:auto;inset:0 16px}
   .fv-title{left:0;top:74px;writing-mode:horizontal-tb;font-size:27px;letter-spacing:.12em;line-height:1.6}
   .fv-title span:nth-child(2){padding:0 0 0 1.2em}
@@ -628,3 +626,39 @@ button{background:none;border:0;padding:0;cursor:pointer}
 }
 
 .tcy{text-combine-upright:all}
+
+/* 761〜1100px：FVは左に漆喰の地（見出し・色見本・予約）、右に写真の縦パネル */
+@media (min-width:761px) and (max-width:1100px){
+  .fv{max-height:none;background:var(--plaster) var(--tex) center/1350px auto}
+  .fv-photo img{left:44%;width:56%;object-position:60% 45%}
+  .fv-inner{width:44%;margin:0;inset:0 auto 0 0;padding:0 clamp(24px,3.4vw,40px)}
+  .fv-title{position:absolute;left:clamp(24px,3.4vw,40px);top:clamp(96px,13vh,150px);writing-mode:horizontal-tb;font-size:clamp(30px,4vw,42px);letter-spacing:.12em;line-height:1.6}
+  .fv-title span:nth-child(2){padding:0 0 0 1em}
+  .fv-lead{display:block;writing-mode:horizontal-tb;left:clamp(24px,3.4vw,40px);right:clamp(24px,3.4vw,40px);top:calc(clamp(96px,13vh,150px) + 3.4em + clamp(30px,4vw,42px)*2.2);font-size:13px;line-height:2;letter-spacing:.06em;white-space:normal}
+  .fv-bar{left:clamp(24px,3.4vw,40px);right:clamp(24px,3.4vw,40px);width:auto;bottom:clamp(24px,4vh,48px);gap:14px}
+  .chips{gap:6px}
+  .chip{gap:0}
+  .chip span{display:none}
+  .chip i{height:34px}
+  .fv-cta{flex-direction:column;align-items:stretch;gap:2px}
+  .fv-cta .btn{padding:0 12px;font-size:13px;letter-spacing:.06em}
+  .fv-links{flex-wrap:wrap;gap:0 16px}
+  .fv-links a{font-size:12.5px}
+  .header{background:linear-gradient(90deg,rgba(211,214,204,.9) 44%,rgba(211,214,204,.4))}
+}
+@media (min-width:761px) and (max-width:1100px) and (max-height:820px){
+  .fv-lead{display:none}
+}
+@media (max-width:1000px){
+  .menu-grid{grid-template-columns:1fr}
+  .menu-title{writing-mode:horizontal-tb;border-right:0;border-bottom:3px double var(--ink);padding:0 0 18px}
+  .menu-title span+span{padding:0 0 0 .3em}
+  .menu-title span{display:inline}
+}
+@media (max-width:760px){
+  .fv-title{top:76px}
+  .reserve::before{background:rgba(14,16,18,.62)}
+  .reserve-head{padding-top:0}
+  .result{padding-left:72px}
+  .diag-swatch{width:52px}
+}
