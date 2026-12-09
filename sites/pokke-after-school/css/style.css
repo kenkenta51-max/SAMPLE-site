@@ -606,7 +606,8 @@ button,input,select,textarea{font:inherit;color:inherit}
   .sec{padding:96px 0}
   .about,.play,.place,.visit{padding-top:0!important}
   .wrap{padding:0 22px}
-  .scene{height:auto;min-height:0}
+  .scene{height:min(86vw,720px);min-height:500px}
+  .dp-a figcaption{max-width:52%}
   .about-grid,.staff-grid{grid-template-columns:22px 1fr 22px}
   .about-txt{grid-column:2;padding-right:0}
   .about-photo{grid-column:2/4;margin-top:40px}
@@ -654,7 +655,8 @@ button,input,select,textarea{font:inherit;color:inherit}
   .day-photos{grid-template-columns:repeat(12,1fr);margin-top:32px}
   .dp-a{grid-column:1/13;margin-right:-22px}
   .dp-a img{border-radius:4px 0 0 4px}
-  .dp-b{grid-column:4/13;grid-row:2;margin-top:-40px}
+  .dp-b{grid-column:4/13;grid-row:2;margin-top:18px}
+  .dp-a figcaption{max-width:none}
   .dp-b img{box-shadow:0 0 0 7px #fff,0 20px 30px -20px rgba(20,50,90,.6)}
   .day-photos figcaption{font-size:13px}
   .day .sec-lead{margin-top:36px}

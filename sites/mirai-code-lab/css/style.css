@@ -1002,3 +1002,29 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
 @media (prefers-reduced-motion:no-preference){.trial-cloud.c1{animation:cloud 40s linear infinite alternate}.trial-cloud.c2{animation:cloud 30s linear infinite alternate-reverse}}
 @keyframes cloud{to{translate:60px 0}}
 @media (max-width:900px){.trial-cloud.c2{display:none}.trial-cloud.c1{left:auto;right:-30px;top:20px;width:180px}}
+
+/* 641〜900px：FV右上の空きに作者の写真を置く */
+@media (min-width:641px) and (max-width:900px){
+  .ws{position:relative}
+  .fv-kid-sp{display:block;position:absolute;right:0;top:60px;width:clamp(180px,30vw,250px);aspect-ratio:4/5;height:auto;object-fit:cover;object-position:28% 30%;border:5px solid #fff;outline:3px solid var(--ink);border-radius:4px;transform:rotate(4deg);box-shadow:8px 8px 0 rgba(20,33,77,.5);z-index:2}
+  .stage-under{grid-template-columns:auto minmax(0,1fr);align-items:center}
+  .fv-kid img{display:none}
+  .fv-kid .sticky-note{margin:0}
+}
+
+/* 体験：ゴール前の夕焼け空（ドット絵らしく段々のグラデーション） */
+.trial{background:linear-gradient(180deg,#ffa456 0 9%,#ff9346 9% 20%,#fe823a 20% 34%,#fd7630 34% 50%,#fd6d29 50% 100%)}
+.trial .sec-in{position:relative;z-index:1}
+.trial-sun{position:absolute;z-index:0;width:clamp(120px,11vw,180px);height:auto;left:44%;top:clamp(60px,8vw,120px);image-rendering:pixelated;opacity:.95;pointer-events:none}
+.trial-cloud.c1{width:clamp(220px,22vw,340px);left:30%;top:clamp(150px,12vw,200px);bottom:auto}
+.trial-cloud.c2{width:clamp(130px,12vw,190px);left:2%;top:auto;bottom:clamp(420px,32vw,520px);opacity:1}
+.trial-cloud.c3{width:clamp(110px,10vw,160px);right:3%;left:auto;top:auto;bottom:clamp(330px,26vw,420px)}
+@media (prefers-reduced-motion:no-preference){.trial-cloud.c3{animation:cloud 34s linear infinite alternate}}
+@media (max-width:900px){.trial-sun{left:auto;right:16px;top:24px;width:96px}.trial-cloud.c1{left:auto;right:60px;top:84px;width:170px}.trial-cloud.c2{display:none}.trial-cloud.c3{bottom:auto;top:auto;display:none}}
+.trial{padding-top:clamp(190px,15vw,230px)!important}
+.trial-sun{left:auto;right:30%;top:28px;width:clamp(110px,9vw,150px)}
+.trial-cloud.c1{left:auto;right:calc(30% - 120px);top:clamp(70px,6vw,96px);width:clamp(200px,18vw,280px)}
+@media (max-width:900px){.trial{padding-top:170px!important}.trial-sun{right:24px;top:22px;width:92px}.trial-cloud.c1{right:70px;top:66px;width:160px}}
+/* 小さなアイコンのコントラスト（3:1以上） */
+.stack .blk--hat .flag{color:#14603a}
+.stage-btn.stop{background:#d63c3c}
