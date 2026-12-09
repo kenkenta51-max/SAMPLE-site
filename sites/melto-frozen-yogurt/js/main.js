@@ -324,7 +324,8 @@
       drawShown();
     }
     // まぜている間とまぜた直後の数秒は「忙しい」：集計を細かくし、カードの数字も速く追わせる
-    function busy() { return pointer.down || time - stirAt < 4 || time - lastInput < 1.2; }
+    // 「ぐるっとまぜる」は渦が収まるまで約3秒＋1.5秒、指やマウスでなぞったあとは1.5秒
+    function busy() { return pointer.down || time - stirAt < 4.5 || time - lastInput < 1.5; }
     function pollStats() {
       if (!statPending || ++statPending < (lowFps || busy() ? 2 : 4)) return;
       statPending = 0;
@@ -368,7 +369,7 @@
       current = fl;
     }
     function updateCard(raw = 1) {
-      const k = 1 - Math.exp(-raw * (busy() || lowFps ? 22 : 9));
+      const k = 1 - Math.exp(-raw * (busy() || lowFps ? 22 : 14));
       shown = shown.map((v, i) => v + (current[i] - v) * k);
       const r = shown.map(Math.round); const d = 100 - r.reduce((a, b) => a + b, 0); r[r.indexOf(Math.max(...r))] += d;
       // 表示の下限：丸めたあとで各色19%以上に。足りない分はいちばん多い色から借りる
@@ -485,12 +486,13 @@
       dripAmt += ((.3 + scrollP * .7) - dripAmt) * .06;
       for (let i = 0; i < subs; i++) step(dt);
       render();
-      // 集計は実時間で0.4秒ごと（最初は約0.5秒後）。遅い端末でも数字と補正が古くならないようにする
+      // 集計の間隔：遅い端末は毎コマ、ふつうはまぜている間0.12秒・放置中0.2秒（実時間）
       statClock += Math.min(raw, .25);
       lowFps = raw > .045;
       // 遅い端末（1コマ45ms超）は、描いた直後のその場で数える（待たないので数字が遅れない）
       if (lowFps) { statClock = 0; statPending = 0; readStats(true); }
-      else if (statClock > (busy() ? .12 : .35) && !statPending) { statClock = 0; readStats(); }
+      // ふつうの端末も、待たずにその場で数える（40×32と32×32なので一瞬）。まぜている間は0.12秒、放置中は0.2秒ごと
+      else if (statClock > (busy() ? .12 : .2)) { statClock = 0; statPending = 0; readStats(true); }
       updateCard(raw);
       if (running) raf = requestAnimationFrame(frame);
     }
