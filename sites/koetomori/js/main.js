@@ -294,7 +294,7 @@
     const mobile = W < 760;
     const bw = bubble.offsetWidth || 240;
     let x = CX - S * (mobile ? .46 : .5), y = CY - S * .5 - (mobile ? 18 : 30);
-    x = clamp(x, mobile ? 24 : 70, W - bw - 16);
+    x = clamp(x, Math.max(WIN.x + 10, mobile ? 24 : 70), Math.max(WIN.x + 10, Math.min(W - bw - 16, WIN.x + WIN.w - bw - 10)));
     y = Math.max(WIN.y + (mobile ? 22 : 26), y);
     bubble.style.left = x + 'px'; bubble.style.top = y + 'px';
     bubble.classList.add('show');

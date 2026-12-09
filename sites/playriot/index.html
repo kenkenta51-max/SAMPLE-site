@@ -8,10 +8,11 @@
 <meta property="og:title" content="PLAYRIOT｜宵町商店街の、インディーゲーム屋">
 <meta property="og:description" content="退屈は、棚に戻せ。店員が全部遊んでから並べる、インディーゲーム専門店。背表紙を抜くと、試遊台で遊べます。">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#dcc8a6">
+<meta name="theme-color" content="#0d1416">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=IBM+Plex+Mono:wght@700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Yomogi&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/fv-aisle.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/game-neko.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -40,14 +41,15 @@
 <main id="top">
 <!-- ============ FV ============ -->
 <section class="fv" id="fv" aria-label="メインビジュアル：ゲームの棚">
+  <div class="fv-bg scan" aria-hidden="true"><img src="assets/img/fv-aisle.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
   <canvas class="fv-canvas" id="fvCanvas" aria-hidden="true"></canvas>
 
   <div class="fv-copy">
-    <p class="fv-pop"><span>今週の入荷 8本</span>／ 全部、遊んでから並べてます</p>
+    <p class="fv-pop tagpaper"><span>今週の入荷 8本</span>／ 全部、遊んでから並べてます</p>
     <h1 class="fv-title"><span class="ln">退屈は、</span><span class="ln">棚に戻せ。</span></h1>
     <p class="fv-lead">宵町商店街の、インディーゲーム専門店。<br>背表紙を1本抜くと、試遊台で動きだします。</p>
     <div class="fv-cta">
-      <button class="btn btn--ink" id="pullRandom" type="button">今夜の1本を引き抜く</button>
+      <button class="btn btn--ink" id="pullRandom" type="button"><span>今夜の1本を引き抜く</span></button>
       <p class="fv-key"><kbd>SPACE</kbd> キーでも抜けます</p>
     </div>
   </div>
@@ -75,6 +77,7 @@
 <!-- ============ 今週の棚 ============ -->
 <section class="shelf" id="shelf" aria-labelledby="shelfTitle">
   <div class="shelf-pin" id="shelfPin">
+    <div class="ph-bg shelf-bg" aria-hidden="true"><img src="assets/img/bg-shelfwall.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
     <div class="shelf-head">
       <div class="plate">
         <p class="plate-date">12月 第2週</p>
@@ -96,18 +99,21 @@
 
 <!-- ============ スタッフの推し ============ -->
 <section class="staff" id="staff" aria-labelledby="staffTitle">
-  <div class="wrap">
-    <div class="staff-head">
-      <h2 class="pop-title" id="staffTitle"><span>店員3人の、</span><span>本気の3本。</span></h2>
+  <div class="staff-hero">
+    <div class="ph-bg"><img src="assets/img/staff-desk.webp" alt="レジ裏の作業台。値札の束とラベラーの横で、黄色い紙にペンを走らせる店員の手元" width="1536" height="1024" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <h2 class="pop-title" id="staffTitle"><span>店員<span class="tcy">3</span>人の、</span><span>本気の<span class="tcy">3</span>本。</span></h2>
       <p class="staff-lead">ランキングは置いていません。売れた順より、誰がどんな夜に遊んだかのほうが、次の1本を選ぶ手がかりになると思うからです。</p>
     </div>
-    <div class="staff-list" id="staffList"></div>
+  </div>
+  <div class="wrap">
+    <div class="staff-list haze haze--bleed hz-shelf" id="staffList" style="--haze-b:.3;--haze-blur:6px"></div>
   </div>
 </section>
 
 <!-- ============ 気分で探す ============ -->
 <section class="genre" id="genre" aria-labelledby="genreTitle">
-  <div class="wrap genre-grid">
+  <div class="genre-top">
     <div class="genre-panel">
       <h2 class="search-title" id="genreTitle"><span class="search-caret" aria-hidden="true">▶</span>いまの気分で、<br>棚をしぼる。</h2>
       <fieldset class="chips">
@@ -120,7 +126,13 @@
       </fieldset>
       <p class="genre-hit" aria-live="polite"><b id="hitCount">18</b>本 見つかりました</p>
     </div>
-    <div class="genre-result">
+    <figure class="genre-photo">
+      <img src="assets/img/wagon.webp" alt="蛍光灯の下、ジャンルごとに仕切られた中古ワゴンにゲームのパッケージが詰まっている" width="1536" height="1024" loading="lazy" decoding="async">
+      <figcaption>入口のワゴンは、ジャンル別に仕切っています</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="genre-result haze haze--bleed haze--light hz-wagon" style="--haze-pos:50% 50%">
       <div class="mini-shelf" id="miniShelf" aria-hidden="true"></div>
       <ul class="hit-list" id="hitList"></ul>
     </div>
@@ -129,10 +141,18 @@
 
 <!-- ============ 試遊会 ============ -->
 <section class="event" id="event" aria-labelledby="eventTitle">
-  <div class="wrap event-grid">
+  <figure class="event-hero">
+    <div class="ph-bg scan"><img src="assets/img/event-room.webp" alt="明かりを落とした奥の6畳で、こたつを囲んだ参加者がブラウン管の画面に向かってコントローラーを握っている" width="1536" height="1024" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <div>
+        <p class="event-kicker">毎月第2土曜　19:00–22:00</p>
+        <h2 class="event-title" id="eventTitle"><span>土曜の夜は、</span><span>奥の部屋で</span><span>試遊会。</span></h2>
+      </div>
+      <figcaption>11月の回。4人用の『カエル会議』で、初対面同士が本気で話し合う。</figcaption>
+    </div>
+  </figure>
+  <div class="wrap event-grid haze haze--bleed hz-event" style="--haze-pos:70% 90%;--haze-b:.42;--haze-blur:8px">
     <div class="event-poster">
-      <p class="event-kicker">毎月第2土曜　19:00–22:00</p>
-      <h2 class="event-title" id="eventTitle"><span>土曜の夜は、</span><span>奥の部屋で</span><span>試遊会。</span></h2>
       <p class="event-lead">店の奥の6畳にこたつを出して、モニターを1台。その月の入荷から店員が4本を選び、4人ずつ交代でこたつに入って遊びます。買わなくても大丈夫。気に入った1本が見つかったら、その場で取り置きできます。</p>
       <dl class="event-rule">
         <div><dt>参加費</dt><dd>500円（駄菓子と飲みもの付き）</dd></div>
@@ -140,10 +160,6 @@
         <div><dt>持ちもの</dt><dd>なし（コントローラーは店のものを使います）</dd></div>
       </dl>
     </div>
-    <figure class="event-photo">
-      <img src="assets/img/event-play.webp" alt="試遊会でコントローラーを握る参加者たちの手元" width="1400" height="875" loading="lazy">
-      <figcaption>11月の回。4人用の『カエル会議』で、初対面同士が本気で話し合う。</figcaption>
-    </figure>
     <div class="event-table-wrap">
       <table class="event-table">
         <caption>これからの試遊会</caption>
@@ -162,6 +178,7 @@
 
 <!-- ============ 買い方 ============ -->
 <section class="buy" id="buy" aria-labelledby="buyTitle">
+  <div class="ph-bg"><img src="assets/img/register.webp" alt="夜のレジカウンター。古いレジと黄色い値札の束、ワイヤーに吊るしたPOP用の色紙" width="1536" height="1024" loading="lazy" decoding="async"></div>
   <div class="wrap buy-grid">
     <div class="receipt">
       <p class="receipt-shop">PLAYRIOT 宵町店</p>
@@ -180,21 +197,15 @@
       </div>
       <p class="receipt-foot" aria-hidden="true">またのご来店を　＊＊＊</p>
     </div>
-    <div class="buy-side">
-      <figure class="buy-photo">
-        <img src="assets/img/staff-pop.webp" alt="レジカウンターで店員が手書きのPOPを書いている手元" width="1400" height="875" loading="lazy">
-      </figure>
+    <p class="buy-note tagpaper">レジは入口の右。迷ったら、ここで声をかけてください。</p>
+    <div class="buy-side haze haze--bleed hz-register" style="--haze-pos:50% 70%;--haze-b:.36;--haze-blur:7px">
       <div class="buy-faq">
-        <h3 class="buy-faq-title">レジでよく聞かれること</h3>
+        <h3 class="buy-faq-title"><span class="sr-only">レジで</span>よく聞かれること</h3>
         <dl>
-          <dt>通販はありますか？</dt>
-          <dd>やっていません。そのかわり、電話で取り置きして、受け取りは閉店間際でも大丈夫です。</dd>
-          <dt>中古はありますか？</dt>
-          <dd>下取りした分だけ、棚のいちばん右の段に「二周目」として並べています。</dd>
-          <dt>ゲーム機本体は？</dt>
-          <dd>本体は扱っていません。対応機種は値札の裏に書いてあります。</dd>
-          <dt>発売前の予約はできますか？</dt>
-          <dd>店員が遊べていないものは並べない決まりなので、予約は受けていません。入荷したらお知らせでご案内します。</dd>
+          <div><dt>通販はありますか？</dt><dd>やっていません。そのかわり、電話で取り置きして、受け取りは閉店間際でも大丈夫です。</dd></div>
+          <div><dt>中古はありますか？</dt><dd>下取りした分だけ、棚のいちばん右の段に「二周目」として並べています。</dd></div>
+          <div><dt>ゲーム機本体は？</dt><dd>本体は扱っていません。対応機種は値札の裏に書いてあります。</dd></div>
+          <div><dt>発売前の予約はできますか？</dt><dd>店員が遊べていないものは並べない決まりなので、予約は受けていません。入荷したらお知らせでご案内します。</dd></div>
         </dl>
       </div>
     </div>
@@ -203,19 +214,23 @@
 
 <!-- ============ お店について ============ -->
 <section class="about" id="about" aria-labelledby="aboutTitle">
-  <div class="wrap about-grid">
-    <figure class="about-photo about-photo--in">
-      <img src="assets/img/shop-interior.webp" alt="木の棚に背表紙がぎっしり並ぶ店内と、有孔ボードの壁" width="1400" height="875" loading="lazy">
-    </figure>
+  <figure class="about-hero">
+    <div class="ph-bg"><img src="assets/img/shop-night.webp" alt="雨上がりの夜の商店街。ガラス戸の小さな店から、蛍光灯の青白い明かりが通りにこぼれている" width="1536" height="1024" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <p class="about-kicker">宵町商店街 3-8-2　文具ひかり堂の向かい</p>
+      <h2 class="about-title" id="aboutTitle"><span>2005年の小さな棚から、</span><span>いまの128本まで。</span></h2>
+    </div>
+  </figure>
+  <div class="wrap about-grid haze haze--bleed hz-night" style="--haze-pos:80% 60%;--haze-b:.3;--haze-blur:9px">
     <div class="about-text">
-      <h2 class="about-title" id="aboutTitle">2005年の小さな棚から、<br>いまの128本まで。</h2>
       <p>はじめは、商店街の文具店の一角に置かせてもらった、棚ひとつ分のゲームでした。ひとりや数人でつくられた、名前の知られていないゲーム。遊んでおもしろかったものだけ、自分の言葉でPOPを書いて並べていました。</p>
       <p>いまは向かいの小さな空き店舗に移って、棚は8本、タイトルは128本になりました。並べる基準は変わっていません。店員の誰かがエンディングまで遊んだもの（終わりのないゲームは10時間以上）だけを置いています。</p>
       <p class="about-sign">店長　宵田</p>
     </div>
     <div class="about-left">
-      <figure class="about-photo about-photo--out">
-        <img src="assets/img/shop-front.webp" alt="夜の商店街に明かりがともる店の入口" width="1400" height="875" loading="lazy">
+      <figure class="about-photo">
+        <img src="assets/img/shop-inside.webp" alt="有孔ボードの壁に絵入りのPOPと黄色い値札が留められ、棚の上のブラウン管が光る店内の一角" width="1024" height="1536" loading="lazy" decoding="async">
+        <figcaption>レジ横の壁。棚の上のブラウン管では、閉店までいつも何か1本動いています。</figcaption>
       </figure>
       <div class="note-book">
         <h3 class="note-title">レジ横の来店ノートから</h3>
@@ -235,16 +250,16 @@
       </dl>
       <figure class="map">
         <svg class="pix-map" viewBox="0 0 48 24" role="img" aria-label="左下の宵町駅北口から商店街を右へまっすぐ進んだ先、通りの上側（北側）に店があり、その向かいに文具ひかり堂があります">
-          <rect width="48" height="24" fill="#efe6d3"/>
-          <rect x="0" y="10" width="48" height="4" fill="#cdb995"/>
-          <rect x="2" y="15" width="8" height="7" fill="#3e5a50"/><rect x="3" y="16" width="6" height="2" fill="#efe6d3"/>
-          <rect x="13" y="4" width="5" height="5" fill="#d8ccb4"/><rect x="20" y="4" width="4" height="5" fill="#d8ccb4"/><rect x="26" y="4" width="6" height="5" fill="#d8ccb4"/><rect x="43" y="4" width="4" height="5" fill="#d8ccb4"/>
-          <rect x="13" y="15" width="4" height="6" fill="#d8ccb4"/><rect x="19" y="15" width="6" height="6" fill="#d8ccb4"/><rect x="27" y="15" width="4" height="6" fill="#d8ccb4"/><rect x="43" y="15" width="4" height="6" fill="#d8ccb4"/>
-          <rect x="35" y="3" width="6" height="6" fill="#d2401f"/><rect x="37" y="5" width="2" height="2" fill="#efe6d3"/>
-          <rect x="34" y="15" width="8" height="6" fill="#e7ae36"/><rect x="35" y="16" width="6" height="1" fill="#201e1a"/>
-          <rect x="10" y="12" width="1" height="1" fill="#201e1a"/><rect x="13" y="12" width="1" height="1" fill="#201e1a"/><rect x="16" y="12" width="1" height="1" fill="#201e1a"/><rect x="19" y="12" width="1" height="1" fill="#201e1a"/><rect x="22" y="12" width="1" height="1" fill="#201e1a"/><rect x="25" y="12" width="1" height="1" fill="#201e1a"/><rect x="28" y="12" width="1" height="1" fill="#201e1a"/><rect x="31" y="12" width="1" height="1" fill="#201e1a"/><rect x="34" y="12" width="1" height="1" fill="#201e1a"/><rect x="37" y="10" width="1" height="1" fill="#201e1a"/>
+          <rect width="48" height="24" fill="#1c282b"/>
+          <rect x="0" y="10" width="48" height="4" fill="#4a5c5f"/>
+          <rect x="2" y="15" width="8" height="7" fill="#5fa8d3"/><rect x="3" y="16" width="6" height="2" fill="#1c282b"/>
+          <rect x="13" y="4" width="5" height="5" fill="#2c3b3f"/><rect x="20" y="4" width="4" height="5" fill="#2c3b3f"/><rect x="26" y="4" width="6" height="5" fill="#2c3b3f"/><rect x="43" y="4" width="4" height="5" fill="#2c3b3f"/>
+          <rect x="13" y="15" width="4" height="6" fill="#2c3b3f"/><rect x="19" y="15" width="6" height="6" fill="#2c3b3f"/><rect x="27" y="15" width="4" height="6" fill="#2c3b3f"/><rect x="43" y="15" width="4" height="6" fill="#2c3b3f"/>
+          <rect x="35" y="3" width="6" height="6" fill="#d2401f"/><rect x="37" y="5" width="2" height="2" fill="#1c282b"/>
+          <rect x="34" y="15" width="8" height="6" fill="#e7ae36"/><rect x="35" y="16" width="6" height="1" fill="#e6efec"/>
+          <rect x="10" y="12" width="1" height="1" fill="#e6efec"/><rect x="13" y="12" width="1" height="1" fill="#e6efec"/><rect x="16" y="12" width="1" height="1" fill="#e6efec"/><rect x="19" y="12" width="1" height="1" fill="#e6efec"/><rect x="22" y="12" width="1" height="1" fill="#e6efec"/><rect x="25" y="12" width="1" height="1" fill="#e6efec"/><rect x="28" y="12" width="1" height="1" fill="#e6efec"/><rect x="31" y="12" width="1" height="1" fill="#e6efec"/><rect x="34" y="12" width="1" height="1" fill="#e6efec"/><rect x="37" y="10" width="1" height="1" fill="#e6efec"/>
         </svg>
-        <figcaption class="map-legend"><span><i style="background:#3e5a50"></i>宵町駅 北口</span><span><i style="background:#d2401f"></i>PLAYRIOT</span><span><i style="background:#e7ae36"></i>文具ひかり堂</span></figcaption>
+        <figcaption class="map-legend"><span><i style="background:#5fa8d3"></i>宵町駅 北口</span><span><i style="background:#d2401f"></i>PLAYRIOT</span><span><i style="background:#e7ae36"></i>文具ひかり堂</span></figcaption>
       </figure>
     </div>
   </div>
@@ -252,6 +267,7 @@
 
 <!-- ============ 入荷のお知らせ ============ -->
 <section class="notify" id="notify" aria-labelledby="notifyTitle">
+  <div class="ph-bg"><img src="assets/img/pricetags.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <form class="postcard" id="notifyForm" novalidate>
       <div class="pc-left">
@@ -278,7 +294,9 @@
 </main>
 
 <footer class="ft">
+  <div class="ph-bg" aria-hidden="true"><img src="assets/img/shutter.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
   <div class="wrap ft-grid">
+    <p class="ft-close">閉店は24時。シャッターの向こうで、また明日。</p>
     <p class="ft-logo">PLAYRIOT</p>
     <p class="ft-addr">宵町商店街 3-8-2　14:00–24:00（火曜定休）</p>
     <ul class="ft-nav">

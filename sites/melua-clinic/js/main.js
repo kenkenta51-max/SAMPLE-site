@@ -58,7 +58,7 @@
     function buildTexture() {
       tex.width = Math.round(W * dpr); tex.height = Math.round(H * dpr);
       tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      tctx.fillStyle = '#e8f2f2'; tctx.fillRect(0, 0, W, H);
+      tctx.fillStyle = '#eef1f0'; tctx.fillRect(0, 0, W, H);
       if (photo.complete && photo.naturalWidth) {
         // cheap, portable blur: shrink hard, then enlarge in two steps
         const b = photoBox(), k = 22;
@@ -71,14 +71,14 @@
         tctx.drawImage(m, 0, 0, W, H);
         if (b.y > 4) {   // photo box starts below the top (SP): feather its upper edge into the fog
           const fg = tctx.createLinearGradient(0, b.y, 0, b.y + 110);
-          fg.addColorStop(0, '#e8f2f2'); fg.addColorStop(1, 'rgba(232,242,242,0)');
-          tctx.fillStyle = '#e8f2f2'; tctx.fillRect(0, 0, W, b.y);   // blur bleed above the box caused a step
+          fg.addColorStop(0, '#eef1f0'); fg.addColorStop(1, 'rgba(238,241,240,0)');
+          tctx.fillStyle = '#eef1f0'; tctx.fillRect(0, 0, W, b.y);   // blur bleed above the box caused a step
           tctx.fillStyle = fg; tctx.fillRect(0, b.y, W, 110);
         }
       }
       // milky condensation, a touch denser toward the bottom (steam gathers low)
       let lg = tctx.createLinearGradient(0, 0, 0, H);
-      lg.addColorStop(0, 'rgba(240,247,247,.58)'); lg.addColorStop(.6, 'rgba(238,246,246,.66)'); lg.addColorStop(1, 'rgba(246,250,250,.8)');
+      lg.addColorStop(0, 'rgba(242,245,245,.56)'); lg.addColorStop(.6, 'rgba(240,244,244,.64)'); lg.addColorStop(1, 'rgba(246,248,248,.78)');
       tctx.fillStyle = lg; tctx.fillRect(0, 0, W, H);
       // micro beads of water: thousands of tiny lenses
       const n = Math.round(W * H / (small ? 260 : 210));
@@ -551,8 +551,21 @@
     box.innerHTML = html;
     f.addEventListener('submit', e => {
       e.preventDefault();
-      const date = (f.querySelector('input[name="date"]:checked') || {}).value || '';
+      const miss = [];
+      [['name', 'お名前'], ['tel', '電話番号']].forEach(([k, label]) => {
+        const el = f[k], ng = !el.value.trim() || (k === 'tel' && !/^[0-9０-９\-－ ]{10,14}$/.test(el.value.trim()));
+        el.setAttribute('aria-invalid', ng ? 'true' : 'false');
+        if (ng) miss.push(label);
+      });
       done.hidden = false;
+      if (miss.length) {
+        done.className = 'res-err';
+        done.textContent = `${miss.join('と')}を入力してください（電話番号は数字とハイフンで10〜14桁）。`;
+        f[miss[0] === 'お名前' ? 'name' : 'tel'].focus();
+        return;
+      }
+      done.className = 'res-done';
+      const date = (f.querySelector('input[name="date"]:checked') || {}).value || '';
       done.textContent = `${date} ${f.time.value} で受け付けました……と表示するデモです。このサンプルでは実際の予約・送信は行われません。`;
     });
   }

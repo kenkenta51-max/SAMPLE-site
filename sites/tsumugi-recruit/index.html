@@ -9,10 +9,10 @@
 <meta property="og:description" content="相続税専門の税理士法人で、税理士・税理士補助を募集しています。相続税の実務経験は問いません。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
-<meta name="theme-color" content="#f4efe4">
+<meta name="theme-color" content="#1c2f55">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=BIZ+UDPMincho:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -43,6 +43,7 @@
 <main id="top">
 <!-- ============ FV ============ -->
 <section class="fv" id="fv" aria-labelledby="fv-title">
+  <figure class="fv-photo" aria-hidden="true"><img src="assets/img/fv-office.webp" alt="" width="1120" height="1400" fetchpriority="high"></figure>
   <canvas class="fv-canvas" id="fvCanvas" aria-hidden="true"></canvas>
   <div class="fv-tip" id="fvTip" role="status" aria-live="polite"></div>
   <div class="fv-inner">
@@ -63,16 +64,21 @@
 </section>
 
 <div class="sewn" id="sewn">
-<svg class="thread" id="thread" aria-hidden="true"><path id="threadBase" class="thread-base"/><path id="threadPath" class="thread-path"/><g id="threadKnots"></g><g id="needle" class="needle"><line x1="0" y1="-22" x2="0" y2="8"/><ellipse cx="0" cy="-16" rx="1.6" ry="4"/></g></svg>
+<svg class="thread" id="thread" aria-hidden="true"><path id="threadBase" class="thread-base"/><path id="threadHalo" class="thread-halo"/><path id="threadPath" class="thread-path"/><g id="threadKnots"></g><g id="needle" class="needle"><line x1="0" y1="-22" x2="0" y2="8"/><ellipse cx="0" cy="-16" rx="1.6" ry="4"/></g></svg>
 
 <!-- ============ 仕事の流れ ============ -->
-<section class="sec work" id="work" aria-labelledby="work-title">
+<section class="sec work" id="work" aria-labelledby="work-title" data-thread-light>
+  <div class="work-hero">
+    <img class="work-hero-bg" src="assets/img/work-desk.webp" alt="" width="1911" height="819" loading="lazy">
+    <div class="wrap">
+      <header class="sec-hd sec-hd--photo" data-knot>
+        <p class="sec-label">仕事の流れ</p>
+        <h2 class="sec-title" id="work-title">申告期限まで、<br>10か月。</h2>
+        <p class="sec-lead">相続税の申告期限は、亡くなったことを知った日の翌日から10か月。そのあいだに、戸籍を集め、財産を一つずつ確かめ、ご家族と分け方を話し合います。私たちの仕事は、この10か月を「急がされる時間」ではなく「納得して決める時間」に変えることです。</p>
+      </header>
+    </div>
+  </div>
   <div class="wrap">
-    <header class="sec-hd" data-knot>
-      <p class="sec-label">仕事の流れ</p>
-      <h2 class="sec-title" id="work-title">申告期限まで、<br>10か月。</h2>
-      <p class="sec-lead">相続税の申告期限は、亡くなったことを知った日の翌日から10か月。そのあいだに、戸籍を集め、財産を一つずつ確かめ、ご家族と分け方を話し合います。私たちの仕事は、この10か月を「急がされる時間」ではなく「納得して決める時間」に変えることです。</p>
-    </header>
     <figure class="work-ph"><img src="assets/img/koseki.webp" alt="古い戸籍の写しを横に置き、方眼紙に相続関係図を描いている手元" width="1200" height="800" loading="lazy"><figcaption>戸籍は出生までさかのぼります。明治の手書きの戸籍を読むこともあります。</figcaption></figure>
 
     <div class="flow" role="list">
@@ -114,14 +120,14 @@
         <p class="flow-who"><span>税理士</span></p>
       </article>
     </div>
-    <figure class="work-wide"><img src="assets/img/survey.webp" alt="住宅街の細い道路で、メジャーを使って道路の幅を測っている現地調査の様子" width="1400" height="933" loading="lazy"><figcaption>土地の現地調査。道路の幅は、地図ではなくメジャーで測ります。</figcaption></figure>
   </div>
+  <figure class="work-wide"><img src="assets/img/survey.webp" alt="住宅街の細い道路で、メジャーを使って道路の幅を測っている現地調査の様子" width="1536" height="1024" loading="lazy"><figcaption><b>現地調査</b>道路の幅は、地図ではなくメジャーで測ります。</figcaption></figure>
 </section>
 
 <!-- ============ 数字 ============ -->
-<section class="sec numbers" id="numbers" aria-labelledby="numbers-title">
+<section class="sec numbers" id="numbers" aria-labelledby="numbers-title" data-thread-light>
   <div class="wrap">
-    <header class="sec-hd sec-hd--form" data-knot data-rule=".ledger">
+    <header class="sec-hd sec-hd--form sec-hd--stack" data-knot data-rule=".ledger">
       <div>
         <p class="sec-label">数字で見るつむぎ相続</p>
         <h2 class="sec-title" id="numbers-title">明細を、そのまま出します。</h2>
@@ -148,17 +154,18 @@
 </section>
 
 <!-- ============ 職種 ============ -->
-<section class="sec jobs" id="jobs" aria-labelledby="jobs-title">
+<section class="sec jobs" id="jobs" aria-labelledby="jobs-title" data-thread-light>
+  <img class="jobs-bg" src="assets/img/mendan.webp" alt="事務所の面談室で、税理士が遺産分割の試算表を指しながらご家族に説明している" width="1536" height="1024" loading="lazy">
   <div class="wrap">
-    <header class="sec-hd" data-knot>
+    <header class="sec-hd sec-hd--wide" data-knot>
       <p class="sec-label">2つの職種</p>
-      <h2 class="sec-title" id="jobs-title">主担当と補助は、<br>一本の糸の両端。</h2>
+      <h2 class="sec-title" id="jobs-title">主担当と補助は、<br class="sp">一本の糸の両端。</h2>
       <p class="sec-lead">案件は、税理士と税理士補助のペアで受け持ちます。どちらが欠けても申告書は仕上がりません。違いは「最後に責任を持つ人」と「最初に事実を集める人」。</p>
     </header>
 
     <div class="jobs-grid">
-      <figure class="jobs-ph jobs-ph--a"><img src="assets/img/washitsu.webp" alt="和室の座卓で、税理士が遺産分割の試算表の一か所をペンで指してご家族に説明している手元" width="1400" height="933" loading="lazy"><figcaption>ご自宅での面談。試算表は、ご家族が持ち帰れる紙で渡します。</figcaption></figure>
-      <figure class="jobs-ph jobs-ph--b"><img src="assets/img/passbook.webp" alt="通帳の入出金の行に、鉛筆で小さな印をつけている税理士補助の手元" width="1200" height="800" loading="lazy"><figcaption>通帳は10年分。気になる出金に、一行ずつ印をつけます。</figcaption></figure>
+      <p class="jobs-cap">面談室で。試算表は、ご家族が持ち帰れる紙で渡します。</p>
+      <figure class="jobs-ph jobs-ph--b"><img src="assets/img/passbook.webp" alt="通帳の入出金の行に、鉛筆で小さな印をつけている税理士補助の手元" width="1536" height="1024" loading="lazy"><figcaption>通帳は10年分。気になる出金に、一行ずつ印をつけます。</figcaption></figure>
 
       <table class="jobs-table">
         <caption class="sr-only">税理士と税理士補助の比較</caption>
@@ -177,11 +184,12 @@
 
 <!-- ============ 人 ============ -->
 <section class="sec people" id="people" aria-labelledby="people-title">
+  <img class="people-bg" src="assets/img/wall-window.webp" alt="" width="1911" height="638" loading="lazy">
   <div class="wrap">
-    <header class="sec-hd sec-hd--row" data-knot>
+    <header class="sec-hd sec-hd--row sec-hd--tate2" data-knot>
       <div>
         <p class="sec-label">一緒に働く人</p>
-        <h2 class="sec-title" id="people-title">4人の、<br>糸のつながり方。</h2>
+        <h2 class="sec-title" id="people-title"><span class="tcy">4</span>人の、<br>糸のつながり方。</h2>
       </div>
       <p class="sec-lead">前職も、入社の理由も、資格の段階もばらばらです。それでも同じ案件では一本の糸でつながります。名前を選ぶと、その人の話に切り替わります。</p>
     </header>
@@ -251,6 +259,7 @@
 
 <!-- ============ 1日 ============ -->
 <section class="sec day" id="day" aria-labelledby="day-title">
+  <img class="day-bg" src="assets/img/fv-office.webp" alt="" width="1120" height="1400" loading="lazy">
   <div class="wrap">
     <header class="sec-hd sec-hd--row" data-knot>
       <div>
@@ -291,6 +300,7 @@
 
 <!-- ============ キャリア ============ -->
 <section class="sec career" id="career" aria-labelledby="career-title">
+  <figure class="career-hero"><img src="assets/img/career-skeins.webp" alt="白い壁の前の竿に、淡い水色から黒に近い紺まで、藍の濃さが段階的に深くなる5つの木綿糸の綛が並んで吊られている" width="1911" height="819" loading="lazy"><figcaption>藍は、染め重ねるほど深くなる。</figcaption></figure>
   <div class="wrap">
     <header class="sec-hd" data-knot>
       <p class="sec-label">研修とキャリア</p>
@@ -306,6 +316,9 @@
       <li style="--i:4"><p class="steps-t">その先</p><h3>チームを持つ</h3><p>マネージャー、社員税理士として、事務所の判断基準をつくる側に。横浜オフィスの立ち上げも、この段階の2人が担いました。</p></li>
     </ol>
 
+    </div>
+  <div class="support-band">
+  <div class="wrap">
     <div class="support">
       <figure class="support-ph"><img src="assets/img/casestudy.webp" alt="月2回の事例検討会で、ホワイトボードに描いた土地の形を囲んで評価の方法を検討している" width="1200" height="800" loading="lazy"><figcaption>月2回の事例検討会。判断が分かれた実際の案件を、匿名にして持ち寄ります。</figcaption></figure>
       <div class="support-body">
@@ -321,17 +334,23 @@
       </div>
     </div>
   </div>
+  </div>
 </section>
 
 <!-- ============ 環境 ============ -->
-<section class="sec env" id="env" aria-labelledby="env-title">
+<section class="sec env" id="env" aria-labelledby="env-title" data-thread-light>
+  <div class="env-hero">
+    <img class="env-hero-bg" src="assets/img/env-office.webp" alt="日本橋本社の執務室。北向きの格子窓が並び、壁一面の書棚に藍色のファイルボックスが並ぶ" width="1911" height="819" loading="lazy">
+    <div class="wrap">
+      <header class="sec-hd sec-hd--photo" data-knot>
+        <p class="sec-label">働く環境</p>
+        <h2 class="sec-title" id="env-title">相続には、<br>決算期がない。</h2>
+        <p class="sec-lead">相続は一年を通して起こるので、確定申告や決算のような極端な山がありません。2〜3月は所得税の確定申告と贈与税の申告で少し増えますが、それでも平均で月22時間です。</p>
+      </header>
+    </div>
+  </div>
   <div class="wrap">
     <div class="env-top">
-    <header class="sec-hd sec-hd--side" data-knot>
-      <p class="sec-label">働く環境</p>
-      <h2 class="sec-title" id="env-title">相続には、<br>決算期がない。</h2>
-      <p class="sec-lead">相続は一年を通して起こるので、確定申告や決算のような極端な山がありません。2〜3月は所得税の確定申告と贈与税の申告で少し増えますが、それでも平均で月22時間です。</p>
-    </header>
 
     <figure class="ot">
       <figcaption class="ot-cap"><b>月別の平均残業時間</b><span>2025年・全社員の平均（時間）</span><span class="ot-legend"><i aria-hidden="true"></i>年平均 12時間</span></figcaption>
@@ -354,7 +373,6 @@
     </div>
 
     <div class="env-grid">
-      <figure class="env-ph"><img src="assets/img/shelf.webp" alt="窓際の書棚に、案件ごとの藍色と生成りのファイルボックスが並ぶ事務所の一角" width="1400" height="933" loading="lazy"><figcaption>日本橋本社の書庫。原本は案件ごとの箱にまとめ、書庫は夜間施錠します。</figcaption></figure>
       <dl class="env-list">
         <div><dt>勤務時間</dt><dd>9:00〜17:30（休憩60分）。8:00〜10:00の時差出勤可</dd></div>
         <div><dt>リモートワーク</dt><dd>入社3か月後から週2日まで。原本を扱う作業は事務所で</dd></div>
@@ -368,7 +386,9 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="sec faq" id="faq" aria-labelledby="faq-title">
+<section class="sec faq" id="faq" aria-labelledby="faq-title" data-thread-light>
+  <img class="faq-bg" src="assets/img/archive-night.webp" alt="" width="1536" height="1024" loading="lazy">
+  <p class="faq-cap">夜の書庫。原本は案件ごとの箱にまとめ、書庫は夜間施錠します。</p>
   <div class="wrap faq-wrap">
     <header class="sec-hd sec-hd--tate" data-knot>
       <p class="sec-label">よくある質問</p>
@@ -389,8 +409,9 @@
 
 <!-- ============ 選考フロー ============ -->
 <section class="sec select" id="select" aria-labelledby="select-title">
+  <img class="select-bg" src="assets/img/select-stitch.webp" alt="" width="1664" height="936" loading="lazy">
   <div class="wrap">
-    <header class="sec-hd sec-hd--row" data-knot>
+    <header class="sec-hd sec-hd--stack" data-knot>
       <div>
         <p class="sec-label">選考フロー</p>
         <h2 class="sec-title sec-title--num" id="select-title"><span class="num">3〜4</span><span class="txt">週間で、<br>内定まで。</span></h2>
@@ -448,14 +469,22 @@
 
 <!-- ============ エントリー ============ -->
 <section class="sec entry" id="entry" aria-labelledby="entry-title">
+  <div class="entry-hero">
+    <img class="entry-hero-bg" src="assets/img/entry-thread.webp" alt="" width="1911" height="819" loading="lazy">
+    <div class="wrap">
+      <header class="sec-hd sec-hd--photo" data-knot data-knot-end>
+        <p class="sec-label">エントリー</p>
+        <h2 class="sec-title" id="entry-title">最後のひと針は、<br>あなたから。</h2>
+      </header>
+    </div>
+  </div>
+  <div class="entry-low">
   <div class="wrap entry-wrap">
-    <header class="sec-hd" data-knot data-knot-end>
-      <p class="sec-label">エントリー</p>
-      <h2 class="sec-title" id="entry-title">最後のひと針は、<br>あなたから。</h2>
+    <div class="entry-side">
       <p class="sec-lead">入力は3分ほどです。「まずは職場見学だけ」も歓迎します。採用担当の森田から、3営業日以内にメールでご連絡します。面接の日程調整も森田が窓口になり、一次面接で現場の税理士とお会いいただきます。</p>
       <p class="entry-contact">ご連絡・日程調整の窓口：管理部 採用担当 森田<br>電話でのご相談　平日10:00〜17:00</p>
-      <figure class="entry-ph"><img src="assets/img/thread.webp" alt="和紙の上を横切る藍染めの糸。片端は糸巻き、もう片端は縫い針" width="1400" height="933" loading="lazy"></figure>
-    </header>
+      <figure class="entry-spool"><img src="assets/img/koseki.webp" alt="方眼紙に相続関係図を描いている手元。横に古い戸籍の写し" width="1200" height="800" loading="lazy"><figcaption>職場見学では、相続関係図を一緒に描いてみます。</figcaption></figure>
+    </div>
     <form class="form" id="entryForm" novalidate>
       <fieldset class="form-job">
         <legend>希望する職種<span class="req">必須</span></legend>
@@ -484,6 +513,7 @@
       <button class="form-submit" type="submit"><span>この内容でエントリーする</span></button>
       <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
     </form>
+  </div>
   </div>
 </section>
 </div>

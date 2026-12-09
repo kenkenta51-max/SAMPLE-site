@@ -486,6 +486,7 @@
   function intro() {
     stage.classList.add('is-ready');
     setTimeout(() => stage.classList.add('is-live'), 3200);
+    setTimeout(() => stage.classList.add('tip-on'), reduce ? 0 : 4400);
     if (reduce) { sticks.forEach(s => { s.rise = 0; s.target = 0; }); renderStatic(); return; }
     sticks.forEach(s => { s.rise = s.hidden; s.target = s.hidden; });
     sticks.forEach((s, i) => setTimeout(() => {
@@ -496,7 +497,7 @@
         const a = rnd(-Math.PI * .85, -Math.PI * .15), sp = rnd(240, 520);
         spawn(k % 2 ? 'chip' : 'dot', x, y, { vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: rnd(3, 6), col: k % 2 ? '#c58a4a' : (NOTE_COLORS[i] === '#fbf1dc' ? '#f4c430' : NOTE_COLORS[i]), life: rnd(3, 5) });
       }
-      if (i === 5) onomatopoeia('ぽこぽこぽんっ', cup.x + W * .02, cup.top - sticks[0].L - 40, '#e8442f', mobile ? 26 : 38);
+      if (i === 5) { const tp = $('.fv-tip'); const ty = tp ? tp.offsetTop + tp.offsetHeight + (mobile ? 40 : 60) : 0; onomatopoeia('ぽこぽこぽんっ', cup.x + W * .02, Math.max(cup.top - sticks[0].L - 40, ty), '#e8442f', mobile ? 26 : 38); }
     }, 420 + i * 270));
     lastInteract = performance.now() + 3500;
   }

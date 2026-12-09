@@ -9,10 +9,10 @@
 <meta property="og:title" content="MIRAI CODE LAB｜小学生のプログラミング教室">
 <meta property="og:description" content="ブロックを組んで、キャラクターを動かす。最大6名・学年別3コース。60分の無料体験で、ひとつ動かして帰ろう。">
 <meta property="og:locale" content="ja_JP">
-<meta name="theme-color" content="#fff6da">
+<meta name="theme-color" content="#4cc4f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Dela+Gothic+One&family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -36,9 +36,11 @@
 <main>
 <!-- ============ FV ============ -->
 <section class="fv" id="top" aria-label="メインビジュアル">
+  <div class="fv-world" aria-hidden="true"><img src="assets/img/fv-world.webp" width="2457" height="1053" alt="" fetchpriority="high"></div>
   <canvas class="fv-fx" id="fvFx" aria-hidden="true"></canvas>
   <div class="fv-grid">
     <div class="ws" id="ws">
+      <img class="fv-kid-sp" src="assets/img/fv-kid.webp" width="1120" height="1400" alt="" aria-hidden="true">
       <p class="ws-tag" aria-hidden="true"><span class="dot"></span>コードエリア</p>
       <h1 class="stack" id="stack" aria-label="ひらめいた！ つくってみよう。">
         <span class="blk blk--hat b" data-b="0" aria-hidden="true"><span class="flag">⚑</span>をおしたとき</span>
@@ -74,12 +76,17 @@
           <span class="stage-hint" id="stageHint">マスをクリックすると、かべを置けるよ</span>
         </div>
       </div>
-      <div class="stage-under"><ul class="fv-facts">
+      <div class="stage-under">
+        <figure class="fv-kid">
+          <img src="assets/img/fv-kid.webp" width="1120" height="1400" alt="教室のノートパソコンで、自分が作った迷路ゲームの画面を指さしながら、となりの友だちに笑って話しかける男の子">
+          <figcaption class="sticky-note">これ、ぼくがつくった！<small>小4 ゆうと・かべを置いて、じゃましてみて</small></figcaption>
+        </figure>
+        <ul class="fv-facts">
           <li><b>6</b>名までの<br>少人数クラス</li>
           <li><b>3</b>コース<br>小1〜小6</li>
           <li><b>1</b>人1台<br>パソコン貸し出し</li>
         </ul>
-      <p class="sticky-note" aria-hidden="true">これ、ぼくがつくった！<br><small>かべを置いて、じゃましてみて</small></p></div>
+      </div>
     </div>
   </div>
   <p class="fv-scroll" aria-hidden="true"><span></span>スクロール</p>
@@ -137,12 +144,16 @@
       </div>
     </div>
 
-    <div class="shelf">
-      <h3 class="shelf-h">生徒の作品から</h3>
-      <figure class="shelf-main">
-        <img src="assets/img/robot.webp" width="1400" height="933" loading="lazy" alt="床に貼った黒いテープのコースに、子どもがセンサーつきの小さなロボットを置いているところ">
-        <figcaption><b>線をたどって走るロボット</b><span>小6・うごかすコース</span>床の黒いテープを光センサーで見ながら走る。カーブで外れないように、曲がる強さの数字を3回なおした。前に物があると止まる機能もつけた。</figcaption>
-      </figure>
+  </div>
+  <div class="shelf">
+    <figure class="shelf-main">
+      <img src="assets/img/robot-wide.webp" width="1531" height="819" loading="lazy" alt="床に黒いテープで描いたカーブのコースを、センサーつきの小さなロボットが走り、奥で子どもたちがしゃがんで見守っている">
+      <figcaption class="shelf-cap">
+        <h3 class="shelf-h">生徒の作品から</h3>
+        <b>線をたどって走るロボット</b><span>小6・うごかすコース</span>床の黒いテープを光センサーで見ながら走る。カーブで外れないように、曲がる強さの数字を3回なおした。前に物があると止まる機能もつけた。
+      </figcaption>
+    </figure>
+    <div class="sec-in">
       <ul class="shelf-list">
         <li>
           <svg class="thumb" viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#1b2a5e"/><g fill="#fff6da"><rect x="8" y="10" width="2" height="2"/><rect x="40" y="20" width="2" height="2"/><rect x="90" y="8" width="2" height="2"/><rect x="70" y="30" width="2" height="2"/></g><rect x="0" y="64" width="120" height="16" fill="#59c059"/><rect x="0" y="64" width="120" height="3" fill="#3f9a3f"/><rect x="74" y="48" width="12" height="16" fill="#ff6680"/><rect x="100" y="54" width="10" height="10" fill="#ff6680"/><g fill="#ffbf00"><rect x="22" y="38" width="12" height="12"/><rect x="25" y="34" width="3" height="4"/></g><rect x="26" y="41" width="3" height="3" fill="#14214d"/><rect x="50" y="30" width="6" height="6" fill="#ffd84d"/></svg>
@@ -163,12 +174,22 @@
 
 <!-- ============ コース ============ -->
 <section class="sec courses" id="courses" aria-labelledby="courses-h">
-  <div class="sec-in">
-    <div class="sh sh--side">
-      <p class="sh-blk blk blk--motion">学年別コース</p>
-      <h2 id="courses-h">学年が上がるほど、<br>使えるブロックが増える。</h2>
-      <p class="sh-lead">はじめは「順番に動かす」だけ。くりかえし、もし〜なら、変数、センサーへと、作品に必要になったタイミングで新しいブロックを覚えます。途中入会でも、いまの学年から始められます。</p>
+  <div class="map-band">
+    <img class="map-img" src="assets/img/map.webp" width="2338" height="1316" loading="lazy" alt="" aria-hidden="true">
+    <div class="map-in">
+      <div class="sh map-win">
+        <p class="sh-blk blk blk--motion">学年別コース</p>
+        <h2 id="courses-h">学年が上がるほど、<br>使えるブロックが増える。</h2>
+        <p class="sh-lead">はじめは「順番に動かす」だけ。くりかえし、もし〜なら、変数、センサーへと、作品に必要になったタイミングで新しいブロックを覚えます。途中入会でも、いまの学年から始められます。</p>
+      </div>
+      <ol class="map-pins" aria-label="3つのコースの道のり">
+        <li class="pin pin--1"><b>はじめるコース</b><span>小1・2　草原のステージ</span></li>
+        <li class="pin pin--2"><b>つくるコース</b><span>小3・4　森と町のステージ</span></li>
+        <li class="pin pin--3"><b>うごかすコース</b><span>小5・6　工場のステージ</span></li>
+      </ol>
     </div>
+  </div>
+  <div class="sec-in course-panel">
 
     <div class="course-chart" aria-hidden="true">
       <p class="cc-label">使えるブロック<small>学年が上がると<br>上に積み増し</small></p>
@@ -225,17 +246,17 @@
 
 <!-- ============ 授業の流れ ============ -->
 <section class="sec flow" id="flow" aria-labelledby="flow-h">
+  <figure class="flow-hero">
+    <img src="assets/img/class-wide.webp" width="1911" height="819" loading="lazy" alt="授業中の教室。白い作業テーブルを6人の子どもが囲んでノートパソコンに向かい、手を挙げた子の横に講師がしゃがんで画面を一緒に見ている">
+    <figcaption class="flow-hero-in">
+      <p class="sh-blk blk blk--ctl">1回の授業の流れ</p>
+      <h2 class="flow-h" id="flow-h">75分のうち40分は、<br>自分の手を動かす時間。</h2>
+    </figcaption>
+  </figure>
   <div class="sec-in">
     <div class="flow-top">
-      <div class="sh">
-        <p class="sh-blk blk blk--ctl">1回の授業の流れ</p>
-        <h2 id="flow-h">75分のうち40分は、<br>自分の手を動かす時間。</h2>
-        <p class="sh-lead">講師の説明は最初の10分だけ。あとは自分の作品に向かい、困ったら手を挙げます。下は、つくるコース（小3・4）のある日の時間割です。</p>
-      </div>
-      <figure class="flow-photo">
-        <img src="assets/img/hands.webp" width="1400" height="933" loading="lazy" alt="教室の机でマウスを握る子どもの手元と、色つきのブロックが並んだノートパソコンの画面">
-        <figcaption>「ここ、もう1マス先で曲がるのかな」</figcaption>
-      </figure>
+      <p class="sh-lead flow-lead">講師の説明は最初の10分だけ。あとは自分の作品に向かい、困ったら手を挙げます。下は、つくるコース（小3・4）のある日の時間割です。</p>
+      <p class="flow-quote">「ここ、もう1マス先で曲がるのかな」</p>
     </div>
 
     <ol class="timeline" aria-label="75分の授業の時間配分">
@@ -255,8 +276,8 @@
         <li><span>4週目</span><b>発表会</b>工夫したところを話す。保護者も見学できます</li>
       </ol>
       <div class="month-photos">
-        <figure><img src="assets/img/sketch.webp" width="1400" height="933" loading="lazy" alt="方眼ノートに色鉛筆で描かれた、迷路ゲームのアイデアスケッチ"><figcaption>1週目のアイデアノート。宝箱までの迷路を考えた</figcaption></figure>
-        <figure><img src="assets/img/show.webp" width="1400" height="933" loading="lazy" alt="発表会で、大きなモニターに映した自作の迷路ゲームを指さして説明する子どもと、後ろから見る保護者"><figcaption>4週目の発表会。モニターに映して、遊び方を説明する</figcaption></figure>
+        <figure><img src="assets/img/sketch.webp" width="1100" height="824" loading="lazy" alt="方眼ノートに色鉛筆で描かれた迷路ゲームのアイデアスケッチに、子どもが青い色鉛筆で描き足している"><figcaption><b>1週目</b>アイデアノート。宝箱までの迷路を考えた</figcaption></figure>
+        <figure><img src="assets/img/debug.webp" width="1344" height="922" loading="lazy" alt="2人の子どもが1台のノートパソコンをのぞきこみ、女の子が画面の一点を指さし、男の子が頭に手をやって笑っている"><figcaption><b>2・3週目</b>「ここで止まってる！」となりの席とバグさがし</figcaption></figure>
       </div>
     </div>
   </div>
@@ -264,16 +285,19 @@
 
 <!-- ============ 講師 ============ -->
 <section class="sec teachers" id="teachers" aria-labelledby="teachers-h">
-  <div class="sec-in">
-    <div class="sh sh--wide">
+  <div class="sec-in teachers-in">
+    <div class="sh sh--tate">
       <p class="sh-blk blk blk--looks">講師</p>
       <h2 id="teachers-h">答えは言わない。<br>「どうしたい？」を聞く。</h2>
-      <p class="sh-lead">手が止まった子のキーボードを、講師がかわりに打つことはしません。何をしたかったのか、どこまで動いたのかを聞いて、次の一手を本人が選べるようにします。</p>
     </div>
-
+    <div class="teachers-main">
+    <p class="sh-lead">手が止まった子のキーボードを、講師がかわりに打つことはしません。何をしたかったのか、どこまで動いたのかを聞いて、次の一手を本人が選べるようにします。</p>
     <div class="teacher-list">
       <article class="teacher">
-        <svg class="avatar" data-pix="t1" viewBox="0 0 16 16" role="img" aria-label="講師 山崎まどかのドット絵"></svg>
+        <figure class="teacher-photo">
+          <img src="assets/img/teacher-yamazaki.webp" width="1122" height="1402" loading="lazy" alt="講師の山崎まどかが、ノートパソコンに向かう低学年の子どもの横にしゃがみ、同じ目の高さで画面を見ながら問いかけている">
+          <svg class="avatar" data-pix="t1" viewBox="0 0 16 16" role="img" aria-label="講師 山崎まどかのドット絵"></svg>
+        </figure>
         <div class="teacher-body">
           <h3>山崎 まどか<small>はじめるコース・つくるコース担当</small></h3>
           <p>元小学校教員。担任時代、休み時間にゲームを作る子の集中力に驚いたのがきっかけで、この教室に参加。低学年の「マウスが思うように動かない」に一番くわしい。</p>
@@ -281,7 +305,10 @@
         </div>
       </article>
       <article class="teacher">
-        <svg class="avatar" data-pix="t2" viewBox="0 0 16 16" role="img" aria-label="講師 田中直人のドット絵"></svg>
+        <figure class="teacher-photo">
+          <img src="assets/img/teacher-tanaka.webp" width="1120" height="1400" loading="lazy" alt="講師の田中直人が、床のテープのコースの横で、高学年の子どもと一緒に小さなロボットを持ち上げてセンサーをのぞきこんでいる">
+          <svg class="avatar" data-pix="t2" viewBox="0 0 16 16" role="img" aria-label="講師 田中直人のドット絵"></svg>
+        </figure>
         <div class="teacher-body">
           <h3>田中 直人<small>うごかすコース担当</small></h3>
           <p>家電メーカーで10年、センサーを使った制御ソフトを作ってきた元エンジニア。ロボットが思い通りに走らないときこそ「理由を探す授業」になると考えている。</p>
@@ -289,9 +316,9 @@
         </div>
       </article>
     </div>
+    </div>
 
     <div class="rule">
-      <figure class="rule-photo"><img src="assets/img/teacher.webp" width="1400" height="933" loading="lazy" alt="講師が子どものノートパソコンの画面を指さしながら、肩越しに一緒にプログラムを見ている"></figure>
       <div class="rule-txt">
       <p class="rule-h">講師のきまり（教室のプログラム）</p>
       <div class="rule-code" aria-label="もし手が止まったら、キーボードにはさわらない。どこまで動いたかを聞く。ヒントを1つだけ出す。できたら、なにを変えたかを説明してもらう。">
@@ -308,15 +335,15 @@
 
 <!-- ============ 教室 ============ -->
 <section class="sec room" id="room" aria-labelledby="room-h">
-  <div class="sec-in">
-    <div class="sh">
+  <figure class="room-hero">
+    <img src="assets/img/room-wide.webp" width="1911" height="819" loading="lazy" alt="授業前の教室。白い天板の作業テーブルにノートパソコン6台とカラフルな椅子、窓ぎわの大型モニター、奥の床にテープで描いたロボットのコース">
+    <figcaption class="room-hero-in">
       <p class="sh-blk blk blk--op">教室と設備・場所</p>
       <h2 id="room-h">パソコンも教材も、教室に。<br>手ぶらで来てください。</h2>
-    </div>
+    </figcaption>
+  </figure>
+  <div class="sec-in">
     <div class="room-grid">
-      <figure class="room-photo">
-        <img src="assets/img/room.webp" width="1400" height="933" loading="lazy" alt="授業前の教室。6台のノートパソコンが置かれた木の作業テーブル、壁ぎわの大型モニター、奥の床にテープで描いたロボットのコース">
-      </figure>
       <figure class="plan">
         <svg viewBox="0 0 520 300" role="img" aria-labelledby="planT">
           <title id="planT">教室の見取り図。中央に6人がけの作業テーブル、窓側に発表用モニター、奥にロボット走行コース、入口近くに保護者の待合ベンチ。</title>
@@ -373,12 +400,17 @@
 
 <!-- ============ 料金・時間割 ============ -->
 <section class="sec price" id="price" aria-labelledby="price-h">
-  <div class="sec-in">
-    <div class="sh sh--span">
-      <p class="sh-blk blk blk--var">料金・時間割</p>
-      <h2 id="price-h">教材費もパソコン代も、<br>月謝に込み。</h2>
-      <p class="sh-lead">追加でかかるのは入会金だけ。教材の買い足しや、パソコンの購入をお願いすることはありません。料金はすべて税込です。</p>
+  <div class="kit-band">
+    <img class="kit-img" src="assets/img/kit.webp" width="1914" height="822" loading="lazy" alt="水色の紙の上に、教室で使うノートパソコン、ヘッドホン、車輪つきの小さなロボット、センサー部品、色カード、ケーブルを並べた写真">
+    <div class="sec-in kit-in">
+      <div class="sh dlg">
+        <p class="sh-blk blk blk--var">料金・時間割</p>
+        <h2 id="price-h">教材費もパソコン代も、<br>月謝に込み。</h2>
+        <p class="sh-lead">追加でかかるのは入会金だけ。教材の買い足しや、パソコンの購入をお願いすることはありません。料金はすべて税込です。<span class="dlg-next" aria-hidden="true">▼</span></p>
+      </div>
     </div>
+  </div>
+  <div class="sec-in">
     <div class="price-grid">
       <div class="fees">
         <table class="fee-table">
@@ -387,7 +419,7 @@
           <tbody>
             <tr><th scope="row"><i class="sw" style="--c:#2a5bf0"></i>はじめる<small>小1・2</small></th><td>60分×4回</td><td><b>12<span class="cma">,</span>100</b>円</td></tr>
             <tr><th scope="row"><i class="sw" style="--c:#ff8c1a"></i>つくる<small>小3・4</small></th><td>75分×4回</td><td><b>14<span class="cma">,</span>300</b>円</td></tr>
-            <tr><th scope="row"><i class="sw" style="--c:#0fa37f"></i>うごかす<small>小5・6</small></th><td>90分×4回</td><td><b>16<span class="cma">,</span>500</b>円</td></tr>
+            <tr><th scope="row"><i class="sw" style="--c:#0b7a5e"></i>うごかす<small>小5・6</small></th><td>90分×4回</td><td><b>16<span class="cma">,</span>500</b>円</td></tr>
           </tbody>
         </table>
         <ul class="fee-notes">
@@ -408,12 +440,12 @@
               <p class="slot" style="--c:#ff8c1a;--t:2.6;--h:2.5"><b>17:20〜18:35</b>つくる</p>
             </div>
             <div class="wk-col" role="cell">
-              <p class="slot" style="--c:#0fa37f;--t:3.2;--h:3"><b>17:35〜19:05</b>うごかす</p>
+              <p class="slot" style="--c:#0b7a5e;--t:3.2;--h:3"><b>17:35〜19:05</b>うごかす</p>
             </div>
             <div class="wk-col" role="cell">
               <p class="slot" style="--c:#2a5bf0;--t:0;--h:2"><b>9:30〜10:30</b>はじめる</p>
               <p class="slot" style="--c:#ff8c1a;--t:2.8;--h:2.5"><b>11:00〜12:15</b>つくる</p>
-              <p class="slot" style="--c:#0fa37f;--t:6;--h:3"><b>13:30〜15:00</b>うごかす</p>
+              <p class="slot" style="--c:#0b7a5e;--t:6;--h:3"><b>13:30〜15:00</b>うごかす</p>
             </div>
           </div>
         </div>
@@ -425,12 +457,14 @@
 
 <!-- ============ 保護者の声 ============ -->
 <section class="sec voice" id="voice" aria-labelledby="voice-h">
+  <div class="voice-bg" aria-hidden="true"><img src="assets/img/show.webp" width="1400" height="933" loading="lazy" alt=""></div>
   <div class="sec-in">
     <div class="sh">
       <p class="sh-blk blk blk--pink">保護者の声</p>
       <h2 id="voice-h">家でも「バグった！」と<br>笑うようになりました。</h2>
       <p class="sh-lead">通っているご家庭に、作品の名前と一緒に聞いた声です。うまくいかない時間も含めて、家で話題にしてもらえることが増えました。</p>
     </div>
+    <p class="voice-cap">写真：月末の発表会。保護者の方も見学できます。</p>
     <ul class="comments">
       <li class="cm">
         <p class="cm-work"><span class="cm-ico" style="--c:#ff8c1a"></span>ねこのジャンプゲーム<small>小3・つくるコース</small></p>
@@ -438,7 +472,7 @@
         <p class="cm-by">ゆいさんのお母さま・通って8か月</p>
       </li>
       <li class="cm">
-        <p class="cm-work"><span class="cm-ico" style="--c:#0fa37f"></span>線をたどるロボット<small>小6・うごかすコース</small></p>
+        <p class="cm-work"><span class="cm-ico" style="--c:#0b7a5e"></span>線をたどるロボット<small>小6・うごかすコース</small></p>
         <p class="cm-text">発表会でロボットがカーブを曲がりきって、箱の手前でちゃんと止まったとき、本人より先に私が声を出していました。算数の「何cm」が、初めて自分の道具になった気がします。</p>
         <p class="cm-by">はるとさんのお父さま・通って1年半</p>
       </li>
@@ -459,9 +493,9 @@
 <!-- ============ FAQ ============ -->
 <section class="sec faq" id="faq" aria-labelledby="faq-h">
   <div class="sec-in">
-    <div class="sh sh--side">
+    <div class="sh sh--side qblock">
       <p class="sh-blk blk blk--ctl">よくある質問</p>
-      <h2 id="faq-h">もし、こんなことが<br>気になったら。</h2>
+      <h2 id="faq-h"><span class="q-mark" aria-hidden="true">？</span>もし、こんなことが<br>気になったら。</h2>
       <p class="sh-lead">ここにない質問は、無料体験のときに講師へ直接どうぞ。体験のあと、保護者の方だけで相談する時間もとっています。</p>
     </div>
     <div class="faq-list">
@@ -477,6 +511,10 @@
 
 <!-- ============ 無料体験 ============ -->
 <section class="sec trial" id="trial" aria-labelledby="trial-h">
+  <img class="trial-sun" src="assets/img/sun.webp" width="220" height="220" alt="" aria-hidden="true" loading="lazy">
+  <img class="trial-cloud c1" src="assets/img/cloud-a.webp" width="384" height="144" alt="" aria-hidden="true" loading="lazy">
+  <img class="trial-cloud c2" src="assets/img/cloud-b.webp" width="240" height="104" alt="" aria-hidden="true" loading="lazy">
+  <img class="trial-cloud c3" src="assets/img/cloud-b.webp" width="240" height="104" alt="" aria-hidden="true" loading="lazy">
   <div class="sec-in">
     <div class="trial-grid">
       <div class="trial-info">
@@ -521,6 +559,7 @@
       </form>
     </div>
   </div>
+  <div class="goal-bg" aria-hidden="true"><img src="assets/img/goal.webp" width="2343" height="880" loading="lazy" alt=""></div>
 </section>
 </main>
 
