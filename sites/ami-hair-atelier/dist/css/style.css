@@ -310,7 +310,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .person--lead{grid-column:1/-1;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
 .person--lead figure{margin-left:calc((100vw - var(--wrapw))/-2)}
 .person--lead img{aspect-ratio:5/5.4;object-position:50% 30%}
-.person:nth-child(2){grid-column:1/span 7;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end}
+.person:nth-child(2){grid-column:1/span 7;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:end}
 .person:nth-child(3){grid-column:8/span 5;margin-top:180px}
 .person:nth-child(3) figure{width:82%}
 .person-role{font-size:12px;letter-spacing:.18em;color:var(--olive-dd)}

@@ -599,3 +599,4 @@ p,dd,li{text-wrap:pretty}
 @media (min-width:961px){.header:not(.is-solid) .gnav ul{background:rgba(255,251,240,.86);border:2px solid var(--ink);border-radius:99px;padding:4px 20px;box-shadow:0 3px 0 var(--ink)}}
 .sec-head--tag{max-width:520px}
 .sec-head--tag h2{font-size:clamp(26px,2.6vw,38px);white-space:nowrap}
+.gift-scene{overflow:visible}
