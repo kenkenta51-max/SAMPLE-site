@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#ef4f87">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Mochiy+Pop+One&family=Yusei+Magic&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -150,7 +150,9 @@
           <button type="button" data-i="3" aria-pressed="false"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#b-giraffe"/></svg><span>キラフ</span></button>
         </div>
       </div>
-      <img class="fv-crumbs" src="assets/img/fv-crumbs.webp" alt="" width="1000" height="668" aria-hidden="true">
+      <div class="fv-dough" aria-hidden="true"><i></i></div>
+      <figure class="fv-snap" aria-hidden="true"><span></span></figure>
+      <img class="fv-crumbs" src="assets/img/fv-crumbs.webp" alt="" width="1000" height="673" aria-hidden="true">
       <p class="fv-bubble" id="fvBubble" aria-live="polite"></p>
       <button class="fv-sound" id="soundBtn" type="button" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-sound"/></svg><span>音を出す</span></button>
       <ul class="fv-facts" aria-label="特長">
@@ -401,7 +403,7 @@
 <!-- ============ FAQ ============ -->
 <section class="faq" id="faq">
   <div class="wrap faq-grid">
-    <h2 class="h2">おうちの人から、<br>よくきかれること。</h2>
+    <div class="faq-head"><h2 class="h2">おうちの人から、<br>よくきかれること。</h2><p class="faq-n">8つの質問</p></div>
     <div class="faq-list">
       <details><summary>本物のビスケットですか？</summary><p>いいえ、食べられません。ビスケットの形と色をしたシリコーン製のボタンです。かじっても欠けにくい硬さにしていますが、小さなお子さまは口に入れないよう見守ってください。</p></details>
       <details><summary>録音されたり、どこかにつながったりしませんか？</summary><p>マイク・カメラ・通信機能はついていません。声やおはなしはすべて本体に入っていて、子どもの声を記録することはありません。</p></details>
@@ -418,17 +420,16 @@
 <!-- ============ 購入 ============ -->
 <section class="buy" id="buy">
   <div class="buy-hero">
-    <figure class="buy-bg"><img src="assets/img/buynight.webp" alt="夜の子ども部屋。ランプの明かりの下、ベッドの上でふたを開けた丸い缶に、薄紙に包まれたコエトモリが入っている" width="1911" height="819" loading="lazy"></figure>
+    <figure class="buy-bg"><picture><source media="(max-width:760px)" srcset="assets/img/buynight.webp"><img src="assets/img/buynight-tall.webp" alt="夜の子ども部屋。ランプの明かりの下、ベッドの上でふたを開けた丸い缶に、薄紙に包まれたコエトモリが入っている" width="1911" height="1499" loading="lazy"></picture></figure>
     <div class="wrap buy-head">
       <h2 class="h2 h2--light buy-h"><span>今夜の「おやすみ」から、</span><span>はじめよう。</span></h2>
       <p class="lead">ご注文から3日ほどでお届けします（送料無料）。ギフト包装（1台につき+300円）を選ぶと、ビスケット缶のような丸い缶に1台ずつ入れてお送りします。</p>
     </div>
   </div>
   <div class="wrap buy-grid">
-    <div class="buy-pick"><svg class="buy-toy" id="buyToy" viewBox="0 0 400 360" aria-hidden="true" style="--box:#ef4f87"><use href="#toy"/></svg><p>えらんだ色の箱が、<br>丸い缶に入って届きます。</p></div>
     <form class="order" id="order" novalidate>
       <fieldset class="order-row">
-        <legend>箱の色</legend>
+        <legend>箱の色<svg class="buy-toy" id="buyToy" viewBox="0 0 400 360" aria-hidden="true" style="--box:#ef4f87"><use href="#toy"/></svg></legend>
         <div class="order-sw">
           <label style="--c:#ef4f87"><input type="radio" name="oc" value="ももいろ" checked><span>ももいろ</span></label>
           <label style="--c:#ffc93c"><input type="radio" name="oc" value="おひさま"><span>おひさま</span></label>
