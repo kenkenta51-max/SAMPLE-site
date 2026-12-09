@@ -85,7 +85,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .fv-title span{display:block}
 .fv-title span:nth-child(2){padding-top:.9em}
 .fv-lead{position:absolute;left:calc(clamp(40px,8vw,140px) + clamp(170px,14vw,220px));top:clamp(128px,17vh,180px);writing-mode:vertical-rl;font-size:13.5px;line-height:2.3;letter-spacing:.14em;color:var(--ink);white-space:nowrap}
-.fv-bar{position:absolute;left:0;bottom:clamp(28px,5vh,56px);width:min(480px,34vw);display:grid;gap:22px}
+.fv-bar{position:absolute;left:0;bottom:clamp(28px,5vh,56px);width:min(480px,34vw,calc(43vw - (100vw - var(--wrapw))/2 - 30px));display:grid;gap:22px}
 .fv-color-title{font-family:var(--head);font-size:14px;font-weight:500;letter-spacing:.14em;margin-bottom:10px;display:flex;align-items:center;gap:12px}
 .fv-color-title::before{content:"";width:22px;height:1px;background:var(--brass)}
 .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
@@ -134,9 +134,10 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .quiz-done b{color:var(--olive)}
 .diag-mirror{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
 .arch--diag{aspect-ratio:2/3}
-.arch--diag img{object-position:50% 30%}
-.diag-swatch{position:absolute;left:8%;bottom:14%;width:21%;aspect-ratio:150/530;background:url(../assets/img/swatch-sprite.webp) 0 0/500% 100% no-repeat;background-position-x:var(--sx,0%);-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);opacity:0;transform:translateY(24px) rotate(-4deg);transition:opacity .6s,transform .9s var(--ease)}
-.diag-swatch.is-on{opacity:1;transform:rotate(-4deg)}
+.arch--diag img{object-position:38% 20%}
+.result{position:relative;padding-left:84px}
+.diag-swatch{position:absolute;left:0;top:0;width:60px;aspect-ratio:150/530;background:url(../assets/img/swatch-sprite.webp) 0 0/500% 100% no-repeat;background-position-x:var(--sx,0%);-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);opacity:0;transform:translateY(-16px);transition:opacity .6s,transform .9s var(--ease)}
+.diag-swatch.is-on{opacity:1;transform:none}
 .diag-cap{position:absolute;left:7px;right:7px;bottom:0;padding:26px 16px 12px;font-size:12px;letter-spacing:.1em;color:var(--pale);background:linear-gradient(transparent,rgba(23,26,21,.78))}
 .result{padding-bottom:8px}
 .result.is-in{animation:resIn .8s var(--ease) both}
@@ -184,8 +185,9 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .len-item h3{grid-column:1/-1;font-family:var(--head);font-weight:700;font-size:28px;letter-spacing:.08em;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding-bottom:8px;border-bottom:1px solid var(--pale-2)}
 .len-item h3 span{font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--pale-2);letter-spacing:.08em}
 .len-item dl div{display:grid;grid-template-columns:6.5em 1fr;font-size:13px;padding:6px 0;border-bottom:1px solid var(--line-pale)}
-.len-item dt{color:var(--pale-2)}
-.len-item p{font-size:13.5px;line-height:1.95;color:var(--pale-2);padding-top:4px}
+.len-item dt{color:rgba(230,231,223,.88)}
+.len-item dl div{font-size:13.5px}
+.len-item p{font-size:13.5px;line-height:1.95;color:rgba(230,231,223,.86);padding-top:4px}
 .len-note{position:absolute;left:0;right:0;top:var(--y);transform:translateY(-50%);display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center}
 .len-note::before{content:attr(data-mark);position:absolute;right:calc(100% + 8px);top:50%;width:calc(clamp(24px,4vw,64px) + 112px);border-top:1px dashed var(--brass-l);font-size:11.5px;letter-spacing:.08em;color:var(--brass-l);padding-top:6px;text-align:right}
 .len-note::after{content:"";position:absolute;left:-6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;border:1px solid var(--brass-l)}
@@ -222,11 +224,16 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* =========================================================
    メニュー・料金：漆喰の壁と、真鍮のクリップのカルテ
    ========================================================= */
-.menu{padding:var(--sec) 0}
+.menu{padding:var(--sec) 0;position:relative;overflow:hidden;background:#e4e6de var(--tex) center/1350px auto;background-blend-mode:luminosity}
+.menu::before{content:"";position:absolute;left:-12%;top:-8%;width:78%;height:92%;background:linear-gradient(90deg,rgba(255,255,253,.7) 0 30%,transparent 30% 33.5%,rgba(255,255,253,.7) 33.5% 64%,transparent 64% 67.5%,rgba(255,255,253,.7) 67.5%);-webkit-mask-image:linear-gradient(170deg,#000 30%,transparent 85%);mask-image:linear-gradient(170deg,#000 30%,transparent 85%);transform:skewX(-30deg);filter:blur(14px);opacity:.75;pointer-events:none}
+.menu .wrap{position:relative}
+.menu-title{font-size:clamp(32px,3.2vw,48px);letter-spacing:.16em;padding-right:8px;border-right:1px solid var(--ink)}
+.menu-title span+span{padding-top:3.2em}
+.menu-note{column-span:all;font-size:13px;color:var(--ink-2);margin-bottom:28px}
 .menu-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 56px;align-items:end;margin-bottom:56px;padding-bottom:28px;border-bottom:3px double var(--ink)}
 .menu-head .h2{font-size:clamp(34px,4vw,58px);letter-spacing:.14em}
 .menu-head p{max-width:30em;color:var(--ink-2);font-size:14px;justify-self:end}
-.menu-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,5vw,80px);align-items:start}
+.menu-grid{display:grid;grid-template-columns:auto minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,4.4vw,72px);align-items:start}
 .price-list{column-count:2;column-gap:48px}
 .price-group{break-inside:avoid;margin-bottom:40px}
 .price-group h3{font-family:var(--head);font-weight:700;font-size:19px;letter-spacing:.12em;padding-bottom:10px;border-bottom:1px solid var(--ink);margin-bottom:4px;display:flex;align-items:center;gap:10px}
@@ -360,27 +367,32 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* =========================================================
    予約：漆喰の壁に掛かった、大きなアーチ鏡の中
    ========================================================= */
-.reserve{padding:var(--sec) 0}
-.reserve-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:end}
-.reserve-head>p{margin:24px 0 32px;font-size:14px;color:var(--ink-2)}
-.reserve-pick{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.reserve-swatch{flex:none;width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 1px rgba(29,31,25,.2),0 0 0 5px #b6bcbb,0 0 0 6px var(--brass);transition:background .6s}
+.reserve{padding:var(--sec) 0;position:relative;overflow:hidden;color:var(--pale);background:#1e2329}
+.reserve-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%}
+.reserve::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,16,18,.78),rgba(14,16,18,.45) 55%,rgba(14,16,18,.25))}
+.reserve .wrap{position:relative;z-index:2}
+.reserve .h2{color:var(--pale)}
+.reserve-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.reserve-head{padding-top:clamp(40px,5vw,80px)}
+.reserve-head>p{margin:24px 0 32px;font-size:14px;color:rgba(230,231,223,.86)}
+.reserve-pick{display:flex;align-items:center;gap:18px;padding:18px 0;border-top:1px solid var(--line-pale);border-bottom:1px solid var(--line-pale)}
+.reserve-swatch{flex:none;width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 1px rgba(29,31,25,.2),0 0 0 5px #23272b,0 0 0 6px var(--brass-l);transition:background .6s}
 .reserve-swatch.is-none{background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(29,31,25,.25) 5px 6px) !important}
-.reserve-pick p{display:flex;flex-direction:column;line-height:1.6;font-size:12.5px;color:var(--ink-2)}
-.reserve-pick b{font-family:var(--head);font-size:18px;font-weight:700;color:var(--ink)}
+.reserve-pick p{display:flex;flex-direction:column;line-height:1.6;font-size:12.5px;color:rgba(230,231,223,.86)}
+.reserve-pick b{font-family:var(--head);font-size:18px;font-weight:700;color:var(--pale)}
 .reserve-form{display:grid;gap:18px;position:relative;color:var(--pale);background:var(--glass) var(--glass-tex) center/cover;border-radius:999px 999px 0 0;padding:clamp(130px,14vw,190px) clamp(24px,5vw,72px) clamp(32px,4vw,52px);box-shadow:0 0 0 7px #b39255,0 0 0 8px #7a5d2a,0 40px 60px -40px rgba(0,0,0,.6)}
-.reserve-form::before{content:"鏡の前の席";position:absolute;left:0;right:0;top:clamp(64px,7vw,96px);text-align:center;font-family:var(--head);font-size:13px;letter-spacing:.4em;color:var(--brass-l)}
+.reserve-form::before{content:"鏡の前の席";position:absolute;left:0;right:0;top:clamp(64px,7vw,96px);text-align:center;font-family:var(--head);font-size:clamp(17px,1.6vw,21px);font-weight:700;letter-spacing:.32em;color:#ecd59f}
 .f-row{display:grid;gap:6px}
 .f-row--2{grid-template-columns:1fr 1fr;gap:18px}
 .f-row--2>div{display:grid;gap:6px}
-.reserve-form label{font-size:12px;letter-spacing:.14em;color:var(--pale-2)}
+.reserve-form label{font-size:12.5px;letter-spacing:.14em;color:rgba(230,231,223,.9)}
 .reserve-form label small{letter-spacing:0}
-.reserve-form input,.reserve-form select,.reserve-form textarea{width:100%;min-height:50px;padding:10px 14px;background:rgba(230,231,223,.07);border:1px solid rgba(230,231,223,.32);border-radius:0;color:var(--pale);font-size:15px;color-scheme:dark}
+.reserve-form input,.reserve-form select,.reserve-form textarea{width:100%;min-height:50px;padding:10px 14px;background:rgba(6,8,6,.62);border:1px solid rgba(230,231,223,.36);border-radius:0;color:var(--pale);font-size:15px;color-scheme:dark}
 .reserve-form select option{color:var(--ink);background:var(--pale)}
 .reserve-form select:disabled{opacity:.55}
 .reserve-form textarea{resize:vertical;line-height:1.7}
-.reserve-form ::placeholder{color:rgba(230,231,223,.45)}
-.reserve-form input:focus,.reserve-form select:focus,.reserve-form textarea:focus{outline:none;border-color:var(--brass-l);background:rgba(230,231,223,.12)}
+.reserve-form ::placeholder{color:rgba(230,231,223,.7)}
+.reserve-form input:focus,.reserve-form select:focus,.reserve-form textarea:focus{outline:none;border-color:var(--brass-l);background:rgba(6,8,6,.75)}
 .reserve .reserve-form .btn--olive{background:var(--brass-l);color:var(--glass)}
 .reserve .reserve-form .btn--olive:hover{background:#e3cd9e}
 .f-error{color:#f2c3a6;font-size:13px;min-height:1px}
@@ -614,3 +626,5 @@ button{background:none;border:0;padding:0;cursor:pointer}
   .first-hero .h2--v{writing-mode:horizontal-tb;right:auto;left:max(var(--gutter),calc((100vw - 1200px)/2));top:clamp(90px,8vw,130px);font-size:clamp(30px,3.4vw,50px)}
   .first-hero .h2--v span+span{padding:0 0 0 2em}
 }
+
+.tcy{text-combine-upright:all}

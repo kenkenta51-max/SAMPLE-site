@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#0d1416">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Yomogi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=IBM+Plex+Mono:wght@700&family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Yomogi&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/fv-aisle.webp" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/game-neko.webp">
 <link rel="stylesheet" href="css/style.css">
@@ -49,7 +49,7 @@
     <h1 class="fv-title"><span class="ln">退屈は、</span><span class="ln">棚に戻せ。</span></h1>
     <p class="fv-lead">宵町商店街の、インディーゲーム専門店。<br>背表紙を1本抜くと、試遊台で動きだします。</p>
     <div class="fv-cta">
-      <button class="btn btn--ink" id="pullRandom" type="button">今夜の1本を引き抜く</button>
+      <button class="btn btn--ink" id="pullRandom" type="button"><span>今夜の1本を引き抜く</span></button>
       <p class="fv-key"><kbd>SPACE</kbd> キーでも抜けます</p>
     </div>
   </div>
@@ -100,14 +100,14 @@
 <!-- ============ スタッフの推し ============ -->
 <section class="staff" id="staff" aria-labelledby="staffTitle">
   <div class="staff-hero">
-    <div class="ph-bg scan"><img src="assets/img/staff-desk.webp" alt="レジ裏の作業台で、黄色い値札に手書きのPOPを書いている店員の手元" width="1536" height="1024" loading="lazy" decoding="async"></div>
+    <div class="ph-bg"><img src="assets/img/staff-desk.webp" alt="レジ裏の作業台。値札の束とラベラーの横で、黄色い紙にペンを走らせる店員の手元" width="1536" height="1024" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <h2 class="pop-title" id="staffTitle"><span>店員<span class="tcy">3</span>人の、</span><span>本気の<span class="tcy">3</span>本。</span></h2>
       <p class="staff-lead">ランキングは置いていません。売れた順より、誰がどんな夜に遊んだかのほうが、次の1本を選ぶ手がかりになると思うからです。</p>
     </div>
   </div>
   <div class="wrap">
-    <div class="staff-list" id="staffList"></div>
+    <div class="staff-list haze haze--bleed" id="staffList" style="--haze:url(assets/img/bg-shelfwall.webp);--haze-b:.3;--haze-blur:6px"></div>
   </div>
 </section>
 
@@ -151,7 +151,7 @@
       <figcaption>11月の回。4人用の『カエル会議』で、初対面同士が本気で話し合う。</figcaption>
     </div>
   </figure>
-  <div class="wrap event-grid">
+  <div class="wrap event-grid haze haze--bleed" style="--haze:url(assets/img/event-room.webp);--haze-pos:70% 90%;--haze-b:.42;--haze-blur:8px">
     <div class="event-poster">
       <p class="event-lead">店の奥の6畳にこたつを出して、モニターを1台。その月の入荷から店員が4本を選び、4人ずつ交代でこたつに入って遊びます。買わなくても大丈夫。気に入った1本が見つかったら、その場で取り置きできます。</p>
       <dl class="event-rule">
@@ -178,7 +178,7 @@
 
 <!-- ============ 買い方 ============ -->
 <section class="buy" id="buy" aria-labelledby="buyTitle">
-  <div class="ph-bg scan"><img src="assets/img/register.webp" alt="夜のレジカウンター。古いレジと黄色い値札の束、ワイヤーに吊るした手書きのPOP" width="1536" height="1024" loading="lazy" decoding="async"></div>
+  <div class="ph-bg"><img src="assets/img/register.webp" alt="夜のレジカウンター。古いレジと黄色い値札の束、ワイヤーに吊るしたPOP用の色紙" width="1536" height="1024" loading="lazy" decoding="async"></div>
   <div class="wrap buy-grid">
     <div class="receipt">
       <p class="receipt-shop">PLAYRIOT 宵町店</p>
@@ -198,7 +198,7 @@
       <p class="receipt-foot" aria-hidden="true">またのご来店を　＊＊＊</p>
     </div>
     <p class="buy-note tagpaper">レジは入口の右。迷ったら、ここで声をかけてください。</p>
-    <div class="buy-side">
+    <div class="buy-side haze haze--bleed" style="--haze:url(assets/img/register.webp);--haze-pos:50% 70%;--haze-b:.36;--haze-blur:7px">
       <div class="buy-faq">
         <h3 class="buy-faq-title"><span class="sr-only">レジで</span>よく聞かれること</h3>
         <dl>
@@ -215,13 +215,13 @@
 <!-- ============ お店について ============ -->
 <section class="about" id="about" aria-labelledby="aboutTitle">
   <figure class="about-hero">
-    <div class="ph-bg scan"><img src="assets/img/shop-night.webp" alt="雨上がりの夜の商店街。ガラス戸の小さな店から、蛍光灯の青白い明かりが通りにこぼれている" width="1536" height="1024" loading="lazy" decoding="async"></div>
+    <div class="ph-bg"><img src="assets/img/shop-night.webp" alt="雨上がりの夜の商店街。ガラス戸の小さな店から、蛍光灯の青白い明かりが通りにこぼれている" width="1536" height="1024" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <p class="about-kicker">宵町商店街 3-8-2　文具ひかり堂の向かい</p>
       <h2 class="about-title" id="aboutTitle"><span>2005年の小さな棚から、</span><span>いまの128本まで。</span></h2>
     </div>
   </figure>
-  <div class="wrap about-grid">
+  <div class="wrap about-grid haze haze--bleed" style="--haze:url(assets/img/shop-night.webp);--haze-pos:80% 60%;--haze-b:.3;--haze-blur:9px">
     <div class="about-text">
       <p>はじめは、商店街の文具店の一角に置かせてもらった、棚ひとつ分のゲームでした。ひとりや数人でつくられた、名前の知られていないゲーム。遊んでおもしろかったものだけ、自分の言葉でPOPを書いて並べていました。</p>
       <p>いまは向かいの小さな空き店舗に移って、棚は8本、タイトルは128本になりました。並べる基準は変わっていません。店員の誰かがエンディングまで遊んだもの（終わりのないゲームは10時間以上）だけを置いています。</p>
@@ -229,8 +229,8 @@
     </div>
     <div class="about-left">
       <figure class="about-photo">
-        <img src="assets/img/shop-inside.webp" alt="有孔ボードの壁に手書きPOPと黄色い値札が留められ、棚の上のブラウン管が光る店内の一角" width="1024" height="1536" loading="lazy" decoding="async">
-        <figcaption>レジ横の壁。POPは書いた店員ごとに字がちがいます。</figcaption>
+        <img src="assets/img/shop-inside.webp" alt="有孔ボードの壁に絵入りのPOPと黄色い値札が留められ、棚の上のブラウン管が光る店内の一角" width="1024" height="1536" loading="lazy" decoding="async">
+        <figcaption>レジ横の壁。棚の上のブラウン管では、閉店までいつも何か1本動いています。</figcaption>
       </figure>
       <div class="note-book">
         <h3 class="note-title">レジ横の来店ノートから</h3>
@@ -294,7 +294,7 @@
 </main>
 
 <footer class="ft">
-  <div class="ph-bg scan" aria-hidden="true"><img src="assets/img/shutter.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
+  <div class="ph-bg" aria-hidden="true"><img src="assets/img/shutter.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"></div>
   <div class="wrap ft-grid">
     <p class="ft-close">閉店は24時。シャッターの向こうで、また明日。</p>
     <p class="ft-logo">PLAYRIOT</p>

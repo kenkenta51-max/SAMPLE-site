@@ -9,10 +9,10 @@
 <meta property="og:title" content="飲んだあとの、本気の一杯｜居酒屋 緑青海">
 <meta property="og:description" content="豚骨を十八時間炊いた、全部のせのとんこつラーメン ¥980。のれんをくぐって、今夜は最後の一杯まで同じ席で。">
 <meta property="og:image" content="assets/img/fv-bowl.webp">
-<meta name="theme-color" content="#121a33">
+<meta name="theme-color" content="#0e0c0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Shippori+Mincho:wght@400;500;700;800&family=Shippori+Mincho+B1:wght@700&family=Zen+Antique&family=Zen+Kurenaido&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/fv-bowl.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -38,7 +38,7 @@
 <!-- ============ FV：のれんを、くぐる ============ -->
 <section class="fv" id="top" aria-label="のれんを、くぐる">
   <div class="fv-stage" id="fvStage">
-    <div class="fv-wall" aria-hidden="true"></div>
+    <div class="fv-wall" aria-hidden="true"><img src="assets/img/fv-street.webp" width="1536" height="1024" alt="" fetchpriority="high"></div>
 
     <div class="door" id="door">
       <div class="door-in">
@@ -58,8 +58,6 @@
       <p class="fv-scroll" aria-hidden="true">スクロールで、のれんをくぐる</p>
     </div>
 
-    <div class="chochin-glow" aria-hidden="true"></div>
-    <div class="chochin" aria-hidden="true"><span>酒</span></div>
 
     <div class="fv-copy">
       <h1 class="fv-h1"><span>飲んだあとの、</span><span>本気の一杯。</span></h1>
@@ -79,10 +77,11 @@
 </section>
 
 <!-- ============ 比較 ============ -->
-<section class="compare" id="compare">
+<section class="compare scene" id="compare">
+  <div class="scene-bg" aria-hidden="true"><img src="assets/img/night-street.webp" width="1536" height="1024" alt="" loading="lazy"></div>
   <div class="wrap">
     <div class="compare-head">
-      <h2 class="h-mincho">二軒目に、<br class="sp-only">行かなくていい。</h2>
+      <h2 class="h-v">二軒目に、<br>行かなくていい。</h2>
       <p class="compare-lead">飲み会のあと、ラーメン屋を探して夜道を歩く。やっと見つけた店は行列で、席はばらばら。緑青海なら、飲んでいたテーブルにそのまま一杯が届きます。</p>
     </div>
 
@@ -125,13 +124,15 @@
 
 <!-- ============ 理由 ============ -->
 <section class="reasons" id="reasons">
+  <!-- 1 スープ：厨房 -->
+  <div class="scene scene--kitchen">
+  <div class="scene-bg" aria-hidden="true"><img src="assets/img/kitchen-pot.webp" width="1536" height="1024" alt="" loading="lazy"></div>
   <div class="wrap">
     <header class="reasons-head">
       <h2 class="h-brush">この一杯のために、<br>毎日仕込んでいます。</h2>
       <p>「居酒屋のおまけのラーメン」とは、仕込みからちがいます。<br class="pc-only">スープ、のせるもの、座る席。三つのことを決めています。</p>
     </header>
 
-    <!-- 1 スープ -->
     <article class="rs rs-soup" id="soup">
       <div class="rs-soup-photo">
         <img src="assets/img/pot.webp" width="1200" height="800" alt="寸胴鍋で白く炊き出される豚骨スープ" loading="lazy">
@@ -157,8 +158,13 @@
         <p class="clock-now"><span id="clockH">0</span><small>時間目</small></p>
       </figure>
     </article>
+  </div>
+  </div>
 
-    <!-- 2 全部のせ -->
+  <!-- 2 全部のせ：白木のカウンター -->
+  <div class="scene scene--counter">
+  <div class="scene-bg" aria-hidden="true"><img src="assets/img/counter-hinoki.webp" width="1536" height="1024" alt="" loading="lazy"></div>
+  <div class="wrap">
     <article class="rs rs-top" id="toppings">
       <div class="rs-top-body">
         <h3><span class="kicker">トッピングは、足さなくていい</span>最初から、全部のせ。</h3>
@@ -182,11 +188,18 @@
         <span class="pin" data-k="negi" style="left:52%;top:28%"></span>
       </figure>
     </article>
+  </div>
+  </div>
 
-    <!-- 3 席 -->
+  <!-- 3 席：店内 -->
+  <div class="scene scene--hall">
+  <div class="hall-photo">
+    <img src="assets/img/interior-wide.webp" width="1536" height="1024" alt="提灯の灯る店内。手前に飲み会中のテーブル席、奥に白木のカウンターと厨房、右手にのれんで仕切った半個室" loading="lazy">
+    <h3 class="hall-h">全34席。<br>みんなで、同じテーブルへ。</h3>
+  </div>
+  <div class="wrap">
     <article class="rs rs-seat" id="seats">
       <div class="rs-seat-body">
-        <h3>全34席。<br>みんなで、同じテーブルへ。</h3>
         <p>2〜4名のテーブル席が20席、仕切りのある半個室が2部屋。半個室はつなげると8名まで入れます。おひとりなら、厨房の見えるカウンターへ。お酒の流れのまま、同じ席でラーメンまで。</p>
         <dl class="seat-dl">
           <div><dt>テーブル</dt><dd>20席</dd></div>
@@ -225,22 +238,27 @@
         </svg>
         <figcaption>半個室A・Bの間の仕切りは外せます。8名までの飲み会に。</figcaption>
       </figure>
-      <img class="rs-seat-photo" src="assets/img/room.webp" width="1200" height="800" alt="紺ののれんで仕切った半個室のテーブル" loading="lazy">
+      <figure class="rs-seat-photo">
+        <img src="assets/img/room.webp" width="1200" height="800" alt="紺ののれんで仕切った半個室のテーブル" loading="lazy">
+        <figcaption>半個室。のれん一枚で、宴会の声がほどよく閉じます。</figcaption>
+      </figure>
     </article>
+  </div>
   </div>
 </section>
 
 <!-- ============ 食べ方 ============ -->
-<section class="howto" id="howto">
+<section class="howto scene" id="howto">
+  <div class="scene-bg" aria-hidden="true"><img src="assets/img/counter-hinoki.webp" width="1536" height="1024" alt="" loading="lazy"></div>
   <div class="wrap howto-grid">
     <div class="howto-head">
-      <h2 class="h-mincho">一杯で、<br>三度おいしい。</h2>
+      <h2 class="h-v">一杯で、<br>三度おいしい。</h2>
       <p>同じ丼でも、食べ進めるほど味が変わります。店のおすすめは、この順番です。</p>
     </div>
     <ol class="steps">
       <li class="step">
-        <svg class="bowl-ico" viewBox="0 0 64 40" aria-hidden="true"><path class="bi-soup" d="M6 10 H58 C58 26 46 36 32 36 C18 36 6 26 6 10Z"/><path class="bi-line" d="M4 10 H60 M6 10 C6 26 18 36 32 36 C46 36 58 26 58 10"/></svg>
-        <div class="step-body">
+                <div class="step-body">
+          <svg class="bowl-ico" viewBox="0 0 64 40" aria-hidden="true"><path class="bi-soup" d="M6 10 H58 C58 26 46 36 32 36 C18 36 6 26 6 10Z"/><path class="bi-line" d="M4 10 H60 M6 10 C6 26 18 36 32 36 C46 36 58 26 58 10"/></svg>
           <p class="step-when">一口目</p>
           <h3>まずは、スープだけ。</h3>
           <p>何も混ぜずに、レンゲでひと口。十八時間ぶんのうまみを、そのまま。</p>
@@ -248,8 +266,8 @@
         <img src="assets/img/soup.webp" width="1000" height="1000" alt="丼にそそがれる白い豚骨スープ" loading="lazy">
       </li>
       <li class="step step--main">
-        <svg class="bowl-ico" viewBox="0 0 64 40" aria-hidden="true"><path class="bi-soup bi-soup--mentai" d="M9 18 H55 C53 29 44 36 32 36 C20 36 11 29 9 18Z"/><path class="bi-line" d="M4 10 H60 M6 10 C6 26 18 36 32 36 C46 36 58 26 58 10"/></svg>
-        <div class="step-body">
+                <div class="step-body">
+          <svg class="bowl-ico" viewBox="0 0 64 40" aria-hidden="true"><path class="bi-soup bi-soup--mentai" d="M9 18 H55 C53 29 44 36 32 36 C20 36 11 29 9 18Z"/><path class="bi-line" d="M4 10 H60 M6 10 C6 26 18 36 32 36 C46 36 58 26 58 10"/></svg>
           <p class="step-when">麺が半分になったら</p>
           <h3>明太子を、<br>ほぐして溶かす。</h3>
           <p>箸で明太子をくずして、スープへ。白いスープがうす紅に変わり、ピリッとした辛みでもう一度箸が進みます。</p>
@@ -257,8 +275,8 @@
         <img src="assets/img/mentai-melt.webp" width="1400" height="933" alt="麺が半分に減った丼で、箸で明太子をほぐしてスープに溶かしているところ" loading="lazy">
       </li>
       <li class="step">
-        <svg class="bowl-ico" viewBox="0 0 64 40" aria-hidden="true"><path class="bi-soup" d="M14 26 H50 C46 32 40 36 32 36 C24 36 18 32 14 26Z"/><path class="bi-line" d="M4 10 H60 M6 10 C6 26 18 36 32 36 C46 36 58 26 58 10"/></svg>
-        <div class="step-body">
+                <div class="step-body">
+          <svg class="bowl-ico" viewBox="0 0 64 40" aria-hidden="true"><path class="bi-soup" d="M14 26 H50 C46 32 40 36 32 36 C24 36 18 32 14 26Z"/><path class="bi-line" d="M4 10 H60 M6 10 C6 26 18 36 32 36 C46 36 58 26 58 10"/></svg>
           <p class="step-when">まだ、いけそうなら</p>
           <h3>残ったスープに、<br>替え玉。</h3>
           <p>替え玉は150円。麺の硬さは替え玉でも選べます。二玉目は「バリカタ」がおすすめです。</p>
@@ -270,7 +288,8 @@
 </section>
 
 <!-- ============ お品書き ============ -->
-<section class="menu" id="menu">
+<section class="menu scene" id="menu">
+  <div class="scene-bg" aria-hidden="true"><img src="assets/img/menu-wall.webp" width="1536" height="1024" alt="" loading="lazy"></div>
   <div class="wrap">
     <div class="menu-head">
       <h2 class="h-brush">お品書き</h2>
@@ -297,7 +316,7 @@
         </div>
       </div>
       <div class="course">
-        <img src="assets/img/kanpai.webp" width="1200" height="800" alt="テーブルでジョッキを合わせて乾杯する手元" loading="lazy">
+        <img src="assets/img/serve.webp" width="1200" height="800" alt="飲み会の料理が並ぶテーブルに、最後のとんこつラーメンが運ばれてくる" loading="lazy">
         <div class="course-body">
           <h3>飲み放題コース<span class="course-yen">¥4,500<small>税込</small></span></h3>
           <p class="course-sub">2時間飲み放題・料理7品・最後にとんこつラーメン</p>
@@ -313,7 +332,8 @@
 </section>
 
 <!-- ============ 声 ============ -->
-<section class="voice" id="voice">
+<section class="voice scene" id="voice">
+  <div class="scene-bg" aria-hidden="true"><img src="assets/img/kanpai.webp" width="1200" height="800" alt="" loading="lazy"></div>
   <div class="wrap voice-grid">
     <div class="voice-head">
       <p class="voice-num"><span>1,200</span>杯</p>
@@ -344,9 +364,10 @@
 </section>
 
 <!-- ============ よくある質問 ============ -->
-<section class="faq" id="faq">
+<section class="faq scene" id="faq">
+  <div class="faq-noren" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap faq-grid">
-    <h2 class="h-mincho">ご来店の前に</h2>
+    <h2 class="h-v">ご来店の前に</h2>
     <div class="faq-list">
       <details><summary>ラーメンだけでも注文できますか？</summary><p>はい、ラーメンだけでも大丈夫です。おひとりさまはカウンター席へご案内します。</p></details>
       <details><summary>麺の硬さは選べますか？</summary><p>バリカタ・カタ・ふつう・やわの4段階から選べます。おすすめは「カタ」です。</p></details>
@@ -358,7 +379,8 @@
 </section>
 
 <!-- ============ 店舗情報 ============ -->
-<section class="info" id="info">
+<section class="info scene" id="info">
+  <div class="scene-bg" aria-hidden="true"><img src="assets/img/fv-street.webp" width="1536" height="1024" alt="" loading="lazy"></div>
   <div class="wrap info-grid">
     <figure class="info-photo">
       <img src="assets/img/exterior.webp" width="900" height="1350" alt="ビルの1階にある緑青海の店先。緑・青・海・麺と染め抜いた紺ののれんと赤い提灯" loading="lazy">
@@ -406,7 +428,7 @@
 <!-- ============ 予約 ============ -->
 <section class="reserve" id="reserve">
   <div class="reserve-noren">
-    <div class="reserve-in" aria-hidden="true"><img src="assets/img/serve.webp" width="1200" height="800" alt="" loading="lazy"></div>
+    <div class="reserve-in" aria-hidden="true"><img src="assets/img/interior-wide.webp" width="1536" height="1024" alt="" loading="lazy"></div>
     <canvas class="noren noren--small" id="endNoren" aria-hidden="true"></canvas>
     <div class="door-rod" aria-hidden="true"></div>
   </div>
@@ -446,6 +468,7 @@
 </main>
 
 <footer class="ft">
+  <div class="scene-bg" aria-hidden="true"><img src="assets/img/night-street.webp" width="1536" height="1024" alt="" loading="lazy"></div>
   <div class="wrap ft-grid">
     <p class="ft-logo"><span class="logo-mon" aria-hidden="true">緑</span>居酒屋 緑青海</p>
     <p class="ft-ad">東京都品川区緑青町2-8-14 <span class="nw">緑青ビル1F</span>／<span class="nw">TEL 03-1234-5678</span><br>17:00〜翌1:00（フードLO 0:30）・日曜定休／Instagram @rokushoukai_izakaya</p>

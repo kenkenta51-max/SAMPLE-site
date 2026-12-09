@@ -9,10 +9,10 @@
 <meta property="og:description" content="いちごの月に、チョコが落ちた。境目のギザギザまで手でつくる、二層シェイクのお店です。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/shake-half.webp">
-<meta name="theme-color" content="#fff2e6">
+<meta name="theme-color" content="#1c0d0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Dela+Gothic+One&family=M+PLUS+1p:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
 
 <header class="header" id="header">
   <a class="logo" href="#top" aria-label="PINK CRATER トップへ">
-    <svg class="logo-cone" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 2L26 32Q14 36 2 32z" fill="#3a1e18"/><path d="M14 2l5.6 14-2.2-1.8-2.2 2-2.2-2-2.2 2-2.2-2L8.4 16z" fill="#f2729f"/></svg>
+    <svg class="logo-cone" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 2L26 32Q14 36 2 32z" fill="#a0563d"/><path d="M14 2l5.6 14-2.2-1.8-2.2 2-2.2-2-2.2 2-2.2-2L8.4 16z" fill="#f2729f"/></svg>
     <span>PINK<br>CRATER</span>
   </a>
   <nav class="gnav" id="gnav" aria-label="メインメニュー">
@@ -41,9 +41,11 @@
 <main id="top">
 <!-- ============ FV ============ -->
 <section class="fv" id="fv" aria-label="メインビジュアル">
+  <div class="fv-sky" aria-hidden="true"></div>
+  <div class="fv-moon luna" data-age="5" aria-hidden="true"></div>
   <canvas class="fv-canvas" id="fvCanvas" aria-hidden="true"></canvas>
   <div class="fv-copy">
-    <p class="fv-eyebrow">いちご×カカオ　二層シェイク専門店</p>
+    <p class="fv-eyebrow">いちご×カカオ　二層シェイク専門店<span class="age-tag">月齢5　三日月のつぎの夜</span></p>
     <h1 class="fv-title" id="fvTitle">
       <span class="ln"><b class="pk">いちご</b>の月に、</span>
       <span class="ln"><span class="jolt">チ</span><span class="jolt">ョ</span><span class="jolt">コ</span>が落ちた。</span>
@@ -64,9 +66,10 @@
 
 <!-- ============ お品書き ============ -->
 <section class="menu" id="menu" aria-labelledby="menuTitle">
-  <div class="ridge ridge-top" aria-hidden="true"></div>
+  <div class="menu-moon luna" data-age="7.4" aria-hidden="true"></div>
   <div class="wrap">
     <div class="menu-head">
+      <p class="age"><span class="luna luna-s" data-age="7.4" aria-hidden="true"></span>月齢7　上弦の月</p>
       <h2 class="menu-title" id="menuTitle">月の満ち欠けで、<br>甘さを選ぶ。</h2>
       <p class="menu-intro">定番は3つ。違うのは、いちごとカカオの割合だけです。ピンクが多いほど甘ずっぱく、チョコが多いほどほろ苦い。カップの断面で選んでください。</p>
       <ol class="phase-key" aria-hidden="true">
@@ -132,7 +135,7 @@
     </ul>
 
     <div class="menu-foot">
-      <figure class="cone-photo"><img src="assets/img/cones.webp" width="1400" height="933" loading="lazy" alt="先がいちご色、底がチョコ色の小さな円すいチョコが並び、ひとつが割れている"><figcaption>クレーターコーン。先がいちご、底がミルクチョコ。</figcaption></figure>
+      <figure class="cone-photo"><img src="assets/img/cones.webp" width="1400" height="933" loading="lazy" alt="黒い板の上に、先がいちご色・底がチョコ色の小さな円すいチョコが月面の岩のように並び、ひとつが割れている"><figcaption>クレーターコーン。先がいちご、底がミルクチョコ。</figcaption></figure>
       <div class="topping-table">
         <h3>のせるもの<small>2つまで</small></h3>
         <table>
@@ -158,7 +161,6 @@
 
 <!-- ============ LAB ============ -->
 <section class="lab" id="lab" aria-labelledby="labTitle">
-  <div class="ridge ridge-top ridge-on-choco" aria-hidden="true"></div>
   <div class="wrap lab-grid">
     <div class="lab-stage">
       <div class="lab-cup" id="labCup">
@@ -170,6 +172,7 @@
     </div>
 
     <div class="lab-panel">
+      <p class="age"><span class="luna luna-s" data-age="10" aria-hidden="true"></span>月齢10　十日夜（とおかんや）</p>
       <h2 class="lab-title" id="labTitle"><span>クレーター</span><span>ラボ</span></h2>
       <p class="lab-intro">割合とトッピングを選ぶと、その場で名前がつきます。気に入ったら、そのまま受け取り予約へ。</p>
 
@@ -209,12 +212,18 @@
 
 <!-- ============ 境目のはなし ============ -->
 <section class="border" id="border" aria-labelledby="borderTitle">
+  <figure class="border-hero">
+    <img src="assets/img/cross.webp" width="1536" height="1024" loading="lazy" alt="透明なカップ越しに見た、いちごとカカオの境目。山脈のようなギザギザが横に続いている">
+    <figcaption class="wrap border-hero-cap">
+      <p class="age"><span class="luna luna-s" data-age="13" aria-hidden="true"></span>月齢13　十三夜</p>
+      <h2 class="border-title" id="borderTitle"><span class="bt-pk">ギザギザは、</span><span class="bt-cc">混ざっていない証拠。</span></h2>
+    </figcaption>
+  </figure>
   <div class="wrap">
-    <h2 class="border-title" id="borderTitle"><span class="bt-pk">ギザギザは、</span><span class="bt-cc">混ざっていない証拠。</span></h2>
 
     <div class="border-grid">
       <figure class="border-photo">
-        <img src="assets/img/pour.webp" width="1400" height="933" loading="lazy" alt="ギザギザに刻んだカカオの層の上に、ピッチャーからいちごのシェイクを細く注いでいるところ">
+        <img src="assets/img/pour.webp" width="1286" height="723" loading="lazy" alt="暗がりの中、ピッチャーの注ぎ口から、カップにいちごのシェイクを糸のように細く注いでいるところ">
         <figcaption>刻んだカカオの山に、いちごを細く注ぐ。ここで急ぐと、境目がにごる。</figcaption>
       </figure>
 
@@ -247,12 +256,14 @@
 
 <!-- ============ 冬の限定 ============ -->
 <section class="season" id="season" aria-labelledby="seasonTitle">
-  <div class="ridge ridge-top ridge-on-pink" aria-hidden="true"></div>
+  <div class="snow-moon luna" data-age="14.8" aria-hidden="true"></div>
+  <canvas class="snow" id="snowCanvas" aria-hidden="true"></canvas>
   <div class="wrap season-grid">
     <figure class="season-photo">
       <img src="assets/img/winter.webp" width="1120" height="1400" loading="lazy" alt="上が白いミルク、下が淡いいちごの二層シェイクに、粉砂糖と白い円すいチョコをのせた冬の限定">
     </figure>
     <div class="season-body">
+      <p class="age season-age"><span class="luna luna-s" data-age="15" aria-hidden="true"></span>月齢15　満月</p>
       <h2 class="season-title" id="seasonTitle"><span>冬の月</span><small>12月1日から2月28日まで</small></h2>
       <h3 class="season-name">雪山の月<span>¥780</span></h3>
       <p>上はミルク、下はいちごミルク。冬だけは白とピンクの二層にして、境目のギザギザを雪山に見立てました。のせるのは、先だけピンクの白いコーン。粉砂糖は受け取る直前にふります。</p>
@@ -269,13 +280,16 @@
 
 <!-- ============ お店 ============ -->
 <section class="shop" id="shop" aria-labelledby="shopTitle">
+  <div class="shop-hero">
+    <img src="assets/img/store.webp" width="1400" height="933" loading="lazy" alt="閉店まぎわの店内。チョコレート色の壁とピンクのタイルのカウンターに、上がいちご・下がカカオの二層シェイクが3つ並ぶ">
+  </div>
   <div class="wrap">
     <div class="shop-head">
+      <p class="age"><span class="luna luna-s" data-age="16" aria-hidden="true"></span>月齢16　十六夜（いざよい）</p>
       <h2 class="shop-title" id="shopTitle"><svg class="pin" viewBox="0 0 28 36" aria-hidden="true"><path d="M14 2L26 32H2z" fill="#3a1e18"/><path d="M14 2l5.6 14-2.2-1.8-2.2 2-2.2-2-2.2 2-2.2-2L8.4 16z" fill="#f2729f"/><ellipse cx="14" cy="32" rx="12" ry="3" fill="#5c3226"/></svg><span>月見坂の、<br class="sp">立ち飲みシェイク屋。</span></h2>
       <p>立ち飲み6人までの小さなお店です。注文を受けてから、ひとつずつ層を重ねます。</p>
     </div>
     <div class="shop-grid">
-      <figure class="shop-photo"><img src="assets/img/store.webp" width="1400" height="933" loading="lazy" alt="ピンクのタイルのカウンターに、上がいちご・下がカカオの二層シェイクが3つ並ぶ、チョコレート色の壁の小さな店内"></figure>
       <div class="shop-map" aria-label="お店までの地図">
         <svg viewBox="0 0 320 240" aria-hidden="true">
           <rect width="320" height="240" fill="#f7d3df"/>
@@ -284,8 +298,8 @@
           <path d="M0 60 L320 76" stroke="#fff2e6" stroke-width="8" fill="none"/>
           <path d="M230 0 L214 240" stroke="#fff2e6" stroke-width="8" fill="none"/>
           <rect x="8" y="160" width="74" height="22" rx="4" fill="#3a1e18"/>
-          <text x="45" y="175" text-anchor="middle" font-size="11" fill="#fff2e6" font-family="Zen Kaku Gothic New, sans-serif" font-weight="700">月見坂駅</text>
-          <text x="180" y="117" font-size="10" fill="#3a1e18" font-family="Zen Kaku Gothic New, sans-serif" font-weight="700" transform="rotate(-6 180 117)">月見坂通り</text>
+          <text x="45" y="175" text-anchor="middle" font-size="11" fill="#fff2e6" font-family="M PLUS 1p, sans-serif" font-weight="700">月見坂駅</text>
+          <text x="180" y="117" font-size="10" fill="#3a1e18" font-family="M PLUS 1p, sans-serif" font-weight="700" transform="rotate(-6 180 117)">月見坂通り</text>
           <ellipse cx="168" cy="96" rx="22" ry="8" fill="#3a1e18" opacity=".18"/>
           <path d="M156 62 h24 L168 96z" fill="#3a1e18"/><path d="M161.6 76 l2-2 2 2.4 2.4-2.4 2.4 2.4 2-2 L168 96z" fill="#f2729f"/><ellipse cx="168" cy="62" rx="12" ry="3.2" fill="#5c3226"/>
           <path d="M60 168 C90 150 120 130 160 100" stroke="#3a1e18" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
@@ -311,7 +325,7 @@
     </div>
 
     <div class="sns">
-      <figure class="sns-photo"><img src="assets/img/hand.webp" width="1120" height="1400" loading="lazy" alt="商店街で二層シェイクを持ち上げている手元"></figure>
+      <figure class="sns-photo"><img src="assets/img/hand.webp" width="1120" height="1400" loading="lazy" alt="日の暮れた商店街で、二層シェイクを持ち上げている手元"></figure>
       <div class="sns-body">
         <h3>境目を見せて、<br>投稿してください。</h3>
         <p>ハッシュタグ「#わたしのクレーター」をつけて投稿すると、次の来店でトッピングを1つサービスします。投稿画面を店頭で見せてください。</p>
@@ -325,7 +339,11 @@
 <!-- ============ FAQ ============ -->
 <section class="faq" id="faq" aria-labelledby="faqTitle">
   <div class="wrap faq-grid">
-    <h2 class="faq-title" id="faqTitle">よくある質問</h2>
+    <div class="faq-side">
+      <div class="faq-moon luna" data-age="22" aria-hidden="true"></div>
+      <p class="age"><span class="luna luna-s" data-age="22" aria-hidden="true"></span>月齢22　下弦の月</p>
+      <h2 class="faq-title" id="faqTitle">よくある質問</h2>
+    </div>
     <div class="faq-list">
       <details>
         <summary>二層は、混ぜてから飲むものですか？</summary>
@@ -353,9 +371,9 @@
 
 <!-- ============ 予約 ============ -->
 <section class="order" id="order" aria-labelledby="orderTitle">
-  <div class="ridge ridge-top ridge-on-cream" aria-hidden="true"></div>
   <div class="wrap order-grid">
     <div class="order-head">
+      <p class="age"><span class="luna luna-s" data-age="26" aria-hidden="true"></span>月齢26　有明の月</p>
       <h2 class="order-title" id="orderTitle">受け取りの時間を、<br>決めておく。</h2>
       <p>当日の11:00〜19:30まで、15分きざみで予約できます。お支払いはお店で。</p>
       <ul class="order-notes">
@@ -408,8 +426,9 @@
 </main>
 
 <footer class="footer">
-  <canvas class="foot-canvas" id="footCanvas" aria-hidden="true"></canvas>
   <div class="wrap foot-in">
+    <p class="age"><span class="luna luna-s" data-age="29.3" aria-hidden="true"></span>月齢29　新月。また三日月から</p>
+
     <a class="logo logo-foot" href="#top" aria-label="PINK CRATER トップへ"><span>PINK<br>CRATER</span></a>
     <ul class="foot-nav">
       <li><a href="#menu">お品書き</a></li><li><a href="#lab">クレーターラボ</a></li><li><a href="#border">境目のはなし</a></li><li><a href="#season">冬の限定</a></li><li><a href="#shop">お店</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#order">受け取り予約</a></li>
@@ -417,8 +436,10 @@
     <p class="foot-addr">東京都杉並区月見坂2-14-3　1F　／　11:00〜20:00　水曜定休</p>
     <p class="foot-note">※架空のブランド／店舗によるデザインサンプルです。</p>
   </div>
+  <canvas class="foot-canvas" id="footCanvas" aria-hidden="true"></canvas>
 </footer>
 
+<div class="moon-clock" id="moonClock" aria-hidden="true"><span class="luna luna-s" id="moonClockLuna" data-age="5"></span><b id="moonClockTxt">月齢5</b></div>
 <script src="js/main.js"></script>
 </body>
 </html>

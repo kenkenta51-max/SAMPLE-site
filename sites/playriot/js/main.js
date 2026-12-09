@@ -365,11 +365,20 @@
   }
 
   /* --- 抜く --- */
-  let busy = false;
+  let busy = false, queued = false;
+  const pullBtn = $('#pullRandom'), pullLbl = pullBtn.querySelector('span');
+  function pullUI(on) {
+    pullBtn.classList.toggle('is-wait', on); pullBtn.setAttribute('aria-busy', on);
+    pullLbl.textContent = on ? (queued ? '次の1本も抜きます…' : '画面を組み直しています…') : '今夜の1本を引き抜く';
+  }
+  function settle() {
+    phase = 'idle'; busy = false; pullUI(false);
+    if (queued) { queued = false; setTimeout(randomPull, 260); }
+  }
   async function pull(s, opts = {}) {
     if (!s || !s.game || (cur && s === cur && phase !== 'boot')) return;
     if (busy && !opts.force) return;
-    busy = true;
+    busy = true; pullUI(true);
     const g = s.game;
     const old = cur; prev = old; cur = s;
     spines.forEach(q => q.btn && q.btn.setAttribute('aria-pressed', q === s));
@@ -380,7 +389,7 @@
 
     if (reduce) {
       if (old) old.present = true;
-      s.present = false; phase = 'idle'; caption(g, '試遊中'); drawFrame(performance.now()); busy = false; return;
+      s.present = false; caption(g, '試遊中'); settle(); drawFrame(performance.now()); return;
     }
     // 1) 前の1本：画面のピクセルが棚の元の場所へ戻っていく
     back = [];
@@ -594,7 +603,7 @@
       // 解像度が段階的に上がる
       const t = now - phaseT, steps = [GW, GW * 2, GW * 4, GW * 8], i = Math.min(3, (t / 110) | 0);
       drawImagePix(cur.game, steps[i]);
-      if (t > 440) { phase = 'idle'; busy = false; caption(cur.game, '試遊中'); }
+      if (t > 440) { caption(cur.game, '試遊中'); settle(); }
     } else if (phase === 'idle') drawIdle(now);
 
     if (phase !== 'boot' && phase !== 'idle' && phase !== 'resolve' && phase !== 'lift') { /* parts drawn above */ }
@@ -619,6 +628,7 @@
 
   function choose(s) { if (!s || s === cur) return; if (phase === 'idle' || phase === 'boot') { cacheCur(); pull(s); } }
   function randomPull() {
+    if (phase !== 'idle' && phase !== 'boot' || busy) { queued = true; pullUI(true); return; }
     const cand = spines.filter(s => s.game && s !== cur);
     choose(cand[(Math.random() * cand.length) | 0]);
   }

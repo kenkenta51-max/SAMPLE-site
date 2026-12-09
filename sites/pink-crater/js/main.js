@@ -388,7 +388,7 @@
       if (this.o.ghost && this.ptr.inside && fine && this.o.ghost(this.ptr.x, this.ptr.y)) {
         const gy = this.surfAt(this.ptr.x);
         if (this.ptr.y < gy - 70) {
-          ctx.setLineDash([4, 6]); ctx.strokeStyle = 'rgba(58,30,24,.35)'; ctx.lineWidth = 1.5;
+          ctx.setLineDash([4, 6]); ctx.strokeStyle = this.o.ghostCol || 'rgba(255,242,230,.5)'; ctx.lineWidth = 1.5;
           const gs = .8 * this.o.coneScale, by = this.ptr.y + 40 * gs;
           ctx.beginPath(); ctx.moveTo(this.ptr.x, by + 8); ctx.lineTo(this.ptr.x, gy - 4); ctx.stroke(); ctx.setLineDash([]);
           this.drawCone(ctx, this.ptr.x, by, gs, Math.sin(now * .004) * .1, .9);
@@ -476,13 +476,9 @@
       ground: groundFn,
       crust: (W, H) => (W < 700 ? 64 : Math.max(80, H * .11)),
       zig: mobile ? [18, 30, 6, 12] : [24, 44, 8, 16],
+      sky: null, // 空は写真（カカオの夜空）。Canvasは透明
       ghost: (x, y) => { const fb = fv.getBoundingClientRect(), cb = copy.getBoundingClientRect(); return !(x < cb.right - fb.left + 30 && y < cb.bottom - fb.top + 40); },
       floorK: 1.15,
-      halftone: (W, H) => {
-        if (W >= 700) return { cx: W * .98, cy: H * .12, R: Math.min(W * .6, H), y0: 92, y1: H * .75 };
-        const cb = copy.getBoundingClientRect().bottom - fv.getBoundingClientRect().top;
-        return { cx: W * .92, cy: cb + 70, R: W * .8, y0: cb + 44, y1: H * .8 };
-      },
       maxParts: mobile ? 1100 : 2400, maxStuck: mobile ? 4 : 7,
       coneScale: mobile ? .78 : 1.05,
       splash: mobile ? .8 : 1,
@@ -505,9 +501,10 @@
           }
           s.lineTo(W, base); s.closePath(); s.fillStyle = col; s.fill();
         };
-        ridge('#fbd7e3', H * .24, 26, 1, 46);
-        ridge('#f8c1d4', H * .13, 18, 3, 34);
-        s.fillStyle = 'rgba(242,114,159,.22)';
+        // 夜の遠景：遠いほど暗く沈む
+        ridge('rgba(92,38,56,.92)', H * .24, 26, 1, 46);
+        ridge('#8a3a58', H * .13, 18, 3, 34);
+        s.fillStyle = 'rgba(60,20,30,.35)';
         [[.62, .66, 40], [.78, .6, 28], [.9, .64, 52]].forEach(([fx, fy, r]) => { s.beginPath(); s.ellipse(W * fx, H * fy, r, r * .22, 0, 0, Math.PI * 2); s.fill(); });
       },
       intro: mobile
@@ -600,7 +597,7 @@
   }
   if (labCanvas) {
     lab = new Moon(labCanvas, {
-      sky: '#fff2e6', cw: 2, auto: false, maxParts: 1600, maxStuck: 3, coneScale: .9, splash: .62, minSurf: .1, craterK: .8,
+      sky: 'rgba(255,242,230,.16)', cw: 2, auto: false, maxParts: 1600, maxStuck: 3, coneScale: .9, splash: .62, minSurf: .1, craterK: .8,
       ground: (x, W, H) => H * .2 + Math.sin(x / W * 9) * 2,
       crust: (W, H) => (H * .8) * (labState.pk / 100) - 6,
       zig: [16, 26, 5, 10],
@@ -625,6 +622,82 @@
     let rw3 = innerWidth;
     addEventListener('resize', () => { if (!labStarted || innerWidth === rw3) return; rw3 = innerWidth; labRebuild(false); });
     labUI();
+  }
+
+  /* ---------- いちごの月（月齢ぶん欠けさせる） ---------- */
+  const MOON_SRC = 'assets/img/moon.webp';
+  function lunaSVG(age) {
+    const a = age % 29.53, th = 2 * Math.PI * a / 29.53, waxing = a < 14.77;
+    const rx = Math.abs(Math.cos(th)) * 50;
+    const cres = Math.cos(th) > 0; // 細い月（影が半分より多い）
+    // 影：左半円＋明暗境界線（満ちていく月。欠けていく月は左右反転）
+    const d = 'M50 0 A50 50 0 0 0 50 100 A' + rx.toFixed(2) + ' 50 0 0 ' + (cres ? 0 : 1) + ' 50 0Z';
+    const id = 'l' + Math.random().toString(36).slice(2, 8);
+    return '<svg viewBox="0 0 100 100"><defs><clipPath id="' + id + '"><circle cx="50" cy="50" r="50"/></clipPath>'
+      + '<radialGradient id="' + id + 'g" cx="50%" cy="50%" r="50%"><stop offset="80%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>'
+      + '<g clip-path="url(#' + id + ')"><image href="' + MOON_SRC + '" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>'
+      + '<circle cx="50" cy="50" r="50" fill="url(#' + id + 'g)"/>'
+      + '<filter id="' + id + 'f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter><path d="' + d + '" fill="rgba(18,7,5,.95)" filter="url(#' + id + 'f)"' + (waxing ? '' : ' transform="translate(100 0) scale(-1 1)"') + '/></g></svg>';
+  }
+  const drawLuna = el => { el.innerHTML = lunaSVG(+el.dataset.age); };
+  $$('.luna').forEach(drawLuna);
+
+  // 右下の小さな月：スクロールに合わせて月齢が進む
+  const clock = $('#moonClock');
+  if (clock) {
+    const cl = $('#moonClockLuna'), ct = $('#moonClockTxt');
+    const marks = $$('main > section, footer').map(sec => {
+      const m = sec.querySelector('.age .luna') || sec.querySelector('.fv-moon');
+      return { sec, age: m ? +m.dataset.age : 4.2 };
+    });
+    let shown = -1, ticking = false;
+    const upd = () => {
+      ticking = false;
+      const mid = innerHeight * .5;
+      let age = marks[0].age;
+      for (let i = 0; i < marks.length; i++) {
+        const r = marks[i].sec.getBoundingClientRect();
+        if (r.top <= mid) {
+          const next = marks[i + 1] ? marks[i + 1].age : marks[i].age;
+          const f = clamp((mid - r.top) / Math.max(1, r.height), 0, 1);
+          age = marks[i].age + (next - marks[i].age) * f;
+        }
+      }
+      clock.classList.toggle('is-on', scrollY > innerHeight * .7);
+      const a = Math.round(age * 2) / 2;
+      if (a !== shown) { shown = a; cl.dataset.age = a; drawLuna(cl); ct.textContent = '月齢' + Math.floor(a); }
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  /* ---------- 冬の月：粉砂糖の雪 ---------- */
+  const snowC = $('#snowCanvas');
+  if (snowC) {
+    const sx = snowC.getContext('2d');
+    let flakes = [], SW = 0, SH = 0, sOn = false, sRun = false;
+    const sSize = () => {
+      const r = snowC.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
+      SW = r.width; SH = r.height; snowC.width = Math.round(SW * d); snowC.height = Math.round(SH * d);
+      sx.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.round(Math.min(160, SW * SH / 9000));
+      flakes = Array.from({ length: n }, () => ({ x: Math.random() * SW, y: Math.random() * SH, r: rnd(.6, 2.2), v: rnd(.25, .9), w: rnd(0, 6.28) }));
+    };
+    const sDraw = () => {
+      sx.clearRect(0, 0, SW, SH); sx.fillStyle = 'rgba(250,244,248,.75)';
+      for (const f of flakes) { sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 7); sx.fill(); }
+    };
+    const sFrame = () => {
+      if (!sOn || document.hidden) { sRun = false; return; }
+      for (const f of flakes) { f.y += f.v; f.w += .01; f.x += Math.sin(f.w) * .3; if (f.y > SH + 4) { f.y = -4; f.x = Math.random() * SW; } }
+      sDraw(); requestAnimationFrame(sFrame);
+    };
+    const sWake = () => { if (reduce) { sDraw(); return; } if (sOn && !sRun && !document.hidden) { sRun = true; requestAnimationFrame(sFrame); } };
+    sSize(); sDraw();
+    new IntersectionObserver(es => { sOn = es[0].isIntersecting; sWake(); }).observe(snowC);
+    document.addEventListener('visibilitychange', sWake);
+    let rw4 = innerWidth;
+    addEventListener('resize', () => { if (innerWidth === rw4) return; rw4 = innerWidth; sSize(); sDraw(); });
   }
 
   /* ---------- 予約フォーム ---------- */

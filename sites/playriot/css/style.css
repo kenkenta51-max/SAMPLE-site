@@ -52,10 +52,19 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .btn--ink:hover { box-shadow: 3px 3px 0 var(--tomato); }
 .btn--ink::after { content: ""; width: 10px; height: 10px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .btn--tomato { background: var(--tomato); color: #fff; }
+.btn.is-wait { cursor: progress; background: #c9b23a; box-shadow: 2px 2px 0 var(--tomato); transform: translate(3px, 3px); }
+.btn.is-wait::after { animation: blink .5s steps(2) infinite; }
 
 /* 値札（黄色い紙・穴と糸） */
 .tagpaper { position: relative; background: var(--tag); color: var(--ink); }
 .tagpaper::before { content: ""; position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--night); box-shadow: inset 0 0 0 1.5px rgba(20, 26, 28, .5); }
+
+/* 場面の続き：直前の写真をぼかして下まで流す */
+.haze { position: relative; isolation: isolate; }
+.haze::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--haze) var(--haze-pos, 50% 50%) / cover no-repeat; filter: blur(var(--haze-blur, 10px)) brightness(var(--haze-b, .34)) saturate(.9); transform: scale(1.06);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 14%, #000 80%, transparent); mask-image: linear-gradient(180deg, transparent, #000 14%, #000 80%, transparent); pointer-events: none; }
+
+.haze--bleed::before { left: calc(50% - 50vw); right: calc(50% - 50vw); top: -60px; bottom: -80px; }
 
 /* ---------------- ヘッダー ---------------- */
 .hd { position: fixed; inset: 0 0 auto; z-index: 50; height: 64px; display: flex; align-items: center; gap: 28px; padding: 0 var(--pad); transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; color: var(--fluo); }
@@ -67,7 +76,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .gnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; text-decoration: none; letter-spacing: .08em; }
 .gnav a:hover { text-decoration: underline; text-decoration-color: var(--tag); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .hd-keep { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 28px; font-size: 13px; font-weight: 700; text-decoration: none; background: var(--tag); color: var(--ink); clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%); }
-.hd-keep b { font-family: var(--f-dot); font-weight: 400; font-size: 18px; line-height: 1; min-width: 1ch; text-align: center; }
+.hd-keep b { font-family: "IBM Plex Mono", var(--f-body); font-weight: 700; font-size: 17px; line-height: 1; min-width: 1ch; text-align: center; }
 .hd.has-keep .hd-keep { background: var(--tomato); color: #fff; }
 .menu-btn { display: none; }
 
@@ -137,7 +146,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .plate::before, .plate::after { content: ""; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #8a9693; border: 1.5px solid var(--ink); }
 .plate::before { left: 11px; } .plate::after { right: 11px; }
 .plate-date { font-family: var(--f-dot); font-size: 13px; letter-spacing: .14em; color: var(--tomato); }
-.plate-title { grid-row: span 2; font-family: var(--f-disp); font-weight: 400; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.15; }
+.plate-title { grid-row: span 2; font-family: var(--f-dot); font-weight: 400; letter-spacing: .04em; font-size: clamp(32px, 3.4vw, 46px); line-height: 1.15; }
 .plate-sub { font-size: 13px; font-weight: 500; }
 .shelf-ctrl { display: flex; align-items: center; gap: 10px; }
 .shelf-count { font-family: var(--f-dot); font-size: 15px; margin-right: 8px; color: var(--fluo); }
@@ -223,7 +232,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .genre-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .genre-photo figcaption { position: absolute; right: 16px; bottom: 14px; font-family: var(--f-hand); font-size: 15px; background: var(--tag); color: var(--ink); padding: 4px 14px 4px 28px; transform: rotate(-1.5deg); }
 .genre-photo figcaption::before { content: ""; position: absolute; left: 9px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--floor); }
-.search-title { font-family: var(--f-disp); font-weight: 400; font-size: clamp(34px, 3.6vw, 48px); line-height: 1.3; position: relative; padding: 18px 22px 20px 1.5em; background: var(--ink); color: var(--fluo); }
+.search-title { font-family: var(--f-dot); font-weight: 400; font-size: clamp(34px, 3.6vw, 50px); line-height: 1.3; letter-spacing: .04em; position: relative; padding: 18px 22px 20px 1.5em; background: var(--ink); color: var(--fluo); }
 .search-caret { position: absolute; left: .45em; top: 50%; margin-top: -.42em; font-size: .62em; color: var(--crt); animation: blink 1s steps(2) infinite; }
 .chips { border: 0; margin: 30px 0 0; padding: 0; }
 .chips legend { font-family: var(--f-dot); font-size: 14px; letter-spacing: .12em; margin-bottom: 10px; padding: 0; }
@@ -307,7 +316,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .rk-note { font-size: 12px; color: var(--ink2); margin-top: 10px; }
 .receipt-foot { font-family: var(--f-dot); text-align: center; margin-top: 22px; letter-spacing: .2em; }
 .buy-side { grid-column: 1 / -1; padding-top: 24px; }
-.buy-faq-title { font-family: var(--f-disp); font-weight: 400; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.3; }
+.buy-faq-title { font-family: var(--f-body); font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.3; }
 .buy-faq-title::before { content: "レジで"; display: block; font-family: var(--f-dot); font-size: 15px; letter-spacing: .14em; color: var(--tag); }
 .buy-faq dl { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 24px; }
 .buy-faq dl > div { background: rgba(9, 14, 16, .78); border-top: 3px solid var(--tag); padding: 16px 20px 18px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
@@ -322,7 +331,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .about-hero .ph-bg::after { background: linear-gradient(180deg, var(--night), rgba(9, 14, 16, 0) 18%, rgba(9, 14, 16, 0) 50%, rgba(9, 14, 16, .9) 86%, var(--night)), linear-gradient(90deg, rgba(9, 14, 16, .7), rgba(9, 14, 16, 0) 55%); }
 .about-hero .wrap { z-index: 2; padding: 160px 0 56px; }
 .about-kicker { font-family: var(--f-dot); font-size: 15px; letter-spacing: .12em; color: var(--crt); }
-.about-title { font-family: var(--f-disp); font-weight: 400; font-size: clamp(38px, 4.8vw, 72px); line-height: 1.2; letter-spacing: .02em; margin-top: 12px; text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
+.about-title { font-family: var(--f-body); font-weight: 700; font-size: clamp(38px, 4.8vw, 72px); line-height: 1.22; letter-spacing: -.01em; margin-top: 12px; text-shadow: 0 2px 20px rgba(0, 0, 0, .6); }
 .about-title span { display: block; }
 .about-title span:last-child { color: var(--tag); }
 .about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px 72px; margin-top: 24px; }
@@ -434,7 +443,7 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
   .fv-glass { left: 9px; right: 9px; top: 9px; }
   .fv-led { bottom: 6px; } .fv-vent { bottom: 8px; }
   .fv-cap { margin-top: 16px; }
-  .fv-cap-state { font-size: 11px; }
+  .fv-cap-state { font-size: 12px; }
   .fv-cap-title { gap: 10px; }
   .fv-cap-title b { font-size: 20px; }
   .fv-cap-title span { font-size: 12px; }
@@ -447,8 +456,8 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
   .fv-cta { margin-top: 14px; }
   .fv-cta .btn { width: 100%; min-height: 50px; }
   .fv-rail { height: 46px; }
-  .fv-rail-info { font-size: 11px; letter-spacing: .04em; }
-  .fv-tag { top: 6px; font-size: 11px; }
+  .fv-rail-info { font-size: 12px; letter-spacing: .02em; }
+  .fv-tag { top: 6px; font-size: 12px; }
   .fv-tag b { font-size: 14px; }
 
   .shelf-pin { padding: 64px 0 36px; }
@@ -536,3 +545,20 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
 .plate-title { grid-column: 1; grid-row: 1 / span 2; } .plate-date, .plate-sub { grid-column: 2; }
 @media (max-width: 759px) { .plate-title, .plate-date, .plate-sub { grid-column: 1; grid-row: auto; } .plate-title { order: -1; } }
 .cm { font-family: var(--f-body); font-weight: 700; font-size: .7em; margin: 0 .04em 0 -.02em; display: inline !important; }
+/* 高さの低い画面：固定表示の棚カードを画面内に収める */
+@media (max-height: 840px) and (min-width: 900px) {
+  .shelf-pin-on .shelf-pin { padding-top: 74px; }
+  .shelf-head { margin-bottom: 12px; }
+  .plate { padding: 6px 30px 8px; }
+  .plate-title { font-size: 30px; }
+  .case { --w: clamp(340px, calc((100svh - 300px) * 1.05), 520px); }
+  .case-screen { aspect-ratio: 16 / 7.4; }
+  .case-body { padding: 10px 14px 12px; gap: 8px 14px; }
+  .case-title { font-size: 22px; }
+  .case-spec { font-size: 12px; }
+  .case-pop { padding: 10px 10px 6px 12px; }
+  .case-pop p { font-size: 13px; line-height: 1.5; }
+  .case-foot { padding-top: 8px; }
+  .price-tag b { font-size: 22px; }
+  .shelf-board { margin-top: 12px; }
+}

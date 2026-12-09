@@ -79,13 +79,12 @@
   const quiz = $('#quiz'), result = $('#result'), resWait = $('#resWait');
   let qi = 0, score = {};
   const hist = [];
-  // 鏡の前に当てる毛束（見本帳の写真から、その色の1本だけを見せる）
-  const diagSwatch = $('#diagSwatch'), diagCap = $('#diagCap');
+  // 結果の毛束見本（見本帳の写真から、その色の1本だけを見せる）
+  const diagSwatch = $('#diagSwatch');
   function holdSwatch(i) {
-    if (i < 0) { diagSwatch.classList.remove('is-on'); diagCap.textContent = '鏡の前で、毛束を当てて決めます'; return; }
+    if (i < 0) { diagSwatch.classList.remove('is-on'); return; }
     diagSwatch.style.setProperty('--sx', SWATCH_X[i]);
     diagSwatch.classList.remove('is-on'); void diagSwatch.offsetWidth; diagSwatch.classList.add('is-on');
-    diagCap.textContent = COLORS[i].ja + 'の毛束を、鏡の前に';
   }
   resWait.innerHTML = '<p class="res-wait-title">この5色から選びます</p><ul>' + COLORS.map(c => `<li><span class="dot" style="--c:${c.hex}"></span>${c.ja}<small>${c.tone}</small></li>`).join('') + '</ul>';
   function renderQuiz() {
@@ -102,7 +101,7 @@
     let best = 0, bv = -1;
     COLORS.forEach((c, i) => { const v = score[c.id] || 0; if (v > bv) { bv = v; best = i; } });
     const c = COLORS[best];
-    quiz.innerHTML = `<p class="quiz-done">診断が終わりました。<br>鏡の前に、<b>${c.ja}</b>の毛束を当てています。</p>`;
+    quiz.innerHTML = `<p class="quiz-done">診断が終わりました。<br><b>${c.ja}</b>の毛束見本を出しました。</p>`;
     $('#resName').textContent = c.ja; $('#resLatin').textContent = c.la;
     $('#resTone').textContent = c.tone; $('#resMood').textContent = c.mood; $('#resText').textContent = c.text;
     $('#resFade').style.background = `linear-gradient(90deg,${fadeOf(c).join(',')})`;
@@ -140,7 +139,7 @@
   let karteReady = false;
   function updateKarte() {
     const m = MENUS[state.menu];
-    $$('input[name=kadd]').forEach(inp => { const a = ADDS[inp.value]; const dis = a.needColor && !m.color; inp.disabled = dis; inp.closest('label').classList.toggle('is-off', dis); });
+    $$('input[name=kadd]').forEach(inp => { const a = ADDS[inp.value]; const dis = a.needColor && !m.color; inp.disabled = !!dis; inp.closest('label').classList.toggle('is-off', !!dis); });
     const { price, time } = quote();
     const pe = $('#kPrice'); pe.textContent = yen(price);
     pe.classList.remove('pop'); void pe.offsetWidth; pe.classList.add('pop');

@@ -13,8 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Serif+JP:wght@400;500;600&family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero-wide.webp" media="(min-width:761px)">
-<link rel="preload" as="image" href="assets/img/hero-sp.webp" media="(max-width:760px)">
+<link rel="preload" as="image" href="assets/img/hero-wide.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -43,8 +42,7 @@
 <!-- ============ FV ============ -->
 <section class="fv" id="fv" aria-labelledby="fvTitle">
   <picture class="fv-photo">
-    <source media="(max-width:760px)" srcset="assets/img/hero-sp.webp" width="1024" height="1536">
-    <img src="assets/img/hero-wide.webp" alt="真鍮の枠のアーチ鏡に、オリーブ色の椅子で仕上がった髪を見るお客さまと、髪をととのえるスタイリストが映っている、漆喰の壁の店内" width="1536" height="1024" fetchpriority="high">
+    <img src="assets/img/hero-wide.webp" alt="真鍮の枠のアーチ鏡に、オリーブ色の椅子で仕上がった髪を見るお客さまと、毛先をととのえるスタイリストの小野が映っている、漆喰の壁の店内" width="1536" height="1024" fetchpriority="high">
   </picture>
   <div class="fv-inner">
     <h1 class="fv-title" id="fvTitle"><span>髪から、</span><span>わたしらしく。</span></h1>
@@ -68,17 +66,17 @@
   <div class="wrap diag-grid">
     <div class="diag-head">
       <h2 class="h2" id="diagTitle">似合う色を、<br>3つの質問で。</h2>
-      <p class="diag-lead">手首の血管の色、よく着る服、色持ちの好み。<br>カウンセリングで最初に伺う3つを、ここで先に。<br>結果は、その色の毛束見本を鏡の前に当てて見せます。</p>
+      <p class="diag-lead">手首の血管の色、よく着る服、色持ちの好み。<br>カウンセリングで最初に伺う3つを、ここで先に。<br>結果は、その色の毛束見本と、8週間の色の抜け方でお見せします。</p>
       <div class="quiz" id="quiz" aria-live="polite"></div>
     </div>
     <div class="diag-mirror">
       <figure class="arch arch--diag">
-        <img src="assets/img/diag-mirror.webp" alt="真鍮のアーチ鏡に映る、髪色見本の毛束を顔の横の髪に当てて見比べているお客さまとスタイリストの手" width="1024" height="1536" loading="lazy">
-        <span class="diag-swatch" id="diagSwatch" aria-hidden="true"></span>
-        <figcaption class="diag-cap" id="diagCap">鏡の前で、毛束を当てて決めます</figcaption>
+        <img src="assets/img/staff-aoi.webp" alt="真鍮のアーチ鏡の前で、カラー担当の青井がお客さまの髪にカラー剤を塗っているところ" width="1024" height="1536" loading="lazy">
+        <figcaption class="diag-cap" id="diagCap">色は、カラー担当の青井と鏡の前で決めます</figcaption>
       </figure>
       <div class="res-wait" id="resWait"></div>
       <div class="result" id="result" hidden>
+        <span class="diag-swatch" id="diagSwatch" aria-hidden="true"></span>
         <p class="result-kicker">あなたに似合いそうな色</p>
         <p class="result-name"><span id="resName"></span><em id="resLatin"></em></p>
         <dl class="result-spec">
@@ -155,7 +153,7 @@
 <section class="palette" id="palette" aria-labelledby="palTitle">
   <figure class="pal-hero">
     <img src="assets/img/swatch-wall.webp" alt="漆喰の壁に真鍮のクリップで吊るした、栗色・ベージュ・ローズ・オリーブ・ココアの5本の髪色見本の毛束" width="1536" height="1024" loading="lazy">
-    <h2 class="h2 pal-title" id="palTitle"><span>8週間後の色まで、</span><span>先に決める。</span></h2>
+    <h2 class="h2 pal-title" id="palTitle"><span><span class="tcy">8</span>週間後の色まで、</span><span>先に決める。</span></h2>
   </figure>
   <div class="wrap pal-body">
     <p class="pal-lead">カラーは、入れた日がいちばん濃く、そこから少しずつ明るくなります。アミでは毛束見本で「8週後の色」まで見てから決めます。いまの季節によく選ばれている5色です。</p>
@@ -171,12 +169,10 @@
 <!-- ============ メニューと料金 ============ -->
 <section class="menu" id="menu" aria-labelledby="menuTitle">
   <div class="wrap">
-    <div class="menu-head">
-      <h2 class="h2" id="menuTitle">メニューと料金</h2>
-      <p>表示はすべて税込みです。長さの追加料金と指名料のほかに、当日かかる料金はありません。</p>
-    </div>
     <div class="menu-grid">
+      <h2 class="h2 h2--v menu-title" id="menuTitle"><span>メニューと</span><span>料金</span></h2>
       <div class="price-list">
+        <p class="menu-note">表示はすべて税込みです。長さの追加料金と指名料のほかに、当日かかる料金はありません。</p>
         <section class="price-group" aria-labelledby="pgCut">
           <h3 id="pgCut">カット</h3>
           <dl>
@@ -301,7 +297,7 @@
         </div>
       </article>
       <article class="person">
-        <figure><img src="assets/img/staff-ono.webp" alt="お客さまのロングヘアの毛先を指にはさみ、長さを確かめている小野" width="1024" height="1536" loading="lazy"></figure>
+        <figure><img src="assets/img/staff-ono.webp" alt="アーチ鏡の中で、お客さまの毛先を指でととのえる小野" width="680" height="850" loading="lazy"></figure>
         <div class="person-body">
           <p class="person-role">スタイリスト</p>
           <h3>小野 ひなた<span>おの ひなた</span></h3>
@@ -323,7 +319,7 @@
   <div class="wrap voice-grid">
     <div class="voice-side">
       <h2 class="h2 h2--v" id="voiceTitle"><span>鏡の前で</span><span>聞いた、ひとこと。</span></h2>
-      <figure class="arch arch--voice"><img src="assets/img/len-mid.webp" alt="" width="1024" height="1536" loading="lazy"></figure>
+      <figure class="arch arch--voice"><img src="assets/img/voice.webp" alt="窓辺の鏡の前、仕上がった髪で静かに座るお客さま" width="450" height="660" loading="lazy"></figure>
     </div>
     <div class="voice-list">
       <blockquote class="voice-main">
@@ -390,6 +386,7 @@
 
 <!-- ============ 予約 ============ -->
 <section class="reserve" id="reserve" aria-labelledby="reserveTitle">
+  <img class="reserve-bg" src="assets/img/reserve-dusk.webp" alt="" width="1600" height="1067" loading="lazy">
   <div class="wrap reserve-grid">
     <div class="reserve-head">
       <h2 class="h2" id="reserveTitle">鏡の前の席を、<br>予約する。</h2>

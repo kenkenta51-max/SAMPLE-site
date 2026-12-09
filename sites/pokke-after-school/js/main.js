@@ -41,18 +41,18 @@
   };
   // 靴箱のマス＝ページの目次。開いたマスの札から各セクションへ飛べる
   const KIDS = [
-    { n: 'はると', img: 'randoseru', cap: 'ただいま', t: [870, 1050], say: 'ただいまー！', to: '#about', go: 'ポッケのこと' },
+    { n: 'はると', img: 'randoseru-rack', cap: 'ただいま', t: [870, 1050], say: 'ただいまー！', to: '#about', go: 'ポッケのこと' },
     { n: 'ゆい', img: 'homework', cap: 'しゅくだい', t: [900, 1080], say: 'さんすう、あと2ページ', to: '#staff', go: 'スタッフ' },
-    { n: 'あおい', img: 'pickup', cap: 'おむかえ', t: [850, 1020], say: '黄色いぼうし、かぶった？', to: '#safety', go: '送迎と安全' },
-    { n: 'めい', img: 'outside', cap: 'そとあそび', t: [970, 1065], say: 'おにごっこ、まぜて！', to: '#play', go: 'あそび' },
+    { n: 'あおい', img: 'walk-pickup', cap: 'おむかえ', t: [850, 1020], say: '黄色いぼうし、かぶった？', to: '#safety', go: '送迎と安全' },
+    { n: 'めい', img: 'ground-dusk', cap: 'そとあそび', t: [970, 1065], say: 'おにごっこ、まぜて！', to: '#play', go: 'あそび' },
     { n: 'そうた', img: 'snack', cap: 'おやつ', t: [940, 1110], say: 'きょうのおやつ、なに？', to: '#day', go: '一日の流れ' },
     { n: 'りく', img: 'craft', cap: 'つくる日', t: [1000, 1125], say: '段ボールの家、窓つけた', to: '#play', go: 'あそび', pc: 1 },
     { n: 'こはる', img: 'reading', cap: 'ごろごろ', t: [1030, 1095], say: 'この本、つづきはあした', to: '#place', go: 'ポッケのなか', pc: 1 },
     { n: 'つむぎ', svg: 'uwabaki', cap: 'うわばきに', t: [880, 1040], say: 'なわとび、30回とべた', to: '#place', go: 'げんかん・靴箱', pc: 1 },
     { n: 'いつき', img: 'shoes', cap: '名札の靴箱', t: [890, 1100], say: '名札、じぶんで書いたよ', to: '#price', go: '料金・入会', pc: 1 },
     { kimi: 1 },
-    { n: 'ひなた', svg: 'bag', cap: 'かえりじたく', t: [1060, 1125], say: 'あしたも、くるね', to: '#safety', go: '帰りの手わたし', pc: 1 },
-    { n: 'れん', svg: 'hat', cap: '公園でどんぐり', t: [980, 1070], say: 'どんぐり、ポケットに入れた', to: '#news', go: 'ポッケだより', pc: 1 }
+    { n: 'ひなた', img: 'street-night', cap: 'かえりじたく', t: [1060, 1125], say: 'あしたも、くるね', to: '#safety', go: '帰りの手わたし', pc: 1 },
+    { n: 'れん', img: 'staff', cap: '公園でどんぐり', t: [980, 1070], say: 'どんぐり、ポケットに入れた', to: '#news', go: 'ポッケだより', pc: 1 }
   ];
   const DOORS = ['#e7bb78', '#ecc589', '#e2b06c', '#e9c07e'];
   const cubbies = [];
@@ -272,10 +272,15 @@
 
   /* scroll → 放課後がすぎていく */
   let lastY = scrollY, ticking = false;
+  const toneSecs = [...document.querySelectorAll('[data-tone]')];
   const onScroll = () => {
     ticking = false;
     const y = scrollY;
-    hd.classList.toggle('is-solid', y > fv.offsetHeight - innerHeight - 10);
+    const solid = y > fv.offsetHeight - innerHeight - 10;
+    hd.classList.toggle('is-solid', solid);
+    let tone = 'day';
+    if (solid) for (const s of toneSecs) { if (s.getBoundingClientRect().top <= 70) tone = s.dataset.tone; else break; }
+    if (tone !== hd.dataset.tone) hd.dataset.tone = tone;
     const span = Math.max(1, fv.offsetHeight - innerHeight);
     scrollP = clamp(y / span);
     pin.style.setProperty('--dusk', (scrollP * .95).toFixed(3));
@@ -351,7 +356,7 @@
   }
 
   /* ================= 写真・紙のあらわれ ================= */
-  const rv = $$('.photo, .pin, .pin-note, .notebook, .plan, .route, .week');
+  const rv = $$('.photo, .pin, .pin-note, .notebook, .plan, .route, .week, .scene, .cutout');
   if ('IntersectionObserver' in window && !reduce) {
     rv.forEach(el => el.classList.add('rv'));
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
