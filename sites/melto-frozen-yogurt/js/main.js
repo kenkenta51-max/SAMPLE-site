@@ -99,9 +99,18 @@
           vec2 q=vec2(vUv.x*aspect,vUv.y)*4.;vec3 nz=vec3(vn(q+vec2(0.,t)),vn(q+vec2(17.3,-t)),vn(q+vec2(-9.1,31.7+t)));
           vec4 p=pow(v,vec4(1.5))*bias*vec4(.6+.8*nz,1.);float sp=p.x+p.y+p.z+p.w+1e-5;vec4 s=p/sp;vec3 o=mix(d,s.xyz,k);
           float sum=o.x+o.y+o.z;if(sum>1.)o/=sum;gl_FragColor=vec4(o,1.);}`,
-      stats: `${HEAD}uniform sampler2D uDye;uniform float top;
-        void main(){vec2 uv=vec2(vUv.x,mix(top,1.,vUv.y));vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);
-          float m=max(max(d.x,d.y),max(d.z,cr));gl_FragColor=vec4(step(m,d.x),step(m,d.y),step(m,d.z),1.);}`,
+      /* 集計：画面に描く色（垂れの筋も含む）をそのまま作り、いちばん近い色で数える。ヘッダーの下から垂れの手前までの、見えている範囲だけ */
+      stats: `${HEAD}uniform sampler2D uDye;uniform float top;uniform float top2;uniform vec3 c0;uniform vec3 c1;uniform vec3 c2;uniform vec3 c3;
+        vec3 shade(vec2 uv){vec3 d=clamp(texture2D(uDye,uv).xyz,0.,1.);float cr=max(0.,1.-d.x-d.y-d.z);vec4 v=vec4(d,cr);vec4 n=v/(v.x+v.y+v.z+v.w+1e-4);vec4 w=pow(n+1e-4,vec4(4.));w/=w.x+w.y+w.z+w.w;
+          vec3 col=w.x*c0+w.y*c1+w.z*c2+w.w*c3;
+          float m1=max(max(n.x,n.y),max(n.z,n.w));float m2=n.x+n.y+n.z+n.w-m1-min(min(n.x,n.y),min(n.z,n.w));m2-=(n.x+n.y+n.z+n.w-m1-m2>m2?0.:0.);
+          vec4 q=n;float a1=max(max(q.x,q.y),max(q.z,q.w));
+          float s2=max(max(q.x<a1?q.x:0.,q.y<a1?q.y:0.),max(q.z<a1?q.z:0.,q.w<a1?q.w:0.));
+          float vein=1.-smoothstep(.12,.34,a1-s2);
+          return mix(col,c3,vein*.92);}
+        void main(){vec2 uv=vec2(vUv.x,mix(top,top2,vUv.y));vec3 c=shade(uv);
+          float d0=dot(c-c0,c-c0),d1=dot(c-c1,c-c1),d2=dot(c-c2,c-c2),d3=dot(c-c3,c-c3);float m=min(min(d0,d1),min(d2,d3));float ok=step(m,.166);
+          gl_FragColor=vec4(step(d0,m)*ok,step(d1,m)*ok,step(d2,m)*ok,1.);}`,
       divergence: `${HEAD}uniform sampler2D uVelocity;
         void main(){float L=texture2D(uVelocity,vL).x;float R=texture2D(uVelocity,vR).x;float T=texture2D(uVelocity,vT).y;float B=texture2D(uVelocity,vB).y;vec2 C=texture2D(uVelocity,vUv).xy;
           if(vL.x<0.)L=-C.x;if(vR.x>1.)R=-C.x;if(vT.y>1.)T=-C.y;if(vB.y<0.)B=-C.y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}`,
@@ -195,7 +204,7 @@
     }
     function use(k) { gl.useProgram(P[k].p); return P[k].u; }
 
-    const SN = 24, statBuf = new Uint8Array(SN * SN * 4);
+    const SN = 32, statBuf = new Uint8Array(SN * SN * 4);
 
     let W = 0, H = 0, FVH = 0, DRIP = 0, dpr = 1, vel, dye, divg, curlT, pres, aspect = 1, lowQ = false;
     const mobile = () => innerWidth < 760;
@@ -287,9 +296,12 @@
     const stat = { fb: statFb, w: SN, h: SN };
     // 集計は小さなFBO（24×24）に描き、3フレーム後に読む。描画が流れきってから読むので GPU を待たせにくい
     let statPending = 0;
+    // 見えている範囲の上端（ヘッダーの下）。キャンバス座標（下が0）で返す
+    function visTop() { const hb = header.getBoundingClientRect().bottom; return clamp(1 - hb / H, DRIP / H + .1, 1); }
     function drawStats() {
       const u = use('stats'); gl.uniform2f(u.texel, 1 / SN, 1 / SN);
-      gl.uniform1i(u.uDye, dye.read.attach(0)); gl.uniform1f(u.top, DRIP / H);
+      gl.uniform1i(u.uDye, dye.read.attach(0)); gl.uniform1f(u.top, DRIP / H); gl.uniform1f(u.top2, visTop());
+      gl.uniform3f(u.c0, ...FLAVORS[0].rgb); gl.uniform3f(u.c1, ...FLAVORS[1].rgb); gl.uniform3f(u.c2, ...FLAVORS[2].rgb); gl.uniform3f(u.c3, 1, .984, .91);
       blit(stat);
     }
     function pollStats() {
@@ -314,7 +326,7 @@
       }
       // 比例で効かせる：毎回「目標÷いま」から決め直す（積み上げないので行き過ぎて振れない）。
       // 「ぐるっとまぜる」の直後3秒は、強めに戻す
-      const boost = time - stirAt < 3.5, g = boost ? 2 : 1.5, lo = boost ? .5 : .6, hi = boost ? 2.6 : 2.2;
+      const boost = time - stirAt < 5, g = boost ? 2.4 : 1.6, lo = boost ? .45 : .6, hi = boost ? 3 : 2.3;
       bias = target.map((t, i) => Math.min(hi, Math.max(lo, Math.pow(t / Math.max(current[i], 1), g))));
     }
     function tally() {
@@ -375,7 +387,28 @@
       lastInput = time; hideHint();
       if (reduce) staticFrame();
     }
-    function stir() { stirAt = time; swirlT = 0; swirlPeak = 1.2; lastInput = time; hideHint(); if (reduce) { for (let i = 0; i < 90; i++) { swirlAmt = .9; time += 1 / 60; step(1 / 60); } swirlAmt = 0; staticFrame(); } }
+    function stir() { stirAt = time; swirlT = 0; swirlPeak = 1.2; lastInput = time; hideHint(); refill(false); refillAt = time + 1.6; if (reduce) { for (let i = 0; i < 90; i++) { swirlAmt = .9; time += 1 / 60; step(1 / 60); } swirlAmt = 0; staticFrame(); } }
+    /* 少ない色を、ひとすくいずつ足す。「ぐるっとまぜる」では3分の1に近づくまで、ふだんは18%を割りそうな色だけ */
+    let refillAt = -1, lastRescue = -9;
+    function blob(k, r) {
+      const lo = DRIP / H, hi = visTop();
+      const x = .07 + Math.random() * .86, y = lo + .06 + Math.random() * Math.max(.05, hi - lo - .12);
+      splatDye(x, y, k, r, 1);
+      splatVel(x, y, (Math.random() - .5) * 300, (Math.random() - .5) * 300, r * .6);
+    }
+    function refill(sync) {
+      if (sync) { readStats(true); }
+      const r = .0225 * Math.min(aspect, 1.6);
+      current.forEach((c, k) => {
+        const def = 100 / 3 - c; if (def < 4) return;
+        const n = Math.min(6, Math.ceil(def / 4.5));
+        for (let i = 0; i < n; i++) blob(k, r);
+      });
+    }
+    function rescue() {
+      const m = Math.min(...current); if (m >= 21 || time - lastRescue < .8) return;
+      lastRescue = time; blob(current.indexOf(m), .0225 * Math.min(aspect, 1.6) * .7);
+    }
     const hint = $('#fvHint');
     function hideHint() { hint.classList.add('is-used'); }
 
@@ -408,6 +441,8 @@
           if (++ambientN % 3 === 0) { const k = current.indexOf(Math.min(...current)); splatDye(x, y, k, mobile() ? .006 : .004, .9); }
         }
       }
+      if (refillAt > 0 && time > refillAt) { refillAt = -1; refill(false); }
+      if (swirlT > 2.2) rescue();
       melt = scrollP * 1.2 + .015;
       dripAmt += ((.3 + scrollP * .7) - dripAmt) * .06;
       for (let i = 0; i < subs; i++) step(dt);
