@@ -209,6 +209,7 @@
     function use(k) { gl.useProgram(P[k].p); return P[k].u; }
 
     const SN = 32, statBuf = new Uint8Array(SN * SN * 4);
+    const PAL = FLAVORS.map(f => f.rgb.map(v => v * 255));
 
     let W = 0, H = 0, FVH = 0, DRIP = 0, dpr = 1, vel, dye, divg, curlT, pres, aspect = 1, lowQ = false;
     const mobile = () => innerWidth < 760;
@@ -276,7 +277,7 @@
     }
 
     let dripAmt = 0;
-    function render() {
+    function displayUniforms() {
       const u = use('display');
       gl.uniform2f(u.texel, dye.tx, dye.ty); gl.uniform2f(u.dyeTexel, dye.tx, dye.ty);
       gl.uniform1i(u.uDye, dye.read.attach(0));
@@ -284,8 +285,8 @@
       gl.uniform1f(u.fvBottom, DRIP / H); gl.uniform1f(u.drip, dripAmt * DRIP * dpr * .92);
       gl.uniform1f(u.time, time); gl.uniform1f(u.dpr, dpr); gl.uniform1f(u.aa, lowQ || mobile() ? .7 : .45);
       gl.uniform3f(u.c0, ...FLAVORS[0].rgb); gl.uniform3f(u.c1, ...FLAVORS[1].rgb); gl.uniform3f(u.c2, ...FLAVORS[2].rgb); gl.uniform3f(u.c3, 1, .984, .91);
-      blit(null);
     }
+    function render() { displayUniforms(); blit(null); }
 
     /* ---- 画面に見えている色の割合 ---- */
     const nums = $$('.mixcard-rows .num'), bars = $$('.mixcard-rows .bar i'), word = $('#mixWord');
@@ -298,6 +299,19 @@
     const statFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, statFb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, statTex, 0);
     const stat = { fb: statFb, w: SN, h: SN };
+    // カードの数字用：画面に出している絵そのもの（表示シェーダー）を、見えている範囲だけ 40×32 に描いて数える
+    const DSW = 40, DSH = 32, dsBuf = new Uint8Array(DSW * DSH * 4);
+    const dsTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, dsTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, DSW, DSH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    const dsFb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, dsFb);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dsTex, 0);
+    function drawShown() {
+      displayUniforms();
+      const lo = DRIP / H, hi = visTop(), hh = DSH / Math.max(hi - lo, .05);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dsFb); gl.viewport(0, Math.round(-lo * hh), DSW, Math.round(hh));
+      gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
+    }
     // 集計は小さなFBO（24×24）に描き、3フレーム後に読む。描画が流れきってから読むので GPU を待たせにくい
     let statPending = 0, lowFps = false;
     // 見えている範囲の上端（ヘッダーの下）。キャンバス座標（下が0）で返す
@@ -307,12 +321,17 @@
       gl.uniform1i(u.uDye, dye.read.attach(0)); gl.uniform1f(u.top, DRIP / H); gl.uniform1f(u.top2, visTop()); gl.uniform2f(u.dyeTexel, dye.tx, dye.ty);
       gl.uniform3f(u.c0, ...FLAVORS[0].rgb); gl.uniform3f(u.c1, ...FLAVORS[1].rgb); gl.uniform3f(u.c2, ...FLAVORS[2].rgb); gl.uniform3f(u.c3, 1, .984, .91);
       blit(stat);
+      drawShown();
     }
+    // まぜている間とまぜた直後の数秒は「忙しい」：集計を細かくし、カードの数字も速く追わせる
+    function busy() { return pointer.down || time - stirAt < 4 || time - lastInput < 1.2; }
     function pollStats() {
-      if (!statPending || ++statPending < (lowFps ? 2 : 4)) return;
+      if (!statPending || ++statPending < (lowFps || busy() ? 2 : 4)) return;
       statPending = 0;
       gl.bindFramebuffer(gl.FRAMEBUFFER, stat.fb);
       gl.readPixels(0, 0, SN, SN, gl.RGBA, gl.UNSIGNED_BYTE, statBuf);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dsFb);
+      gl.readPixels(0, 0, DSW, DSH, gl.RGBA, gl.UNSIGNED_BYTE, dsBuf);
       tally(); rebalance();
     }
     function readStats(sync) {
@@ -334,8 +353,14 @@
       bias = target.map((t, i) => Math.min(hi, Math.max(lo, Math.pow(t / Math.max(current[i], 1), g))));
     }
     function tally() {
+      // 画面の各点を、3色のうちいちばん近い色に振り分ける（どれからも遠い点＝クリームの筋は数えない）
       const s = [0, 0, 0];
-      for (let i = 0; i < statBuf.length; i += 4) { s[0] += statBuf[i]; s[1] += statBuf[i + 1]; s[2] += statBuf[i + 2]; }
+      for (let i = 0; i < dsBuf.length; i += 4) {
+        if (dsBuf[i + 3] < 128) continue;
+        let bi = 0, bd = 1e9;
+        for (let k = 0; k < 3; k++) { const c = PAL[k], e = (dsBuf[i] - c[0]) ** 2 + (dsBuf[i + 1] - c[1]) ** 2 + (dsBuf[i + 2] - c[2]) ** 2; if (e < bd) { bd = e; bi = k; } }
+        if (bd < 10800) s[bi]++;
+      }
       const tot = s[0] + s[1] + s[2]; if (!tot) return;
       const raw = s.map(v => v / tot * 100), fl = raw.map(Math.floor);
       let rest = 100 - fl.reduce((a, b) => a + b, 0);
@@ -343,7 +368,7 @@
       current = fl;
     }
     function updateCard(raw = 1) {
-      const k = 1 - Math.exp(-raw * 9);
+      const k = 1 - Math.exp(-raw * (busy() || lowFps ? 22 : 9));
       shown = shown.map((v, i) => v + (current[i] - v) * k);
       const r = shown.map(Math.round); const d = 100 - r.reduce((a, b) => a + b, 0); r[r.indexOf(Math.max(...r))] += d;
       // 表示の下限：丸めたあとで各色19%以上に。足りない分はいちばん多い色から借りる
@@ -463,7 +488,9 @@
       // 集計は実時間で0.4秒ごと（最初は約0.5秒後）。遅い端末でも数字と補正が古くならないようにする
       statClock += Math.min(raw, .25);
       lowFps = raw > .045;
-      if (statClock > (lowFps ? .2 : .35) && !statPending) { statClock = 0; readStats(); }
+      // 遅い端末（1コマ45ms超）は、描いた直後のその場で数える（待たないので数字が遅れない）
+      if (lowFps) { statClock = 0; statPending = 0; readStats(true); }
+      else if (statClock > (busy() ? .12 : .35) && !statPending) { statClock = 0; readStats(); }
       updateCard(raw);
       if (running) raf = requestAnimationFrame(frame);
     }
