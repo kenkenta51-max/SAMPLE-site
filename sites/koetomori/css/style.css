@@ -725,3 +725,4 @@ ul,ol{list-style:none}
   .colors-hero .colors-shelf img{display:block;height:280px;width:auto;max-width:none;object-fit:cover;border-bottom:0}
 }
 @media (max-width:760px){ .fv-win-label{left:18px;transform:none} }
+@media (max-width:1180px) and (min-width:1021px){ .tl--pm .tl-photo img{object-position:88% 50%} }
