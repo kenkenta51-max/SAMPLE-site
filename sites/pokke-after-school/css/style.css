@@ -423,7 +423,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- place｜17:30 西日の部屋 ---------- */
 .place{padding:0 0 64px;background:linear-gradient(180deg,#c9785c 0%,#d9866a 50%,#e28c6c 100%)}
 .scene-room{height:min(96vh,900px)}
-.scene-room .scene-img{object-position:center 55%}
+.scene-room .scene-img{object-position:center 45%}
 .scene-room::after{background:radial-gradient(60% 50% at 100% 10%,rgba(20,14,10,.55),rgba(20,14,10,0) 75%),linear-gradient(0deg,#c9785c 0%,rgba(201,120,92,0) 20%)}
 .scene-room .scene-copy{margin:120px max(40px,calc((100% - 1100px) / 2)) auto auto;text-align:right}
 .scene-room .h2{font-size:clamp(48px,6.6vw,100px);line-height:1.1}
@@ -697,7 +697,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   .staff-list li{grid-template-columns:1fr;gap:12px;padding:22px}
   .nf{width:96px}
   .scene-room{height:124vw;min-height:470px}
-  .scene-room .scene-img{object-position:70% 55%}
+  .scene-room .scene-img{object-position:62% 50%}
   .scene-room .scene-copy{margin:auto 20px 70px auto}
   .scene-room .h2{font-size:46px}
   .place-grid{margin-top:48px}
@@ -756,11 +756,23 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ニュースとFAQの境目：ぼかし写真の端をグラデでなじませる */
 .news::before,.faq::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
 .faq{background:radial-gradient(36% 40% at 90% 55%,rgba(255,196,110,.12),transparent 70%),linear-gradient(180deg,#1f2f62 0%,#1a2853 100%)}
-/* 部屋の写真：左の窓の外（地面・柵）を画面外へ */
-.scene-room .scene-img{left:auto;right:0;width:126%;max-width:none;object-position:right 55%}
-@media (max-width:759px){.scene-room .scene-img{width:100%;object-position:78% 55%}}
 .wd.c-green{background:#2f7650}.wd.c-pink{background:#b04a66}
 @media (max-width:759px){body{letter-spacing:.005em}}
+/* スタッフの小さな写真 */
+.sf{position:relative}
+.sf img{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;box-shadow:0 0 0 4px #fff,0 8px 14px -8px rgba(40,20,10,.5)}
+.sf .nf{position:relative;margin-top:-14px;z-index:1}
+@media (max-width:759px){.staff-list li{grid-template-columns:88px 1fr;gap:16px}.sf img{width:88px;height:88px}.nf{width:auto}}
+/* 送迎と安全：靴箱＋カードタッチ */
+.safety-pics{position:relative;padding-top:120px}
+.card-photo{position:absolute;left:-36px;top:0;width:48%;z-index:2;transform:rotate(-2.5deg)}
+.card-photo img{aspect-ratio:4/3;object-fit:cover;border-radius:3px;box-shadow:0 0 0 8px #fff,0 24px 34px -20px rgba(80,30,0,.7)}
+.card-photo figcaption{position:absolute;left:12px;bottom:12px;margin:0;background:rgba(255,255,255,.95);color:#2a1c14;font-size:13px;line-height:1.5;padding:3px 10px;border-radius:3px}
+@media (max-width:959px){.safety-pics{padding-top:0;display:flex;flex-direction:column}.card-photo{position:relative;left:auto;width:80%;margin:18px 0 0 auto}}
+/* 新しい部屋写真：白い壁に紺の見出し */
+.scene-room::after{background:linear-gradient(0deg,#c9785c 0%,rgba(201,120,92,0) 20%)}
+.scene-room .h2{color:#1c2b5e;text-shadow:0 0 24px rgba(255,255,255,.7)}
+@media (max-width:759px){.scene-room .scene-copy{margin:64px 18px auto auto}.scene-room .scene-img{object-position:66% 40%}}
 @media (prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:rotate(var(--rot,0deg));transition:none}
   .door,.cubby-in img{transition:none}
