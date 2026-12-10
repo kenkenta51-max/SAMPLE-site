@@ -1055,3 +1055,16 @@ br.sp{display:none}
   .jobs-bg{height:440px;bottom:auto;object-position:24% 30%}
   .jobs::before{background:linear-gradient(180deg,rgba(10,18,38,.2) 0,rgba(10,18,38,.35) 200px,rgba(10,18,38,.86) 380px,rgba(10,18,38,.94) 440px,rgba(10,18,38,.94) 100%)}
 }
+
+/* ===== v5：仕上げ ===== */
+@media (min-width:761px){.fv-kicker{text-shadow:0 1px 3px rgba(8,14,30,.85),0 0 12px rgba(8,14,30,.7)}}
+@media (min-width:761px) and (max-width:1180px){
+  .fv-hint{right:16px;max-width:170px;line-height:1.6;align-items:flex-start;letter-spacing:.08em}
+  .fv-hint i{margin-top:5px}
+}
+.support-ph figcaption{padding:10px 14px 10px var(--bleed)}
+@media (max-width:760px){
+  .faq-cap{display:none}
+  .jobs-grid{margin-top:28px}
+  .support-ph figcaption{padding:10px 22px}
+}

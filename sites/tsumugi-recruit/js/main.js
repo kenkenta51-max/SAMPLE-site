@@ -396,7 +396,8 @@
         const fr = k === 'M' ? '1/2' : '1/6';
         ctx.globalAlpha = clamp((lay - .98) * 50) * clamp(appear * 1.5);
         ctx.fillStyle = SHU; ctx.font = `italic 500 ${mobile ? 11 : 13}px "Shippori Mincho B1", serif`;
-        if (above) { ctx.textAlign = mobile ? 'center' : 'left'; ctx.fillText(mobile || tablet ? fr : '法定相続分 ' + fr, mobile ? lx : lx + 22, n.y + (mobile ? 22 : 26)); if (!mobile) labelBoxes.push({ x: lx + 20, y: n.y + 10, w: 100, h: 22 }); }
+        if (above && tablet) { ctx.textAlign = 'center'; ctx.fillText(fr, lx, n.y + 28); ctx.font = `500 10px "BIZ UDPMincho", serif`; ctx.fillText('法定相続分', lx, n.y + 42); labelBoxes.push({ x: lx - 30, y: n.y + 12, w: 60, h: 34 }); }
+        else if (above) { ctx.textAlign = mobile ? 'center' : 'left'; ctx.fillText(mobile ? fr : '法定相続分 ' + fr, mobile ? lx : lx + 22, n.y + (mobile ? 22 : 26)); if (!mobile) labelBoxes.push({ x: lx + 20, y: n.y + 10, w: 100, h: 22 }); }
         else ctx.fillText(fr, lx, ly + fontS * 2 + (mobile ? 6 : 9));
       }
       ctx.globalAlpha = 1;
