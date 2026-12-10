@@ -1030,7 +1030,7 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
 .stage-btn.stop{background:#d63c3c}
 /* 作品の帯：子どもの上半身からロボットまで。狭い幅ではロボット（右下）を必ず入れる */
 .shelf-main img{object-position:50% 85%}
-@media (max-width:900px){.shelf-main img{height:auto;aspect-ratio:3/2;object-position:96% 60%}}
+@media (max-width:900px){.shelf-main img{height:auto;aspect-ratio:4/3;object-position:92% 60%}}
 @media (max-width:640px){.shelf-main img{aspect-ratio:4/3;object-position:97% 70%}}
 
 /* 講師：教室の写真を強くぼかし、橙をかぶせて敷く（ステージの中） */
