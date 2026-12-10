@@ -44,15 +44,15 @@
     { n: 'はると', img: 'randoseru-rack', cap: 'ただいま', t: [870, 1050], say: 'ただいまー！', to: '#about', go: 'ポッケのこと' },
     { n: 'ゆい', img: 'homework', cap: 'しゅくだい', t: [900, 1080], say: 'さんすう、あと2ページ', to: '#staff', go: 'スタッフ' },
     { n: 'あおい', img: 'walk-pickup', cap: 'おむかえ', t: [850, 1020], say: '黄色いぼうし、かぶった？', to: '#safety', go: '送迎と安全' },
-    { n: 'めい', img: 'ground-dusk', cap: 'そとあそび', t: [970, 1065], say: 'おにごっこ、まぜて！', to: '#play', go: 'あそび' },
+    { n: 'めい', img: 'ground-dusk', cap: 'そとあそび', t: [945, 1065], say: 'おにごっこ、まぜて！', to: '#play', go: 'あそび' },
     { n: 'そうた', img: 'snack', cap: 'おやつ', t: [940, 1110], say: 'きょうのおやつ、なに？', to: '#day', go: '一日の流れ' },
-    { n: 'りく', img: 'craft', cap: 'つくる日', t: [1000, 1125], say: '段ボールの家、窓つけた', to: '#play', go: 'あそび', pc: 1 },
-    { n: 'こはる', img: 'reading', cap: 'ごろごろ', t: [1030, 1095], say: 'この本、つづきはあした', to: '#place', go: 'ポッケのなか', pc: 1 },
-    { n: 'つむぎ', svg: 'uwabaki', cap: 'うわばきに', t: [880, 1040], say: 'なわとび、30回とべた', to: '#place', go: 'げんかん・靴箱', pc: 1 },
+    { n: 'りく', img: 'craft', cap: 'つくる日', t: [950, 1125], say: '段ボールの家、窓つけた', to: '#play', go: 'あそび', pc: 1 },
+    { n: 'こはる', img: 'reading', cap: 'ごろごろ', t: [1010, 1095], say: 'この本、つづきはあした', to: '#place', go: 'ポッケのなか', pc: 1 },
+    { n: 'つむぎ', img: 'uwabaki-hands', cap: 'うわばきに', t: [880, 1040], say: 'なわとび、30回とべた', to: '#place', go: 'げんかん・靴箱', pc: 1 },
     { n: 'いつき', img: 'shoes', cap: '名札の靴箱', t: [890, 1100], say: '名札、じぶんで書いたよ', to: '#price', go: '料金・入会', pc: 1 },
     { kimi: 1 },
-    { n: 'ひなた', img: 'street-night', cap: 'かえりじたく', t: [1060, 1125], say: 'あしたも、くるね', to: '#safety', go: '帰りの手わたし', pc: 1 },
-    { n: 'れん', img: 'staff', cap: '公園でどんぐり', t: [980, 1070], say: 'どんぐり、ポケットに入れた', to: '#news', go: 'ポッケだより', pc: 1 }
+    { n: 'ひなた', img: 'card-touch', cap: 'カードでタッチ', t: [955, 1125], say: 'あしたも、くるね', to: '#safety', go: '帰りの手わたし', pc: 1 },
+    { n: 'れん', img: 'staff', cap: '公園でどんぐり', t: [958, 1070], say: 'どんぐり、ポケットに入れた', to: '#news', go: 'ポッケだより', pc: 1 }
   ];
   const DOORS = ['#e7bb78', '#ecc589', '#e2b06c', '#e9c07e'];
   const cubbies = [];
