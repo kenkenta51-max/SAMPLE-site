@@ -61,7 +61,7 @@
   function layout() {
     W = pin.clientWidth; H = pin.clientHeight;
     mobile = W <= 640;
-    DPR = Math.min(devicePixelRatio || 1, W > 1600 ? 1 : 1.5);
+    DPR = W > 2000 ? .75 : Math.min(devicePixelRatio || 1, W > 1600 ? 1 : 1.5);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (mobile) base = { d: Math.min(W * .64, H * .34), x: W * .62, y: H * .26 };
