@@ -117,7 +117,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* =========================================================
    診断：漆喰の壁と、アーチの鏡
    ========================================================= */
-.diagnosis{padding:var(--sec) 0;position:relative}
+.diagnosis{padding:var(--sec) 0 clamp(56px,6vw,88px);position:relative}
 .diag-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(40px,6vw,96px);align-items:start}
 .diag-lead{margin:28px 0 40px;color:var(--ink-2);font-size:14.5px}
 .quiz{border-top:1px solid var(--ink);padding-top:28px;min-height:360px}
@@ -625,7 +625,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* 761〜1100px：FVは左に漆喰の地（見出し・色見本・予約）、右に写真の縦パネル */
 @media (min-width:761px) and (max-width:1100px){
   .fv{max-height:none;background:var(--plaster) var(--tex) center/1350px auto}
-  .fv-photo img{left:40%;width:60%;object-position:92% 45%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+  .fv-photo img{left:40%;width:60%;top:84px;height:calc(100% - 84px);object-position:92% 45%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
   .fv-inner{width:44%;margin:0;inset:0 auto 0 0;padding:0 clamp(24px,3.4vw,40px)}
   .fv-title{position:absolute;left:clamp(24px,3.4vw,40px);top:clamp(96px,13vh,150px);writing-mode:horizontal-tb;font-size:clamp(30px,4vw,42px);letter-spacing:.12em;line-height:1.6}
   .fv-title span:nth-child(2){padding:0 0 0 1em}
@@ -639,13 +639,16 @@ button{background:none;border:0;padding:0;cursor:pointer}
   .fv-cta .btn{padding:0 12px;font-size:13px;letter-spacing:.06em}
   .fv-links{flex-wrap:wrap;gap:0 16px}
   .fv-links a{font-size:12.5px}
-  .header{background:linear-gradient(90deg,rgba(211,214,204,.9) 44%,rgba(211,214,204,.4))}
+  .header{background:#d3d6cc;box-shadow:0 1px 0 rgba(29,31,25,.12)}
+  .header.is-solid{background:#d3d6cc}
 }
 @media (min-width:761px) and (max-width:1100px) and (max-height:820px){
   .fv-lead{top:calc(clamp(96px,13vh,150px) + 3.2em + clamp(30px,4vw,42px)*2.1)}
 }
 @media (max-width:1000px){
   .menu-grid{grid-template-columns:1fr}
+  .access-grid{grid-template-columns:1fr;gap:32px}
+  .access-visual{padding-top:0}
   .menu-title{writing-mode:horizontal-tb;border-right:0;border-bottom:3px double var(--ink);padding:0 0 18px}
   .menu-title span+span{padding:0}
   .menu-title span{display:inline}

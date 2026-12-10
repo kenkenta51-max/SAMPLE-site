@@ -1055,3 +1055,5 @@ br.sp{display:none}
   .jobs-bg{height:440px;bottom:auto;object-position:24% 30%}
   .jobs::before{background:linear-gradient(180deg,rgba(10,18,38,.2) 0,rgba(10,18,38,.35) 200px,rgba(10,18,38,.86) 380px,rgba(10,18,38,.94) 440px,rgba(10,18,38,.94) 100%)}
 }
+/* エントリー見出し：糸の写真と重なる部分も読めるように左側を明るく */
+@media (min-width:761px){.entry-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(240,244,247,.82) 0,rgba(240,244,247,.6) 40%,rgba(240,244,247,0) 62%)}}
