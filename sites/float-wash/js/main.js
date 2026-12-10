@@ -61,14 +61,16 @@
   function layout() {
     W = pin.clientWidth; H = pin.clientHeight;
     mobile = W <= 640;
-    DPR = W > 2000 ? .75 : Math.min(devicePixelRatio || 1, W > 1600 ? 1 : 1.5);
+    DPR = W > 2000 ? .6 : W > 1600 ? .85 : Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    if (mobile) base = { d: Math.min(W * .64, H * .34), x: W * .62, y: H * .26 };
-    else if (W <= 1100) base = { d: Math.min(H * .5, W * .44), x: W * .74, y: H * .4 };
+    if (mobile) base = { d: Math.min(W * .62, H * .33), x: W * .45, y: H * .26 };
+    else if (W <= 1100 && H > W) base = { d: Math.min(W * .56, H * .36), x: W * .64, y: H * .3 };
+    else if (W <= 1100) base = { d: Math.min(H * .5, W * .4), x: W * .76, y: H * .52 };
     else base = { d: Math.min(H * .68, W * .38), x: W * .735, y: H * .53 };
     porthole.style.setProperty('--pd', base.d + 'px');
     jTop = journey.offsetTop; jLen = Math.max(1, journey.offsetHeight - H);
+    half = W * H > 3e6;
     buildTargets();
   }
 
@@ -106,8 +108,11 @@
       $('.open-sign').style.visibility = heroO < .01 ? 'hidden' : '';
     }
     // トンネル（ドラムの内側）
-    const landO = smooth(.66, .74, p);
-    show(tunnel, tunO * (1 - smooth(.74, .78, p)));
+    // 着地：丸窓の形に乾燥機の光がひらく（前の場面は完全に消してから次へ）
+    const landK = smooth(.64, .75, p);
+    const landO = landK > 0 ? 1 : 0;
+    show(tunnel, tunO * (landK >= 1 ? 0 : 1));
+    land.style.clipPath = landK >= 1 ? 'none' : `circle(${(landK * Math.hypot(W, H) * .56).toFixed(1)}px at 50% 50%)`;
     tunnelImg.style.transform = `scale(${1.22 + smooth(.3, .76, p) * .8}) rotate(${(p - .3) * 22}deg)`;
     // 着地（乾燥機の光）
     show(land, landO);
@@ -152,7 +157,7 @@
   })();
 
   function makeParticles() {
-    N = Math.round(clamp(W * H / 1700, 260, 900));
+    N = Math.round(clamp(W * H / 1700, 260, W > 2200 ? 480 : W > 1800 ? 620 : 820));
     parts = [];
     for (let i = 0; i < N; i++) {
       const cloth = Math.random() < .42;
@@ -250,12 +255,17 @@
   }
 
   /* ---------- 描画ループ ---------- */
-  let started = false, raf = 0, t0 = 0, lastNow = 0, openT = 0, opened = RM, stage = 0, fontReady = false, scrollVel = 0, lastP = 0;
+  let startAt = 0, started = false, raf = 0, t0 = 0, lastNow = 0, openT = 0, opened = RM, stage = 0, fontReady = false, scrollVel = 0, lastP = 0;
+  // 大きな画面や重い端末では、描画を30fpsに間引いてページ全体の滑らかさを保つ
+  let half = false, fc = 0, slow = 0, probe = 0;
   function frame(now) {
     raf = 0;
-    const dt = Math.min(.05, (now - (lastNow || now)) / 1000); lastNow = now;
+    if (half && (fc++ & 1)) { loop(); return; }
+    const raw = (now - (lastNow || now)) / 1000;
+    if (!half && raw > 0) { probe++; if (raw > .028) slow++; if (probe >= 90) { half = slow > 45; probe = slow = 0; } }
+    const dt = Math.min(.05, raw); lastNow = now;
     if (!t0) t0 = now;
-    if (!opened && started) openT += dt;
+    if (!opened && started) openT = (now - startAt) / 1000;
     const sy = scrollY;
     P = clamp((sy - jTop) / jLen, 0, 1);
     scrollVel = lerp(scrollVel, (P - lastP) / Math.max(dt, .001), .15); lastP = P;
@@ -269,8 +279,14 @@
     setHeader();
     loop();
   }
+  function finishOpening() {
+    opened = true; started = true; fontReady = true; openT = 9; stage = 3;
+    doc.classList.add('stage-logo', 'stage-copy', 'stage-rest');
+    parts.forEach(q => { if (q.mode < 2) { q.mode = q.keep ? 3 : 4; if (q.keep) { q.x = Math.random() * W; q.y = Math.random() * H; q.vx = q.vy = 0; } } });
+  }
   function openingStages() {
     if (opened) return;
+    if (P > .015) { finishOpening(); return; }
     if (stage < 1 && openT > 2.25 && fontReady) { doc.classList.add('stage-logo'); stage = 1; }
     if (stage < 2 && openT > 2.7 && fontReady) { doc.classList.add('stage-copy'); stage = 2; }
     if (stage < 3 && openT > 3.3 && fontReady) { doc.classList.add('stage-rest'); stage = 3; opened = true; }
@@ -368,6 +384,17 @@
       }
       ctx.globalAlpha = 1;
     }
+    // --- 開いていく丸窓のふち ---
+    const lk = smooth(.64, .75, P);
+    if (lk > 0 && lk < 1) {
+      const rr = lk * Math.hypot(W, H) * .56;
+      ctx.globalAlpha = .8 * (1 - lk * .6);
+      ctx.strokeStyle = '#dfe9ee'; ctx.lineWidth = 3 + lk * 14;
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, rr, 0, 6.283); ctx.stroke();
+      ctx.globalAlpha = .35; ctx.strokeStyle = '#ffcf7e'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, rr + 8 + lk * 10, 0, 6.283); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
     // --- 乾燥機の光の中を舞う糸くず ---
     if (landA > .01) {
       ctx.fillStyle = '#ffd9a0';
@@ -429,7 +456,7 @@
     fontWait.then(() => { buildTargets(); fontReady = true; flyStart = Math.max(1, openT + .1); });
     // 写真とフォントがそろってから開幕を始める（最大2.6秒待つ）
     const loaded = new Promise(r => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); setTimeout(r, 2600); });
-    Promise.all([loaded, fontWait]).then(() => { started = true; wake(); });
+    Promise.all([loaded, fontWait]).then(() => { started = true; startAt = performance.now(); wake(); });
     // 途中から読み込まれた場合（リロードでスクロール位置が残っている等）は開幕を省略
     if (scrollY > jTop + 40) { opened = true; started = true; openT = 9; fontReady = true; doc.classList.add('stage-logo', 'stage-copy', 'stage-rest'); parts.forEach(q => { q.mode = q.keep ? 3 : 4; q.x = Math.random() * W; q.y = Math.random() * H; }); }
     wake();
