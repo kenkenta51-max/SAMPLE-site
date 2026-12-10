@@ -1094,3 +1094,63 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
   url(../assets/img/room-floor.webp) center bottom/100% auto no-repeat,
   #fff}
 @media (max-width:900px){.room{background-size:100% 29.25vw,100% auto,auto}}
+
+/* =========================================================
+   大きいモニター（1600px〜）：ノートPCの見え方をそのまま拡大する
+   --z を段階的に上げ、本文ブロックは zoom で文字・写真・余白を比例拡大。
+   FV は JS で位置計算をしているので zoom を使わず、寸法を直接拡大する。
+   ========================================================= */
+@media (min-width:1600px){:root{--z:1.08}}
+@media (min-width:1760px){:root{--z:1.18}}
+@media (min-width:1900px){:root{--z:1.26}}
+@media (min-width:2100px){:root{--z:1.38}}
+@media (min-width:2300px){:root{--z:1.5}}
+@media (min-width:2500px){:root{--z:1.62}}
+@media (min-width:2800px){:root{--z:1.76}}
+@media (min-width:1600px){
+  :root{--pad:calc(56px * var(--z))}
+  .hd{zoom:var(--z);--pad:56px}
+  .sec-in,.ft-in,.shelf-cap,.map-win,.pin,.room-hero-in{zoom:var(--z)}
+  .sec-in,.ft-in,.shelf-cap,.map-win,.room-hero-in{--pad:56px}
+  .sec{padding-block:calc(140px * var(--z))}
+  .sec.courses{padding-bottom:calc(120px * var(--z))}
+  .works.sec{padding-bottom:0}
+  .shelf{margin-top:calc(120px * var(--z))}
+  .shelf-main img{height:calc(760px * var(--z))}
+  .room-hero img{height:calc(760px * var(--z))}
+  .room-hero{margin-bottom:calc(110px * var(--z))}
+  .kit-img{height:calc(700px * var(--z))}
+  .shelf-cap{left:56px}
+  .map-win,.room-hero-in{left:56px}
+
+  /* FV：画面の高さでも上限をかけ、縦にはみ出さないようにする */
+  .fv{--s:min(calc(1px * var(--z)),.125vh)}
+  .fv{padding:calc(110 * var(--s)) var(--pad) calc(56 * var(--s))}
+  .fv-grid{max-width:calc(1280 * var(--s));gap:calc(56 * var(--s))}
+  .ws{padding-top:calc(22 * var(--s))}
+  .ws-tag{font-size:calc(13 * var(--s));top:calc(-14 * var(--s))}
+  .stack{--u:calc(80 * var(--s))}
+  .stack .blk--hat,.cblk-top,.cblk-bot{font-size:calc(20 * var(--s))}
+  .cblk{--arm:calc(26 * var(--s))}
+  .fv-copy{margin-top:calc(36 * var(--s))}
+  .fv-lead{font-size:calc(18 * var(--s));padding:calc(14 * var(--s)) calc(20 * var(--s))}
+  .fv-actions{margin-top:calc(22 * var(--s));gap:calc(14 * var(--s)) calc(24 * var(--s))}
+  .blk--cta{font-size:calc(19 * var(--s))}
+  .fv-sub{font-size:calc(14 * var(--s));padding:calc(8 * var(--s)) calc(14 * var(--s))}
+  .stage-bar{font-size:calc(14 * var(--s));padding:calc(8 * var(--s)) calc(10 * var(--s)) calc(8 * var(--s)) calc(14 * var(--s))}
+  .stage-name small{font-size:calc(12 * var(--s))}
+  .stage-btn{font-size:calc(14 * var(--s));padding:calc(6 * var(--s)) calc(12 * var(--s))}
+  .stage-btn.go span{font-size:calc(13 * var(--s))}
+  .lights i{width:calc(11 * var(--s));height:calc(11 * var(--s))}
+  .stage-foot{font-size:calc(13 * var(--s));padding:calc(9 * var(--s)) calc(14 * var(--s))}
+  .stage-under{padding-left:calc(250 * var(--s));min-height:calc(150 * var(--s));margin-top:calc(20 * var(--s))}
+  .stage-under .fv-facts{gap:calc(10 * var(--s)) calc(12 * var(--s))}
+  .fv-facts{font-size:calc(12.5 * var(--s))}
+  .fv-facts b{font-size:calc(38 * var(--s))}
+  .fv-facts li{padding:calc(4 * var(--s)) calc(10 * var(--s));gap:calc(8 * var(--s))}
+  .fv-kid{width:calc(320 * var(--s));left:calc(-92 * var(--s));top:calc(-64 * var(--s))}
+  .fv-kid img{border-width:calc(5 * var(--s))}
+  .fv-kid .sticky-note{font-size:calc(14 * var(--s));right:calc(-36 * var(--s));bottom:calc(-22 * var(--s));max-width:calc(190 * var(--s));padding:calc(6 * var(--s)) calc(12 * var(--s))}
+  .fv-kid .sticky-note small{font-size:calc(11 * var(--s))}
+  .fv-scroll{font-size:calc(12 * var(--s))}
+}

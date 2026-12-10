@@ -500,6 +500,39 @@ body{background:var(--coal);color:var(--cream)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+/* ===== wide monitors (1600px+): scale the laptop layout up in proportion ===== */
+/* --z: the 1440px look × (viewport ÷ ~1500px). Each block is zoomed as a whole so type, photos and gaps grow together. */
+@media (min-width:1600px){
+  :root{--z:1.08}
+  .hdr,.fv-ctl,.band,main>.sec,.foot{zoom:var(--z)}
+  /* FV copy: same scale, but kept smaller on short (wide but low) windows so it never runs under the header */
+  .fv-in{zoom:var(--zf,var(--z))}
+  .wrap{max-width:1240px}
+  .fv-in{max-width:1340px;bottom:calc((12vh + var(--safe-b)) / var(--zf,var(--z)))}
+  /* story: let the photo and copy share the wider row */
+  .story-grid{grid-template-columns:1fr 1fr;gap:96px}
+  /* order gallery: show more of the burger cards on the wide row */
+  .gal{padding-left:calc(50% - 200px);padding-right:calc(50% - 200px)}
+  .bcard{flex-basis:400px}
+  /* access: photo and info side by side at equal weight, photo as tall as the info column */
+  .acc-grid{grid-template-columns:1fr 1fr;gap:56px}
+  .acc-photo img{aspect-ratio:4/3}
+  .acc-grid>.reveal:first-child{position:sticky;top:110px}
+  /* footer becomes one row across the content width */
+  .foot{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px 48px;text-align:left;padding:72px max(20px,calc((100% - 1200px) / 2)) calc(110px + var(--safe-b))}
+  .foot .logo{margin:0;font-size:52px}
+  .foot nav{margin:0;justify-content:center;flex-wrap:nowrap;gap:10px 20px}
+  .foot p{text-align:right}
+}
+@media (min-width:1760px){:root{--z:1.18}}
+@media (min-width:1920px){:root{--z:1.28}}
+@media (min-width:2100px){:root{--z:1.4}}
+@media (min-width:2300px){:root{--z:1.53}}
+@media (min-width:2500px){:root{--z:1.7}}
+@media (min-width:2900px){:root{--z:1.95}}
+@media (min-width:3400px){:root{--z:2.3}}
+@media (min-width:1600px) and (max-height:1000px){:root{--zf:min(var(--z),1.15)}}
+@media (min-width:1600px) and (min-height:1001px) and (max-height:1250px){:root{--zf:min(var(--z),1.35)}}
 </style>
 </head>
 <body>
