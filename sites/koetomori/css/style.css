@@ -742,3 +742,4 @@ ul,ol{list-style:none}
 @media (max-width:1020px){ .pack-photo img{aspect-ratio:4/3;height:auto;object-fit:cover} }
 /* v2.4 FV：ピンクの天板に、生地の質感をうすく */
 .fv-box::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(../assets/img/dough.webp) 40% 30%/cover;mix-blend-mode:soft-light;opacity:.55;filter:grayscale(1) contrast(1.5)}
+@media (max-width:1180px) and (min-width:1021px){ .pack-photo img{object-fit:contain;background:#c58a56} }

@@ -1041,19 +1041,6 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
   var(--orange)}
 @media (max-width:640px){.teachers{background-size:auto 96px,auto,cover,auto}}
 
-/* 作品：上部の青に、エディタの方眼（ドットのマス目） */
-.works{background:
-  linear-gradient(rgba(255,255,255,.07) 3px,transparent 3px) 0 0/48px 48px,
-  linear-gradient(90deg,rgba(255,255,255,.07) 3px,transparent 3px) 0 0/48px 48px,
-  var(--cobalt)}
-
-/* 教室：下半分に教室の床（タイルと走行コースのテープ） */
-.room{background:
-  linear-gradient(180deg,#fff 0%,#fff 46%,rgba(255,255,255,.55) 62%,rgba(255,255,255,0) 80%),
-  linear-gradient(#d9e5f7 2px,transparent 2px) 0 0/64px 64px,
-  linear-gradient(90deg,#d9e5f7 2px,transparent 2px) 0 0/64px 64px,
-  #f1f6ff}
-
 /* 料金：下の空色に雲と地面（このあと夜の発表会へ） */
 .price{padding-bottom:clamp(190px,15vw,240px)!important;background:
   url(../assets/img/ground.webp) repeat-x 0 100%/auto 150px,
