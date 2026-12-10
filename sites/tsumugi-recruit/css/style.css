@@ -1021,3 +1021,37 @@ br.sp{display:none}
   .fv-stats span+span::before{display:none}
   .fv-stats b{font-size:21px}
 }
+
+/* ===== v4：再採点（88点）の修正 ===== */
+/* 研修下部：写真の説明文に明るい地 */
+.support-ph figcaption{background:rgba(246,249,251,.95);color:var(--ink2);padding:10px 14px;margin:0}
+/* 環境・募集要項：用紙は1枚を全面に（継ぎ目を出さない） */
+.env{background:#f1f4f6 url("../assets/img/ledger.webp") center top/cover no-repeat}
+.guide{background:#f1f4f6 url("../assets/img/ledger.webp") center bottom/cover no-repeat}
+/* 残業グラフ：月の折り返し禁止 */
+.ot-bar span{white-space:nowrap}
+/* タブレット（761〜1180px）の FV */
+@media (min-width:761px) and (max-width:1180px){
+  .fv-kicker{flex-wrap:wrap;gap:4px 10px;font-size:12px;letter-spacing:.12em}
+  .fv-kicker span{white-space:nowrap}
+  .fv-jobs{grid-template-columns:1fr}
+  .fv-jobs a+a{padding-left:0;border-left:0}
+  .fv-jobs a{padding:12px 4px 12px 0}
+  .fv-jobs small{white-space:nowrap}
+}
+/* タブレットの人：名前の行と写真を離す */
+@media (min-width:761px) and (max-width:1100px){
+  .people-tabs{overflow:visible;padding-bottom:12px;margin-bottom:8px}
+  .people-tabs button{background:rgba(246,249,251,.9);padding:12px 4px}
+  .person{margin-top:0}
+  .sel{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
+  .sel h3{white-space:nowrap;font-size:17px}
+}
+@media (max-width:760px){
+  .ot-bar i{font-size:11px;top:-19px}
+  .ot-bar span{font-size:9px;letter-spacing:0;bottom:-22px}
+  /* 職種：面談の写真を上部に、人物側へ寄せる */
+  .jobs{padding-top:280px}
+  .jobs-bg{height:440px;bottom:auto;object-position:24% 30%}
+  .jobs::before{background:linear-gradient(180deg,rgba(10,18,38,.2) 0,rgba(10,18,38,.35) 200px,rgba(10,18,38,.86) 380px,rgba(10,18,38,.94) 440px,rgba(10,18,38,.94) 100%)}
+}

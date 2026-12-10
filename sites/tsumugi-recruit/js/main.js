@@ -41,7 +41,7 @@
     S2: { label: '佐伯 由衣', sub: '税理士補助', who: '2024年入社', text: '主担当の糸の先で、事実を一つずつ集めています。' }
   };
 
-  let W = 0, H = 0, dpr = 1, mobile = false;
+  let W = 0, H = 0, dpr = 1, mobile = false, tablet = false;
   let P = [], C = [], ropes = [], nodes = {}, fibers = [], sparks = [];
   let t0 = performance.now(), started = false, running = false, inView = true, raf = 0, acc = 0, last = 0;
   let mouse = { x: -999, y: -999, px: -999, py: -999, vx: 0, vy: 0, on: false }, grab = null, hoverKey = null;
@@ -56,10 +56,11 @@
     W = Math.round(r.width); H = Math.round(r.height);
     dpr = Math.min(devicePixelRatio || 1, 2);
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    mobile = W < 760;
+    mobile = W < 760; tablet = !mobile && W < 1180;
     P = []; C = []; ropes = []; nodes = {};
     let bx, by, bw, bh;
     if (mobile) { bx = 44; bw = W - 88; by = 128; bh = H - 128 - 52; }
+    else if (tablet) { bx = W * 0.5 + 56; bw = W - bx - Math.max(64, W * 0.07); by = 178; bh = H - 178 - 120; }
     else { bx = Math.max(W * 0.5, W - 760); bw = W - bx - Math.max(48, W * 0.05); by = 178; bh = H - 178 - 120; }
     box = { bx, by, bw, bh };
     const B = (u, v) => [bx + u * bw, by + v * bh];
@@ -73,8 +74,8 @@
     const kv = mobile ? .4 : .46, jv = mobile ? .26 : .3;
     N('C1', .08, kv); N('C2', .5, kv); N('C3', .92, kv);
     // 担当者（吊られる重り）
-    const rS1 = mobile ? 31 : 60, rS2 = mobile ? 24 : 46;
-    const s1 = B(.5, mobile ? .7 : .77), s2 = B(.5, 1.0);
+    const rS1 = mobile ? 31 : tablet ? 46 : 60, rS2 = mobile ? 24 : tablet ? 36 : 46;
+    const s1 = B(.5, mobile ? .7 : tablet ? .8 : .77), s2 = B(.5, 1.0);
     const S1 = pt(s1[0], s1[1], false); S1.key = 'S1'; S1.r = rS1; S1.inv = .12; nodes.S1 = S1;
     const S2 = pt(s2[0], s2[1] - (mobile ? 4 : 10), false); S2.key = 'S2'; S2.r = rS2; S2.inv = .2; nodes.S2 = S2;
     const order = [
@@ -395,7 +396,7 @@
         const fr = k === 'M' ? '1/2' : '1/6';
         ctx.globalAlpha = clamp((lay - .98) * 50) * clamp(appear * 1.5);
         ctx.fillStyle = SHU; ctx.font = `italic 500 ${mobile ? 11 : 13}px "Shippori Mincho B1", serif`;
-        if (above) { ctx.textAlign = mobile ? 'center' : 'left'; ctx.fillText(mobile ? fr : '法定相続分 ' + fr, mobile ? lx : lx + 22, n.y + (mobile ? 22 : 26)); if (!mobile) labelBoxes.push({ x: lx + 20, y: n.y + 10, w: 100, h: 22 }); }
+        if (above) { ctx.textAlign = mobile ? 'center' : 'left'; ctx.fillText(mobile || tablet ? fr : '法定相続分 ' + fr, mobile ? lx : lx + 22, n.y + (mobile ? 22 : 26)); if (!mobile) labelBoxes.push({ x: lx + 20, y: n.y + 10, w: 100, h: 22 }); }
         else ctx.fillText(fr, lx, ly + fontS * 2 + (mobile ? 6 : 9));
       }
       ctx.globalAlpha = 1;
