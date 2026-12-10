@@ -458,7 +458,7 @@ br.sp{display:none}
   .fv-actions .btn{min-height:48px;padding:0 20px;font-size:14px}
   .fv-hint{left:20px;right:auto;top:auto;bottom:112px;font-size:12px;color:var(--cream);background:rgba(28,13,10,.82);padding:8px 14px;border-radius:999px}
   .fv{--moon-w:23vw;--moon-t:318px}
-  .fv-moon{right:3vw}
+  .fv-moon{right:1.5vw}
   .fv-land{background-size:auto 100%;background-position:32% 0;-webkit-mask:linear-gradient(transparent,#000 40px);mask:linear-gradient(transparent,#000 40px)}
   .fv-land::after{background:linear-gradient(rgba(28,13,10,.15),rgba(28,13,10,0))}
   .fv-sky::after{background:linear-gradient(90deg,rgba(28,13,10,.55),rgba(28,13,10,.2) 85%),linear-gradient(rgba(28,13,10,.75),rgba(28,13,10,.62) 45%,rgba(28,13,10,.15) 60%,rgba(28,13,10,0))}
