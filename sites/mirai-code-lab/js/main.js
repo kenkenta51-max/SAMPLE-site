@@ -623,7 +623,7 @@
     for (let i = 0; i < 21; i++) {
       const d = new Date(start); d.setDate(start.getDate() + i);
       const ok = c.slots[d.getDay()];
-      const key = d.toISOString().slice(0, 10);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // 端末の日付のまま（UTCにずらさない）
       cal.insertAdjacentHTML('beforeend', `<button type="button" data-d="${key}" data-dow="${d.getDay()}" ${ok ? '' : 'disabled'} aria-pressed="${pick === key}" aria-label="${d.getMonth() + 1}月${d.getDate()}日（${DOW[d.getDay()]}）${ok ? '' : ' 開講なし'}">${d.getDate()}<small>${d.getDate() === 1 || i === 0 ? (d.getMonth() + 1) + '月' : '&nbsp;'}</small></button>`);
     }
     if (pick && !cal.querySelector(`[data-d="${pick}"]:not(:disabled)`)) { pick = null; pickSlot = null; }
@@ -643,7 +643,7 @@
     const name = $('#pname').value.trim(), mail = $('#pmail').value.trim();
     const miss = [!pick && '日にち', !pickSlot && '時間', !name && 'お名前', !/^\S+@\S+\.\S+$/.test(mail) && 'メールアドレス'].filter(Boolean);
     if (miss.length) { result.className = 'tf-result ng'; result.textContent = `${miss.join('・')}を入力・選択してください。`; return; }
-    const d = new Date(pick);
+    const [yy, mm, dd] = pick.split('-').map(Number), d = new Date(yy, mm - 1, dd);
     result.className = 'tf-result ok';
     result.textContent = `${d.getMonth() + 1}月${d.getDate()}日 ${pickSlot}〜（${COURSE(+grade.value).name}）で受け付けた場合の画面です。これはデザインサンプルのため、実際には送信されていません。`;
   });
