@@ -19,7 +19,7 @@
   --moon-pink:#f7c9db;
   --g:clamp(20px,5vw,72px);
   --sec:clamp(88px,11vw,160px);
-  --disp:"Dela Gothic One","M PLUS 1p",sans-serif;
+  --disp:"Mochiy Pop One","M PLUS 1p",sans-serif;
   --sans:"M PLUS 1p","Hiragino Sans","Noto Sans JP",sans-serif;
   --latin:"Archivo Black","M PLUS 1p",sans-serif;
   --ease:cubic-bezier(.2,.75,.15,1);
@@ -84,6 +84,8 @@ br.sp{display:none}
 .fv-sky{position:absolute;inset:0;background:url(../assets/img/sky-cocoa.webp) 50% 30%/cover no-repeat;animation:skydrift 60s linear infinite alternate}
 .fv-sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,13,10,.8),rgba(28,13,10,.5) 55%,rgba(28,13,10,.35))}
 @keyframes skydrift{to{background-position:56% 38%}}
+.fv-land{position:absolute;left:0;right:0;bottom:0;height:62%;background:url(../assets/img/surface.webp) 50% 100%/cover no-repeat;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+.fv-land::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,13,10,.55),rgba(28,13,10,0) 45%)}
 .fv-moon{position:absolute;width:min(34vw,52vh);right:clamp(40px,9vw,170px);top:clamp(80px,11vh,120px);animation:moonrise 2.4s var(--ease) both}
 .fv-moon::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(closest-side,rgba(242,114,159,.2),rgba(242,114,159,0));pointer-events:none}
 @keyframes moonrise{from{opacity:0;transform:translateY(40px) rotate(-8deg)}to{opacity:1;transform:none}}
@@ -126,8 +128,8 @@ br.sp{display:none}
 @keyframes scrollbar{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(.2);transform-origin:bottom}}
 
 /* ---------- お品書き ---------- */
-.menu{position:relative;overflow:hidden;background:var(--night) url(../assets/img/sky-cocoa.webp) 50% 0/cover;color:var(--cream);padding:var(--sec) 0 calc(var(--sec) * .9)}
-.menu::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(28,13,10,.45),rgba(28,13,10,.7) 40%,var(--night) 92%);pointer-events:none}
+.menu{position:relative;overflow:hidden;background:url(../assets/img/surface.webp) 50% 100%/max(100%,1500px) auto no-repeat,url(../assets/img/sky-cocoa.webp) 50% 0/max(100%,1500px) auto no-repeat,var(--night);color:var(--cream);padding:var(--sec) 0 calc(var(--sec) * .5)}
+.menu::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(28,13,10,.45),rgba(28,13,10,.7) 30%,var(--night) 52%,var(--night) 62%,rgba(28,13,10,.45) 84%,rgba(28,13,10,.2));pointer-events:none}
 .menu > .wrap{position:relative}
 .menu-moon{position:absolute;width:min(40vw,580px);left:-5vw;top:3vw}
 .menu-head{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:18px;padding:clamp(40px,8vw,120px) 0 56px}
@@ -168,10 +170,10 @@ br.sp{display:none}
 .cone-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;-webkit-mask:radial-gradient(ellipse 62% 60% at 46% 50%,#000 45%,transparent);mask:radial-gradient(ellipse 62% 60% at 46% 50%,#000 45%,transparent)}
 .cone-photo figcaption{margin:-28px 0 0 var(--g)}
 .topping-table{grid-column:2;grid-row:1;align-self:center;background:rgba(28,13,10,.86);border:1px solid rgba(247,201,219,.22);border-radius:24px;padding:28px 30px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);position:relative;z-index:1}
-.size-note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:22px 28px;border-radius:20px;background:rgba(255,242,230,.07)}
+.size-note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:22px 28px;border-radius:20px;background:rgba(28,13,10,.86);border:1px solid rgba(247,201,219,.22)}
 .size-note h3{margin:0}
 .size-note .note{flex-basis:100%}
-.cone-photo figcaption{font-size:13px;font-weight:700;color:var(--pink-l);text-shadow:0 1px 8px rgba(28,13,10,.9)}
+.cone-photo figcaption{align-self:flex-start;font-size:13px;font-weight:700;color:var(--pink-l);background:rgba(28,13,10,.8);padding:4px 12px;border-radius:999px;text-shadow:none}
 .menu-foot h3{font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.3;margin-bottom:14px;display:flex;align-items:baseline;gap:14px}
 .menu-foot h3 small{font-family:var(--sans);font-size:13px;font-weight:700;opacity:.7}
 .size-note p{font-size:15px}
@@ -186,7 +188,7 @@ br.sp{display:none}
 .topping-table tr:first-child td:last-child{font-family:var(--sans);font-weight:900;color:var(--pink)}
 
 /* ---------- LAB ---------- */
-.lab{position:relative;background:var(--night) url(../assets/img/surface.webp) 50% 100%/cover no-repeat;color:var(--choco);padding:var(--sec) 0}
+.lab{position:relative;background:var(--night) url(../assets/img/surface.webp) 50% 100%/cover no-repeat;color:var(--choco);padding:calc(var(--sec) * .55) 0 var(--sec)}
 .lab-moon{position:absolute;width:clamp(110px,13vw,200px);left:clamp(20px,6vw,110px);top:clamp(70px,8vw,130px)}
 .lab::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),rgba(28,13,10,0) 26%,rgba(28,13,10,0) 80%,rgba(28,13,10,.5));pointer-events:none}
 .lab > .wrap{position:relative}
@@ -237,7 +239,7 @@ br.sp{display:none}
 .step-result .btn{margin-top:20px}
 
 /* ---------- 境目のはなし ---------- */
-.border{position:relative;background:var(--night);color:var(--cream);padding:0 0 calc(var(--sec) * .6)}
+.border{position:relative;background:radial-gradient(ellipse 60% 40% at 80% 100%,rgba(242,114,159,.22),rgba(242,114,159,0) 70%),linear-gradient(var(--night) 35%,rgba(28,13,10,.55) 70%,rgba(28,13,10,.75)),url(../assets/img/sky-low.webp) 50% 100%/max(100%,1500px) auto no-repeat,var(--night);color:var(--cream);padding:0 0 calc(var(--sec) * .6)}
 .border-hero{position:relative;height:clamp(520px,92vh,900px);margin:0;overflow:hidden}
 .border-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .border-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(28,13,10,.85),rgba(28,13,10,0) 22%,rgba(28,13,10,0) 55%,rgba(28,13,10,.9) 88%,var(--night))}
@@ -292,7 +294,8 @@ br.sp{display:none}
 .calendar em{font-style:normal;margin-left:10px;font-size:11.5px;font-weight:900;background:var(--choco);color:var(--pink-ice);padding:2px 10px;border-radius:999px;white-space:nowrap}
 
 /* ---------- お店 ---------- */
-.shop{position:relative;background:var(--night);color:var(--cream);padding:0 0 calc(var(--sec) * .5)}
+.shop{position:relative;background:linear-gradient(var(--night) 55%,rgba(28,13,10,.72) 80%,rgba(28,13,10,.55)),url(../assets/img/cross.webp) 50% 100%/max(100%,1500px) auto no-repeat,var(--night);color:var(--cream);padding:0 0 calc(var(--sec) * .5)}
+.sns-body{background:rgba(28,13,10,.72);border-radius:28px;padding:clamp(22px,3vw,40px);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .shop-hero{position:relative;height:clamp(460px,88vh,860px);overflow:hidden}
 .shop-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
 .shop-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(28,13,10,.7),rgba(28,13,10,0) 25%,rgba(28,13,10,0) 55%,var(--night))}
@@ -333,11 +336,11 @@ br.sp{display:none}
 .copy-done{margin-top:10px;font-size:13px;font-weight:700;min-height:1.6em}
 
 /* ---------- FAQ ---------- */
-.faq{position:relative;background:var(--night) url(../assets/img/sky-deep.webp) 50% 50%/cover;color:var(--cream);padding:calc(var(--sec) * .8) 0 var(--sec)}
+.faq{position:relative;background:var(--night) url(../assets/img/sky-deep.webp) 50% 50%/cover;color:var(--cream);padding:calc(var(--sec) * .6) 0 calc(var(--sec) * .35)}
 .faq::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--night),rgba(28,13,10,.6) 30%,rgba(28,13,10,.6) 70%,var(--night));pointer-events:none}
-.faq-grid{position:relative;display:grid;grid-template-columns:340px 1fr;gap:64px}
+.faq-grid{position:relative;display:grid;grid-template-columns:300px 1fr;gap:64px}
 .faq-side{position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;gap:14px}
-.faq-moon{width:min(300px,100%);margin-bottom:10px}
+.faq-moon{width:min(170px,60%);margin-top:18px}
 .faq-title .nw{display:inline-block}
 .faq-title{font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.3}
 .faq-list details{border-bottom:1px solid rgba(247,201,219,.22)}
@@ -349,7 +352,7 @@ br.sp{display:none}
 .faq-list details p{padding:0 0 22px 50px;font-size:15px}
 
 /* ---------- 予約 ---------- */
-.order{position:relative;background:var(--night) url(../assets/img/dawn.webp) 50% 100%/cover no-repeat;color:var(--cream);padding:calc(var(--sec) * .7) 0 calc(var(--sec) * .7)}
+.order{position:relative;background:var(--night) url(../assets/img/dawn.webp) 50% 100%/cover no-repeat;color:var(--cream);padding:calc(var(--sec) * .45) 0 calc(var(--sec) * .7)}
 .order::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,13,10,.82),rgba(28,13,10,.62) 48%,rgba(28,13,10,.1) 75%),linear-gradient(var(--night),rgba(28,13,10,.2) 28%,rgba(28,13,10,.1) 70%,var(--night));pointer-events:none}
 .order > .wrap{position:relative}
 .order-head .age{margin-bottom:16px}
@@ -445,6 +448,7 @@ br.sp{display:none}
   .fv-actions .btn{min-height:48px;padding:0 20px;font-size:14px}
   .fv-hint{left:20px;right:auto;top:auto;bottom:112px;font-size:12px;color:var(--cream);background:rgba(28,13,10,.82);padding:8px 14px;border-radius:999px}
   .fv-moon{width:44vw;right:6vw;top:412px}
+  .fv-land{height:48%;background-size:auto 100%;background-position:40% 100%}
   .fv-sky::after{background:linear-gradient(rgba(28,13,10,.7),rgba(28,13,10,.25) 50%,rgba(28,13,10,0))}
   .fv-eyebrow .age-tag{padding-left:0}
   .moon-clock{display:none}
@@ -536,7 +540,10 @@ br.sp{display:none}
   .sns-photo{width:72%}
   .faq-grid{grid-template-columns:1fr;gap:20px}
   .faq-side{position:relative;top:0;padding-left:0}
-  .faq-moon{position:absolute;right:-10px;top:-30px;width:130px;margin:0}
+  .faq-moon{position:absolute;right:-6px;top:-24px;width:110px;margin:0}
+  .topping-table{padding:20px 14px}
+  .topping-table th{width:38%}
+  .topping-table td:last-child{padding-left:8px}
   .faq-list summary{font-size:15px;gap:12px}
   .faq-list details p{padding-left:46px;font-size:14px}
   .order-form{padding:22px 18px}
