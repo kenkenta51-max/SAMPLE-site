@@ -225,7 +225,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* =========================================================
    メニュー・料金：漆喰の壁と、真鍮のクリップのカルテ
    ========================================================= */
-.menu{padding:var(--sec) 0;position:relative;overflow:hidden;background:#dfe2da url(../assets/img/menu-light.webp) left top/cover}
+.menu{padding:var(--sec) 0;position:relative;overflow:hidden;background:#dfe2da url(../assets/img/menu-light.webp) 16% top/cover}
 .menu::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(226,229,221,0) 0 30%,rgba(226,229,221,.55) 55%,rgba(226,229,221,.7));pointer-events:none}
 .menu .wrap{position:relative}
 .menu-title{font-size:clamp(32px,3.2vw,48px);letter-spacing:.16em;padding-right:8px;border-right:1px solid var(--ink)}
