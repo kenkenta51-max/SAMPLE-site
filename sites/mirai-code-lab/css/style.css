@@ -1102,3 +1102,8 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
   url(../assets/img/room-floor.webp) center bottom/100% 55% no-repeat,
   #eef1f6}
 @media (max-width:900px){.room{background-size:auto,auto 45%,auto}}
+.room{background:
+  linear-gradient(180deg,#fff 0%,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 75%) center bottom/100% 29.25vw no-repeat,
+  url(../assets/img/room-floor.webp) center bottom/100% auto no-repeat,
+  #fff}
+@media (max-width:900px){.room{background-size:100% 29.25vw,100% auto,auto}}
