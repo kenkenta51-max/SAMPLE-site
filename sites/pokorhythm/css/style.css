@@ -222,7 +222,7 @@ a{color:inherit}
 .listen:active{transform:translateY(4px);box-shadow:none}
 
 /* ---------- age ---------- */
-.sec-age{background:var(--rug) url(../assets/img/rug.webp) center/cover;padding-top:0}
+.sec-age{background:linear-gradient(rgba(236,164,130,.5),rgba(236,164,130,.5)),var(--rug) url(../assets/img/rug.webp) center/cover;padding-top:0}
 .scene--age::after{background:linear-gradient(100deg,rgba(255,244,226,.78) 0%,rgba(255,244,226,.5) 34%,transparent 58%),linear-gradient(to bottom,transparent 70%,var(--rug))}
 .scene--age .scene-img{object-position:60% 50%}
 .rug{position:relative;padding-top:clamp(32px,4vw,56px)}
@@ -327,7 +327,7 @@ a{color:inherit}
 .mk-q{font-size:15.5px}
 
 /* ---------- gift ---------- */
-.sec-gift{background:var(--kraft) url(../assets/img/kraft.webp) center/cover;padding-top:0}
+.sec-gift{background:linear-gradient(rgba(200,160,112,.45),rgba(200,160,112,.45)),var(--kraft) url(../assets/img/kraft.webp) center/cover;padding-top:0}
 .gift-scene{position:relative;min-height:clamp(560px,90vh,900px);overflow:hidden;isolation:isolate;display:flex}
 .gift-scene .scene-img{object-position:50% 50%}
 .gift-scene-in{position:relative;width:100%;padding-top:clamp(100px,13vh,140px);padding-bottom:180px}
@@ -338,7 +338,7 @@ a{color:inherit}
 .sec-head--tag h2{font-size:clamp(28px,3vw,42px)}
 .sec-head--tag .sec-lead{font-size:14.5px;margin-top:12px}
 .gift-grid{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;margin-top:-150px}
-.gift-box{width:min(420px,38%);aspect-ratio:640/908;margin-top:110px;transform:rotate(-2deg);box-shadow:0 6px 0 var(--ink)}
+.gift-box{width:min(380px,34%);aspect-ratio:3/4;margin-top:110px;transform:rotate(-2deg);box-shadow:0 6px 0 var(--ink)}
 .gift-box img{object-position:50% 40%}
 .set-card{max-width:440px;width:100%}
 .set-card{background:var(--cup);color:var(--cream);border:4px solid var(--ink);border-radius:24px 24px 60px 60px/24px 24px 40px 40px;padding:0 26px 30px;box-shadow:0 6px 0 var(--ink);overflow:hidden}
@@ -582,6 +582,7 @@ p,dd,li{text-wrap:pretty}
   .age-photos{grid-template-columns:repeat(6,1fr)}
   .age-photos{display:flex;flex-direction:column;gap:22px}
   .age-photos .ph-a,.age-photos .ph-b{margin:0;transform:none;aspect-ratio:4/3}
+  .age-photos .ph-b{aspect-ratio:4/5}
   .scene--shop .sec-head,.scene--ws .sec-head{background:rgba(12,14,12,.62);border-radius:16px;padding:16px 14px 18px;margin:0 -6px}
   .scene--shop .scene-in{padding-bottom:110px!important}
   .gift-box{display:none}

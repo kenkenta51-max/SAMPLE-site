@@ -134,7 +134,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 .quiz-done b{color:var(--olive)}
 .diag-mirror{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:end}
 .arch--diag{aspect-ratio:2/3}
-.arch--diag img{object-position:38% 20%}
+.arch--diag img{object-position:42% 30%}
 .result{position:relative}
 .result-kicker,.result-name{padding-right:64px}
 .diag-swatch{position:absolute;right:0;top:-6px;width:40px;aspect-ratio:150/530;background:url(../assets/img/swatch-sprite.webp) 0 0/500% 100% no-repeat;background-position-x:var(--sx,0%);-webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);mask-image:linear-gradient(90deg,transparent 8%,#000 26%,#000 74%,transparent 92%);opacity:0;transform:translateY(-16px);transition:opacity .6s,transform .9s var(--ease)}
@@ -225,8 +225,8 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* =========================================================
    メニュー・料金：漆喰の壁と、真鍮のクリップのカルテ
    ========================================================= */
-.menu{padding:var(--sec) 0;position:relative;overflow:hidden;background:#e4e6de var(--tex) center/1350px auto;background-blend-mode:luminosity}
-.menu::before{content:"";position:absolute;left:-12%;top:-8%;width:78%;height:92%;background:linear-gradient(90deg,rgba(255,255,253,.7) 0 30%,transparent 30% 33.5%,rgba(255,255,253,.7) 33.5% 64%,transparent 64% 67.5%,rgba(255,255,253,.7) 67.5%);-webkit-mask-image:linear-gradient(170deg,#000 30%,transparent 85%);mask-image:linear-gradient(170deg,#000 30%,transparent 85%);transform:skewX(-30deg);filter:blur(14px);opacity:.75;pointer-events:none}
+.menu{padding:var(--sec) 0;position:relative;overflow:hidden;background:#dfe2da url(../assets/img/menu-light.webp) left top/cover}
+.menu::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(226,229,221,0) 0 30%,rgba(226,229,221,.55) 55%,rgba(226,229,221,.7));pointer-events:none}
 .menu .wrap{position:relative}
 .menu-title{font-size:clamp(32px,3.2vw,48px);letter-spacing:.16em;padding-right:8px;border-right:1px solid var(--ink)}
 .menu-title span+span{padding-top:3.2em}
@@ -369,8 +369,8 @@ button{background:none;border:0;padding:0;cursor:pointer}
    予約：漆喰の壁に掛かった、大きなアーチ鏡の中
    ========================================================= */
 .reserve{padding:var(--sec) 0;position:relative;overflow:hidden;color:var(--pale);background:#1e2329}
-.reserve-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 45%}
-.reserve::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,16,18,.78),rgba(14,16,18,.45) 55%,rgba(14,16,18,.25))}
+.reserve-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 70%;transform:scaleX(-1)}
+.reserve::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,16,18,.72),rgba(14,16,18,.35) 38%,rgba(14,16,18,.1) 70%,rgba(14,16,18,.35)),linear-gradient(90deg,rgba(14,16,18,.25),rgba(14,16,18,0) 45%,rgba(14,16,18,.35))}
 .reserve .wrap{position:relative;z-index:2}
 .reserve .h2{color:var(--pale)}
 .reserve-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
@@ -501,7 +501,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
   .header-reserve{display:none}
 
   .fv{min-height:640px;max-height:none;background:var(--plaster) var(--tex) center/900px auto}
-  .fv-photo img{top:168px;bottom:auto;height:calc(100% - 168px - 200px);object-position:63% 45%;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 92%,transparent)}
+  .fv-photo img{top:168px;bottom:auto;height:calc(100% - 168px - 200px);object-position:96% 45%;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 92%,transparent)}
   .fv-inner{width:auto;inset:0 16px}
   .fv-title{left:0;top:74px;writing-mode:horizontal-tb;font-size:27px;letter-spacing:.12em;line-height:1.6}
   .fv-title span:nth-child(2){padding:0 0 0 1.2em}
@@ -631,7 +631,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* 761〜1100px：FVは左に漆喰の地（見出し・色見本・予約）、右に写真の縦パネル */
 @media (min-width:761px) and (max-width:1100px){
   .fv{max-height:none;background:var(--plaster) var(--tex) center/1350px auto}
-  .fv-photo img{left:44%;width:56%;object-position:60% 45%}
+  .fv-photo img{left:44%;width:56%;object-position:92% 45%}
   .fv-inner{width:44%;margin:0;inset:0 auto 0 0;padding:0 clamp(24px,3.4vw,40px)}
   .fv-title{position:absolute;left:clamp(24px,3.4vw,40px);top:clamp(96px,13vh,150px);writing-mode:horizontal-tb;font-size:clamp(30px,4vw,42px);letter-spacing:.12em;line-height:1.6}
   .fv-title span:nth-child(2){padding:0 0 0 1em}

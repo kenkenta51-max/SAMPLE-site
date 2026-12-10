@@ -649,3 +649,50 @@ ul,ol{list-style:none}
   .p3,.p4{padding-left:34px;padding-right:22px;border-radius:8px 28px 28px 8px}
   .p3::before,.p4::before{left:12px;right:auto}
 }
+
+/* ===== v2.2 画像差し替え（Codex 再生成分） ===== */
+/* 家族の声：写真を帯で見せ、声を写真のすそに段ちがいで重ねる */
+.voices-of{display:block;min-height:0;background:var(--mint);padding-bottom:90px}
+.vo-photo{position:relative;inset:auto;width:100%;height:min(46vw,660px);border-bottom:4px solid var(--ink)}
+.vo-photo img{object-position:55% 38%}
+.vo-photo::after{background:linear-gradient(180deg,transparent 70%,rgba(42,29,20,.18))}
+.vo-in{grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;padding:0;margin-top:-120px;align-items:start}
+.vo-in>*{grid-column:auto}
+.voices-of-head{grid-column:1/5;grid-row:1;margin-top:150px}
+.q1{grid-column:5/9;grid-row:1}
+.q2{grid-column:9/13;grid-row:1;margin-top:70px}
+.q3{grid-column:6/11;grid-row:2;margin-top:-10px}
+@media (max-width:1020px) and (min-width:761px){
+  .vo-in{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-80px}
+  .voices-of-head{grid-column:1;grid-row:2;margin-top:0}
+  .q1{grid-column:1;grid-row:1}
+  .q2{grid-column:2;grid-row:1;margin-top:60px}
+  .q3{grid-column:2;grid-row:2;margin-top:0}
+}
+/* 安全：シワのある空色の背景紙 */
+.safe{background:
+  radial-gradient(60% 50% at 50% 40%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),
+  #02b1d6 url(../assets/img/paper-aqua.webp) center/cover}
+/* 箱の色：西日の差すかべ。かべの色は選んだ箱の色になる */
+.colors{background:url(../assets/img/wall-pink.webp) center bottom/cover no-repeat,color-mix(in srgb,var(--box) 70%,#fff);background-blend-mode:luminosity,normal;transition:background-color .5s}
+/* FV：小窓の写真をビスケット生地をさわる手に */
+.fv-snap span{background:#e6c48f url(../assets/img/fv-hands.webp) 50% 62%/cover}
+@media (max-width:760px){
+  .voices-of{padding-bottom:70px}
+  .vo-photo{height:300px}
+  .vo-photo img{object-position:58% 50%}
+  .vo-in{grid-template-columns:1fr;gap:26px;margin-top:-60px}
+  .voices-of-head,.q1,.q2,.q3{grid-column:1;grid-row:auto;margin-top:0}
+  .colors{background-size:auto 100%,auto}
+}
+.tl--am .tl-photo img{object-position:40% 50%}
+.tl--pm .tl-photo img{object-position:30% 50%}
+/* 申しこみ：右下にギフト缶の写真 */
+.buy-grid{grid-template-areas:"form gift";align-items:end}
+.buy-gift{grid-area:gift;justify-self:end;width:min(100%,520px);margin:0 0 -10px;padding:12px 12px 0;background:#fffaf0;border:3px solid var(--ink);border-radius:4px;box-shadow:8px 8px 0 rgba(0,0,0,.45);transform:rotate(2deg)}
+.buy-gift img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.buy-gift figcaption{padding:12px 4px 14px;font-family:var(--hand);font-size:15px;color:var(--ink)}
+.buy-bg::before{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,rgba(15,20,51,0),#0f1433 85%);z-index:1;pointer-events:none}
+@media (max-width:1020px){ .buy-grid{grid-template-areas:"form" "gift"} .buy-gift{justify-self:center} }
+@media (max-width:760px){ .buy-grid{grid-template-areas:"form" "gift"} .buy-gift{width:100%;transform:rotate(1deg);margin:10px 0 0} }
+@media (max-width:760px){ .buy-bg::before{display:none} }
