@@ -487,6 +487,7 @@
       pre: mobile ? [{ x: .2, R: 46 }, { x: .82, R: 40 }] : [{ x: .27, R: 52 }, { x: .62, R: 36 }, { x: .93, R: 44 }],
       preStuck: mobile ? [{ x: .82, s: .9, rot: .28 }] : [{ x: .8, s: 2.7, rot: -.06, keep: true }, { x: .95, s: 1, rot: .3 }],
       farRidge: (s, W, H) => {
+        return; // 遠景は写真（いちごの月面）に置き換え
         if (W < 700) return;
         // 遠くの月面の稜線（右半分に奥行きを足す）
         const x0 = W * .36, base = H * .95;
@@ -637,7 +638,7 @@
       + '<radialGradient id="' + id + 'g" cx="50%" cy="50%" r="50%"><stop offset="80%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>'
       + '<g clip-path="url(#' + id + ')"><image href="' + MOON_SRC + '" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>'
       + '<circle cx="50" cy="50" r="50" fill="url(#' + id + 'g)"/>'
-      + '<filter id="' + id + 'f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter><path d="' + d + '" fill="rgba(18,7,5,.95)" filter="url(#' + id + 'f)"' + (waxing ? '' : ' transform="translate(100 0) scale(-1 1)"') + '/></g></svg>';
+      + '<filter id="' + id + 'f" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter><path d="' + d + '" fill="rgb(44,20,13)" fill-opacity=".96" filter="url(#' + id + 'f)"' + (waxing ? '' : ' transform="translate(100 0) scale(-1 1)"') + '/></g></svg>';
   }
   const drawLuna = el => { el.innerHTML = lunaSVG(+el.dataset.age); };
   $$('.luna').forEach(drawLuna);

@@ -1029,8 +1029,8 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
 .stack .blk--hat .flag{color:#14603a}
 .stage-btn.stop{background:#d63c3c}
 /* 作品の帯：子どもの上半身からロボットまで。狭い幅ではロボット（右下）を必ず入れる */
-.shelf-main img{object-position:50% 22%}
-@media (max-width:900px){.shelf-main img{height:auto;aspect-ratio:3/2;object-position:96% 60%}}
+.shelf-main img{object-position:50% 85%}
+@media (max-width:900px){.shelf-main img{height:auto;aspect-ratio:4/3;object-position:92% 60%}}
 @media (max-width:640px){.shelf-main img{aspect-ratio:4/3;object-position:97% 70%}}
 
 /* 講師：教室の写真を強くぼかし、橙をかぶせて敷く（ステージの中） */
@@ -1040,19 +1040,6 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
   url(../assets/img/teachers-bg.webp) center 40%/cover no-repeat,
   var(--orange)}
 @media (max-width:640px){.teachers{background-size:auto 96px,auto,cover,auto}}
-
-/* 作品：上部の青に、エディタの方眼（ドットのマス目） */
-.works{background:
-  linear-gradient(rgba(255,255,255,.07) 3px,transparent 3px) 0 0/48px 48px,
-  linear-gradient(90deg,rgba(255,255,255,.07) 3px,transparent 3px) 0 0/48px 48px,
-  var(--cobalt)}
-
-/* 教室：下半分に教室の床（タイルと走行コースのテープ） */
-.room{background:
-  linear-gradient(180deg,#fff 0%,#fff 46%,rgba(255,255,255,.55) 62%,rgba(255,255,255,0) 80%),
-  linear-gradient(#d9e5f7 2px,transparent 2px) 0 0/64px 64px,
-  linear-gradient(90deg,#d9e5f7 2px,transparent 2px) 0 0/64px 64px,
-  #f1f6ff}
 
 /* 料金：下の空色に雲と地面（このあと夜の発表会へ） */
 .price{padding-bottom:clamp(190px,15vw,240px)!important;background:
@@ -1069,3 +1056,41 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
   url(../assets/img/teachers-bg.webp) center 40%/cover no-repeat,
   var(--orange)}
 @media (max-width:640px){.price{padding-bottom:190px!important}.teachers{background-size:auto 96px,auto,cover,auto}}
+
+/* 1か月の写真：3枚（アイデア → バグさがし → 発表会） */
+.month-photos{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px)}
+.month-photos figure:nth-child(1){transform:rotate(-1.5deg)!important;margin-top:0!important}
+.month-photos figure:nth-child(2){margin-top:40px!important;transform:rotate(1deg)!important}
+.month-photos figure:nth-child(3){margin-top:8px!important;transform:rotate(-.8deg)!important}
+@media (max-width:900px){.month-photos{grid-template-columns:1fr 1fr}.month-photos figure:nth-child(3){grid-column:1/-1}}
+@media (max-width:640px){.month-photos{grid-template-columns:1fr}.month-photos figure:nth-child(n){margin-top:0!important}}
+.month-photos figure:nth-child(3) img{object-position:70% 50%}
+@media (min-width:641px) and (max-width:900px){.month-photos figure:nth-child(3) img{aspect-ratio:16/9;object-position:50% 50%}}
+
+/* 保護者の声：おうちの写真を上に大きく。左は暗く（見出し）、右は明るく（家族の顔） */
+.voice-bg{inset:0 0 auto 0;height:clamp(620px,60vw,920px)}
+.voice-bg img{object-position:50% 30%}
+.voice-bg::after{background:
+  linear-gradient(90deg,rgba(14,22,60,.9) 0%,rgba(14,22,60,.78) 38%,rgba(14,22,60,.25) 66%,rgba(14,22,60,.1) 100%),
+  linear-gradient(180deg,rgba(14,22,60,.35) 0%,rgba(14,22,60,0) 30%,rgba(14,22,60,0) 62%,#14214d 100%)}
+@media (max-width:900px){
+  .voice-bg{height:clamp(520px,120vw,760px)}
+  .voice-bg img{object-position:78% 30%}
+  .voice-bg::after{background:linear-gradient(180deg,rgba(14,22,60,.45) 0%,rgba(14,22,60,.82) 45%,#14214d 100%)}
+}
+
+/* 方眼の地紋はやめる。作品＝授業中の教室をぼかして青をかぶせる／教室＝下半分に実際の床（テープのコース） */
+.works{background:
+  linear-gradient(180deg,rgba(42,91,240,.93) 0%,rgba(42,91,240,.86) 50%,rgba(42,91,240,.95) 100%),
+  url(../assets/img/works-bg.webp) center 30%/cover no-repeat,
+  var(--cobalt)}
+.room{background:
+  linear-gradient(180deg,#fff 0%,#fff 48%,rgba(255,255,255,.7) 60%,rgba(255,255,255,.15) 78%,rgba(255,255,255,0) 100%),
+  url(../assets/img/room-floor.webp) center bottom/100% 55% no-repeat,
+  #eef1f6}
+@media (max-width:900px){.room{background-size:auto,auto 45%,auto}}
+.room{background:
+  linear-gradient(180deg,#fff 0%,rgba(255,255,255,.55) 40%,rgba(255,255,255,0) 75%) center bottom/100% 29.25vw no-repeat,
+  url(../assets/img/room-floor.webp) center bottom/100% auto no-repeat,
+  #fff}
+@media (max-width:900px){.room{background-size:100% 29.25vw,100% auto,auto}}

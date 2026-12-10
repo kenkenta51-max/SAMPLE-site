@@ -23,8 +23,6 @@
     { id: 'cocoa', ja: 'ダークココア', la: 'Dark cocoa', hex: '#3e2a21', tone: '5レベル', mood: 'つやがあり、きちんと見える',
       text: '暗めでも重く見えない、深いココア色。仕事で明るくできない方や、白髪をなじませたい方の「最初の一色」に。' }
   ];
-  // swatch-sprite.webp（見本帳の写真から5本を切り出して並べたもの）の中の位置
-  const SWATCH_X = ['0%', '25%', '50%', '75%', '100%'];
   const fadeOf = c => [c.hex, mixHex(c.hex, '#b08a62', .28), mixHex(c.hex, '#c7a173', .5)];
 
   const MENUS = [
@@ -79,13 +77,6 @@
   const quiz = $('#quiz'), result = $('#result'), resWait = $('#resWait');
   let qi = 0, score = {};
   const hist = [];
-  // 結果の毛束見本（見本帳の写真から、その色の1本だけを見せる）
-  const diagSwatch = $('#diagSwatch');
-  function holdSwatch(i) {
-    if (i < 0) { diagSwatch.classList.remove('is-on'); return; }
-    diagSwatch.style.setProperty('--sx', SWATCH_X[i]);
-    diagSwatch.classList.remove('is-on'); void diagSwatch.offsetWidth; diagSwatch.classList.add('is-on');
-  }
   resWait.innerHTML = '<p class="res-wait-title">この5色から選びます</p><ul>' + COLORS.map(c => `<li><span class="dot" style="--c:${c.hex}"></span>${c.ja}<small>${c.tone}</small></li>`).join('') + '</ul>';
   function renderQuiz() {
     if (qi >= QUESTIONS.length) return showResult();
@@ -101,15 +92,14 @@
     let best = 0, bv = -1;
     COLORS.forEach((c, i) => { const v = score[c.id] || 0; if (v > bv) { bv = v; best = i; } });
     const c = COLORS[best];
-    quiz.innerHTML = `<p class="quiz-done">診断が終わりました。<br><b>${c.ja}</b>の毛束見本を出しました。</p>`;
+    quiz.innerHTML = `<p class="quiz-done">診断が終わりました。<br><b>${c.ja}</b>が、いちばん近い色です。</p>`;
     $('#resName').textContent = c.ja; $('#resLatin').textContent = c.la;
     $('#resTone').textContent = c.tone; $('#resMood').textContent = c.mood; $('#resText').textContent = c.text;
     $('#resFade').style.background = `linear-gradient(90deg,${fadeOf(c).join(',')})`;
     result.hidden = false; resWait.hidden = true; result.dataset.i = best; quiz.closest('.diag-grid').classList.add('is-done');
-    holdSwatch(best);
     result.classList.remove('is-in'); void result.offsetWidth; result.classList.add('is-in');
   }
-  $('#resRetry').addEventListener('click', () => { qi = 0; score = {}; hist.length = 0; result.hidden = true; resWait.hidden = false; quiz.closest('.diag-grid').classList.remove('is-done'); renderQuiz(); holdSwatch(-1); $('.quiz-opt', quiz).focus(); });
+  $('#resRetry').addEventListener('click', () => { qi = 0; score = {}; hist.length = 0; result.hidden = true; resWait.hidden = false; quiz.closest('.diag-grid').classList.remove('is-done'); renderQuiz(); $('.quiz-opt', quiz).focus(); });
   $('#resReserve').addEventListener('click', () => { setColor(Number(result.dataset.i)); });
   renderQuiz();
 
