@@ -44,6 +44,7 @@
   const street = $('.j-street', journey);
   const porthole = $('#porthole');
   const glassImg = $('.ph-glass img', porthole);
+  const openSign = $('.open-sign');
   const tunnel = $('#tunnel'), tunnelImg = $('img', tunnel);
   const land = $('#land'), landImg = $('img', land);
   const hero = $('#hero');
@@ -61,7 +62,7 @@
   function layout() {
     W = pin.clientWidth; H = pin.clientHeight;
     mobile = W <= 640;
-    DPR = W > 2000 ? .6 : W > 1600 ? .85 : Math.min(devicePixelRatio || 1, 1.5);
+    DPR = W > 2200 ? .5 : W > 2000 ? .6 : W > 1600 ? .85 : Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (mobile) base = { d: Math.min(W * .62, H * .33), x: W * .45, y: H * .26 };
@@ -70,12 +71,14 @@
     else base = { d: Math.min(H * .68, W * .38), x: W * .735, y: H * .53 };
     porthole.style.setProperty('--pd', base.d + 'px');
     jTop = journey.offsetTop; jLen = Math.max(1, journey.offsetHeight - H);
-    half = W * H > 3e6;
+    half = W * H > 3e6 ? 3 : W * H > 1.8e6 ? 2 : 0;
     buildTargets();
   }
 
   /* ---------- 進行度に応じたシーン ---------- */
-  const show = (el, o) => { el.style.opacity = o; el.style.visibility = o < .01 ? 'hidden' : 'visible'; };
+  // 値が変わったときだけ style を書く（毎フレームの再計算を避ける）
+  const S = (el, k, v) => { const c = el.__fw || (el.__fw = {}); if (c[k] !== v) { c[k] = v; el.style[k] = v; } };
+  const show = (el, o) => { o = Math.round(o * 1000) / 1000; S(el, 'opacity', String(o)); S(el, 'visibility', o < .01 ? 'hidden' : 'visible'); };
   const steps = [[.04, '投入前'], [.3, '給水'], [.56, '洗い'], [.68, 'すすぎ・脱水'], [.9, '乾燥'], [1.01, '取り出し']];
   let lastStep = '';
   inJourneyChapter = () => P > .02 && P < .999 && scrollY < jTop + jLen;
@@ -90,48 +93,48 @@
     // 開幕中の丸窓の入場
     const inT = RM ? 1 : easeOut(clamp(openT / .9, 0, 1));
     const sc = ph.s * lerp(.82, 1, inT);
-    porthole.style.transform = `translate3d(${ph.x - base.d / 2}px,${ph.y - base.d / 2}px,0) scale(${sc})`;
+    S(porthole, 'transform', `translate3d(${(ph.x - base.d / 2).toFixed(1)}px,${(ph.y - base.d / 2).toFixed(1)}px,0) scale(${sc.toFixed(4)})`);
     const tunO = smooth(.3, .4, p);
-    porthole.style.opacity = inT * (tunO >= 1 ? 0 : 1);
-    porthole.style.visibility = tunO >= 1 ? 'hidden' : 'visible';
+    porthole.classList.toggle('big', sc > 1.6);
+    S(porthole, 'opacity', String(Math.round(inT * (tunO >= 1 ? 0 : 1) * 1000) / 1000));
+    S(porthole, 'visibility', tunO >= 1 ? 'hidden' : 'visible');
 
     // 街の写真：開幕の蛍光灯のちらつき → 吸い込みで遠ざかる
     if (!RM) {
       let o = 1;
       if (openT < 1.6) o = flicker(openT);
-      o *= 1 - smooth(.22, .34, p);
+      o *= 1 - smooth(.17, .29, p);
       show(street, o);
-      street.style.transform = `scale(${1 + a * .25})`;
+      S(street, 'transform', `scale(${(1 + a * .25).toFixed(4)})`);
       const heroO = 1 - smooth(.01, .1, p);
-      hero.style.opacity = heroO; hero.style.visibility = heroO < .01 ? 'hidden' : 'visible';
-      hero.style.translate = `${-80 * smooth(.01, .12, p)}px 0`;
-      $('.open-sign').style.visibility = heroO < .01 ? 'hidden' : '';
+      show(hero, heroO);
+      S(hero, 'translate', `${(-80 * smooth(.01, .12, p)).toFixed(1)}px 0`);
+      S(openSign, 'visibility', heroO < .01 ? 'hidden' : '');
     }
     // トンネル（ドラムの内側）
     // 着地：丸窓の形に乾燥機の光がひらく（前の場面は完全に消してから次へ）
     const landK = smooth(.64, .75, p);
     const landO = landK > 0 ? 1 : 0;
     show(tunnel, tunO * (landK >= 1 ? 0 : 1));
-    land.style.clipPath = landK >= 1 ? 'none' : `circle(${(landK * Math.hypot(W, H) * .56).toFixed(1)}px at 50% 50%)`;
-    tunnelImg.style.transform = `scale(${1.22 + smooth(.3, .76, p) * .8}) rotate(${(p - .3) * 22}deg)`;
+    S(land, 'clipPath', landK >= 1 ? 'none' : `circle(${(landK * Math.hypot(W, H) * .56).toFixed(1)}px at 50% 50%)`);
+    if (tunO > 0) S(tunnelImg, 'transform', `scale(${(1.22 + smooth(.3, .76, p) * .36).toFixed(4)}) rotate(${((p - .3) * 22).toFixed(2)}deg)`);
     // 着地（乾燥機の光）
     show(land, landO);
-    landImg.style.transform = `scale(${1.18 - smooth(.66, .95, p) * .18})`;
+    if (landO) S(landImg, 'transform', `scale(${(1.18 - smooth(.66, .95, p) * .18).toFixed(4)})`);
     // 章
     const aO = smooth(.4, .46, p) * (1 - smooth(.58, .63, p));
     show(chA, aO);
-    chA.style.transform = `translate(-50%,-50%) scale(${lerp(.92, 1.06, smooth(.4, .63, p))})`;
+    if (aO > 0) S(chA, 'transform', `translate(-50%,-50%) scale(${lerp(.92, 1.06, smooth(.4, .63, p)).toFixed(4)})`);
     chA.classList.toggle('on', aO > .5);
     const bO = smooth(.76, .84, p);
     show(chB, bO);
-    chB.style.translate = `0 ${lerp(30, 0, bO)}px`;
+    S(chB, 'translate', `0 ${lerp(30, 0, bO).toFixed(1)}px`);
     chB.classList.toggle('on', bO > .5);
-    chB.setAttribute('aria-hidden', String(bO < .5));
-    chB.inert = bO < .5;
+    if (chB.inert !== (bO < .5)) { chB.setAttribute('aria-hidden', String(bO < .5)); chB.inert = bO < .5; }
     // HUD
     const min = Math.round(p * 60);
-    hudPct.textContent = String(min).padStart(2, '0');
-    hudBar.style.transform = `scaleX(${p})`;
+    const mt = String(min).padStart(2, '0'); if (hudPct.textContent !== mt) hudPct.textContent = mt;
+    S(hudBar, 'transform', `scaleX(${p.toFixed(4)})`);
     const st = steps.find(s => p < s[0])[1];
     if (st !== lastStep) { hudStep.textContent = st; lastStep = st; }
   }
@@ -256,13 +259,13 @@
 
   /* ---------- 描画ループ ---------- */
   let startAt = 0, started = false, raf = 0, t0 = 0, lastNow = 0, openT = 0, opened = RM, stage = 0, fontReady = false, scrollVel = 0, lastP = 0;
-  // 大きな画面や重い端末では、描画を30fpsに間引いてページ全体の滑らかさを保つ
-  let half = false, fc = 0, slow = 0, probe = 0;
+  // 大きな画面や重い端末では、描画を間引いて（1920級は1/2、2560級は1/3）ページ全体の滑らかさを保つ
+  let half = 0, fc = 0, slow = 0, probe = 0;
   function frame(now) {
     raf = 0;
-    if (half && (fc++ & 1)) { loop(); return; }
+    if (half && (fc++ % half)) { loop(); return; }
     const raw = (now - (lastNow || now)) / 1000;
-    if (!half && raw > 0) { probe++; if (raw > .028) slow++; if (probe >= 90) { half = slow > 45; probe = slow = 0; } }
+    if (!half && raw > 0) { probe++; if (raw > .028) slow++; if (probe >= 90) { half = slow > 45 ? 2 : 0; probe = slow = 0; } }
     const dt = Math.min(.05, raw); lastNow = now;
     if (!t0) t0 = now;
     if (!opened && started) openT = (now - startAt) / 1000;
@@ -272,7 +275,7 @@
     // ドラムの回転（慣性で基本速度へ戻る）
     if (!drum.drag) drum.w = lerp(drum.w, .35 + P * 3, 1 - Math.pow(.25, dt));
     drum.ang += drum.w * dt;
-    glassImg.style.transform = `rotate(${drum.ang}rad)`;
+    if (P < .41) glassImg.style.transform = `rotate(${(drum.ang % 6.2832).toFixed(4)}rad)`;
     applyScene(P, opened ? 9 : openT);
     openingStages();
     draw(dt);
@@ -480,10 +483,10 @@
   const kinds = { w8: '8kg 洗濯乾燥', w20: '20kg 大型洗濯乾燥', d14: '14kg 乾燥', sn: 'スニーカー' };
   const plan = ['w8', 'w8', 'w8', 'w8', 'w8', 'w8', 'w20', 'w20', 'd14', 'd14', 'd14', 'd14', 'sn'];
   const init8 = [[ 'wash', 23 ], [ 'free', 0 ], [ 'dry', 9 ], [ 'wash', 41 ], [ 'free', 0 ], [ 'dry', 2 ], [ 'wash', 52 ], [ 'free', 0 ], [ 'dry', 18 ], [ 'free', 0 ], [ 'dry', 27 ], [ 'free', 0 ], [ 'wash', 6 ]];
-  plan.forEach((k, i) => machines.push({ no: String(i + 1).padStart(2, '0'), kind: k, st: init8[i][0], rest: init8[i][1] }));
+  plan.forEach((k, i) => machines.push({ no: String(i + 1).padStart(2, '0'), pet: i === 7, kind: k, st: init8[i][0], rest: init8[i][1] }));
   const label = { free: '空き', wash: '洗濯中', dry: '乾燥中', clean: '終了・取り出し待ち' };
   const full = { w8: 60, w20: 70, d14: 30, sn: 20 };
-  boardBody.innerHTML = machines.map(m => `<tr><td class="no">${m.no}</td><td class="m">${kinds[m.kind]}</td><td class="s"></td><td class="rest"></td></tr>`).join('');
+  boardBody.innerHTML = machines.map(m => `<tr><td class="no">${m.no}</td><td class="m">${kinds[m.kind]}${m.pet ? '<small class="pet">ペット用</small>' : ''}</td><td class="s"></td><td class="rest"></td></tr>`).join('');
   const rows = $$('tr', boardBody);
   function renderBoard(flipIdx) {
     let free = 0;
@@ -521,7 +524,7 @@
   const COURSES = {
     8: { kind: '洗濯から乾燥まで', name: '8kg洗濯乾燥機', desc: 'ひとり暮らしの1週間分、またはTシャツ約30枚。洗剤と柔軟剤は自動で入るので、手ぶらで来られます。', amount: 'Tシャツ約30枚', time: '約60分', price: '1,000円' },
     14: { kind: '乾燥だけ', name: '14kg乾燥機', desc: '家で洗った洗濯物を、ガスの熱で一気に。バスタオル15枚ほどなら30分前後でふっくら乾きます。', amount: 'バスタオル約15枚', time: '30〜40分', price: '100円／10分' },
-    20: { kind: '洗濯から乾燥まで・大物', name: '20kg大型洗濯乾燥機', desc: '毛布なら2枚、シングルの敷布団なら1枚。家族4人の3日分もまとめて回せます。2号機はペット用品専用です。', amount: '毛布2枚／布団1枚', time: '約70分', price: '1,800円' }
+    20: { kind: '洗濯から乾燥まで・大物', name: '20kg大型洗濯乾燥機', desc: '毛布なら2枚、シングルの敷布団なら1枚。家族4人の3日分もまとめて回せます。8号機はペット用品専用です。', amount: '毛布2枚／布団1枚', time: '約70分', price: '1,800円' }
   };
   const tabs = $$('.planet');
   const panel = $('#coursePanel');

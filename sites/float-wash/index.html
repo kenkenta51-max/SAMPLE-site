@@ -110,7 +110,7 @@
 <!-- ===== お店のこと ===== -->
 <section class="about" id="about" aria-labelledby="aboutTitle">
   <figure class="about-hero">
-    <img src="assets/img/interior.webp" width="2400" height="1350" loading="lazy" alt="客のいない深夜の店内。白い洗濯機が二段に並び、奥の窓の外に夜の街が見える">
+    <img src="assets/img/interior.webp" width="2400" height="1357" loading="lazy" alt="客のいない深夜の店内。左の壁に洗濯乾燥機が8台、奥に2段積みの乾燥機4台とスニーカー洗濯機、右の窓の外に夜の街が見える">
     <figcaption class="about-cap">午前1時40分の店内。蛍光灯は朝まで消えません。</figcaption>
   </figure>
   <div class="wrap about-body">
@@ -125,6 +125,19 @@
           <div><dt>駅から</dt><dd>徒歩<b>4</b>分</dd></div>
           <div><dt>駐車</dt><dd><b>3</b>台</dd></div>
         </dl>
+        <figure class="floor">
+          <svg viewBox="0 0 430 300" role="img" aria-labelledby="floorCap">
+            <path class="wall" d="M400 20 H20 V270 H300 M360 270 H400"/>
+            <line class="glass" x1="402" y1="20" x2="402" y2="270"/>
+            <rect class="mc" x="26" y="236" width="42" height="26" rx="3"/><text x="47" y="249">01</text><rect class="mc" x="26" y="208" width="42" height="26" rx="3"/><text x="47" y="221">02</text><rect class="mc" x="26" y="180" width="42" height="26" rx="3"/><text x="47" y="193">03</text><rect class="mc" x="26" y="152" width="42" height="26" rx="3"/><text x="47" y="165">04</text><rect class="mc" x="26" y="124" width="42" height="26" rx="3"/><text x="47" y="137">05</text><rect class="mc" x="26" y="96" width="42" height="26" rx="3"/><text x="47" y="109">06</text><rect class="mc big" x="26" y="61" width="48" height="32" rx="3"/><text x="50" y="77">07</text><rect class="mc big" x="26" y="26" width="48" height="32" rx="3"/><text x="50" y="42">08</text><rect class="mc dry" x="170" y="26" width="46" height="36" rx="3"/><text x="193" y="44">09·10</text><rect class="mc dry" x="222" y="26" width="46" height="36" rx="3"/><text x="245" y="44">11·12</text><rect class="mc" x="282" y="26" width="30" height="28" rx="3"/><text x="297" y="40">13</text>
+            <rect class="furn" x="150" y="118" width="110" height="62" rx="2"/><text class="lb" x="205" y="149">畳み台</text>
+            <rect class="furn" x="368" y="96" width="20" height="140" rx="2"/><text class="lb" x="378" y="166" transform="rotate(90 378 166)">ベンチ6席</text>
+            <text class="lb" x="330" y="284">入口</text>
+            <text class="lb" x="418" y="145" transform="rotate(90 418 145)">全面ガラス（道路側）</text>
+            <text class="lb" x="120" y="250">8kg ×6</text><text class="lb" x="120" y="60">20kg ×2</text><text class="lb" x="219" y="78">乾燥機 2段×2列</text>
+          </svg>
+          <figcaption id="floorCap">店内の配置。番号は空き状況の表示と同じです（08はペット用品専用）。</figcaption>
+        </figure>
       </div>
       <div class="about-collage">
         <figure class="col-a"><img src="assets/img/bench.webp" width="1600" height="900" loading="lazy" alt="窓際の木のベンチに座り、雨粒のついた窓の外を眺める客の後ろ姿"><figcaption>窓際のベンチは6席。外の街灯を眺めながら待てます。</figcaption></figure>
@@ -142,6 +155,7 @@
       <h2 id="boardTitle">いま、どのドラムが<br>空いている？</h2>
       <p>店内の掲示板と同じ表示を、ここでも見られるようにする予定です。下の表はデモ表示で、時刻とともに数字が動きますが、実際の稼働とは連動していません。</p>
       <div class="board-sum" aria-live="off"><span><b id="sumFree">5</b>台 空き</span><span><b id="sumBusy">8</b>台 使用中</span><span class="board-clock" id="boardClock">02:14</span></div>
+      <figure class="board-photo"><img src="assets/img/dryer-stack.webp" width="1024" height="1280" loading="lazy" alt="奥の壁に2段積みで並ぶ乾燥機4台。右下の1台だけ扉が開き、乾いたタオルに庫内灯が当たっている。横に小さなスニーカー洗濯機"><figcaption>奥の壁の乾燥機（09〜12）と、スニーカー洗濯機（13）。</figcaption></figure>
     </div>
     <div class="board" role="region" aria-label="空き状況のデモ表示" tabindex="0">
       <table>
@@ -195,11 +209,11 @@
       <table class="price-table">
         <thead><tr><th scope="col">機械</th><th scope="col">容量</th><th scope="col">台数</th><th scope="col">料金</th><th scope="col">時間の目安</th><th scope="col">向いているもの</th></tr></thead>
         <tbody>
-          <tr><th scope="row">洗濯乾燥機</th><td>8kg</td><td>6台</td><td>1,000円</td><td>60分</td><td>普段着・タオル・シャツ</td></tr>
-          <tr><th scope="row">大型洗濯乾燥機</th><td>20kg</td><td>2台</td><td>1,800円</td><td>70分</td><td>毛布・布団・まとめ洗い</td></tr>
-          <tr><th scope="row">乾燥機</th><td>14kg</td><td>4台</td><td>100円／10分</td><td>30〜40分</td><td>家で洗った洗濯物の仕上げ</td></tr>
-          <tr><th scope="row">スニーカー洗濯機</th><td>2足</td><td>1台</td><td>400円</td><td>20分</td><td>運動靴・上履き</td></tr>
-          <tr><th scope="row">両替機・精算機</th><td>—</td><td>各1台</td><td>—</td><td>—</td><td>現金・交通系IC・QR決済</td></tr>
+          <tr><th scope="row">洗濯乾燥機</th><td data-label="容量">8kg</td><td data-label="台数">6台</td><td data-label="料金">1,000円</td><td data-label="時間の目安">60分</td><td data-label="向いているもの">普段着・タオル・シャツ</td></tr>
+          <tr><th scope="row">大型洗濯乾燥機</th><td data-label="容量">20kg</td><td data-label="台数">2台</td><td data-label="料金">1,800円</td><td data-label="時間の目安">70分</td><td data-label="向いているもの">毛布・布団・まとめ洗い</td></tr>
+          <tr><th scope="row">乾燥機</th><td data-label="容量">14kg</td><td data-label="台数">4台</td><td data-label="料金">100円／10分</td><td data-label="時間の目安">30〜40分</td><td data-label="向いているもの">家で洗った洗濯物の仕上げ</td></tr>
+          <tr><th scope="row">スニーカー洗濯機</th><td data-label="容量">2足</td><td data-label="台数">1台</td><td data-label="料金">400円</td><td data-label="時間の目安">20分</td><td data-label="向いているもの">運動靴・上履き</td></tr>
+          <tr><th scope="row">両替機・精算機</th><td data-label="容量">—</td><td data-label="台数">各1台</td><td data-label="料金">—</td><td data-label="時間の目安">—</td><td data-label="向いているもの">現金・交通系IC・QR決済</td></tr>
         </tbody>
       </table>
       </div>
@@ -284,7 +298,7 @@
         <div><dt>最寄り駅</dt><dd>星見台駅 東口から徒歩4分（約300m）</dd></div>
         <div><dt>営業時間</dt><dd>24時間・年中無休</dd></div>
         <div><dt>清掃時間</dt><dd>毎朝5:30〜6:00（使いながら清掃します）</dd></div>
-        <div><dt>駐車場</dt><dd>店の前に3台・無料（40分まで）。自転車は8台</dd></div>
+        <div><dt>駐車場</dt><dd>店の前に3台・洗濯中は90分まで無料。自転車は8台</dd></div>
         <div><dt>お支払い</dt><dd>現金（両替機あり）・交通系IC・QR決済</dd></div>
         <div><dt>防犯</dt><dd>防犯カメラ6台・スタッフ巡回1日2回（10時・18時）</dd></div>
         <div><dt>困ったとき</dt><dd>店内の呼び出しボタンで、24時間コールセンターにつながります</dd></div>
@@ -333,7 +347,7 @@
     <h2 id="faqTitle">はじめての人に、<br>よく聞かれること。</h2>
     <div class="faq-list">
       <details><summary>洗剤は持っていく必要がありますか？</summary><p>洗濯乾燥機は洗剤と柔軟剤を自動で入れるので、持ってこなくて大丈夫です。香りの強い柔軟剤を使いたい場合は、乾燥機だけを使う方法もあります。</p></details>
-      <details><summary>ペットの毛布やマットも洗えますか？</summary><p>ペット用品は、毛を落とす専用の20kg機（2号機）だけでお願いしています。毛を軽く払ってから入れてください。</p></details>
+      <details><summary>ペットの毛布やマットも洗えますか？</summary><p>ペット用品は、毛を落とす専用の20kg機（8号機）だけでお願いしています。毛を軽く払ってから入れてください。</p></details>
       <details><summary>終わったあと、取りに行くのが遅れたら？</summary><p>終了後30分を過ぎると、次の方が取り出して備え付けのカゴに移すことがあります。終了5分前の通知を使うと安心です。</p></details>
       <details><summary>羽毛布団や革製品は？</summary><p>洗濯表示で水洗いと乾燥機がどちらも可能なものに限ります。羽毛布団は20kg機で洗えますが、革・ウール100％・ゴム引きのものは入れないでください。</p></details>
       <details><summary>深夜にひとりで行っても大丈夫ですか？</summary><p>店内と駐車場に防犯カメラが6台あり、照明は一晩中点いています。困ったときは呼び出しボタンで24時間つながります。</p></details>
