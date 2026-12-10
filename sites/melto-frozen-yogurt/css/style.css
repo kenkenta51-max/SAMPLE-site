@@ -594,3 +594,52 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
 }
 .mix-bg picture{display:block;height:100%}
 .footer-copy .footer-cta{justify-self:start}
+
+/* =========================================================
+   大きいモニター（1600px〜）：中身を画面幅に合わせて比例拡大
+   --z = 拡大率。ノートPC幅（〜1440px）は今まで通り。
+   FVの流体キャンバス・カップ（JSが位置を測る）は zoom せず、個別に大きさを指定
+   ========================================================= */
+@media (min-width:1600px){:root{--z:1}}
+@media (min-width:1700px){:root{--z:1.08}}
+@media (min-width:1900px){:root{--z:1.2}}
+@media (min-width:2100px){:root{--z:1.32}}
+@media (min-width:2300px){:root{--z:1.45}}
+@media (min-width:2500px){:root{--z:1.6}}
+@media (min-width:2800px){:root{--z:1.76}}
+@media (min-width:1600px){
+  html{scroll-padding-top:calc(96px * var(--z))}
+  /* ヘッダー・本文コンテナ・全幅帯の中の札やカードは丸ごと拡大 */
+  .header{zoom:var(--z);left:max(14px,calc(50% - 680px));right:max(14px,calc(50% - 680px))}
+  .wrap:not(.footer-grid),.band,.day-title,.shop-card,.mixcard,.fv-lead,.fv-hint{zoom:var(--z)}
+
+  /* FV */
+  .fv{max-height:calc(1100px * var(--z))}
+  .fv-title{left:calc(72px * var(--z));top:clamp(104px,14vh,calc(140px * var(--z)));font-size:clamp(60px,min(6.4vw,8.6vh),calc(100px * var(--z)));--s:calc(6px * var(--z))}
+  .fv-cup,.stir-zone{width:min(44vw,66vh,calc(640px * var(--z)))}
+  .ff--kiwi{width:calc(150px * var(--z))}
+  .ff--berry{width:calc(124px * var(--z))}
+  .ff--mango{width:calc(88px * var(--z))}
+  .ff--kiwihalf{width:calc(112px * var(--z))}
+  .ff--berry2{width:calc(98px * var(--z))}
+  .ff--mango2{width:calc(78px * var(--z))}
+
+  /* セクションの上下余白も同じ比率で */
+  .fruits{padding-top:calc(250px * var(--z))}
+  .mix{padding:calc(200px * var(--z)) 0 calc(160px * var(--z))}
+  .menu{padding:calc(120px * var(--z)) 0 calc(190px * var(--z))}
+  .day{padding-bottom:calc(160px * var(--z))}
+  .day-hero{height:min(52vw,calc(720px * var(--z)))}
+  .shop-main{height:min(52vw,calc(820px * var(--z)))}
+  .allergy{padding:calc(130px * var(--z)) 0 calc(110px * var(--z))}
+  .posts{padding:calc(140px * var(--z)) 0 calc(80px * var(--z))}
+  .access{padding:calc(430px * var(--z)) 0 calc(96px * var(--z))}
+  .access-bg{width:min(100%,calc(1276px * var(--z)));height:min(36vw,calc(520px * var(--z)))}
+  .access-bg{-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+
+  /* フッター：背景は全幅のまま、文字だけ拡大 */
+  .footer-copy{grid-template-columns:auto minmax(0,calc(460px * var(--z)));column-gap:calc(80px * var(--z));padding:calc(110px * var(--z)) max(var(--gut),calc(50% - 620px * var(--z))) calc(150px * var(--z))}
+  .footer-copy>*{zoom:var(--z)}
+  /* 拡大後に「#きょうのMELTO」が画面右端に触れないよう少しだけ控える */
+  .posts-title{font-size:132px}
+}

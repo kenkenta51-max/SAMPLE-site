@@ -146,8 +146,11 @@
     W = Math.round(r.width); H = Math.round(r.height);
     mobile = W < 640; compact = W <= 1024;
     dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.75);
+    dpr = Math.min(dpr, Math.max(1, Math.sqrt(6e6 / Math.max(1, W * H))));   // 大きいモニターでCanvasが重くならないよう、総画素数に上限
     [back, fx].forEach(c => { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
     bctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const heroEl = $('.fv-hero');
+    if (heroEl) stage.style.setProperty('--heroH', heroEl.offsetHeight + 'px');   // スマホ・タブレット：ラベルの下に操作ボタンを置く
     cup.w = cupEl.offsetWidth; cup.h = cupEl.offsetHeight;
     cup.x = cupEl.offsetLeft;               // translateX(-50%) なので offsetLeft = 中心
     cup.top = cupEl.offsetTop; cup.bottom = cup.top + cup.h;
@@ -344,13 +347,17 @@
     const half = txt.length * size * .5, hh = size * .7;
     const sr = stage.getBoundingClientRect();
     let minY = header.getBoundingClientRect().bottom - sr.top + hh + 50;
-    const lead = $('.fv-lead').getBoundingClientRect();
     if (compact) minY = Math.max(minY, $('.fv-modes').getBoundingClientRect().bottom - sr.top + hh + (mobile ? 96 : 40));
     y = Math.max(y, minY);
     x = clamp(x, half + 8, W - half - 8);
     if (!compact) {
-      const lr = lead.right - sr.left, lt = lead.top - sr.top, lb = lead.bottom - sr.top;
-      if (x - half < lr + 10 && y + hh > lt && y - hh < lb) x = lr + 10 + half;
+      // 左のラベル（商品説明）と右の操作説明に、文字が重ならないようにずらす
+      ['.fv-hero', '.fv-lead'].forEach(sel => {
+        const b = $(sel).getBoundingClientRect();
+        if (!b.width) return;
+        const bl = b.left - sr.left, br = b.right - sr.left, bt = b.top - sr.top, bb = b.bottom - sr.top;
+        if (x + half > bl - 10 && x - half < br + 10 && y + hh > bt && y - hh < bb) x = (bl + br) / 2 < W / 2 ? br + 10 + half : bl - 10 - half;
+      });
     }
     spawn('text', x, y, { txt, vx: rnd(-30, 30), vy: -80, life: 1.15, col, size, rot: rnd(-.25, .25), vrot: 0 });
   }

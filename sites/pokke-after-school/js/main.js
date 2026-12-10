@@ -131,7 +131,7 @@
   const make = (x, y, vx, vy) => {
     const k = Math.random();
     const type = k < .72 ? 1 : k < .92 ? 0 : 3;
-    const s = W < 760 ? .82 : 1;
+    const s = W < 760 ? .82 : Math.min(1.6, Math.max(1, W / 1600)); // 大きいモニターでは紙片も少し大きく
     const w = (type === 1 ? rnd(22, 36) : rnd(8, 13)) * s;
     const h = (type === 1 ? rnd(12, 19) : w * rnd(.75, 1.05)) * s;
     const teeth = [];

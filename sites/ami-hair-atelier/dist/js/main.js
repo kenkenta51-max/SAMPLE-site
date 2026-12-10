@@ -203,14 +203,58 @@
   const setDock = () => dock.classList.toggle('is-on', !inFvArea && !inReserve);
   new IntersectionObserver(es => es.forEach(e => { inReserve = e.isIntersecting; setDock(); }), { rootMargin: '0px 0px -10% 0px' }).observe($('#reserve'));
   new IntersectionObserver(es => es.forEach(e => { inFvArea = e.isIntersecting; setDock(); }), { rootMargin: '0px 0px -60% 0px' }).observe(fv);
-  addEventListener('scroll', () => header.classList.toggle('is-solid', scrollY > 40), { passive: true });
+  // FVを過ぎて下へ読み進めている間は、ヘッダーを固定から外す（ページ最上部に戻すので、本文や写真の上に重ならない）。
+  // 上へスクロールすると固定で再表示。大きく飛んだとき（ページ内リンク・スクリーンショット）は即座に切り替える。
+  let lastY = scrollY, hideT = 0;
+  const hc = header.classList;
+  const pin = () => { clearTimeout(hideT); if (hc.contains('is-away') || hc.contains('is-hide')) { hc.remove('is-away', 'is-hide'); hc.add('is-pin'); } };
+  const away = now => {
+    if (hc.contains('is-away')) return;
+    hc.remove('is-pin');
+    if (now) { clearTimeout(hideT); hc.remove('is-hide'); hc.add('is-away'); return; }
+    if (hc.contains('is-hide')) return;
+    hc.add('is-hide'); hideT = setTimeout(() => { if (hc.contains('is-hide')) { hc.remove('is-hide'); hc.add('is-away'); } }, 450);
+  };
+  header.addEventListener('animationend', () => hc.remove('is-pin'));
+  const onHeader = () => {
+    const y = scrollY, d = y - lastY;
+    lastY = y;
+    hc.toggle('is-solid', y > 40);
+    if (document.body.classList.contains('nav-open') || header.contains(document.activeElement)) return pin();
+    if (y < innerHeight * .9) { clearTimeout(hideT); hc.remove('is-away', 'is-hide'); return; }
+    if (Math.abs(d) < 4) return;
+    if (d < 0) pin(); else away(d > innerHeight * .5);
+  };
+  addEventListener('scroll', onHeader, { passive: true });
+  onHeader(); if (scrollY >= innerHeight * .9) away(true);
+  header.addEventListener('focusin', pin);
   const closeNav = () => { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'メニューを開く'); document.body.classList.remove('nav-open'); };
   addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
   matchMedia('(min-width:1001px)').addEventListener('change', e => { if (e.matches) closeNav(); });
   menuBtn.addEventListener('click', () => { const o = menuBtn.getAttribute('aria-expanded') !== 'true'; document.documentElement.style.setProperty('--hh', header.getBoundingClientRect().bottom + 'px'); menuBtn.setAttribute('aria-expanded', String(o)); menuBtn.setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く'); document.body.classList.toggle('nav-open', o); });
   gnav.addEventListener('click', e => { if (e.target.closest('a')) { menuBtn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('nav-open'); } });
 
-  // 見出し・写真の出現（写真は幕が上がる、時間軸は左から）
-  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
-  $$('.len-item, .arch, .person figure, .first-hero, .pal-hero, .access-photo, .timeline li, .h2').forEach(el => { el.classList.add('rv'); rv.observe(el); });
+  // 見出し・写真の出現（写真は常に見えたまま寄りが戻る、見出しは幕が上がる、時間軸は左から）
+  // IntersectionObserver だけだと、ページ内リンクで一気に飛んだときや、スクロールせずに撮るスクリーンショットで
+  // 「通り過ぎた要素」が出現しないまま残る。スクロール位置からも判定し、すでに画面より上にあるものは即座に表示する。
+  let rvPending = $$('.len-item, .arch, .person figure, .first-hero, .pal-hero, .access-photo, .timeline li, .h2');
+  const rvShow = (el, now) => { if (now) el.classList.add('rv-now'); el.classList.add('is-in'); };
+  const rvSweep = () => {
+    const vh = innerHeight;
+    rvPending = rvPending.filter(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * .88) { rvShow(el, r.top < 0); return false; }
+      return true;
+    });
+    if (!rvPending.length) { removeEventListener('scroll', rvTick); removeEventListener('resize', rvTick); rv.disconnect(); }
+  };
+  let rvRaf = 0;
+  const rvTick = () => { if (!rvRaf) rvRaf = requestAnimationFrame(() => { rvRaf = 0; rvSweep(); }); };
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && rvPending.includes(e.target)) { rvShow(e.target, false); rvPending = rvPending.filter(x => x !== e.target); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  rvPending.forEach(el => { el.classList.add('rv'); rv.observe(el); });
+  rvSweep();
+  addEventListener('scroll', rvTick, { passive: true });
+  addEventListener('resize', rvTick);
+  addEventListener('hashchange', rvSweep);
+  addEventListener('beforeprint', () => { rvPending.forEach(el => rvShow(el, true)); rvPending = []; });
 })();

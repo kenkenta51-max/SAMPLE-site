@@ -237,11 +237,13 @@
     const pr = { top: win.offsetTop + pk.offsetTop };
     W = Math.round(br.width); H = Math.round(br.height);
     const mobile = W < 760;
-    dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.25);
+    // 大きいモニターでは窓も大きくなるので、canvas の解像度を上げすぎない（重くしない）
+    dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : W > 1800 ? 1 : 1.25);
+    const zf = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const top = wr.top - br.top, left = wr.left - br.left;
-    WIN = { x: left + 4, y: top + 4, w: wr.width - 8, h: wr.height - 8, ry: Math.min(mobile ? 170 : 260, wr.height * .5), pick: pr.top - br.top };
+    WIN = { x: left + 4, y: top + 4, w: wr.width - 8, h: wr.height - 8, ry: Math.min(mobile ? 170 : 260 * zf, wr.height * .5), pick: pr.top - br.top };
     const areaTop = top + (mobile ? 40 : 66), areaBot = WIN.pick - 10;
     CX = left + wr.width / 2; CY = (areaTop + areaBot) / 2;
     S = Math.max(150, Math.min(wr.width * (mobile ? .84 : .72), (areaBot - areaTop)));

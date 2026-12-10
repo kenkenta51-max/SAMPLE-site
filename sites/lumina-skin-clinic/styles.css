@@ -3,9 +3,10 @@
   --ivory:#f8f4ee; --pearl:#fffdf9; --sand:#efe7dc; --ink:#1f2232; --ink2:#4b4e5e; --mute:#8a8792;
   --gold:#b08a5a; --gold-l:#e6d4b8; --line:rgba(31,34,50,.12);
   --prism:linear-gradient(100deg,#eaa2b4 0%,#ecc58d 26%,#a9d8c6 52%,#9cc9e6 74%,#b7a3ea 100%);
-  --serif:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
-  --en:"Cormorant Garamond","Times New Roman",serif;
-  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  --num:"Noto Sans JP";
+  --serif:var(--num),"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;
+  --en:var(--num),"Cormorant Garamond","Times New Roman",serif;
+  --sans:var(--num),"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
   --ease:cubic-bezier(.2,.75,.2,1);
   --pad:clamp(20px,5vw,64px); --sec:clamp(96px,12vw,168px);
 }
@@ -839,3 +840,61 @@ body{background:var(--night);color:var(--txt)}
 .ft-no em{filter:drop-shadow(0 0 14px rgba(255,170,230,.45))}
 .movie::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--night),transparent 18%,transparent 70%,rgba(7,7,24,.7)),linear-gradient(100deg,rgba(255,92,170,.18),transparent 40%,rgba(80,170,255,.18));mix-blend-mode:normal}
 .movie-cap{z-index:2}
+
+/* =====================================================================
+   NUMERALS — every digit on the page is set in Noto Sans JP (lining figures).
+   The Noto subset only contains 0-9 , . : - – / %, so letters keep their own fonts
+   (Cormorant for LUMINA / Scroll / Luminous, Shippori / Zen Kaku for Japanese).
+   Italic labels stay italic for letters; digits are not slanted (no fake italic).
+   ===================================================================== */
+body{font-synthesis-style:none;font-variant-numeric:lining-nums}
+.fv-price-num strong,.pc-num strong,.reserve-price strong,.day-total b{font-weight:300;letter-spacing:0}
+.cr-num b,.ft-no em,.rf-days span b,.ft-stats dd b,.mcta b{font-weight:400;letter-spacing:0}
+.sec-no em,.fl-n{font-weight:400}
+.fv-price-num strong{font-size:48px}
+.pc-num strong{font-size:clamp(64px,7vw,96px)}
+.reserve-price strong{font-size:58px}
+.day-total b{font-size:56px}
+.cr-num b{font-size:56px}
+.ft-no em{font-size:54px;vertical-align:-.08em}
+.ft-stats dd b{font-size:26px}
+.rf-days span b{font-size:19px}
+.fl-n{font-size:19px}
+@media (max-width:760px){.fv-price-num strong{font-size:40px}.pc-num strong{font-size:72px}.reserve-price strong{font-size:48px}.day-total b{font-size:46px}.ft-no em{font-size:42px}.ft-stats dd b{font-size:21px}.rf-days span b{font-size:16px}.fl-n{font-size:17px}}
+/* FV title: each line is one phrase — never break inside it on desktop */
+@media (min-width:1081px){.fv-title .ln>span{white-space:nowrap}}
+
+/* =====================================================================
+   WIDE MONITORS (1600px+): the laptop layout scaled up in proportion.
+   --z ≈ viewport ÷ 1500px. Each block is zoomed whole, so type, photos and gaps grow together.
+   ===================================================================== */
+@media (min-width:1600px){
+  :root{--z:1.08}
+  html{scroll-padding-top:calc(80px * var(--z))}
+  .hd-in,main>section:not(.fv),.ft-foot{zoom:var(--z)}
+  .marq{padding:1.2vw 0}
+  .marq span{font-size:2.5vw}
+  .fv{padding-top:calc(110px * var(--z))}
+  .fv-in,.fv-scroll{zoom:var(--zf,var(--z))}
+  .fv-in{min-height:calc((100svh - 110px * var(--z) - 80px) / var(--zf,var(--z)))}
+  /* FAQ and risk: heading on the left, content on the right, across the full content width */
+  .faq .narrow,.risk .narrow{width:min(1180px,100% - var(--pad)*2)}
+  .faq .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:0 80px;align-items:start}
+  .faq .sec-head{text-align:left;position:sticky;top:140px;margin:0}
+  .faq .sec-title{margin-top:14px;white-space:nowrap;font-size:40px}
+  .risk .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:0 80px;align-items:start}
+  .risk-title{grid-row:1/span 2;text-align:left;margin:0;font-size:24px;line-height:1.7}
+  .risk-list,.risk .note{grid-column:2}
+  /* doctor: a little more room for the message next to the portrait */
+  .doctor-txt{max-width:640px}
+}
+@media (min-width:1760px){:root{--z:1.18}}
+@media (min-width:1920px){:root{--z:1.28}}
+@media (min-width:2100px){:root{--z:1.4}}
+@media (min-width:2300px){:root{--z:1.53}}
+@media (min-width:2500px){:root{--z:1.7}}
+@media (min-width:2900px){:root{--z:1.95}}
+@media (min-width:3400px){:root{--z:2.3}}
+@media (min-width:1600px) and (max-height:1000px){:root{--zf:min(var(--z),1.15)}}
+@media (min-width:1600px) and (min-height:1001px) and (max-height:1250px){:root{--zf:min(var(--z),1.3)}}
+@media (min-width:1600px) and (min-height:1251px) and (max-height:1500px){:root{--zf:min(var(--z),1.5)}}

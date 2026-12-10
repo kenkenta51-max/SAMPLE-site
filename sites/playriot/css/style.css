@@ -568,3 +568,18 @@ kbd { font-family: var(--f-dot); font-size: .82em; border: 1.5px solid currentCo
   .price-tag b { font-size: 22px; }
   .shelf-board { margin-top: 12px; }
 }
+
+/* ---------- 大きいモニター（1600px以上）：文字・写真・余白を比例して大きくする ---------- */
+@media (min-width: 1600px) {
+  .fv { max-height: 1440px; }
+  .wrap, .hd, .fv-copy, .fv-monitor, .fv-rail, .shelf-head { zoom: 1.15; }
+}
+@media (min-width: 1800px) {
+  .wrap, .hd, .fv-copy, .fv-monitor, .fv-rail, .shelf-head { zoom: 1.2; }
+}
+@media (min-width: 2200px) {
+  .wrap, .hd, .fv-copy, .fv-monitor, .fv-rail, .shelf-head { zoom: 1.42; }
+}
+@media (min-width: 2400px) {
+  .wrap, .hd, .fv-copy, .fv-monitor, .fv-rail, .shelf-head { zoom: 1.6; }
+}

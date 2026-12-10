@@ -743,3 +743,50 @@ ul,ol{list-style:none}
 /* v2.4 FV：ピンクの天板に、生地の質感をうすく */
 .fv-box::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:url(../assets/img/dough.webp) 40% 30%/cover;mix-blend-mode:soft-light;opacity:.55;filter:grayscale(1) contrast(1.5)}
 @media (max-width:1180px) and (min-width:1021px){ .pack-photo img{object-fit:contain;background:#c58a56} }
+
+/* =========================================================
+   大きいモニター（1600px〜）：ノートPCの見え方をそのまま拡大する
+   本文ブロックは zoom で文字・写真・余白を比例拡大し、コンテナも少し広げる。
+   FV の天板（canvas の窓）は JS で位置を測っているので zoom を使わず、寸法を直接拡大する。
+   ========================================================= */
+@media (min-width:1600px){:root{--z:1}}
+@media (min-width:1700px){:root{--z:1.08}}
+@media (min-width:1900px){:root{--z:1.2}}
+@media (min-width:2100px){:root{--z:1.32}}
+@media (min-width:2300px){:root{--z:1.45}}
+@media (min-width:2500px){:root{--z:1.6}}
+@media (min-width:2800px){:root{--z:1.76}}
+@media (min-width:1600px){
+  :root{--hd:calc(68px * var(--z))}
+  .hd,.wrap,.tl-body,.colors-h,.fv-copy,.fv-facts,.fv-scroll,.fv-sound{zoom:var(--z);--hd:68px}
+  .wrap{width:min(100% - 48px,1260px)}
+  .buy-head{max-width:min(1260px,100% - 48px)}
+  .voices{padding:calc(130px * var(--z)) 0 calc(120px * var(--z))}
+  .day-top{padding:calc(120px * var(--z)) 0 calc(90px * var(--z))}
+  .age{padding-bottom:calc(120px * var(--z))}
+  .safe{padding:calc(110px * var(--z)) 0}
+  .colors{padding-bottom:calc(120px * var(--z))}
+  .colors-hero{height:calc(620px * var(--z));margin-bottom:calc(80px * var(--z))}
+  .colors-h{left:max(24px,calc(50% - 630px))}
+  .pack,.faq{padding:calc(120px * var(--z)) 0}
+  .buy{padding-bottom:calc(130px * var(--z))}
+  .ft{padding:calc(56px * var(--z)) 0 calc(40px * var(--z))}
+  .tl-item{min-height:min(calc(720px * var(--z)),88vh)}
+  .voices-of{min-height:min(calc(820px * var(--z)),62vw)}
+  /* 年齢の写真：zoom の中の vw を打ち消して、画面の左端までのばす */
+  .age-photo{margin-left:calc((100vw / var(--z) - min(100vw / var(--z) - 48px,1260px)) / -2)}
+
+  /* FV */
+  .fv-pin{max-height:calc(1000px * var(--z))}
+  .fv-copy{width:min(600px,44%)}
+  .fv-window{right:calc(56px * var(--z));top:calc(64px * var(--z));bottom:calc(44px * var(--z));width:min(46%,calc(680px * var(--z)));
+    border-radius:999px 999px calc(40px * var(--z)) calc(40px * var(--z)) / calc(260px * var(--z)) calc(260px * var(--z)) calc(40px * var(--z)) calc(40px * var(--z))}
+  .fv-win-label{font-size:calc(13px * var(--z));padding:calc(7px * var(--z)) calc(22px * var(--z));top:calc(-21px * var(--z))}
+  .fv-pick{gap:calc(10px * var(--z));bottom:calc(22px * var(--z))}
+  .fv-pick button{font-size:calc(14px * var(--z));padding:2px calc(14px * var(--z)) 2px 2px}
+  .fv-pick button svg{width:calc(42px * var(--z));height:calc(42px * var(--z))}
+  .fv-bubble{font-size:calc(17px * var(--z));padding:calc(10px * var(--z)) calc(18px * var(--z))}
+  .fv-snap{width:calc(280px * var(--z));right:calc(56px * var(--z) + min(46%,680px * var(--z)) - 250px * var(--z));top:calc(10px * var(--z))}
+  .fv-crumbs{width:calc(270px * var(--z));right:calc(56px * var(--z) + min(46%,680px * var(--z)) + 6px);bottom:calc(-46px * var(--z))}
+  .fv-dough{height:calc(140px * var(--z))}
+}

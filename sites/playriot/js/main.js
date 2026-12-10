@@ -305,18 +305,18 @@
       const tall = clamp(board - $('.fv-cta').getBoundingClientRect().bottom + r.top - 26, 120, 250);
       GAMES.forEach((g, i) => spines.push({ x: left + i * (sw + gap), w: sw, h: tall * (.86 + rnd() * .14), c: g.c, t: g.t, game: g, no: 30 + i * 13, seed: (rnd() * 255) | 0 }));
     } else {
-      const sw = W < 1200 ? 42 : 48, total = right - left;
+      const sw = W < 1200 ? 42 : W >= 2200 ? 62 : W >= 1700 ? 54 : 48, total = right - left, k = sw / 48;
       let items = [], x = 0, gi = 0;
       const slots = GAMES.length, every = total / slots;
       while (x < total - 18) {
         const target = gi < slots ? every * gi + every * (.35 + (gi % 3) * .18) : Infinity;
         if (x >= target - 4 && gi < slots) { items.push({ w: sw, game: GAMES[gi++] }); x += sw + 3; continue; }
-        const fw = 18 + Math.round(rnd() * 22);
+        const fw = Math.round((18 + rnd() * 22) * Math.max(1, k));
         if (x + fw > total) break;
         items.push({ w: fw, game: null }); x += fw + 3;
       }
       const lim = Math.max($('.fv-cta').getBoundingClientRect().bottom, $('#fvCap').getBoundingClientRect().bottom) - r.top;
-      const tall = clamp(board - 22 - lim, 150, 300);
+      const tall = clamp(board - 22 - lim, 150, W >= 2200 ? 390 : W >= 1700 ? 330 : 300);
       items.forEach((it, i) => {
         const g = it.game;
         spines.push({ x: left + items.slice(0, i).reduce((s, q) => s + q.w + 3, 0), w: it.w, h: (g ? tall * (.9 + rnd() * .1) : tall * (.62 + rnd() * .34)),
