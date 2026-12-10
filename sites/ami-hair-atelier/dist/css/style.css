@@ -117,7 +117,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 /* =========================================================
    診断：漆喰の壁と、アーチの鏡
    ========================================================= */
-.diagnosis{padding:var(--sec) 0 clamp(56px,6vw,88px);position:relative}
+.diagnosis{padding:var(--sec) 0 clamp(56px,6vw,88px);position:relative;background:#d7ddd4 url(../assets/img/diag-bg.webp) center bottom/cover}
 .diag-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(40px,6vw,96px);align-items:start}
 .diag-lead{margin:28px 0 40px;color:var(--ink-2);font-size:14.5px}
 .quiz{border-top:1px solid var(--ink);padding-top:28px;min-height:360px}
