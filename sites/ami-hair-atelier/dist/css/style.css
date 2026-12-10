@@ -655,6 +655,8 @@ button{background:none;border:0;padding:0;cursor:pointer}
   .menu-title{writing-mode:horizontal-tb;border-right:0;border-bottom:3px double var(--ink);padding:0 0 18px}
   .menu-title span+span{padding:0}
   .menu-title span{display:inline}
+  .menu{background:#dfe2da url(../assets/img/menu-light.webp) 18% 0/auto 960px no-repeat}
+  .menu::before{background:linear-gradient(rgba(226,229,221,.42),rgba(226,229,221,.72) 520px,#dfe2da 960px)}
 }
 @media (max-width:760px){
   .fv-title{top:76px}
