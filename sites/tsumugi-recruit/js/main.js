@@ -41,21 +41,24 @@
     S2: { label: '佐伯 由衣', sub: '税理士補助', who: '2024年入社', text: '主担当の糸の先で、事実を一つずつ集めています。' }
   };
 
-  let W = 0, H = 0, dpr = 1, mobile = false, tablet = false;
+  // Z：大きいモニター（1441px〜）で CSS 全体が比例拡大する倍率。キャンバスは 1440px 基準の座標で描き、Z 倍して表示する
+  let W = 0, H = 0, dpr = 1, Z = 1, mobile = false, tablet = false;
   let P = [], C = [], ropes = [], nodes = {}, fibers = [], sparks = [];
   let t0 = performance.now(), started = false, running = false, inView = true, raf = 0, acc = 0, last = 0;
   let mouse = { x: -999, y: -999, px: -999, py: -999, vx: 0, vy: 0, on: false }, grab = null, hoverKey = null;
   let scrollP = 0, scrollT = 0, lay = 0;
   const STITCH_START = 120, STITCH_DUR = 2000, DROP_AT = 2350;
-  let gridCv = null, box = { bx: 0, by: 0, bw: 0, bh: 0 }, whipped = false, labelBoxes = [], reachT = {}, unr = 0;
+  let tailVX = null, gridCv = null, box = { bx: 0, by: 0, bw: 0, bh: 0 }, whipped = false, labelBoxes = [], reachT = {}, unr = 0;
 
   function pt(x, y, pinned) { const p = { x, y, ox: x, oy: y, hx: x, hy: y, inv: pinned ? 0 : 1, vx: 0, vy: 0 }; P.push(p); return p; }
 
   function build() {
     const r = cv.getBoundingClientRect();
-    W = Math.round(r.width); H = Math.round(r.height);
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    Z = innerWidth > 1440 ? Math.max(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1) : 1;
+    W = Math.round(r.width / Z); H = Math.round(r.height / Z);
+    // 画素数の上限（大きいモニターで重くしない）
+    dpr = Math.min(devicePixelRatio || 1, 2, Math.sqrt(6e6 / Math.max(1, r.width * r.height)));
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); ctx.setTransform(dpr * Z, 0, 0, dpr * Z, 0, 0);
     mobile = W < 760; tablet = !mobile && W < 1180;
     P = []; C = []; ropes = []; nodes = {};
     let bx, by, bw, bh;
@@ -100,13 +103,14 @@
       const tailEnd = pt(S2.x, S2.y + 90, false); tailEnd.inv = 1; tailEnd.tail = true; nodes.T = tailEnd;
       ropes.push(makeRope(S2, tailEnd, 90, 'tail'));
     }
-    window.__tsumugiTailX = mobile ? null : S2.x;
+    tailVX = mobile ? null : S2.x;
+    window.__tsumugiTailX = mobile ? null : S2.x * Z;
     // 開幕：担当者は長男の結び目から落ちてくる
     if (!reduce && (!started || performance.now() - t0 < DROP_AT)) foldHang();
     fibersInit();
     // 方眼紙：縁は放射状にぼかす（くっきりした四角を出さない）
-    gridCv = document.createElement('canvas'); gridCv.width = W; gridCv.height = H;
-    { const g2 = gridCv.getContext('2d'), g = mobile ? 18 : 24, x0 = bx - g * 3, x1 = bx + bw + g * 3, y0 = by - g * 4, y1 = by + bh + g * 2;
+    gridCv = document.createElement('canvas'); gridCv.width = Math.round(W * Z); gridCv.height = Math.round(H * Z);
+    { const g2 = gridCv.getContext('2d'); g2.scale(Z, Z); const g = mobile ? 18 : 24, x0 = bx - g * 3, x1 = bx + bw + g * 3, y0 = by - g * 4, y1 = by + bh + g * 2;
       g2.strokeStyle = 'rgba(43,63,146,.09)'; g2.lineWidth = 1; g2.beginPath();
       for (let x = x0; x <= x1; x += g) { g2.moveTo(x + .5, y0); g2.lineTo(x + .5, y1); }
       for (let y = y0; y <= y1; y += g) { g2.moveTo(x0, y + .5); g2.lineTo(x1, y + .5); }
@@ -163,7 +167,7 @@
     if (nodes.T) {
       const T = nodes.T;
       if (scrollP > .002) {
-        const tx = window.__tsumugiTailX || T.x, ty = lerp(nodes.S2.y + 90, H + 90, scrollP);
+        const tx = tailVX || T.x, ty = lerp(nodes.S2.y + 90, H + 90, scrollP);
         T.inv = 0; T.x = lerp(T.x, tx, .2); T.y = lerp(T.y, ty, .25); T.ox = T.x; T.oy = T.y;
         const rp = ropes[ropes.length - 1], segLen = Math.max(90, ty - nodes.S2.y) / (rp.pts.length - 1);
         C.forEach(c => { if (rp.pts.includes(c.a) && rp.pts.includes(c.b)) c.len = segLen; });
@@ -490,7 +494,7 @@
   function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
   // 入力
-  function local(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top - (-scrollP * (mobile ? 0 : 60))]; }
+  function local(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / Z, (e.clientY - r.top) / Z - (-scrollP * (mobile ? 0 : 60))]; }
   function pick(x, y, rad) {
     let best = null, bd = rad * rad;
     for (const k of ['S1', 'S2']) { const S = nodes[k]; if (S && !S.frozen) { const d = (S.x - x) ** 2 + (S.y - y) ** 2; if (d < (S.r + 6) ** 2) return S; } }
@@ -513,20 +517,20 @@
     tip.innerHTML = fam ? `<b>${info.label}（${info.sub}）に向き合うとき</b>「${info.text}」<small>${info.who}</small>`
       : `<b>${info.label}　${info.sub}</b>「${info.text}」<small>${info.who}</small>`;
     const tw = Math.min(mobile ? 230 : 270, W - 24);
-    tip.style.width = tw + 'px';
-    const th = tip.offsetHeight || 90, sy = -scrollP * (mobile ? 0 : 60), rr = (n.r || 10) + 14;
+    tip.style.width = tw * Z + 'px';
+    const th = (tip.offsetHeight / Z) || 90, sy = -scrollP * (mobile ? 0 : 60), rr = (n.r || 10) + 14;
     const cands = [[n.x + rr, n.y - 20], [n.x - rr - tw, n.y - 20], [n.x - tw / 2, n.y + rr + 8], [n.x - tw / 2, n.y - rr - th - 8], [n.x + rr, n.y + 18], [n.x - rr - tw, n.y + 18], [n.x + rr, n.y - th + 10], [n.x - rr - tw, n.y - th + 10]];
     const hit = (x, y) => labelBoxes.some(l => x < l.x + l.w && x + tw > l.x && y < l.y + l.h && y + th > l.y);
-    const fit = (x, y) => x >= 8 && x + tw <= W - 8 && y + sy >= 66 && y + th + sy <= fv.offsetHeight - 8;
+    const fit = (x, y) => x >= 8 && x + tw <= W - 8 && y + sy >= 66 && y + th + sy <= fv.offsetHeight / Z - 8;
     let best = cands.find(([x, y]) => fit(x, y) && !hit(x, y)) || cands.find(([x, y]) => fit(x, y)) || cands[0];
-    tip.style.left = clamp(best[0], 8, W - tw - 8) + 'px'; tip.style.top = Math.max(66, best[1] + sy) + 'px';
+    tip.style.left = clamp(best[0], 8, W - tw - 8) * Z + 'px'; tip.style.top = Math.max(66, best[1] + sy) * Z + 'px';
     tip.classList.add('is-on');
   }
   let downAt = null;
   // 糸や写真をつまんだときだけ、スマホのスクロールを止める
   cv.addEventListener('touchstart', e => {
     if (reduce || !e.touches[0]) return;
-    const r = cv.getBoundingClientRect(), x = e.touches[0].clientX - r.left, y = e.touches[0].clientY - r.top - (-scrollP * (mobile ? 0 : 60));
+    const r = cv.getBoundingClientRect(), x = (e.touches[0].clientX - r.left) / Z, y = (e.touches[0].clientY - r.top) / Z - (-scrollP * (mobile ? 0 : 60));
     if (e.cancelable && pick(x, y, 30)) e.preventDefault();
   }, { passive: false });
   cv.addEventListener('pointerdown', e => {
@@ -716,6 +720,10 @@
       en.target.classList.add('is-in'); io.unobserve(en.target);
     }), { rootMargin: '0px 0px -12% 0px' });
     groups.forEach(g => g.forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (i % 6) * 90 + 'ms'; io.observe(el); }));
+    // ページ内リンクで一気に飛んだとき・スクロールせずに撮るスクリーンショットでも、通り過ぎた要素が消えたまま残らないように
+    let rvLeft = groups.flat();
+    const rvSweep = () => { rvLeft = rvLeft.filter(el => { if (el.classList.contains('is-in')) return false; if (el.getBoundingClientRect().top < innerHeight * .88) { el.classList.add('is-in'); io.unobserve(el); return false; } return true; }); if (!rvLeft.length) removeEventListener('scroll', rvSweep); };
+    addEventListener('scroll', rvSweep, { passive: true }); rvSweep();
   }
 
   // 数字のカウント

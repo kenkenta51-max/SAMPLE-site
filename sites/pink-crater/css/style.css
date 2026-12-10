@@ -573,18 +573,18 @@ br.sp{display:none}
 /* ---------- 大きいモニター（1600px以上）：文字・写真・余白を比例して大きくする ---------- */
 @media (min-width:1600px){
   .fv{max-height:1440px}
-  .wrap,.header,.fv-hint,.fv-card,.fv-scroll{zoom:1.15}
+  .wrap,.header,.fv-hint,.fv-card,.fv-scroll,.moon-clock{zoom:1.15}
   .fv-copy{zoom:1.12}
 }
 @media (min-width:1800px){
-  .wrap,.header,.fv-hint,.fv-card,.fv-scroll{zoom:1.26}
+  .wrap,.header,.fv-hint,.fv-card,.fv-scroll,.moon-clock{zoom:1.26}
   .fv-copy{zoom:1.2}
 }
 @media (min-width:2200px){
-  .wrap,.header,.fv-hint,.fv-card,.fv-scroll{zoom:1.45}
+  .wrap,.header,.fv-hint,.fv-card,.fv-scroll,.moon-clock{zoom:1.45}
   .fv-copy{zoom:1.36}
 }
 @media (min-width:2400px){
-  .wrap,.header,.fv-hint,.fv-card,.fv-scroll{zoom:1.66}
+  .wrap,.header,.fv-hint,.fv-card,.fv-scroll,.moon-clock{zoom:1.66}
   .fv-copy{zoom:1.5}
 }

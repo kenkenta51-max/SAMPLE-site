@@ -561,7 +561,7 @@
   }
   function sizeP() {
     const { W, H } = lvData(); const w = pCv.clientWidth || 300;
-    const s = Math.floor(w / W); const d = Math.min(devicePixelRatio || 1, 2);
+    const s = Math.floor(w / W); const d = Math.min((devicePixelRatio || 1) * (pCv.currentCSSZoom || 1), 3); // 大画面で zoom 拡大されてもにじまないように
     pCv.style.aspectRatio = `${W}/${H}`;
     pCv.width = Math.round(w * d); pCv.height = Math.round(w * H / W * d);
     pc.setTransform(d, 0, 0, d, 0, 0); pc.imageSmoothingEnabled = false; pCv._s = w / W; drawP();

@@ -52,8 +52,9 @@
       const c = this.c, o = this.o, r = { width: c.clientWidth, height: c.clientHeight };
       const W = Math.max(50, Math.round(r.width)), H = Math.max(50, Math.round(r.height));
       const mobile = innerWidth < 760;
-      this.dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.25);
-      c.width = W * this.dpr; c.height = H * this.dpr; this.W = W; this.H = H;
+      // 大きいモニターでは画素数に上限（布の描画を重くしない）
+      this.dpr = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.25, Math.sqrt(4.5e6 / (W * H)));
+      c.width = Math.round(W * this.dpr); c.height = Math.round(H * this.dpr); this.W = W; this.H = H;
       const n = o.labels.length, x0 = W * o.inset, x1 = W * (1 - o.inset);
       const gap = Math.max(4, (x1 - x0) * 0.012);
       const pw = ((x1 - x0) - gap * (n - 1)) / n;

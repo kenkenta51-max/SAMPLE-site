@@ -203,21 +203,31 @@
   const setDock = () => dock.classList.toggle('is-on', !inFvArea && !inReserve);
   new IntersectionObserver(es => es.forEach(e => { inReserve = e.isIntersecting; setDock(); }), { rootMargin: '0px 0px -10% 0px' }).observe($('#reserve'));
   new IntersectionObserver(es => es.forEach(e => { inFvArea = e.isIntersecting; setDock(); }), { rootMargin: '0px 0px -60% 0px' }).observe(fv);
-  let lastY = scrollY;
+  // FVを過ぎて下へ読み進めている間は、ヘッダーを固定から外す（ページ最上部に戻すので、本文や写真の上に重ならない）。
+  // 上へスクロールすると固定で再表示。大きく飛んだとき（ページ内リンク・スクリーンショット）は即座に切り替える。
+  let lastY = scrollY, hideT = 0;
+  const hc = header.classList;
+  const pin = () => { clearTimeout(hideT); if (hc.contains('is-away') || hc.contains('is-hide')) { hc.remove('is-away', 'is-hide'); hc.add('is-pin'); } };
+  const away = now => {
+    if (hc.contains('is-away')) return;
+    hc.remove('is-pin');
+    if (now) { clearTimeout(hideT); hc.remove('is-hide'); hc.add('is-away'); return; }
+    if (hc.contains('is-hide')) return;
+    hc.add('is-hide'); hideT = setTimeout(() => { if (hc.contains('is-hide')) { hc.remove('is-hide'); hc.add('is-away'); } }, 450);
+  };
+  header.addEventListener('animationend', () => hc.remove('is-pin'));
   const onHeader = () => {
     const y = scrollY, d = y - lastY;
-    header.classList.toggle('is-solid', y > 40);
-    if (Math.abs(d) > 4 && !document.body.classList.contains('nav-open') && !header.contains(document.activeElement)) {
-      const hide = d > 0 && y > innerHeight * .9;
-      if (hide !== header.classList.contains('is-hide')) {
-        header.classList.toggle('is-jump', Math.abs(d) > innerHeight * .5);
-        header.classList.toggle('is-hide', hide);
-      }
-    }
     lastY = y;
+    hc.toggle('is-solid', y > 40);
+    if (document.body.classList.contains('nav-open') || header.contains(document.activeElement)) return pin();
+    if (y < innerHeight * .9) { clearTimeout(hideT); hc.remove('is-away', 'is-hide'); return; }
+    if (Math.abs(d) < 4) return;
+    if (d < 0) pin(); else away(d > innerHeight * .5);
   };
   addEventListener('scroll', onHeader, { passive: true });
-  header.addEventListener('focusin', () => header.classList.remove('is-hide'));
+  onHeader(); if (scrollY >= innerHeight * .9) away(true);
+  header.addEventListener('focusin', pin);
   const closeNav = () => { menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'メニューを開く'); document.body.classList.remove('nav-open'); };
   addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
   matchMedia('(min-width:1001px)').addEventListener('change', e => { if (e.matches) closeNav(); });

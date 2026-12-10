@@ -129,8 +129,10 @@
       const w = fv.clientWidth, h = fv.clientHeight;
       if (w === W && Math.abs(h - H) < 2) return false;
       W = w; H = h; small = W < 700;
-      dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.25);
-      R = small ? 58 : clamp(W / 20, 56, 82);
+      // 大きいモニター（1441px〜）は CSS 全体が比例拡大するので、拭き跡の太さも同じ倍率に。キャンバスの画素数は上限を設けて重くしない
+      const zoom = Math.max(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1);
+      dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.25, Math.sqrt(4.2e6 / Math.max(1, W * H)));
+      R = small ? 58 : clamp(W / 20, 56, 82 * zoom);
       fv.style.setProperty('--r', R * 2 + 'px');
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       mask.width = regrow.width = trail.width = Math.ceil(W * MS); mask.height = regrow.height = trail.height = Math.ceil(H * MS);

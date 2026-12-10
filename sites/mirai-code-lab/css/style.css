@@ -1100,18 +1100,21 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
    --z を段階的に上げ、本文ブロックは zoom で文字・写真・余白を比例拡大。
    FV は JS で位置計算をしているので zoom を使わず、寸法を直接拡大する。
    ========================================================= */
-@media (min-width:1600px){:root{--z:1.08}}
-@media (min-width:1760px){:root{--z:1.18}}
-@media (min-width:1900px){:root{--z:1.26}}
-@media (min-width:2100px){:root{--z:1.38}}
-@media (min-width:2300px){:root{--z:1.5}}
-@media (min-width:2500px){:root{--z:1.62}}
+@media (min-width:1600px){:root{--z:1}}
+@media (min-width:1700px){:root{--z:1.08}}
+@media (min-width:1900px){:root{--z:1.2}}
+@media (min-width:2100px){:root{--z:1.32}}
+@media (min-width:2300px){:root{--z:1.45}}
+@media (min-width:2500px){:root{--z:1.6}}
 @media (min-width:2800px){:root{--z:1.76}}
 @media (min-width:1600px){
   :root{--pad:calc(56px * var(--z))}
   .hd{zoom:var(--z);--pad:56px}
-  .sec-in,.ft-in,.shelf-cap,.map-win,.pin,.room-hero-in{zoom:var(--z)}
-  .sec-in,.ft-in,.shelf-cap,.map-win,.room-hero-in{--pad:56px}
+  .sec-in,.ft-in,.shelf-cap,.map-win,.pin,.room-hero-in,.flow-hero-in{zoom:var(--z)}
+  .sec-in,.ft-in,.shelf-cap,.map-win,.room-hero-in,.flow-hero-in{--pad:56px}
+  .flow-hero img{height:calc(800px * var(--z))}
+  .flow-hero{margin-bottom:calc(72px * var(--z))}
+  .flow-hero-in{left:56px;bottom:72px}
   .sec{padding-block:calc(140px * var(--z))}
   .sec.courses{padding-bottom:calc(120px * var(--z))}
   .works.sec{padding-bottom:0}
@@ -1124,7 +1127,7 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
   .map-win,.room-hero-in{left:56px}
 
   /* FV：画面の高さでも上限をかけ、縦にはみ出さないようにする */
-  .fv{--s:min(calc(1px * var(--z)),.125vh)}
+  .fv{--s:min(calc(1px * var(--z)),.135vh)}
   .fv{padding:calc(110 * var(--s)) var(--pad) calc(56 * var(--s))}
   .fv-grid{max-width:calc(1280 * var(--s));gap:calc(56 * var(--s))}
   .ws{padding-top:calc(22 * var(--s))}
