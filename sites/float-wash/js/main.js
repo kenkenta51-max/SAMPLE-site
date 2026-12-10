@@ -66,7 +66,7 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (mobile) base = { d: Math.min(W * .64, H * .34), x: W * .62, y: H * .26 };
     else if (W <= 1100) base = { d: Math.min(H * .5, W * .44), x: W * .74, y: H * .4 };
-    else base = { d: Math.min(H * .7, W * .41), x: W * .71, y: H * .53 };
+    else base = { d: Math.min(H * .68, W * .38), x: W * .735, y: H * .53 };
     porthole.style.setProperty('--pd', base.d + 'px');
     jTop = journey.offsetTop; jLen = Math.max(1, journey.offsetHeight - H);
     buildTargets();
@@ -152,7 +152,7 @@
   })();
 
   function makeParticles() {
-    N = Math.round(clamp(W * H / 2600, 200, 560));
+    N = Math.round(clamp(W * H / 1700, 260, 900));
     parts = [];
     for (let i = 0; i < N; i++) {
       const cloth = Math.random() < .42;

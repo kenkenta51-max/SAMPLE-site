@@ -640,4 +640,6 @@ legend{font-size:14px;margin-bottom:10px;padding:0;color:var(--g)}
   /* フッター：背景は全幅のまま、文字だけ拡大 */
   .footer-copy{grid-template-columns:auto minmax(0,calc(460px * var(--z)));column-gap:calc(80px * var(--z));padding:calc(110px * var(--z)) max(var(--gut),calc(50% - 620px * var(--z))) calc(150px * var(--z))}
   .footer-copy>*{zoom:var(--z)}
+  /* 拡大後に「#きょうのMELTO」が画面右端に触れないよう少しだけ控える */
+  .posts-title{font-size:132px}
 }
