@@ -1029,7 +1029,7 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
 .stack .blk--hat .flag{color:#14603a}
 .stage-btn.stop{background:#d63c3c}
 /* 作品の帯：子どもの上半身からロボットまで。狭い幅ではロボット（右下）を必ず入れる */
-.shelf-main img{object-position:50% 62%}
+.shelf-main img{object-position:50% 85%}
 @media (max-width:900px){.shelf-main img{height:auto;aspect-ratio:3/2;object-position:96% 60%}}
 @media (max-width:640px){.shelf-main img{aspect-ratio:4/3;object-position:97% 70%}}
 
@@ -1079,3 +1079,15 @@ b,strong,dt,th,.col-label,.play-goal,.play-msg{font-weight:700}
 @media (max-width:640px){.month-photos{grid-template-columns:1fr}.month-photos figure:nth-child(n){margin-top:0!important}}
 .month-photos figure:nth-child(3) img{object-position:70% 50%}
 @media (min-width:641px) and (max-width:900px){.month-photos figure:nth-child(3) img{aspect-ratio:16/9;object-position:50% 50%}}
+
+/* 保護者の声：おうちの写真を上に大きく。左は暗く（見出し）、右は明るく（家族の顔） */
+.voice-bg{inset:0 0 auto 0;height:clamp(620px,60vw,920px)}
+.voice-bg img{object-position:50% 30%}
+.voice-bg::after{background:
+  linear-gradient(90deg,rgba(14,22,60,.9) 0%,rgba(14,22,60,.78) 38%,rgba(14,22,60,.25) 66%,rgba(14,22,60,.1) 100%),
+  linear-gradient(180deg,rgba(14,22,60,.35) 0%,rgba(14,22,60,0) 30%,rgba(14,22,60,0) 62%,#14214d 100%)}
+@media (max-width:900px){
+  .voice-bg{height:clamp(520px,120vw,760px)}
+  .voice-bg img{object-position:78% 30%}
+  .voice-bg::after{background:linear-gradient(180deg,rgba(14,22,60,.45) 0%,rgba(14,22,60,.82) 45%,#14214d 100%)}
+}

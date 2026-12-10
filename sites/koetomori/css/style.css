@@ -696,3 +696,32 @@ ul,ol{list-style:none}
 @media (max-width:1020px){ .buy-grid{grid-template-areas:"form" "gift"} .buy-gift{justify-self:center} }
 @media (max-width:760px){ .buy-grid{grid-template-areas:"form" "gift"} .buy-gift{width:100%;transform:rotate(1deg);margin:10px 0 0} }
 @media (max-width:760px){ .buy-bg::after{background:linear-gradient(180deg,rgba(15,20,51,0) 60%,#0f1433 100%)} }
+
+/* ===== v2.3 再採点（89点）の修正 ===== */
+/* 年齢：縦組みの数字を立てる */
+.age-h .tcy{display:inline;text-combine-upright:all}
+/* 夕方：本体を見せる */
+.tl--pm .tl-photo img{object-position:80% 50%}
+/* 箱の色：棚の写真の入れもの */
+.colors-shelf{height:100%}
+.colors-shelf:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+/* FV：スクロールの案内に地を敷く */
+.fv-scroll{padding:6px 14px;border-radius:999px;background:rgba(255,248,234,.92);border:2px solid var(--ink)}
+/* FV：手の写真を全部の幅で見せる */
+.fv-snap{width:clamp(260px,20vw,300px);right:calc(56px + min(46%,680px) - 120px);top:14px}
+@media (max-width:1300px){ .fv-snap{width:230px;right:calc(56px + min(46%,680px) - 100px)} }
+@media (max-width:1100px) and (min-width:761px){
+  .fv-snap{display:block;width:180px;right:calc(40px + 44% - 80px);top:12px}
+}
+@media (max-width:1100px) and (min-width:761px) and (max-aspect-ratio:5/4){
+  .fv-snap{display:block;width:170px;right:30px;top:calc(min(46%,430px) - 70px)}
+}
+@media (max-width:760px){
+  .fv-snap{display:block;width:128px;right:2px;top:192px}
+  .fv-snap::after{inset:6px}
+  .fv-snap span{border-width:3px;box-shadow:3px 3px 0 var(--ink)}
+  /* 棚：横にスクロールする帯 */
+  .colors-shelf{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;border-bottom:4px solid var(--ink)}
+  .colors-hero .colors-shelf img{display:block;height:280px;width:auto;max-width:none;object-fit:cover;border-bottom:0}
+}
+@media (max-width:760px){ .fv-win-label{left:18px;transform:none} }

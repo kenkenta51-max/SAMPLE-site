@@ -884,7 +884,7 @@ br.sp{display:none}
 
 /* キャリア：下半分は白い壁に落ちる窓の影 */
 .career{padding-bottom:0}
-.support-band{background:#e7edf0 url("../assets/img/wall-window.webp") center 30%/cover;padding:clamp(80px,8vw,120px) 0}
+.support-band{background:#e7edf0;padding:clamp(80px,8vw,120px) 0}
 .support-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(236,242,246,0) 0,rgba(236,242,246,.35) 45%,rgba(236,242,246,.82) 58%)}
 .support-band .wrap{z-index:1}
 .steps{margin-bottom:0}
@@ -1015,3 +1015,9 @@ br.sp{display:none}
 .faq-bg{transform:scaleX(-1);object-position:60% 50%}
 .faq::before{background:linear-gradient(90deg,rgba(8,14,30,.3) 0,rgba(8,14,30,.5) 30%,rgba(8,14,30,.86) 52%,rgba(8,14,30,.9) 100%)}
 @media (max-width:760px){.faq::before{background:linear-gradient(180deg,rgba(8,14,30,.35) 0,rgba(8,14,30,.85) 380px,rgba(8,14,30,.9) 100%)}}
+@media (max-width:1100px){.support-band::before{background:linear-gradient(180deg,rgba(240,244,247,.55) 0,rgba(240,244,247,.92) 260px)}}
+@media (min-width:761px) and (max-width:1180px){
+  .fv-stats{flex-wrap:wrap;gap:2px 18px;max-width:calc(46vw - 40px);bottom:22px}
+  .fv-stats span+span::before{display:none}
+  .fv-stats b{font-size:21px}
+}
