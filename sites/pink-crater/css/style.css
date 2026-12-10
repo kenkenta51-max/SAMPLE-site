@@ -459,7 +459,7 @@ br.sp{display:none}
   .fv-moon{right:-3vw}
   .fv-land{background-size:auto 100%;background-position:32% 0;-webkit-mask:linear-gradient(transparent,#000 40px);mask:linear-gradient(transparent,#000 40px)}
   .fv-land::after{background:linear-gradient(rgba(28,13,10,.15),rgba(28,13,10,0))}
-  .fv-sky::after{background:linear-gradient(rgba(28,13,10,.7),rgba(28,13,10,.25) 50%,rgba(28,13,10,0))}
+  .fv-sky::after{background:linear-gradient(90deg,rgba(28,13,10,.55),rgba(28,13,10,.2) 85%),linear-gradient(rgba(28,13,10,.75),rgba(28,13,10,.62) 45%,rgba(28,13,10,.15) 60%,rgba(28,13,10,0))}
   .fv-eyebrow .age-tag{padding-left:0}
   .moon-clock{display:none}
   .fv-hint svg{color:var(--pink)}
