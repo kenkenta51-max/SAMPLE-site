@@ -93,6 +93,21 @@
         t.fillStyle = Math.random() < .55 ? PAL.pink[1] : (Math.random() < .5 ? PAL.pink[2] : PAL.pink[3]);
         const s = rnd(1.5, 3.5); t.fillRect(xx, yy, s, s);
       }
+      if (o.relief) {
+        // 写真の月面に寄せる：奥へ向かう陰影と、小さなクレーターの凹み
+        let top = H, bot = 0;
+        for (let i = 0; i < this.cols; i++) { top = Math.min(top, this.surf[i]); bot = Math.max(bot, this.bnd[i]); }
+        const g = t.createLinearGradient(0, top, 0, bot);
+        g.addColorStop(0, 'rgba(120,40,70,.28)'); g.addColorStop(.35, 'rgba(120,40,70,0)'); g.addColorStop(1, 'rgba(70,20,30,.22)');
+        t.fillStyle = g; t.fillRect(0, top, W, bot - top);
+        for (let n = 0, N = W / 34; n < N; n++) {
+          const xx = Math.random() * W, i = Math.min(this.cols - 1, (xx / cw) | 0);
+          const yy = rnd(this.surf[i] + 10, this.bnd[i] - 4), r = rnd(4, 15), ry = r * rnd(.32, .45);
+          t.beginPath(); t.ellipse(xx, yy, r, ry, 0, 0, Math.PI * 2); t.fillStyle = 'rgba(140,38,78,.34)'; t.fill();
+          t.beginPath(); t.ellipse(xx, yy + ry * .35, r * .8, ry * .6, 0, Math.PI, Math.PI * 2); t.fillStyle = 'rgba(90,22,45,.3)'; t.fill();
+          t.beginPath(); t.ellipse(xx, yy + ry * .15, r * 1.05, ry * 1.05, 0, .15, Math.PI - .15); t.strokeStyle = 'rgba(255,214,228,.45)'; t.lineWidth = 1.2; t.stroke();
+        }
+      }
       t.restore();
       // カカオ層
       path(this.bnd, null); t.fillStyle = o.chocoFill || PAL.choco[0]; t.fill();
@@ -477,6 +492,7 @@
       crust: (W, H) => (W < 700 ? 64 : Math.max(80, H * .11)),
       zig: mobile ? [18, 30, 6, 12] : [24, 44, 8, 16],
       sky: null, // 空は写真（カカオの夜空）。Canvasは透明
+      relief: true,
       ghost: (x, y) => { const fb = fv.getBoundingClientRect(), cb = copy.getBoundingClientRect(); return !(x < cb.right - fb.left + 30 && y < cb.bottom - fb.top + 40); },
       floorK: 1.15,
       maxParts: mobile ? 1100 : 2400, maxStuck: mobile ? 4 : 7,
