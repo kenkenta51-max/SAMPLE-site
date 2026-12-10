@@ -108,7 +108,7 @@
     // トンネル（ドラムの内側）
     const landO = smooth(.66, .74, p);
     show(tunnel, tunO * (1 - smooth(.74, .78, p)));
-    tunnelImg.style.transform = `scale(${1.05 + smooth(.3, .76, p) * .9}) rotate(${p * 40}deg)`;
+    tunnelImg.style.transform = `scale(${1.22 + smooth(.3, .76, p) * .8}) rotate(${(p - .3) * 22}deg)`;
     // 着地（乾燥機の光）
     show(land, landO);
     landImg.style.transform = `scale(${1.18 - smooth(.66, .95, p) * .18})`;
@@ -336,8 +336,10 @@
         if (al <= .01) continue;
         ctx.globalAlpha = al;
         if (q.cloth) {
-          ctx.save(); ctx.translate(x, y); ctx.rotate(q.rot); ctx.fillStyle = q.col;
-          ctx.fillRect(-q.w * s / 2, -q.h * s / 2, q.w * s, q.h * s); ctx.restore();
+          const c = Math.cos(q.rot) * DPR, sn = Math.sin(q.rot) * DPR;
+          ctx.setTransform(c, sn, -sn, c, x * DPR, y * DPR); ctx.fillStyle = q.col;
+          ctx.fillRect(-q.w * s / 2, -q.h * s / 2, q.w * s, q.h * s);
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
         } else {
           const d = q.w * 2.2 * s; ctx.drawImage(bubbleSprite, x - d / 2, y - d / 2, d, d);
         }
