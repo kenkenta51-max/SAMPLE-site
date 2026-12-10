@@ -984,3 +984,34 @@ br.sp{display:none}
 .entry-spool{max-width:none}
 .entry-spool img{aspect-ratio:3/2}
 .entry-spool figcaption{font-size:14px}
+
+/* ===== v3：Codex 再生成画像の反映 ===== */
+/* 人：窓枠の影が落ちる机 */
+.people-bg{height:62%;object-position:50% 50%}
+.people::before{height:62%;background:linear-gradient(180deg,rgba(233,238,241,.5) 0,rgba(233,238,241,.62) 55%,#e9eef1 100%),linear-gradient(90deg,rgba(233,238,241,.55) 0,rgba(233,238,241,0) 45%)}
+/* 1日：宮下と佐伯の読み合わせ（上部にパノラマ） */
+.day{background:#e9eff3}
+.day-bg{left:0;right:0;top:0;width:100%;height:clamp(460px,44vw,660px);object-position:50% 55%}
+.day::before{background:linear-gradient(180deg,rgba(233,239,243,0) 0,rgba(233,239,243,0) calc(clamp(460px,44vw,660px) - 220px),#e9eff3 clamp(460px,44vw,660px)),linear-gradient(90deg,rgba(240,244,247,.5) 0,rgba(240,244,247,0) 38%)}
+.day .sec-hd{min-height:calc(clamp(460px,44vw,660px) - 190px);align-items:flex-start}
+.day .day-switch{align-self:flex-end;background:rgba(246,249,251,.92)}
+/* キャリア下部：藍のクロス装ファイル */
+.support-band{background:#1c2f55 url("../assets/img/file-cloth.webp") left center/cover}
+.support-band::before{background:linear-gradient(90deg,rgba(236,242,246,0) 0,rgba(236,242,246,.2) 38%,rgba(240,244,247,.93) 52%)}
+/* エントリー：採用担当 森田 */
+.entry-spool img{aspect-ratio:4/5;object-position:50% 25%}
+@media (min-width:761px){.entry-spool{max-width:300px}}
+@media (max-width:760px){
+  .day-bg{height:300px;object-position:78% 50%}
+  .day::before{background:linear-gradient(180deg,rgba(233,239,243,0) 0,rgba(233,239,243,0) 200px,#e9eff3 300px)}
+  .day{padding-top:300px}
+  .day .sec-hd{min-height:0}
+  .day .day-switch{align-self:flex-start}
+  .people-bg,.people::before{height:40%}
+  .support-band::before{background:rgba(240,244,247,.88)}
+  .entry-spool{max-width:240px}
+}
+/* 質問：夕方の面接室（窓を見出し側へ） */
+.faq-bg{transform:scaleX(-1);object-position:60% 50%}
+.faq::before{background:linear-gradient(90deg,rgba(8,14,30,.3) 0,rgba(8,14,30,.5) 30%,rgba(8,14,30,.86) 52%,rgba(8,14,30,.9) 100%)}
+@media (max-width:760px){.faq::before{background:linear-gradient(180deg,rgba(8,14,30,.35) 0,rgba(8,14,30,.85) 380px,rgba(8,14,30,.9) 100%)}}

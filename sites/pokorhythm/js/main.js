@@ -122,7 +122,7 @@
   const back = $('#fvBack'), fx = $('#fvFx');
   const bctx = back.getContext('2d'), fctx = fx.getContext('2d');
   const toastEl = $('#fvToast');
-  let W = 0, H = 0, dpr = 1, mobile = false;
+  let W = 0, H = 0, dpr = 1, mobile = false, compact = false;
   const cup = { x: 0, top: 0, w: 0, h: 0, bottom: 0, tilt: 0, y: 0 };
   let mode = 'mokkin', scrollP = 0, tNow = 0, started = 0;
   const sticks = [];
@@ -144,7 +144,7 @@
   function layout() {
     const r = stage.getBoundingClientRect();
     W = Math.round(r.width); H = Math.round(r.height);
-    mobile = W < 640;
+    mobile = W < 640; compact = W <= 1024;
     dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.75);
     [back, fx].forEach(c => { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
     bctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -152,7 +152,8 @@
     cup.x = cupEl.offsetLeft;               // translateX(-50%) なので offsetLeft = 中心
     cup.top = cupEl.offsetTop; cup.bottom = cup.top + cup.h;
     const modes = $('.fv-modes');
-    const topLimit = mobile ? modes.offsetTop + modes.offsetHeight + 96 : Math.max(96, H * .13);
+    const tipEl = $('.fv-tip');
+    const topLimit = mobile ? modes.offsetTop + modes.offsetHeight + 96 : compact ? Math.max(modes.offsetTop + modes.offsetHeight, tipEl ? tipEl.offsetTop + tipEl.offsetHeight : 0) + 56 : Math.max(96, H * .13);
     const avail = Math.max(120, cup.top - topLimit);
     const inner = cup.w * .86, slot = inner / 6;
     const lens = [1, .93, .86, .8, .74, .68];
@@ -344,10 +345,10 @@
     const sr = stage.getBoundingClientRect();
     let minY = header.getBoundingClientRect().bottom - sr.top + hh + 50;
     const lead = $('.fv-lead').getBoundingClientRect();
-    if (mobile) minY = Math.max(minY, $('.fv-modes').getBoundingClientRect().bottom - sr.top + hh + 96);
+    if (compact) minY = Math.max(minY, $('.fv-modes').getBoundingClientRect().bottom - sr.top + hh + (mobile ? 96 : 40));
     y = Math.max(y, minY);
     x = clamp(x, half + 8, W - half - 8);
-    if (!mobile) {
+    if (!compact) {
       const lr = lead.right - sr.left, lt = lead.top - sr.top, lb = lead.bottom - sr.top;
       if (x - half < lr + 10 && y + hh > lt && y - hh < lb) x = lr + 10 + half;
     }
