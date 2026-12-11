@@ -188,8 +188,13 @@
   function measureArch() {
     var W = innerWidth, H = stage.clientHeight || innerHeight, aw, ax, ah, ay;
     if (W < 760) { aw = W * .56; ax = W * .1; ah = Math.min(H * .6, aw * 1.9); ay = H * .2; }
-    else { aw = Math.min(430, W * .3); ah = Math.min(H * .7, aw * 1.75); ax = (W - aw) / 2 - W * .03; ay = (H - ah) * .62; }
+    else { aw = Math.min(400, W * .27); ah = Math.min(H * .64, aw * 1.75); ax = (W - aw) / 2 + W * .03; ay = (H - ah) * .66; }
     arch = { t: ay, l: ax, r: W - ax - aw, b: H - ay - ah, rad: aw / 2, W: W, H: H };
+    // 外観のパーツは、扉が閉じているときの位置を基準に並べる
+    var st = stage.style;
+    st.setProperty('--al', ax.toFixed(1) + 'px'); st.setProperty('--at', ay.toFixed(1) + 'px');
+    st.setProperty('--aw', aw.toFixed(1) + 'px'); st.setProperty('--ah', ah.toFixed(1) + 'px');
+    st.setProperty('--ww', Math.max(0, Math.min(380, ax - 200)).toFixed(1) + 'px');
   }
   var doorBelled = false, lastP = -1;
   function updateDoor() {

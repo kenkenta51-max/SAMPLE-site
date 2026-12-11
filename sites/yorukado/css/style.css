@@ -115,10 +115,9 @@ a{color:inherit}
 .rm .door-stage{position:relative}
 .door-wall{position:absolute;inset:0;
   background:
-    radial-gradient(ellipse 46% 60% at var(--lx,28%) 14%,rgba(242,194,123,.16),transparent 70%),
-    linear-gradient(transparent 76%,rgba(74,49,34,.55) 76.2%,rgba(42,29,21,.9)),
-    repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 92px,rgba(0,0,0,.22) 92px 94px) bottom/100% 24% no-repeat,
-    radial-gradient(ellipse at 50% 40%,#1d1611,#0c0907 75%);
+    radial-gradient(ellipse 40% 55% at calc(var(--al,40vw) + var(--aw,30vw) + 60px) 18%,rgba(242,194,123,.16),transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .03' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 45% 35%,#221a14,#0c0907 78%);
   opacity:calc(1 - var(--p,0) * 1.2)}
 .door-glass{position:absolute;inset:0;overflow:hidden;
   clip-path:inset(var(--t,18vh) var(--r,35vw) var(--b,16vh) var(--l,35vw) round var(--rad,200px) var(--rad,200px) 0 0)}
@@ -134,7 +133,7 @@ a{color:inherit}
 .door-handle{position:absolute;right:16px;top:58%;width:8px;height:58px;border-radius:6px;background:linear-gradient(90deg,#7b5d2c,var(--brass-hi),#7b5d2c);box-shadow:0 4px 10px rgba(0,0,0,.6)}
 
 /* 壁のランプ */
-.wall-lamp{position:absolute;left:calc(var(--l,35vw) - 120px);top:calc(var(--t,18vh) - 20px);width:80px;height:80px;opacity:calc(1 - var(--p,0) * 2.6)}
+.wall-lamp{position:absolute;left:calc(var(--al,40vw) + var(--aw,30vw) + 40px);top:calc(var(--at,18vh) - 6px);width:80px;height:80px;opacity:calc(1 - var(--p,0) * 2.6)}
 .wl-arm{position:absolute;left:0;top:24px;width:46px;height:3px;background:var(--brass);box-shadow:0 1px 0 rgba(0,0,0,.6)}
 .wl-arm::before{content:"";position:absolute;left:-4px;top:-10px;width:8px;height:24px;border-radius:2px;background:#5e4523}
 .wl-shade{position:absolute;left:32px;top:24px;width:36px;height:22px;background:linear-gradient(#2a2320,#140f0c);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sway 5s ease-in-out infinite}
@@ -547,3 +546,136 @@ a{color:inherit}
   .menu-title{font-size:1.65rem;letter-spacing:.12em}
   .menu-head .wall-poster{width:104px}
 }
+
+/* =========================================================
+   扉まわりの外観（夜の店構え）
+   ========================================================= */
+.facade{position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--p,0) * 1.7);
+  --wl:calc(var(--al) - 80px - var(--ww));      /* 窓の左端 */
+  --wt:calc(var(--at) + var(--ah) * .18);       /* 窓の上端 */
+  --wh:calc(var(--ah) * .5);                    /* 窓の高さ */
+  --fl:calc(var(--wl) - 36px);                  /* 店構えの左端 */
+  --fw:calc(var(--ww) + var(--aw) + 152px)}     /* 店構えの幅 */
+.fa-front{position:absolute;left:var(--fl);width:var(--fw);top:calc(var(--at) - 46px);height:calc(var(--ah) + 46px);
+  background:
+    linear-gradient(180deg,rgba(242,194,123,.07),transparent 35%,rgba(0,0,0,.45)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.08 .004' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg,#24170f 0 44px,#120b07 44px 46px,#21150e 46px 90px,#120b07 90px 92px);
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(220,189,128,.18)}
+.fa-awning{position:absolute;left:calc(var(--fl) - 22px);width:calc(var(--fw) + 44px);top:calc(var(--at) - 132px);height:96px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.fa-canvas{position:absolute;left:0;right:0;top:0;height:62px;transform:perspective(380px) rotateX(36deg);transform-origin:50% 100%;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 70%,rgba(242,194,123,.12)),repeating-linear-gradient(90deg,#4b1b1d 0 30px,#241010 30px 60px)}
+.fa-valance{position:absolute;left:0;right:0;top:62px;height:34px;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,46px);
+  background:linear-gradient(#45191b,#331213);color:#ecdcbe;box-shadow:inset 0 1px 0 rgba(255,220,180,.25),inset 0 -1px 0 rgba(0,0,0,.4)}
+.fa-valance::after{content:"";position:absolute;left:0;right:0;top:100%;height:11px;background:radial-gradient(circle at 13px 0,#331213 12px,transparent 12.5px) 0 0/26px 11px repeat-x}
+.fa-valance b{font-weight:700;font-size:15px;letter-spacing:.5em;padding-left:.5em}
+.fa-valance span{font-family:var(--serif);font-size:12px;letter-spacing:.4em;opacity:.8}
+.fa-window{position:absolute;left:var(--wl);width:var(--ww);top:var(--wt);height:var(--wh);overflow:hidden;border:12px solid #2b1c13;border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(220,189,128,.35),0 0 0 1px rgba(0,0,0,.6),0 0 90px rgba(242,170,90,.18)}
+.fw-inside{position:absolute;inset:-12px;background:url(../assets/img/counter.webp) 50% 38%/cover;filter:blur(4px) brightness(.85) saturate(1.1) sepia(.15)}
+.fw-glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 60% 30%,rgba(255,196,120,.35),transparent 70%);mix-blend-mode:screen}
+.fw-letter{position:absolute;left:0;right:0;top:12%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.fw-letter i{font-family:var(--script);font-style:normal;font-size:clamp(34px,3.6vw,56px);line-height:1;
+  background:linear-gradient(180deg,#f5dfa6,#c09146 55%,#8d6428);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
+.fw-letter small{font-family:var(--serif);font-size:11px;letter-spacing:.32em;color:#e8cf95;opacity:.85}
+.fw-curtain{position:absolute;left:0;right:0;bottom:0;height:42%;border-top:3px solid #b08d4f;
+  background:linear-gradient(180deg,rgba(255,236,200,.18),rgba(0,0,0,.18)),repeating-linear-gradient(90deg,rgba(226,196,150,.7) 0 6px,rgba(190,156,110,.66) 6px 12px)}
+.fw-curtain::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 90% at 55% 0,rgba(255,200,130,.45),transparent 70%);mix-blend-mode:soft-light}
+.fw-bars{position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent calc(50% - 3px),#2b1c13 calc(50% - 3px) calc(50% + 3px),transparent calc(50% + 3px)) 0 0/100% 58% no-repeat,
+  linear-gradient(transparent calc(58% - 3px),#2b1c13 calc(58% - 3px) 58%,transparent 58%)}
+.fw-rain{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(circle at 20% 30%,rgba(255,255,255,.5) 0 1px,transparent 1.6px),radial-gradient(circle at 70% 60%,rgba(255,255,255,.4) 0 1.2px,transparent 1.8px),radial-gradient(circle at 45% 80%,rgba(255,255,255,.35) 0 .8px,transparent 1.4px);background-size:38px 46px,53px 61px,29px 35px}
+.fa-sill{position:absolute;left:calc(var(--wl) - 14px);width:calc(var(--ww) + 28px);top:calc(var(--wt) + var(--wh));height:14px;background:linear-gradient(#5a3b28,#2c1d14);box-shadow:0 8px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(242,194,123,.35)}
+.fa-tiles{position:absolute;left:var(--fl);width:calc(var(--ww) + 102px);top:calc(var(--wt) + var(--wh) + 14px);bottom:calc(100% - var(--at) - var(--ah));
+  background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.05) 40%,rgba(0,0,0,.4)),
+    linear-gradient(90deg,rgba(0,0,0,.55) 1.5px,transparent 1.5px) 0 0/22px 22px,linear-gradient(rgba(0,0,0,.55) 1.5px,transparent 1.5px) 0 0/22px 22px,
+    repeating-conic-gradient(#5b2f22 0 25%,#4a2519 0 50%) 0 0/44px 44px}
+.fa-step{position:absolute;left:calc(var(--fl) - 14px);width:calc(var(--fw) + 28px);top:calc(var(--at) + var(--ah));height:12px;background:linear-gradient(#5e5650,#2c2724);box-shadow:0 10px 20px rgba(0,0,0,.7)}
+.fa-plant{position:absolute;left:calc(var(--al) - 102px);top:calc(var(--at) + var(--ah) - 212px);width:96px;height:212px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+.fa-board{position:absolute;left:calc(var(--wl) + 30px);top:calc(var(--at) + var(--ah) - 118px);width:122px;height:168px;transform:rotate(-2deg);transform-origin:50% 100%}
+.fa-board::before,.fa-board::after{content:"";position:absolute;bottom:0;width:5px;height:40px;background:#3e2a1d}
+.fa-board::before{left:10px;transform:rotate(6deg)}.fa-board::after{right:10px;transform:rotate(-6deg)}
+.fb-face{position:absolute;left:0;right:0;top:0;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:radial-gradient(ellipse at 50% 30%,#2b332d,#161b18);border:6px solid #4a3122;box-shadow:0 10px 20px rgba(0,0,0,.6),inset 0 0 20px rgba(0,0,0,.6);
+  font-family:var(--hand);color:rgba(240,232,215,.88);font-size:12px;line-height:1.5;text-align:center}
+.fb-face b{font-weight:600;font-size:13px;color:#f1c98a;border-bottom:1px dashed rgba(240,232,215,.4);margin-bottom:4px}
+.fb-face em{font-style:normal;font-family:var(--serif);font-size:24px;line-height:1}
+.fb-face span{font-size:11px;color:#f0a9a0}
+.fa-street{position:absolute;left:0;right:0;top:calc(var(--at) + var(--ah) + 12px);bottom:0;
+  background:
+    radial-gradient(ellipse calc(var(--ww) * .45) 140px at calc(var(--wl) + var(--ww) / 2) 0,rgba(242,170,90,.26),transparent 70%),
+    radial-gradient(ellipse calc(var(--aw) * .38) 170px at calc(var(--al) + var(--aw) / 2) 0,rgba(242,170,90,.3),transparent 70%),
+    repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 6px),
+    linear-gradient(#100d0b,#070605)}
+.fa-rain{position:absolute;inset:0;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke='%23e9dfcf' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M20 10l-3 26M70 120l-3 26M130 40l-3 26M190 150l-3 26M100 200l-3 26M220 70l-3 26M40 170l-3 22M160 100l-3 22'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg stroke='%23e9dfcf' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M30 20l-2 16M90 90l-2 16M150 40l-2 16M60 140l-2 16M120 160l-2 16'/%3E%3C/g%3E%3C/svg%3E");
+  animation:rain .7s linear infinite}
+@keyframes rain{to{background-position:-24px 240px,-14px 180px}}
+@media (min-width:761px){.door-foot{display:none}}
+@media (max-width:760px){
+  .fa-window,.fa-sill,.fa-tiles,.fa-plant,.fa-board{display:none}
+  .fa-front{left:calc(var(--al) - 26px);width:calc(var(--aw) + 52px)}
+  .fa-awning{left:calc(var(--al) - 40px);width:calc(var(--aw) + 80px);top:calc(var(--at) - 118px)}
+  .fa-valance b{font-size:12px;letter-spacing:.3em}.fa-valance span{display:none}
+  .fa-step{left:calc(var(--al) - 36px);width:calc(var(--aw) + 72px)}
+  .wall-lamp{display:none}
+}
+.rm .fa-rain{animation:none}
+
+/* =========================================================
+   店内の「部屋」：章ごとに壁・床・椅子の素材を変える
+   黒一色ではなく、同じ店の別の場所にいるように
+   ========================================================= */
+.intro,.cup,.menu,.sweets,.record,.info{isolation:isolate}
+.intro::after,.cup::after,.menu::after,.sweets::after,.record::after,.info::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;pointer-events:none;
+  background:var(--room);-webkit-mask:linear-gradient(transparent,#000 140px,#000 calc(100% - 140px),transparent);mask:linear-gradient(transparent,#000 140px,#000 calc(100% - 140px),transparent)}
+.menu,.sweets,.record,.info{background:var(--ink)}
+
+/* 壱：腰板の張られた壁（縦張りの胡桃材と、ランプの光だまり） */
+.intro{--room:
+  radial-gradient(ellipse 34% 40% at 78% 30%,rgba(242,194,123,.13),transparent 70%),
+  radial-gradient(ellipse 30% 30% at 12% 70%,rgba(242,194,123,.06),transparent 70%),
+  linear-gradient(90deg,rgba(13,10,8,.55),rgba(13,10,8,.15) 50%,rgba(13,10,8,.55)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .004' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.27 0 0 0 0 0.17 0 0 0 0.32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"),
+  repeating-linear-gradient(90deg,#1b120c 0 118px,#0e0907 118px 121px,#1a110b 121px 236px,#0e0907 236px 239px)}
+
+/* 参：深い臙脂のベルベット（喫茶店のソファ） */
+.cup{--room:
+  radial-gradient(ellipse 45% 55% at 28% 45%,rgba(140,36,42,.30),transparent 70%),
+  radial-gradient(ellipse 40% 50% at 82% 70%,rgba(110,26,32,.20),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.12 0 0 0 0 0.14 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"),
+  linear-gradient(#170b0b,#1d0c0d 50%,#140a09)}
+
+/* 肆：ダマスク柄の壁紙（ポスターのテーブルクロスと同じ系統） */
+.menu{--room:
+  radial-gradient(ellipse 60% 40% at 50% 0,rgba(242,194,123,.13),transparent 70%),
+  radial-gradient(ellipse at 50% 60%,transparent 40%,rgba(10,7,5,.7)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160'%3E%3Cg fill='%23c9a45e' fill-opacity='.07'%3E%3Cpath transform='translate%2860 80%29' d='M0-46C10-30 18-22 30-20C20-12 12-4 10 10C16 18 22 30 14 44C8 34 4 30 0 30C-4 30-8 34-14 44C-22 30-16 18-10 10C-12-4-20-12-30-20C-18-22-10-30 0-46Z'/%3E%3Ccircle cx='60' cy='78' r='4'/%3E%3Cpath transform='translate%280 0%29' d='M0-46C10-30 18-22 30-20C20-12 12-4 10 10C16 18 22 30 14 44C8 34 4 30 0 30C-4 30-8 34-14 44C-22 30-16 18-10 10C-12-4-20-12-30-20C-18-22-10-30 0-46Z'/%3E%3Ccircle cx='0' cy='-2' r='4'/%3E%3Cpath transform='translate%28120 0%29' d='M0-46C10-30 18-22 30-20C20-12 12-4 10 10C16 18 22 30 14 44C8 34 4 30 0 30C-4 30-8 34-14 44C-22 30-16 18-10 10C-12-4-20-12-30-20C-18-22-10-30 0-46Z'/%3E%3Ccircle cx='120' cy='-2' r='4'/%3E%3Cpath transform='translate%280 160%29' d='M0-46C10-30 18-22 30-20C20-12 12-4 10 10C16 18 22 30 14 44C8 34 4 30 0 30C-4 30-8 34-14 44C-22 30-16 18-10 10C-12-4-20-12-30-20C-18-22-10-30 0-46Z'/%3E%3Ccircle cx='0' cy='158' r='4'/%3E%3Cpath transform='translate%28120 160%29' d='M0-46C10-30 18-22 30-20C20-12 12-4 10 10C16 18 22 30 14 44C8 34 4 30 0 30C-4 30-8 34-14 44C-22 30-16 18-10 10C-12-4-20-12-30-20C-18-22-10-30 0-46Z'/%3E%3Ccircle cx='120' cy='158' r='4'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c9a45e' stroke-opacity='.05'%3E%3Cpath d='M60 30v-30M60 130v30M30 80H0M90 80h30'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 160px,
+  linear-gradient(#1c1510,#18120e)}
+
+/* 伍：胡桃のテーブル天板（横木目）に、カラメル色の灯り */
+.sweets{--room:
+  radial-gradient(ellipse 50% 50% at 30% 50%,rgba(176,98,36,.22),transparent 70%),
+  linear-gradient(180deg,rgba(13,10,8,.6),rgba(13,10,8,.2) 40%,rgba(13,10,8,.55)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .07' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.29 0 0 0 0 0.18 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"),
+  linear-gradient(#21160f,#1a110c)}
+
+/* 陸：深緑の革張りのボックス席（ボタン留め） */
+.record{--room:
+  radial-gradient(ellipse 45% 55% at 25% 50%,rgba(242,194,123,.12),transparent 70%),
+  radial-gradient(ellipse at 50% 50%,transparent 35%,rgba(6,8,7,.75)),
+  radial-gradient(circle,rgba(0,0,0,.55) 0 2px,rgba(255,240,210,.05) 3px,transparent 5px) 0 0/64px 64px,
+  radial-gradient(circle,rgba(0,0,0,.55) 0 2px,rgba(255,240,210,.05) 3px,transparent 5px) 32px 32px/64px 64px,
+  linear-gradient(45deg,transparent 49.4%,rgba(0,0,0,.25) 50%,transparent 50.6%) 0 0/64px 64px,
+  linear-gradient(-45deg,transparent 49.4%,rgba(0,0,0,.25) 50%,transparent 50.6%) 0 0/64px 64px,
+  linear-gradient(#142019,#101912 50%,#0d140f)}
+
+/* 漆：ふたたび外へ。雨上がりの漆喰の壁 */
+.info{--room:
+  radial-gradient(ellipse 40% 45% at 50% 20%,rgba(242,194,123,.12),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke='%23e9dfcf' stroke-opacity='.2' stroke-width='1'%3E%3Cpath d='M20 10l-3 26M70 120l-3 26M130 40l-3 26M190 150l-3 26M100 200l-3 26M220 70l-3 26M40 170l-3 22M160 100l-3 22'/%3E%3C/g%3E%3C/svg%3E"),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .03' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.34 0 0 0 0 0.22 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"),
+  linear-gradient(#1a140f,#0c0907)}
+.info::after{animation:rain .9s linear infinite}
+.rm .info::after{animation:none}
