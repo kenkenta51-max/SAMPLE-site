@@ -22,10 +22,10 @@
   --ease:cubic-bezier(.22,.7,.18,1);
   --sec:clamp(110px,12vw,180px);   /* 章の上下余白 */
   --gut:clamp(20px,6vw,96px);      /* 左右余白 */
-  --wide:1200px;
+  --wide:clamp(1200px,84vw,1640px); /* 本文の最大幅：大きなモニターでは広げる */
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px;font-size:clamp(16px,calc(.5vw + 9.6px),20px)}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--mincho);font-weight:400;line-height:1.9;letter-spacing:.06em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img,video,svg{display:block;max-width:100%}
 img{height:auto}
@@ -203,7 +203,7 @@ a{color:inherit}
 .roast-lab{position:relative;padding:var(--sec) var(--gut);overflow:hidden}
 .roast-lab-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;filter:blur(3px) saturate(.8)}
 .roast-lab::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,transparent,var(--ink) 75%);z-index:0}
-.roast-lab-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+.roast-lab-inner{position:relative;z-index:1;max-width:var(--wide);margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
 .roast-beans{position:relative;border-radius:50% 50% 4px 4px/30% 30% 4px 4px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(220,189,128,.25)}
 .roast-beans img{width:100%;height:100%;object-fit:cover;transition:filter .25s linear}
 .roast-temp{position:absolute;right:16px;bottom:14px;font-family:var(--serif);font-size:2.4rem;font-style:italic;color:var(--paper);text-shadow:0 2px 14px rgba(0,0,0,.8)}
@@ -256,7 +256,7 @@ a{color:inherit}
 .menu-head .chapter-mark{grid-column:1/-1}
 .menu-title{margin:0;font-weight:500;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.55;letter-spacing:.18em}
 .menu-lead{margin:0;grid-column:3;font-family:var(--goth);font-size:.85rem;line-height:2.1;color:var(--paper-dim);letter-spacing:.1em}
-.menu-board{max-width:var(--wide);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);align-items:start}
+.menu-board{max-width:var(--wide);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,24vw,440px);gap:clamp(24px,4vw,56px);align-items:start}
 .menu-card{position:relative;padding:clamp(30px,5vw,64px) clamp(22px,5vw,70px);background:var(--paper);color:#2a1d15;transform:rotate(-.5deg);box-shadow:0 2px 0 #d9ccb2,0 40px 80px rgba(0,0,0,.55);
   background-image:radial-gradient(rgba(120,90,50,.07) 1px,transparent 1.2px),linear-gradient(180deg,rgba(255,255,255,.35),transparent 40%);background-size:5px 5px,100% 100%;
   columns:2;column-gap:clamp(30px,5vw,70px)}
@@ -333,7 +333,7 @@ a{color:inherit}
    伍 甘いもの — プリンを主役に、ガラスケースの中で
    ========================================================= */
 .sweets{position:relative;padding:var(--sec) var(--gut);overflow:hidden;background:radial-gradient(ellipse 55% 50% at 30% 55%,rgba(138,69,19,.18),transparent 70%),linear-gradient(var(--soot),var(--ink) 35%)}
-.sweets-grid{position:relative;max-width:var(--wide);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(28px,4vw,64px) clamp(36px,5vw,84px)}
+.sweets-grid{position:relative;max-width:var(--wide);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(28px,4vw,64px) clamp(36px,5vw,84px)}
 .showcase-sheen{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent calc(var(--sx,30%) - 12%),rgba(255,245,230,.06) var(--sx,30%),transparent calc(var(--sx,30%) + 6%))}
 .feat{grid-row:1/3;margin:0;position:relative;align-self:start}
 .feat-img{display:block;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:2px;position:relative;box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 0 1px rgba(220,189,128,.22)}
@@ -354,7 +354,7 @@ a{color:inherit}
 .sweets-title .v:last-child{padding-top:2.2em}
 .sweets-lead{margin:0;align-self:end;font-size:.98rem;line-height:2.3;color:#d8cbb3}
 .sweets-side{display:grid;gap:clamp(18px,2vw,26px);align-content:end}
-.side-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:20px;align-items:center;padding-top:clamp(18px,2vw,26px);border-top:1px solid rgba(220,189,128,.2)}
+.side-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:center;padding-top:clamp(18px,2vw,26px);border-top:1px solid rgba(220,189,128,.2)}
 .side-img{aspect-ratio:1/1;overflow:hidden;border-radius:2px}
 .side-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.5);transition:transform 1.4s var(--ease)}
 .side-card:hover .side-img img{transform:scale(1.58)}
@@ -415,9 +415,9 @@ a{color:inherit}
    漆 お店の場所（マッチ箱）
    ========================================================= */
 .info{position:relative;padding:var(--sec) var(--gut);overflow:hidden;background:linear-gradient(var(--ink),#0a0806)}
-.info>.chapter-mark{max-width:960px;margin:0 auto}
-.info-title{max-width:960px;margin:22px auto 50px;font-weight:500;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.6;letter-spacing:.16em}
-.matchbox{position:relative;max-width:960px;margin:0 auto}
+.info>.chapter-mark{max-width:min(var(--wide),1180px);margin:0 auto}
+.info-title{max-width:min(var(--wide),1180px);margin:22px auto 50px;font-weight:500;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.6;letter-spacing:.16em}
+.matchbox{position:relative;max-width:min(var(--wide),1180px);margin:0 auto}
 .mb-drawer{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;padding:clamp(26px,4vw,46px);padding-left:clamp(70px,8vw,96px);background:#e8dcc4;color:#2a1d15;border-radius:4px;box-shadow:inset 0 0 0 10px #d8c8a8,inset 0 0 0 11px rgba(42,29,21,.25),0 30px 60px rgba(0,0,0,.6);
   background-image:repeating-linear-gradient(90deg,rgba(120,90,50,.05) 0 2px,transparent 2px 9px)}
 .mb-info{margin:0;display:grid;gap:12px}
@@ -446,7 +446,7 @@ a{color:inherit}
 .matchbox.is-open .mb-pull{opacity:0}
 @keyframes nudge{50%{transform:translateX(6px)}}
 .mb-sleeve:hover .mb-face{border-color:var(--brass-hi)}
-.info-live{max-width:960px;margin:64px auto 0;text-align:center;font-size:.95rem;letter-spacing:.2em;color:var(--lamp)}
+.info-live{max-width:min(var(--wide),1180px);margin:64px auto 0;text-align:center;font-size:.95rem;letter-spacing:.2em;color:var(--lamp)}
 
 /* =========================================================
    閉店
