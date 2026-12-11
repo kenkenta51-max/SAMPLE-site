@@ -777,3 +777,4 @@ a{color:inherit}
   .menu-photo{order:3;aspect-ratio:3/2}
   .menu-head .menu-lead{order:4}
 }
+.menu{z-index:5} /* 伝票（画面固定）を後続の章より手前に */
