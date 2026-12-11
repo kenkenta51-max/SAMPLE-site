@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 構成: 赤いカーテン → 全画面の写真に縦書きの詩 → 奥行きの旅（地方の一軒が遠くへ届くまで）→ 全幅パネルの Before/After → AI×デザイン → 実績 → 自己紹介 → 料金 → 山を登る制作フロー → 相談 */
+/* 構成: カーテン → FV（各地の写真が集まり、PCの画面に仕立てられる）→ 詩 → 旅（店が星になり星座になる）→ dress up → AI → 実績 → ABOUT → 料金 → 流れ → 相談 */
 :root{
   --bg:#f4f3ef; --ink:#10161d; --sub:#6b7177; --line:#d4d4ce; --green:#10161d; --mist:#f4f3ef; --night:#0b121b;
   --di:"Bodoni Moda","Didot","Shippori Mincho",serif;
@@ -63,7 +63,7 @@ h2{font-family:var(--min);font-weight:500;font-size:clamp(23px,2.8vw,40px);lette
 .poem p:nth-child(even){margin-top:clamp(40px,9vh,110px)}
 .poem svg{width:54px;height:32px;opacity:0;align-self:flex-end;margin-bottom:8vh}
 
-/* ---------- 奥行きの旅 ---------- */
+/* ---------- 旅 ---------- */
 .journey{height:520vh;position:relative;padding:0;background:var(--bg)}
 .jstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .jhead{position:absolute;left:var(--g);top:clamp(86px,13vh,130px);z-index:3}
@@ -72,24 +72,11 @@ h2{font-family:var(--min);font-weight:500;font-size:clamp(23px,2.8vw,40px);lette
 .km small{font-size:.2em;letter-spacing:.2em;margin-left:.3em}
 .km em{font-style:normal;font-size:.5em;align-self:center}
 .scene{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 46%}
-.it{position:absolute;left:50%;top:46%;width:clamp(230px,30vw,470px);margin:0;transform-style:flat;opacity:0;will-change:transform,opacity}
-.it img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;box-shadow:0 30px 60px rgba(40,30,20,.25)}
-.it figcaption{margin-top:12px;font-family:var(--min);font-size:15px;letter-spacing:.2em}
-.it figcaption small{font-family:var(--go);font-size:11.5px;color:var(--sub);margin-left:12px;letter-spacing:.06em}
-.mock{position:absolute;left:50%;top:46%;width:min(58vw,calc((100svh - 280px)*1.5));aspect-ratio:1.5;border-radius:10px;overflow:hidden;container-type:size;background:#0d1512;box-shadow:0 40px 90px rgba(40,30,20,.4);display:flex;flex-direction:column;color:#fff;opacity:0}
 .bar{flex:none;height:34px;background:#e9e5dc;display:flex;align-items:center;gap:6px;padding:0 14px}
 .bar i{width:9px;height:9px;border-radius:50%;background:#c9c2b4}
 .bar span{margin-left:14px;flex:1;max-width:340px;background:#fff;border-radius:99px;font:11px/20px var(--en);letter-spacing:.08em;color:#6a746f;padding:0 14px}
 .view{position:relative;flex:1;min-height:0}
 .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ui{position:absolute;inset:0;background:linear-gradient(rgba(14,26,34,.42),rgba(14,26,34,0) 26%),linear-gradient(270deg,rgba(10,22,16,.6),rgba(10,22,16,0) 46%);font-size:1.25cqw}
-.ui header{display:flex;justify-content:space-between;align-items:center;padding:2.2em 3em}
-.ui header b{font-family:var(--min);font-weight:500;font-size:1.5em;letter-spacing:.24em}
-.ui header nav{display:flex;gap:2.4em;align-items:center;letter-spacing:.14em}
-.ui header em{font-style:normal;border:1px solid #fff;padding:.5em 1.4em}
-.ui .vh{position:absolute;right:8%;top:21%;writing-mode:vertical-rl;font-family:var(--min);font-size:3.5em;letter-spacing:.3em;line-height:1.9;text-shadow:0 2px 20px rgba(0,0,0,.4)}
-.ui .foot{position:absolute;left:3em;right:3em;bottom:2.4em;display:flex;justify-content:space-between;align-items:flex-end;letter-spacing:.12em}
-.ui .foot a{background:#fff;color:var(--ink);padding:1em 2.6em;letter-spacing:.2em}
 .arrive{position:absolute;left:0;right:0;bottom:clamp(30px,7vh,70px);text-align:center;font-family:var(--min);font-size:clamp(15px,1.6vw,22px);letter-spacing:.24em;opacity:0;z-index:4}
 
 /* ---------- page ---------- */
@@ -290,8 +277,6 @@ h2{font-size:clamp(24px,3vw,44px);letter-spacing:.12em}
 .poem{padding-bottom:14vh}
 .km{color:var(--ink)}
 .km span:last-child,.km em{opacity:.28}
-.it img{border-radius:0;box-shadow:0 30px 70px rgba(12,20,32,.22)}
-.mock{box-shadow:0 40px 90px rgba(12,20,32,.35)}
 .bar{background:#e8e8e4}.bar i{background:#c4c6c4}
 .pn::after{background:linear-gradient(90deg,rgba(7,12,20,.74),rgba(7,12,20,.2) 60%,rgba(7,12,20,.42))}
 .pn dt{color:#c5ccd3}
@@ -326,19 +311,63 @@ h2{font-size:clamp(24px,3vw,44px);letter-spacing:.12em}
 footer{background:#070c14;color:#8f98a2}
 
 /* 旅の終点：いろいろな店のサイトが並ぶモックアップ */
-.fin{position:absolute;left:50%;top:46%;width:min(78vw,calc((100svh - 250px)*1.95));aspect-ratio:1.95;opacity:0;will-change:transform,opacity}
-.fin .mock{left:20%;top:3%;width:56%;opacity:1;transform:none}
-.fin .ph2{position:absolute;width:12.5%;aspect-ratio:9/18.2;border:5px solid #0b0e0d;border-radius:16px;overflow:hidden;background:#0b0e0d;box-shadow:0 24px 60px rgba(12,20,32,.4);container-type:inline-size}
-.fin .fa{left:70%;top:25%}
-.fin .fc{left:85.5%;top:11%}
-.fin .tab{left:0;top:24%;width:25%;aspect-ratio:3/4;border-radius:14px}
-.s4{position:relative;color:#fff;justify-content:flex-end;padding:0 0 7%;font-size:3.6cqw}
-.s4 img{position:absolute;inset:0;height:100%}
-.s4::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,14,22,.45),rgba(8,14,22,0) 30%,rgba(8,14,22,.1) 55%,rgba(8,14,22,.82))}
-.s4 b,.s4 h4,.s4 .cta{position:relative;z-index:1}
-.s4 b{position:absolute;left:7%;top:6%;font-family:var(--min);font-weight:500;letter-spacing:.22em}
-.s4 h4{margin:0 7%;font-family:var(--min);font-weight:500;font-size:2em;letter-spacing:.16em;line-height:1.6}
-.s4 .cta{margin:1.2em 7% 0;background:#fff;color:#10161d}
+
+/* ---------- FV：各地の写真が集まり、PCの画面に仕立てられる ---------- */
+.copy h1{right:clamp(26px,5vw,90px);font-size:clamp(26px,3vw,46px);letter-spacing:.26em}
+.fvx{position:absolute;inset:0;pointer-events:none;will-change:transform,opacity}
+.fp{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--r);opacity:0;transform:translate3d(var(--fx),var(--fy),0) scale(1.5) rotate(calc(var(--rot)*3));filter:blur(var(--b,0px))}
+.fp div{width:100%;height:100%;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);animation:bob var(--d,9s) ease-in-out infinite alternate}
+.fp img{width:100%;height:100%;object-fit:cover;display:block}
+.go .fp{opacity:var(--o,1);transform:rotate(var(--rot));transition:transform 1.5s cubic-bezier(.2,.8,.2,1) var(--t),opacity .9s var(--t)}
+@keyframes bob{from{transform:translate3d(0,-7px,0)}to{transform:translate3d(0,7px,0)}}
+.lap{position:absolute;left:44%;top:50%;z-index:2;width:min(54vw,calc((100svh - 250px)*1.6));transform:translate(-50%,-52%) scale(.94);opacity:0;filter:drop-shadow(0 50px 70px rgba(0,0,0,.6));transition:opacity 1s .5s,transform 1.6s cubic-bezier(.2,.8,.2,1) .5s}
+.go .lap{opacity:1;transform:translate(-50%,-52%)}
+.lap .sc{background:#0c0c0d;border:1px solid #3a3d42;border-radius:14px 14px 0 0;padding:1.5% 1.5% 1.8%}
+.lap .lv{position:relative;aspect-ratio:16/10.5;overflow:hidden;background:#f4f3ef;border-radius:3px;display:flex;flex-direction:column}
+.lap .bar{height:24px;padding:0 10px}.lap .bar i{width:7px;height:7px}.lap .bar span{font-size:10px;line-height:15px}
+.lap .ls{position:relative;flex:1;min-height:0}
+.lap .ls>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity 1.1s}
+.lap .ls>img.on{opacity:1}
+.tiles{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:1.3fr 1fr;gap:5px;padding:5px;background:#f4f3ef;transition:opacity .9s 3.1s,visibility 0s 4s}
+.tiles i{background:#e3e2dc;position:relative;overflow:hidden}
+.tiles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .7s var(--t),transform 1.4s var(--t)}
+.tiles::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--ink);transition:width 2.2s .9s}
+.go .tiles{opacity:0;visibility:hidden}.go .tiles img{opacity:1;transform:none}.go .tiles::after{width:100%}
+.lap .bs{height:13px;margin:0 -8%;background:linear-gradient(#d9dbde,#8e9297);border-radius:0 0 16px 16px;position:relative}
+.lap .bs::after{content:"";position:absolute;left:50%;top:0;width:15%;height:5px;transform:translateX(-50%);background:#777b80;border-radius:0 0 8px 8px}
+.cats{position:absolute;left:44%;bottom:clamp(30px,6vh,58px);transform:translateX(-50%);display:flex;gap:28px;font-family:var(--en);font-size:11px;letter-spacing:.28em;opacity:0;transition:opacity 1s 3.2s;z-index:2}
+.go .cats{opacity:1}
+.cats span{opacity:.45;padding-bottom:6px;border-bottom:1px solid transparent;transition:opacity .6s,border-color .6s}
+.cats .on{opacity:1;border-color:#fff}
+
+/* ---------- 旅：店が星になり、ひとつの星座になる ---------- */
+.journey{height:500vh;background:var(--night);color:#fff}
+.jstage{background:#070c14 url(img/stars.jpg) center bottom/cover}
+.jstage::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,10,18,.45),rgba(6,10,18,.05) 45%,rgba(6,10,18,.3))}
+.journey h2,.journey .en{color:#fff}
+.km{right:auto;display:block;color:#fff;font-size:clamp(54px,7.4vw,118px);z-index:3;line-height:1}
+.km small{font-family:var(--en);font-size:13px;letter-spacing:.3em;margin-left:14px;opacity:.8}
+.cn{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.cn polyline,.cn line{fill:none;stroke:#fff;stroke-width:1}
+.star{position:absolute;left:0;top:0;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;opacity:.35;z-index:3;transition:opacity .5s,box-shadow .5s,width .5s,height .5s,margin .5s}
+.star.lit{opacity:1}
+.star.on{width:10px;height:10px;margin:-5px;box-shadow:0 0 0 5px rgba(255,255,255,.14),0 0 22px 5px rgba(255,255,255,.7)}
+.sl{position:absolute;left:0;top:0;z-index:3;font-size:11px;letter-spacing:.2em;white-space:nowrap;opacity:.4;transition:opacity .5s}
+.sl b{font-family:var(--di);font-style:italic;font-weight:400;font-size:13px;margin-right:8px;letter-spacing:.1em}
+.sl span{opacity:0;transition:opacity .5s}.sl.lit,.sl.lit span{opacity:1}
+.th{--th:clamp(46px,5.2vw,78px);position:absolute;left:0;top:0;width:var(--th);height:var(--th);margin:calc(var(--th)/-2);border-radius:50%;overflow:hidden;border:1px solid rgba(255,255,255,.8);box-shadow:0 0 30px rgba(255,255,255,.35);z-index:4;opacity:0}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.feat{position:absolute;left:62vw;top:50%;translate:0 -50%;width:min(28vw,calc((100svh - 330px)*.85));z-index:4}
+.feat figure{position:absolute;inset:0 0 auto 0;margin:0;opacity:0;will-change:opacity,transform}
+.feat figure:first-child{position:relative}
+.feat .no{font-family:var(--di);font-style:italic;font-size:15px;letter-spacing:.14em;margin-bottom:14px;display:flex;gap:14px;align-items:center}
+.feat .no::after{content:"";flex:1;height:1px;background:#fff;opacity:.4}
+.feat img{width:100%;aspect-ratio:4/4.7;object-fit:cover;display:block;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.feat h3{font-family:var(--min);font-weight:500;font-size:clamp(18px,1.7vw,24px);letter-spacing:.16em;margin-top:18px}
+.feat figcaption p{font-size:12px;letter-spacing:.16em;opacity:.75;margin-top:6px}
+.jfin{position:absolute;left:0;right:0;top:70%;text-align:center;opacity:0;z-index:4;padding:0 var(--g)}
+.jfin h3{font-family:var(--min);font-weight:500;font-size:clamp(17px,2.1vw,30px);letter-spacing:.2em;line-height:1.9}
+.jfin p{font-family:var(--en);font-size:12px;letter-spacing:.3em;opacity:.8;margin-top:14px}
 
 @media(max-width:1000px){
   .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -349,22 +378,18 @@ footer{background:#070c14;color:#8f98a2}
   .ph{max-width:320px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .demos{grid-template-columns:1fr}
-  .ui header nav span{display:none}
-  .ui{font-size:2.3cqw}
-  .ui .vh{font-size:1.9em;top:19%;line-height:1.7}
-  .ui .foot span{display:none}
-  .mock{width:88vw}
-  .fin{width:94vw;aspect-ratio:1.18}
-  .fin .mock{left:0;top:0;width:86%}
-  .fin .tab{display:none}
-  .fin .ph2{width:23%;border-width:3px;border-radius:10px}
-  .fin .fa{left:52%;top:40%}
-  .fin .fc{left:77%;top:27%}
-  .it{width:60vw}
   .pn{grid-template-columns:1fr;padding-bottom:40px}
   .pn .ph2{position:absolute;right:20px;top:84px;width:34vw;z-index:7}
   .pn dl{font-size:12.5px}
   .copy h1{right:12vw}
+  .copy h1{right:15vw;top:70%;font-size:24px}
+  .lap{left:50%;top:31%;width:88vw}.lap .sc{border-radius:9px 9px 0 0}.lap .bs{height:8px}.lap .bar{height:16px}.lap .bar span{font-size:8px;line-height:11px}
+  .cats{left:50%;bottom:auto;top:calc(31% + 33vw);gap:20px;font-size:10px}
+  .fp:nth-child(1){--x:-8%!important;--y:53%!important;--w:40vw!important}.fp:nth-child(2){--x:-10%!important;--y:73%!important;--w:28vw!important}.fp:nth-child(3){--x:30%!important;--y:62%!important;--w:32vw!important}
+  .fp:nth-child(4){--x:58%!important;--y:3%!important;--w:36vw!important}.fp:nth-child(5),.fp:nth-child(7){display:none}.fp:nth-child(6){--x:20%!important;--y:75%!important;--w:34vw!important}
+  .feat{left:50%;top:44%;translate:-50% 0;width:min(64vw,calc((56svh - 190px)*1.33))}.feat img{aspect-ratio:4/3}
+  .sl span{display:none}
+  .jfin{top:66%}
   .nav{font-size:13px}.nav .logo{font-size:19px}
   .swipe{display:block}
   .climbwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -389,9 +414,11 @@ footer{background:#070c14;color:#8f98a2}
   .scroll,.hiker,.curtain,.glyph,.mist,#ridge{display:none}
   .poem{position:static;display:block;background:#17130f;padding:60px var(--g)}.poem p{writing-mode:horizontal-tb;opacity:1;margin:0 0 10px!important;white-space:normal}.poem svg{display:none}
   .stage{height:auto}.lay:first-of-type,.copy{position:relative;height:100svh}.lay+.lay,.dim{display:none}
-  .journey{height:auto;padding:90px var(--g)}.jstage{position:static;height:auto;overflow:visible}.jhead{position:static;margin-bottom:40px}.km,.arrive{display:none}
-  .scene{position:static;perspective:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:30px}
-  .it{position:static;opacity:1!important;transform:none!important;width:auto}.fin{position:relative;left:auto;top:auto;opacity:1!important;transform:none!important;width:auto;grid-column:1/-1;max-width:900px}
+    .fp,.lap,.cats{transition:none!important}.fp div{animation:none}.tiles{display:none}.fvx{inset:0 0 auto 0;height:100svh}
+  .journey{height:auto}.jstage{position:relative;height:auto;overflow:visible;padding:90px var(--g)}.jhead{position:static;margin-bottom:40px}
+  .cn,.star,.sl,.th,.km,.jfin{display:none}
+  .feat{position:static;translate:none;width:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:30px}
+  .feat figure{position:static!important;opacity:1!important;transform:none!important}
   .pn{position:relative}
   .en{letter-spacing:.42em!important;opacity:1!important}
   .rise{opacity:1;transform:none;transition:none}
@@ -425,6 +452,7 @@ footer{background:#070c14;color:#8f98a2}
       <h1>地方の魅力を、<br>もっと遠くへ。</h1>
       <p>Web・LP・アプリ・ゲーム制作｜PORTFOLIO</p>
     </div>
+    <div class="fvx" id="fvx" aria-hidden="true"><div class="fp" style="--x:3%;--y:14%;--w:16vw;--r:23/16;--rot:-4deg;--b:1px;--o:.95;--fx:-30vw;--fy:-10vh;--t:.2s;--d:9s"><div><img src="img/soba.jpg" alt=""></div></div><div class="fp" style="--x:-2%;--y:37%;--w:12vw;--r:17/23;--rot:2deg;--b:2px;--o:.8;--fx:-40vw;--fy:0vh;--t:.5s;--d:11s"><div><img src="img/cafe.jpg" alt=""></div></div><div class="fp" style="--x:4.5%;--y:58%;--w:13vw;--r:1;--rot:3deg;--b:0px;--o:1;--fx:-30vw;--fy:30vh;--t:.35s;--d:8s"><div><img src="img/kaisen.jpg" alt=""></div></div><div class="fp" style="--x:30%;--y:-5%;--w:13vw;--r:4/3;--rot:2deg;--b:3px;--o:.7;--fx:0vw;--fy:-40vh;--t:.65s;--d:12s"><div><img src="img/craft.jpg" alt=""></div></div><div class="fp" style="--x:70.5%;--y:42%;--w:10vw;--r:3/4;--rot:4deg;--b:1.5px;--o:.85;--fx:40vw;--fy:0vh;--t:.45s;--d:10s"><div><img src="img/shoyu.jpg" alt=""></div></div><div class="fp" style="--x:64%;--y:72%;--w:16vw;--r:23/16;--rot:-3deg;--b:0px;--o:.95;--fx:30vw;--fy:30vh;--t:.3s;--d:9.5s"><div><img src="img/bread.jpg" alt=""></div></div><div class="fp" style="--x:57%;--y:86%;--w:10vw;--r:15/19;--rot:3deg;--b:2px;--o:.8;--fx:0vw;--fy:40vh;--t:.6s;--d:10.5s"><div><img src="img/pudding.jpg" alt=""></div></div><div class="lap"><div class="sc"><div class="lv"><div class="bar"><i></i><i></i><i></i><span id="lapUrl">ryosen.jp/works/hidamari-bakery</span></div><div class="ls" id="lapSlides"><img src="img/works/hidamari-bakery.jpg" alt="" data-c="web" data-n="hidamari-bakery" class=on><img src="img/works/kogashi-biyori.jpg" alt="" data-c="lp" data-n="kogashi-biyori"><img src="img/works/pantry-matcha.jpg" alt="" data-c="app" data-n="pantry-matcha"><img src="img/works/horihori-dive.jpg" alt="" data-c="game" data-n="horihori-dive"><div class="tiles"><i><img src="img/cafe.jpg" alt="" style="--t:1s"></i><i><img src="img/soba.jpg" alt="" style="--t:1.4s"></i><i></i><i></i><i><img src="img/kaisen.jpg" alt="" style="--t:1.8s"></i><i><img src="img/bread.jpg" alt="" style="--t:2.2s"></i></div></div></div></div><div class="bs"></div></div><div class="cats" id="cats"><span data-c="web" class="on">WEB</span><span data-c="lp">LP</span><span data-c="app">APP</span><span data-c="game">GAME</span></div></div>
     <div class="scroll" id="scroll" aria-hidden="true">scroll<i></i></div>
     <svg id="ridge" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path id="ridgePath"/></svg>
     <div class="poem" id="poem"><p>地方には、まだ知られていない店がある</p><p>水がよく、素材がよく、腕がいい</p><p>足りないのは、ネットの上の装いだけ</p><p>ＡＩとＷｅｂデザインの力で</p><p>その店を、ふさわしい姿に着飾り</p><p>画面の向こうの、まだ知らない誰かへ</p><svg class="mk" viewBox="0 0 100 60" aria-hidden="true"><path d="M5 54 34 13 52 37 65 22 95 54"/><circle cx="82" cy="11" r="5"/></svg></div>
@@ -436,16 +464,11 @@ footer{background:#070c14;color:#8f98a2}
 <section class="journey" id="journey" aria-label="地方の一軒が、遠くへ届くまで">
   <div class="jstage">
     <div class="jhead rise"><p class="en">journey<span class="r"></span></p><h2>地方の一軒が、<br>遠くへ届くまで。</h2></div>
-    <p class="km" aria-hidden="true"><span><b id="km">0</b><small>km</small></span><em>—</em><span>∞</span></p>
-    <div class="scene" id="scene"><figure class="it"><img src="img/soba.jpg" alt="山の蕎麦屋の挽きたての十割（イメージ）" loading="lazy"><figcaption>山の蕎麦屋<small>挽きたての十割</small></figcaption></figure><figure class="it"><img src="img/kaisen.jpg" alt="港の食堂の朝どれの海鮮丼（イメージ）" loading="lazy"><figcaption>港の食堂<small>朝どれの海鮮丼</small></figcaption></figure><figure class="it"><img src="img/cafe.jpg" alt="峠の喫茶の一杯ずつ淹れる珈琲（イメージ）" loading="lazy"><figcaption>峠の喫茶<small>一杯ずつ淹れる珈琲</small></figcaption></figure><figure class="it"><img src="img/bread.jpg" alt="畑のパン屋の薪窯のカンパーニュ（イメージ）" loading="lazy"><figcaption>畑のパン屋<small>薪窯のカンパーニュ</small></figcaption></figure><figure class="it"><img src="img/shoyu.jpg" alt="百年の醤油蔵の木桶仕込み（イメージ）" loading="lazy"><figcaption>百年の醤油蔵<small>木桶仕込み</small></figcaption></figure><figure class="it"><img src="img/craft.jpg" alt="町の工房の一点ものの器（イメージ）" loading="lazy"><figcaption>町の工房<small>一点ものの器</small></figcaption></figure><figure class="it"><img src="img/market.jpg" alt="朝の直売所の採れたての野菜（イメージ）" loading="lazy"><figcaption>朝の直売所<small>採れたての野菜</small></figcaption></figure><figure class="it"><img src="img/pudding.jpg" alt="峠の喫茶の固めのプリン（イメージ）" loading="lazy"><figcaption>峠の喫茶<small>固めのプリン</small></figcaption></figure>
-      <div class="fin" id="mock" aria-hidden="true">
-        <div class="mock"><div class="bar"><i></i><i></i><i></i><span>mizuoto-kissa.jp</span></div><div class="view"><img src="img/shop-w.jpg" alt="" loading="lazy"><div class="ui"><header><b>峠の喫茶 みずおと</b><nav><span>お品書き</span><span>店のこと</span><span>道案内</span><em>席を予約</em></nav></header><p class="vh">山の水で淹れる、<br>朝の一杯。</p><div class="foot"><span>OPEN 7:00–15:00　水曜定休</span><a>ご予約はこちら</a></div></div></div></div>
-        <div class="ph2 tab"><div class="scr s4"><img src="img/kaisen.jpg" alt="" loading="lazy"><b>港の食堂 まるいち</b><h4>朝どれを、<br>昼までに。</h4><p class="cta">本日の品書き</p></div></div>
-        <div class="ph2 fa"><div class="scr s2"><div class="hero"><img src="img/shoyu.jpg" alt="木桶の上に並ぶ醤油の瓶（イメージ）" loading="lazy"><b>百年、木桶仕込み。</b></div><p class="item">木桶二年熟成　濃口<span>¥1,280</span></p><p>蔵に棲みついた菌と、二度の夏。<br>ゆっくり育てた一本を、全国へ。</p><p class="cta">お取り寄せ</p></div></div>
-        <div class="ph2 fc"><div class="scr s3"><p class="top">そば処 水車<span>営業中</span></p><img src="img/soba.jpg" alt="ざるに盛った手打ちそば（イメージ）" loading="lazy"><h4>挽きたて、打ちたて、<br>茹でたて。</h4><div class="st"><div>本日の十割そば<b>残り 12</b></div><div>いまの待ち時間<b>約15分</b></div></div><p class="cta">順番待ちに並ぶ</p></div></div>
-      </div>
-    </div>
-    <p class="arrive" id="arrive">一軒ずつ着飾った店が、画面の向こうへ届いていく。</p>
+    <p class="km" aria-hidden="true"><b id="km">0</b><small>km — ∞</small></p>
+    <svg class="cn" aria-hidden="true"><polyline id="cnAll" stroke-dasharray="3 6"/><polyline id="cnLit" opacity=".85"/><line id="cnLead"/></svg>
+    <div id="sky" aria-hidden="true"><i class="star"></i><p class="sl"><b>01</b><span>山の蕎麦屋</span></p><div class="th"><img src="img/soba.jpg" alt="" loading="lazy"></div><i class="star"></i><p class="sl"><b>02</b><span>港の食堂</span></p><div class="th"><img src="img/kaisen.jpg" alt="" loading="lazy"></div><i class="star"></i><p class="sl"><b>03</b><span>峠の喫茶</span></p><div class="th"><img src="img/cafe.jpg" alt="" loading="lazy"></div><i class="star"></i><p class="sl"><b>04</b><span>畑のパン屋</span></p><div class="th"><img src="img/bread.jpg" alt="" loading="lazy"></div><i class="star"></i><p class="sl"><b>05</b><span>百年の醤油蔵</span></p><div class="th"><img src="img/shoyu.jpg" alt="" loading="lazy"></div><i class="star"></i><p class="sl"><b>06</b><span>町の工房</span></p><div class="th"><img src="img/craft.jpg" alt="" loading="lazy"></div><i class="star"></i><p class="sl"><b>07</b><span>朝の直売所</span></p><div class="th"><img src="img/market.jpg" alt="" loading="lazy"></div><i class="star"></i><p class="sl"><b>08</b><span>町の洋菓子店</span></p><div class="th"><img src="img/pudding.jpg" alt="" loading="lazy"></div></div>
+    <div class="feat" id="feat"><figure><p class="no">01 / 08</p><img src="img/soba.jpg" alt="山の蕎麦屋の挽きたての十割（イメージ）" loading="lazy"><figcaption><h3>山の蕎麦屋</h3><p>挽きたての十割</p></figcaption></figure><figure><p class="no">02 / 08</p><img src="img/kaisen.jpg" alt="港の食堂の朝どれの海鮮丼（イメージ）" loading="lazy"><figcaption><h3>港の食堂</h3><p>朝どれの海鮮丼</p></figcaption></figure><figure><p class="no">03 / 08</p><img src="img/cafe.jpg" alt="峠の喫茶の一杯ずつ淹れる珈琲（イメージ）" loading="lazy"><figcaption><h3>峠の喫茶</h3><p>一杯ずつ淹れる珈琲</p></figcaption></figure><figure><p class="no">04 / 08</p><img src="img/bread.jpg" alt="畑のパン屋の薪窯のカンパーニュ（イメージ）" loading="lazy"><figcaption><h3>畑のパン屋</h3><p>薪窯のカンパーニュ</p></figcaption></figure><figure><p class="no">05 / 08</p><img src="img/shoyu.jpg" alt="百年の醤油蔵の木桶仕込み（イメージ）" loading="lazy"><figcaption><h3>百年の醤油蔵</h3><p>木桶仕込み</p></figcaption></figure><figure><p class="no">06 / 08</p><img src="img/craft.jpg" alt="町の工房の一点ものの器（イメージ）" loading="lazy"><figcaption><h3>町の工房</h3><p>一点ものの器</p></figcaption></figure><figure><p class="no">07 / 08</p><img src="img/market.jpg" alt="朝の直売所の採れたての野菜（イメージ）" loading="lazy"><figcaption><h3>朝の直売所</h3><p>採れたての野菜</p></figcaption></figure><figure><p class="no">08 / 08</p><img src="img/pudding.jpg" alt="町の洋菓子店の固めのプリン（イメージ）" loading="lazy"><figcaption><h3>町の洋菓子店</h3><p>固めのプリン</p></figcaption></figure></div>
+    <div class="jfin" id="jfin"><h3>一軒ずつ着飾った店が、<br>ひとつの星座になる。</h3><p>9,999 km — ∞</p></div>
   </div>
 </section>
 
@@ -651,6 +674,7 @@ footer{background:#070c14;color:#8f98a2}
     const c = 1 - seg(p, .04, .16);
     $('copy').style.opacity = c; $('copy').style.visibility = c > .01 ? 'visible' : 'hidden';
     $('scroll').style.opacity = 1 - seg(p, .02, .1);
+    fvx.style.opacity = 1 - seg(p, .03, .15); fvx.style.transform = `scale(${(1 + ease(seg(p, 0, .16)) * .12).toFixed(4)})`;
     $('dim').style.opacity = lerp(.22, .66, seg(p, .1, .26));
     $('lay2').style.opacity = ease(seg(p, .44, .56)); $('lay3').style.opacity = ease(seg(p, .7, .82));
     lines.forEach((l, i) => { const a = ease(seg(p, .2 + i * .115, .29 + i * .115)); l.style.opacity = a; l.style.transform = `translate3d(0,${((1 - a) * 18).toFixed(1)}px,0)`; });
@@ -658,24 +682,53 @@ footer{background:#070c14;color:#8f98a2}
     ridge.style.clipPath = `inset(-20% ${((1 - ease(seg(p, .16, .96))) * 100).toFixed(2)}% -20% 0)`;
   }
 
-  /* ---------- 奥行きの旅：写真のあいだを奥へ進み、最後にWebサイトへ届く ---------- */
-  const items = [...document.querySelectorAll('#scene .it')], mock = $('mock'), GAP = 900, END = (items.length + 1.4) * GAP;
+  /* ---------- 旅：店が星になり、線でつながって星座になる ---------- */
+  const jst = document.querySelector('.jstage'), feat = $('feat'), figs = [...feat.children];
+  const stars = [...document.querySelectorAll('#sky .star')], sls = [...document.querySelectorAll('#sky .sl')], ths = [...document.querySelectorAll('#sky .th')];
+  const NORM = [[0, 1], [.153, .577], [.306, .846], [.449, .154], [.592, .538], [.724, .346], [.867, .731], [1, 0]], N = NORM.length;
   const kmEl = document.querySelector('.km'), jh = document.querySelector('.jhead');
-  function renderJourney(p) {
-    const q = Math.min(1, p / .88), cam = q * END, wide = innerWidth > 860;
-    items.forEach((el, i) => {
-      const z = -(i + 1) * GAP + cam, side = i % 2 ? 1 : -1;
-      const x = side * (wide ? 21 : 13), y = (i % 3 - 1) * 9;
-      el.style.transform = `translate(-50%,-50%) translate3d(${x}vw,${y}vh,${z.toFixed(1)}px)`;
-      el.style.opacity = (clamp((z + 3000) / 1300) * clamp((420 - z) / 320)).toFixed(3);
-    });
-    const mz = -END + cam;
-    mock.style.transform = `translate(-50%,-50%) translate3d(0,0,${mz.toFixed(1)}px)`;
-    mock.style.opacity = clamp((mz + 2600) / 1400).toFixed(3);
-    $('km').textContent = Math.round(ease(q) * 9999).toLocaleString('en-US');
-    $('arrive').style.opacity = seg(p, .88, .97);
-    const o = 1 - seg(p, .76, .86); kmEl.style.opacity = o; jh.style.opacity = o;
+  let boxA, boxB, featPt, thR = 30;
+  function layoutJ() {
+    const W = jst.clientWidth, H = jst.clientHeight, wide = W > 860;
+    boxA = wide ? [W * .07, H * .4, W * .45, H * .26] : [W * .1, H * .25, W * .8, H * .13];
+    boxB = wide ? [W * .14, H * .24, W * .72, H * .3] : [W * .12, H * .26, W * .76, H * .28];
+    const r = feat.getBoundingClientRect(), s = jst.getBoundingClientRect();
+    featPt = wide ? [r.left - s.left, r.top - s.top + 40] : [r.left - s.left + r.width / 2, r.top - s.top];
+    thR = ths[0].offsetWidth / 2;
   }
+  function renderJourney(p) {
+    if (reduce) return;
+    const q = seg(p, .05, .78), u = q * (N - 1), k = Math.round(u), t = ease(seg(p, .82, .93)), out = 1 - seg(p, .78, .83);
+    const pts = NORM.map(([x, y]) => [lerp(boxA[0] + x * boxA[2], boxB[0] + x * boxB[2], t), lerp(boxA[1] + y * boxA[3], boxB[1] + y * boxB[3], t)]);
+    pts.forEach(([x, y], i) => {
+      const lit = i <= u + .02;
+      stars[i].style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      stars[i].classList.toggle('lit', lit); stars[i].classList.toggle('on', i === k && t < .05);
+      sls[i].style.transform = `translate3d(calc(${x.toFixed(1)}px - 50%),${(y + 14 + t * thR).toFixed(1)}px,0)`; sls[i].classList.toggle('lit', lit);
+      ths[i].style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(.4 + .6 * t).toFixed(3)})`; ths[i].style.opacity = t;
+    });
+    const str = a => a.map(v => v[0].toFixed(1) + ',' + v[1].toFixed(1)).join(' ');
+    const f = Math.floor(u), part = pts.slice(0, f + 1);
+    if (f < N - 1) part.push([lerp(pts[f][0], pts[f + 1][0], u - f), lerp(pts[f][1], pts[f + 1][1], u - f)]);
+    $('cnAll').setAttribute('points', str(pts)); $('cnAll').style.opacity = .2 * (1 - t);
+    $('cnLit').setAttribute('points', str(part));
+    const ld = $('cnLead'); ld.setAttribute('x1', pts[k][0]); ld.setAttribute('y1', pts[k][1]); ld.setAttribute('x2', featPt[0]); ld.setAttribute('y2', featPt[1]);
+    ld.style.opacity = .4 * out * clamp(1.6 - Math.abs(u - k) * 2.4) * seg(p, .02, .06);
+    figs.forEach((el, i) => { const d = u - i; el.style.opacity = (clamp(1.6 - Math.abs(d) * 2.4) * out * seg(p, .0, .05)).toFixed(3); el.style.transform = `translate3d(0,${(d * -24).toFixed(1)}px,0)`; });
+    $('km').textContent = Math.round(ease(q) * 9999).toLocaleString('en-US');
+    const o = 1 - seg(p, .8, .86); kmEl.style.opacity = o; jh.style.opacity = o;
+    $('jfin').style.opacity = seg(p, .9, .97);
+  }
+
+  /* ---------- FV：PCの画面が実績に切り替わる ---------- */
+  const fvx = $('fvx'), slides = [...$('lapSlides').querySelectorAll(':scope>img')], catEls = [...$('cats').children];
+  let si = 0;
+  const go = () => { if ($('stage').classList.contains('go')) return; $('stage').classList.add('go');
+    if (!reduce) setTimeout(() => setInterval(() => {
+      slides[si].classList.remove('on'); si = (si + 1) % slides.length; const n = slides[si]; n.classList.add('on');
+      $('lapUrl').textContent = 'ryosen.jp/works/' + n.dataset.n; catEls.forEach(c => c.classList.toggle('on', c.dataset.c === n.dataset.c));
+    }, 3600), 3200); };
+  if (reduce) go(); else { addEventListener('load', () => setTimeout(go, 1100)); setTimeout(go, 3200); }
 
   /* ---------- 制作の流れ：稜線を登る ---------- */
   const climb = $('climb'), trail = $('trail'), stops = [...document.querySelectorAll('#stops li')];
@@ -716,7 +769,7 @@ footer{background:#070c14;color:#8f98a2}
     st.f[0] = prog(fv); st.j[0] = prog(jr);
     const r = fv.getBoundingClientRect(), l = $('looks').getBoundingClientRect(), a = $('ai').getBoundingClientRect();
     // 写真の上（FV・全幅パネル）では白文字、それ以外は生成りの帯
-    nav.classList.toggle('solid', r.bottom < 60 && !(l.top + 300 < 60 && a.top > 60));
+    nav.classList.toggle('solid', r.bottom < 60 && jr.getBoundingClientRect().bottom < 60 && !(l.top + 300 < 60 && a.top > 60));
     drawClimb(); drawSpine();
   }
   function loop() {
@@ -724,8 +777,9 @@ footer{background:#070c14;color:#8f98a2}
     renderFV(st.f[1]); renderJourney(st.j[1]);
     requestAnimationFrame(loop);
   }
+  layoutJ(); addEventListener('load', layoutJ);
   addEventListener('scroll', measure, { passive: true });
-  let rt; const rebuild = () => { clearTimeout(rt); rt = setTimeout(() => { buildSpine(); measure(); }, 150); };
+  let rt; const rebuild = () => { clearTimeout(rt); rt = setTimeout(() => { buildSpine(); layoutJ(); measure(); }, 150); };
   addEventListener('resize', rebuild);
   new ResizeObserver(rebuild).observe(main);
 
