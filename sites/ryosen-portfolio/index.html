@@ -325,6 +325,21 @@ h2{font-size:clamp(24px,3vw,44px);letter-spacing:.12em}
 .climb .trail{stroke:#fff}
 footer{background:#070c14;color:#8f98a2}
 
+/* 旅の終点：いろいろな店のサイトが並ぶモックアップ */
+.fin{position:absolute;left:50%;top:46%;width:min(78vw,calc((100svh - 250px)*1.95));aspect-ratio:1.95;opacity:0;will-change:transform,opacity}
+.fin .mock{left:20%;top:3%;width:56%;opacity:1;transform:none}
+.fin .ph2{position:absolute;width:12.5%;aspect-ratio:9/18.2;border:5px solid #0b0e0d;border-radius:16px;overflow:hidden;background:#0b0e0d;box-shadow:0 24px 60px rgba(12,20,32,.4);container-type:inline-size}
+.fin .fa{left:70%;top:25%}
+.fin .fc{left:85.5%;top:11%}
+.fin .tab{left:0;top:24%;width:25%;aspect-ratio:3/4;border-radius:14px}
+.s4{position:relative;color:#fff;justify-content:flex-end;padding:0 0 7%;font-size:3.6cqw}
+.s4 img{position:absolute;inset:0;height:100%}
+.s4::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,14,22,.45),rgba(8,14,22,0) 30%,rgba(8,14,22,.1) 55%,rgba(8,14,22,.82))}
+.s4 b,.s4 h4,.s4 .cta{position:relative;z-index:1}
+.s4 b{position:absolute;left:7%;top:6%;font-family:var(--min);font-weight:500;letter-spacing:.22em}
+.s4 h4{margin:0 7%;font-family:var(--min);font-weight:500;font-size:2em;letter-spacing:.16em;line-height:1.6}
+.s4 .cta{margin:1.2em 7% 0;background:#fff;color:#10161d}
+
 @media(max-width:1000px){
   .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -339,6 +354,12 @@ footer{background:#070c14;color:#8f98a2}
   .ui .vh{font-size:1.9em;top:19%;line-height:1.7}
   .ui .foot span{display:none}
   .mock{width:88vw}
+  .fin{width:94vw;aspect-ratio:1.18}
+  .fin .mock{left:0;top:0;width:86%}
+  .fin .tab{display:none}
+  .fin .ph2{width:23%;border-width:3px;border-radius:10px}
+  .fin .fa{left:52%;top:40%}
+  .fin .fc{left:77%;top:27%}
   .it{width:60vw}
   .pn{grid-template-columns:1fr;padding-bottom:40px}
   .pn .ph2{position:absolute;right:20px;top:84px;width:34vw;z-index:7}
@@ -359,6 +380,7 @@ footer{background:#070c14;color:#8f98a2}
   .grid,.plans{grid-template-columns:1fr}
   .plans li{border-left:0;border-top:1px solid rgba(255,255,255,.16);padding:26px 0}.plans li:first-child{border-top:0}
   .poem{letter-spacing:.3em;font-size:14.5px;gap:12px}
+  .arrive{font-size:13px;letter-spacing:.14em}
   .asks li{font-size:12px;padding:2px 14px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -369,7 +391,7 @@ footer{background:#070c14;color:#8f98a2}
   .stage{height:auto}.lay:first-of-type,.copy{position:relative;height:100svh}.lay+.lay,.dim{display:none}
   .journey{height:auto;padding:90px var(--g)}.jstage{position:static;height:auto;overflow:visible}.jhead{position:static;margin-bottom:40px}.km,.arrive{display:none}
   .scene{position:static;perspective:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:30px}
-  .it,.mock{position:static;opacity:1!important;transform:none!important;width:auto}.mock{grid-column:1/-1;max-width:760px}
+  .it{position:static;opacity:1!important;transform:none!important;width:auto}.fin{position:relative;left:auto;top:auto;opacity:1!important;transform:none!important;width:auto;grid-column:1/-1;max-width:900px}
   .pn{position:relative}
   .en{letter-spacing:.42em!important;opacity:1!important}
   .rise{opacity:1;transform:none;transition:none}
@@ -404,7 +426,7 @@ footer{background:#070c14;color:#8f98a2}
       <p>Web・LP・アプリ・ゲーム制作｜PORTFOLIO</p>
     </div>
     <div class="scroll" id="scroll" aria-hidden="true">scroll<i></i></div>
-    <svg id="ridge" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path id="ridgePath"/></svg>
+    <svg id="ridge" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path id="ridgePath" pathLength="1"/></svg>
     <div class="poem" id="poem"><p>地方には、まだ知られていない店がある</p><p>水がよく、素材がよく、腕がいい</p><p>足りないのは、ネットの上の装いだけ</p><p>ＡＩとＷｅｂデザインの力で</p><p>その店を、ふさわしい姿に着飾り</p><p>画面の向こうの、まだ知らない誰かへ</p><svg class="mk" viewBox="0 0 100 60" aria-hidden="true"><path d="M5 54 34 13 52 37 65 22 95 54"/><circle cx="82" cy="11" r="5"/></svg></div>
   </div>
 </section>
@@ -416,9 +438,14 @@ footer{background:#070c14;color:#8f98a2}
     <div class="jhead rise"><p class="en">journey<span class="r"></span></p><h2>地方の一軒が、<br>遠くへ届くまで。</h2></div>
     <p class="km" aria-hidden="true"><span><b id="km">0</b><small>km</small></span><em>—</em><span>∞</span></p>
     <div class="scene" id="scene"><figure class="it"><img src="img/soba.jpg" alt="山の蕎麦屋の挽きたての十割（イメージ）" loading="lazy"><figcaption>山の蕎麦屋<small>挽きたての十割</small></figcaption></figure><figure class="it"><img src="img/kaisen.jpg" alt="港の食堂の朝どれの海鮮丼（イメージ）" loading="lazy"><figcaption>港の食堂<small>朝どれの海鮮丼</small></figcaption></figure><figure class="it"><img src="img/cafe.jpg" alt="峠の喫茶の一杯ずつ淹れる珈琲（イメージ）" loading="lazy"><figcaption>峠の喫茶<small>一杯ずつ淹れる珈琲</small></figcaption></figure><figure class="it"><img src="img/bread.jpg" alt="畑のパン屋の薪窯のカンパーニュ（イメージ）" loading="lazy"><figcaption>畑のパン屋<small>薪窯のカンパーニュ</small></figcaption></figure><figure class="it"><img src="img/shoyu.jpg" alt="百年の醤油蔵の木桶仕込み（イメージ）" loading="lazy"><figcaption>百年の醤油蔵<small>木桶仕込み</small></figcaption></figure><figure class="it"><img src="img/craft.jpg" alt="町の工房の一点ものの器（イメージ）" loading="lazy"><figcaption>町の工房<small>一点ものの器</small></figcaption></figure><figure class="it"><img src="img/market.jpg" alt="朝の直売所の採れたての野菜（イメージ）" loading="lazy"><figcaption>朝の直売所<small>採れたての野菜</small></figcaption></figure><figure class="it"><img src="img/pudding.jpg" alt="峠の喫茶の固めのプリン（イメージ）" loading="lazy"><figcaption>峠の喫茶<small>固めのプリン</small></figcaption></figure>
-      <div class="mock" id="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>mizuoto-kissa.jp</span></div><div class="view"><img src="img/shop-w.jpg" alt="" loading="lazy"><div class="ui"><header><b>峠の喫茶 みずおと</b><nav><span>お品書き</span><span>店のこと</span><span>道案内</span><em>席を予約</em></nav></header><p class="vh">山の水で淹れる、<br>朝の一杯。</p><div class="foot"><span>OPEN 7:00–15:00　水曜定休</span><a>ご予約はこちら</a></div></div></div></div>
+      <div class="fin" id="mock" aria-hidden="true">
+        <div class="mock"><div class="bar"><i></i><i></i><i></i><span>mizuoto-kissa.jp</span></div><div class="view"><img src="img/shop-w.jpg" alt="" loading="lazy"><div class="ui"><header><b>峠の喫茶 みずおと</b><nav><span>お品書き</span><span>店のこと</span><span>道案内</span><em>席を予約</em></nav></header><p class="vh">山の水で淹れる、<br>朝の一杯。</p><div class="foot"><span>OPEN 7:00–15:00　水曜定休</span><a>ご予約はこちら</a></div></div></div></div>
+        <div class="ph2 tab"><div class="scr s4"><img src="img/kaisen.jpg" alt="" loading="lazy"><b>港の食堂 まるいち</b><h4>朝どれを、<br>昼までに。</h4><p class="cta">本日の品書き</p></div></div>
+        <div class="ph2 fa"><div class="scr s2"><div class="hero"><img src="img/shoyu.jpg" alt="木桶の上に並ぶ醤油の瓶（イメージ）" loading="lazy"><b>百年、木桶仕込み。</b></div><p class="item">木桶二年熟成　濃口<span>¥1,280</span></p><p>蔵に棲みついた菌と、二度の夏。<br>ゆっくり育てた一本を、全国へ。</p><p class="cta">お取り寄せ</p></div></div>
+        <div class="ph2 fc"><div class="scr s3"><p class="top">そば処 水車<span>営業中</span></p><img src="img/soba.jpg" alt="ざるに盛った手打ちそば（イメージ）" loading="lazy"><h4>挽きたて、打ちたて、<br>茹でたて。</h4><div class="st"><div>本日の十割そば<b>残り 12</b></div><div>いまの待ち時間<b>約15分</b></div></div><p class="cta">順番待ちに並ぶ</p></div></div>
+      </div>
     </div>
-    <p class="arrive" id="arrive">着飾った店は、画面の向こうへ届く。</p>
+    <p class="arrive" id="arrive">一軒ずつ着飾った店が、画面の向こうへ届いていく。</p>
   </div>
 </section>
 
@@ -557,7 +584,7 @@ footer{background:#070c14;color:#8f98a2}
 
   /* ---------- FV：霧・稜線・（あれば）動画 ---------- */
   // 動画を用意したら、ここにパスを入れると写真の上に重ねて再生します（例: 'video/hero.mp4'）
-  const HERO_VIDEO = '', HERO_VIDEO_PORTRAIT = '';
+  const HERO_VIDEO = 'video/hero-w.mp4', HERO_VIDEO_PORTRAIT = 'video/hero-t.mp4';
   (function mist() {
     const N = 256, c = document.createElement('canvas'); c.width = N * 2; c.height = N;
     const k = c.getContext('2d'), im = k.createImageData(N * 2, N), r = rng(20), sm = u => u * u * (3 - 2 * u);
@@ -577,14 +604,15 @@ footer{background:#070c14;color:#8f98a2}
   const src = matchMedia('(orientation:portrait)').matches && HERO_VIDEO_PORTRAIT ? HERO_VIDEO_PORTRAIT : HERO_VIDEO;
   if (src && !reduce) {
     const v = Object.assign(document.createElement('video'), { src, muted: true, loop: true, playsInline: true, autoplay: true });
-    v.addEventListener('canplay', () => { $('mist').remove(); }, { once: true });
+    v.style.opacity = 0; v.style.transition = 'opacity 1.6s';
+    v.addEventListener('playing', () => { v.style.opacity = 1; $('mist').remove(); }, { once: true });
     $('photo').closest('.lay').append(v);
   }
   const ridgePath = $('ridgePath'), f0 = profile(7);
   let d0 = 'M0,190';
   for (let i = 0; i <= 200; i++) d0 += ` L${i * 5},${(190 - f0(i / 200) * 180).toFixed(1)}`;
   ridgePath.setAttribute('d', d0);
-  const ridgeLen = ridgePath.getTotalLength(); ridgePath.style.strokeDasharray = ridgeLen; ridgePath.style.strokeDashoffset = ridgeLen;
+  const ridgeLen = 1; ridgePath.style.strokeDasharray = 1; ridgePath.style.strokeDashoffset = 1;
 
   /* ---------- ページを貫く一本の稜線 ---------- */
   const main = $('main'), spinePath = $('spinePath');
