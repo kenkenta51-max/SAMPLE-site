@@ -426,7 +426,7 @@ footer{background:#070c14;color:#8f98a2}
       <p>Web・LP・アプリ・ゲーム制作｜PORTFOLIO</p>
     </div>
     <div class="scroll" id="scroll" aria-hidden="true">scroll<i></i></div>
-    <svg id="ridge" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path id="ridgePath" pathLength="1"/></svg>
+    <svg id="ridge" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path id="ridgePath"/></svg>
     <div class="poem" id="poem"><p>地方には、まだ知られていない店がある</p><p>水がよく、素材がよく、腕がいい</p><p>足りないのは、ネットの上の装いだけ</p><p>ＡＩとＷｅｂデザインの力で</p><p>その店を、ふさわしい姿に着飾り</p><p>画面の向こうの、まだ知らない誰かへ</p><svg class="mk" viewBox="0 0 100 60" aria-hidden="true"><path d="M5 54 34 13 52 37 65 22 95 54"/><circle cx="82" cy="11" r="5"/></svg></div>
   </div>
 </section>
@@ -612,7 +612,7 @@ footer{background:#070c14;color:#8f98a2}
   let d0 = 'M0,190';
   for (let i = 0; i <= 200; i++) d0 += ` L${i * 5},${(190 - f0(i / 200) * 180).toFixed(1)}`;
   ridgePath.setAttribute('d', d0);
-  const ridgeLen = 1; ridgePath.style.strokeDasharray = 1; ridgePath.style.strokeDashoffset = 1;
+  const ridge = $('ridge'); ridge.style.clipPath = 'inset(-20% 100% -20% 0)';
 
   /* ---------- ページを貫く一本の稜線 ---------- */
   const main = $('main'), spinePath = $('spinePath');
@@ -655,7 +655,7 @@ footer{background:#070c14;color:#8f98a2}
     $('lay2').style.opacity = ease(seg(p, .44, .56)); $('lay3').style.opacity = ease(seg(p, .7, .82));
     lines.forEach((l, i) => { const a = ease(seg(p, .2 + i * .115, .29 + i * .115)); l.style.opacity = a; l.style.transform = `translate3d(0,${((1 - a) * 18).toFixed(1)}px,0)`; });
     pmk.style.opacity = ease(seg(p, .9, .98));
-    ridgePath.style.strokeDashoffset = ridgeLen * (1 - ease(seg(p, .16, .96)));
+    ridge.style.clipPath = `inset(-20% ${((1 - ease(seg(p, .16, .96))) * 100).toFixed(2)}% -20% 0)`;
   }
 
   /* ---------- 奥行きの旅：写真のあいだを奥へ進み、最後にWebサイトへ届く ---------- */
