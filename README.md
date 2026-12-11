@@ -1,6 +1,6 @@
 # Sample Site
 
-35件のサンプルサイトを、1つのリポジトリで管理します。ブラウザゲームは [sample-game](https://github.com/kenkenta51-max/sample-game) に移しました（一覧：https://kenkenta51-max.github.io/sample-game/ ）。
+36件のサンプルサイトを、1つのリポジトリで管理します。ブラウザゲームは [sample-game](https://github.com/kenkenta51-max/sample-game) に移しました（一覧：https://kenkenta51-max.github.io/sample-game/ ）。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 

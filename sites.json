@@ -266,5 +266,13 @@
     "source_commit": null,
     "original_url": null,
     "public_directory": "."
+  },
+  {
+    "slug": "yorukado",
+    "title": "喫茶 夜角 — 夜に立ち寄る、角の喫茶店",
+    "source_repository": "kenkenta51-max/SAMPLE-site",
+    "source_commit": null,
+    "original_url": null,
+    "public_directory": "."
   }
 ]
