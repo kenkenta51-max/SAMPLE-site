@@ -241,7 +241,7 @@
   onScroll();
 
   /* ---------------- 出現・章ごとの処理 ---------------- */
-  $$('.chapter-mark, .intro-photo, .intro-text, .roast-lab-inner, .menu-title, .menu-card, .feat, .side-card, .sweets-lead, .record-title, .tracklist, .track-view, .matchbox, .info-title, .wall-poster').forEach(function (el) { el.classList.add('reveal'); });
+  $$('.chapter-mark, .intro-photo, .intro-text, .roast-lab-inner, .menu-title, .menu-card, .feat, .side-card, .sweets-lead, .record-title, .tracklist, .track-view, .matchbox, .info-title, .menu-photo').forEach(function (el) { el.classList.add('reveal'); });
   var revealIO = new IntersectionObserver(function (ents) {
     ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -12% 0px' });

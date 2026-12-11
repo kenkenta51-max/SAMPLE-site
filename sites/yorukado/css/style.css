@@ -731,3 +731,49 @@ a{color:inherit}
     linear-gradient(180deg,#07080e 0%,#0e0f17 34%,#1c1a22 56%,#33251f 69%,#120e0c 71%)}
   .fa-sky-haze{display:none}
 }
+
+/* ===== 焙煎：豆の写真は画面に収まる大きさに ===== */
+.roast-lab-inner{grid-template-columns:clamp(260px,26vw,400px) minmax(0,1fr)}
+.roast-beans{width:100%;max-height:68vh;justify-self:center}
+@media (max-width:760px){.roast-lab-inner{grid-template-columns:1fr}.roast-beans{max-width:280px;max-height:none}}
+
+/* ===== 参：工程の挿絵（真鍮の線画、表示されると線が描かれる） ===== */
+.cup-step{display:grid;grid-template-columns:clamp(170px,15vw,260px) minmax(0,1fr);column-gap:clamp(28px,3.4vw,56px);align-content:center}
+.cup-step>*{grid-column:2}
+.cup-step>.cs-illust{grid-column:1;grid-row:1/span 4;align-self:center;margin:0}
+.cs-illust svg{width:100%;height:auto;overflow:visible}
+.ci-plate{fill:rgba(242,194,123,.05);stroke:rgba(220,189,128,.35);stroke-width:1}
+.ci-draw path{fill:none;stroke:var(--brass-hi);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease)}
+.ci-draw .ci-thin{stroke-width:1.3;opacity:.7}
+.ci-draw .ci-coffee{fill:rgba(138,69,19,.55);stroke-width:1.3}
+.ci-draw .ci-grounds{stroke-width:2.6}
+.ci-draw .ci-stream{stroke-width:1.5}
+.ci-dot{fill:var(--brass-hi);opacity:0;transition:opacity .8s .9s}
+.cup-step.is-on .ci-draw path,.rm .ci-draw path{stroke-dashoffset:0}
+.cup-step.is-on .ci-dot,.rm .ci-dot{opacity:1}
+.cup-step.is-on .ci-steam path{animation:ci-steam 3.2s ease-in-out 1.6s infinite}
+.cup-step.is-on .ci-steam path:nth-child(2){animation-delay:2.2s}
+.cup-step.is-on .ci-steam path:nth-child(3){animation-delay:2.8s}
+@keyframes ci-steam{0%,100%{opacity:.9;transform:none}50%{opacity:.25;transform:translateY(-5px)}}
+.cup-step.is-on .ci-drop{animation:ci-drop 1.6s ease-in 1.8s infinite}
+.cup-step.is-on .ci-drop.d2{animation-delay:2.6s}
+@keyframes ci-drop{0%{opacity:0;transform:translateY(-8px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@media (max-width:980px){.cup-step{opacity:1}.cup-step .ci-draw path{stroke-dashoffset:0}.cup-step .ci-dot{opacity:1}}
+@media (max-width:760px){.cup-step{grid-template-columns:96px minmax(0,1fr);column-gap:18px}}
+
+/* ===== 肆：小さな貼り紙をやめ、テーブルの写真を大きく ===== */
+.menu-head{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr;gap:28px clamp(40px,5vw,90px);align-items:start}
+.menu-head .chapter-mark{grid-column:1;grid-row:1}
+.menu-head .menu-title{grid-column:1;grid-row:2}
+.menu-head .menu-lead{grid-column:1;grid-row:3;align-self:end;margin:0}
+.menu-photo{grid-column:2;grid-row:1/4;margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:2px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(220,189,128,.22)}
+.menu-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:brightness(.78) contrast(1.08) saturate(.9) sepia(.18)}
+.menu-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 45% 60%,transparent 40%,rgba(10,7,5,.6));pointer-events:none}
+.menu-photo figcaption{position:absolute;left:22px;bottom:18px;z-index:1;display:grid;gap:2px;font-size:.82rem;letter-spacing:.2em;color:var(--paper)}
+.menu-photo figcaption span{font-family:var(--script);font-size:1.6rem;letter-spacing:0;color:var(--brass-hi)}
+@media (max-width:980px){
+  .menu-head{grid-template-columns:1fr;grid-template-rows:auto}
+  .menu-head .chapter-mark,.menu-head .menu-title,.menu-head .menu-lead,.menu-photo{grid-column:1;grid-row:auto}
+  .menu-photo{order:3;aspect-ratio:3/2}
+  .menu-head .menu-lead{order:4}
+}
