@@ -72,7 +72,6 @@
 
   /* ---------- 0. ローディング（油の温度＝読み込み率） ---------- */
   const fvA = $('#fvVideoA');
-  const fvB = $('#fvVideoB');
   const cmVideo = $('#cmVideo');
   if (MOTION) cmVideo.src = cmVideo.dataset[isSP() ? 'sp' : 'pc'];
 
@@ -221,30 +220,14 @@
     bg.play().catch(() => {});
   }
 
-  /* ---------- 1. メイン画面の動画：2本を重ねて継ぎ目を溶かす ---------- */
+  /* ---------- 1. メイン画面の動画（1本をループ再生） ---------- */
   let fvStarted = false;
   function startFvVideo() {
     if (!MOTION || fvStarted) return; // 動きを減らす設定では静止画のまま
     fvStarted = true;
-    let front = fvA;
-    let back = fvB;
-    const FADE = 0.4;
-    const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-    front.currentTime = 0;
-    play(front);
-    const watch = () => {
-      if (front.duration && front.currentTime > front.duration - FADE - 0.05 && back.paused) {
-        back.currentTime = 0;
-        play(back);
-        back.classList.add('is-front');
-        front.classList.remove('is-front');
-        const old = front;
-        setTimeout(() => { old.pause(); }, FADE * 1000 + 100);
-        [front, back] = [back, front];
-      }
-      requestAnimationFrame(watch);
-    };
-    requestAnimationFrame(watch);
+    fvA.loop = true;
+    fvA.currentTime = 0;
+    const p = fvA.play(); if (p && p.catch) p.catch(() => {});
   }
 
   /* ---------- 1. メイン画面：動画からこぼれるスパイス・マウスで傾く ---------- */
@@ -374,11 +357,8 @@
     storyMedia.forEach((m, k) => {
       m.classList.toggle('is-prev', k === before && k !== i);
       m.classList.toggle('is-active', k === i);
-      const v = $('video', m);
-      if (!v) return;
-      if (k === i && MOTION) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else if (k !== before) v.pause();
     });
-    setTimeout(() => storyMedia.forEach((m, k) => { if (k !== scene) { m.classList.remove('is-prev'); const v = $('video', m); if (v) v.pause(); } }), 800);
+    setTimeout(() => storyMedia.forEach((m, k) => { if (k !== scene) m.classList.remove('is-prev'); }), 800);
     storySteps.forEach((s, k) => s.classList.toggle('is-active', k === i));
     storyDots.forEach((d, k) => d.classList.toggle('is-active', k <= i));
     storyTemp.textContent = TEMPS[i];
@@ -402,7 +382,6 @@
     const p = clamp(-r.top / (r.height - vh), 0, 1);
     storyBar.style.width = p * 100 + '%';
     if (r.top < vh && r.bottom > 0) setScene(Math.min(3, Math.floor(p * 4)));
-    else if (scene !== -1) { storyMedia.forEach((m) => { const v = $('video', m); if (v) v.pause(); }); }
 
     if (MOTION) {
       bands.forEach((b) => {
@@ -463,19 +442,10 @@
   $$('.reveal, [data-kinetic]').forEach((el) => io.observe(el));
   new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { orderSec.classList.add('is-in'); obs.disconnect(); } }, { threshold: 0.3 }).observe(orderSec);
 
-  if (MOTION) {
-    const vio = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        const v = e.target;
-        if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
-      });
-    }, { threshold: 0.25 });
-    $$('video[data-autoplay]').forEach((v) => vio.observe(v));
-  }
 
   /* ---------- 4. 音で確かめる ---------- */
   const tap = $('#soundTap');
-  const sVideo = $('#soundVideo');
+  const sImg = $('#soundImg');
   const fx = $('#soundFx');
   const countEl = $('#soundCount');
   const muteBtn = $('#soundMute');
@@ -522,8 +492,9 @@
     try { sessionStorage.setItem('sg-crunch', String(count)); } catch (err) { /* 保存できなくても続ける */ }
     countEl.textContent = `ナイス・クランチ！ 今日のクランチ回数：${count}回`;
     tap.classList.add('is-playing');
-    sVideo.currentTime = 0;
-    const p = sVideo.play(); if (p && p.catch) p.catch(() => {});
+    restart(sImg, 'is-snap');
+    clearTimeout(tap._t);
+    tap._t = setTimeout(() => tap.classList.remove('is-playing'), 1400);
     if (!MOTION) return;
     const r = fx.getBoundingClientRect();
     const x = e.clientX && e.detail ? e.clientX - r.left : r.width / 2;
@@ -550,7 +521,6 @@
       setTimeout(() => c.remove(), 850);
     }
   });
-  sVideo.addEventListener('ended', () => tap.classList.remove('is-playing'));
 
   /* ---------- 5. カットを選ぶ ---------- */
   const CUTS = [
@@ -644,15 +614,14 @@
     }
     if (!powderRunning) { powderRunning = true; requestAnimationFrame(powderLoop); }
   };
-  const fVideo = $('#flavorVideo');
+  const fImg = $('#flavorImg');
   const chips = $$('#flavorChips button');
   chips.forEach((b, k) => b.addEventListener('click', () => {
     chips.forEach((c, j) => { c.classList.toggle('is-active', j === k); c.setAttribute('aria-pressed', String(j === k)); });
     $('#flavorName').textContent = FLAVORS[k].name;
     $('#flavorDesc').textContent = FLAVORS[k].desc;
     if (MOTION) {
-      fVideo.currentTime = 0;
-      const p = fVideo.play(); if (p && p.catch) p.catch(() => {});
+      restart(fImg, 'is-shake');
       dropPowder(FLAVORS[k]);
     }
   }));

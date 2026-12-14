@@ -65,7 +65,6 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
       <div class="fv__frame">
         <img class="fv__poster" src="assets/img/poster-fv.webp" alt="" width="720" height="1280">
         <video class="fv__video is-front" id="fvVideoA" src="assets/video/fv.mp4" muted playsinline preload="auto" poster="assets/img/poster-fv.webp" aria-label="揚げたてのポテトにスパイスが降りかかる映像"></video>
-        <video class="fv__video" id="fvVideoB" src="assets/video/fv.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
       </div>
       <p class="badge fv__badge"><span>FRIED<br>TO<br>ORDER</span></p>
     </div>
@@ -116,10 +115,10 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
 <section class="story" id="story" aria-labelledby="storyTitle">
   <div class="story__sticky">
     <div class="story__media" aria-hidden="true">
-      <div class="story__m is-active" data-i="0"><video src="assets/video/story-cut.mp4" poster="assets/img/poster-story-cut.webp" muted playsinline loop preload="none"></video></div>
-      <div class="story__m" data-i="1"><video src="assets/video/story-fry-h.mp4" poster="assets/img/poster-story-fry-h.webp" muted playsinline loop preload="none"></video></div>
-      <div class="story__m story__m--v" data-i="2"><img class="story__blur" src="assets/img/poster-story-toss.webp" alt=""><video src="assets/video/story-toss.mp4" poster="assets/img/poster-story-toss.webp" muted playsinline loop preload="none"></video></div>
-      <div class="story__m story__m--v" data-i="3"><img class="story__blur" src="assets/img/poster-story-salt.webp" alt=""><video src="assets/video/story-salt.mp4" poster="assets/img/poster-story-salt.webp" muted playsinline loop preload="none"></video><div class="salt-fall" id="saltFall"></div></div>
+      <div class="story__m is-active" data-i="0"><img src="assets/img/st-story-cut.webp" alt="" width="1280" height="720" decoding="async"></div>
+      <div class="story__m" data-i="1"><img src="assets/img/st-story-fry.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
+      <div class="story__m story__m--v" data-i="2"><img class="story__blur" src="assets/img/st-story-toss.webp" alt="" loading="lazy" decoding="async"><img class="story__fg" src="assets/img/st-story-toss.webp" alt="" width="540" height="960" loading="lazy" decoding="async"></div>
+      <div class="story__m story__m--v" data-i="3"><img class="story__blur" src="assets/img/st-story-salt.webp" alt="" loading="lazy" decoding="async"><img class="story__fg" src="assets/img/st-story-salt.webp" alt="" width="540" height="1372" loading="lazy" decoding="async"><div class="salt-fall" id="saltFall"></div></div>
     </div>
     <div class="story__shade" aria-hidden="true"></div>
     <div class="story__flash" id="storyFlash" aria-hidden="true"></div>
@@ -170,7 +169,7 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
     </div>
     <div class="sound__stage reveal" style="--d:.15s">
       <button class="sound__tap" id="soundTap" type="button" aria-label="ポテトを折って音を鳴らす">
-        <video id="soundVideo" src="assets/video/sound.mp4" poster="assets/img/poster-sound.webp" muted playsinline preload="none"></video>
+        <img id="soundImg" src="assets/img/st-sound.webp" alt="指でつまんだ揚げたてのポテト" width="540" height="960" loading="lazy" decoding="async">
         <span class="sound__hint"><b>TAP</b>タップして折る</span>
       </button>
       <div class="sound__fx" id="soundFx" aria-hidden="true"></div>
@@ -209,7 +208,7 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
 
 <!-- 5.5 映像の帯：DIP IT. -->
 <section class="band band--dip" aria-label="ソースにつけて">
-  <div class="band__media"><video data-autoplay src="assets/video/band-dip.mp4" poster="assets/img/poster-band-dip.webp" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+  <div class="band__media"><img src="assets/img/st-band-dip.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
   <p class="band__word" aria-hidden="true"><span>DIP IT.</span><span>DIP IT.</span><span>DIP IT.</span></p>
   <p class="band__jp">ソースに、たっぷりつけて。</p>
 </section>
@@ -238,7 +237,7 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
     <div class="flavor__stage reveal" style="--d:.15s">
       <div class="orbit" id="orbit">
         <div class="orbit__center">
-          <video id="flavorVideo" src="assets/video/flavor.mp4" poster="assets/img/poster-flavor.webp" muted playsinline preload="none"></video>
+          <img id="flavorImg" src="assets/img/st-flavor.webp" alt="スパイスをふった揚げたてのポテト" width="540" height="960" loading="lazy" decoding="async">
           <canvas id="powder" aria-hidden="true"></canvas>
         </div>
         <button class="orbit__dish" type="button" data-s="0"><img src="assets/img/sauce-ketchup.webp" alt="ケチャップ" width="320" height="320" loading="lazy"></button>
@@ -254,7 +253,7 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
 
 <!-- 6.4 映像の帯：FIRE IT UP. -->
 <section class="band band--fire" aria-label="炎で焼いてのせる">
-  <div class="band__media"><video data-autoplay src="assets/video/band-fire.mp4" poster="assets/img/poster-band-fire.webp" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+  <div class="band__media"><img src="assets/img/st-band-fire.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
   <p class="band__word" aria-hidden="true"><span>FIRE IT UP.</span><span>FIRE IT UP.</span><span>FIRE IT UP.</span></p>
   <p class="band__jp">炎で焼いて、ポテトにのせる。</p>
 </section>
@@ -270,15 +269,15 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
     </div>
     <ul class="loaded__list">
       <li class="reveal" style="--d:0s">
-        <div class="loaded__v"><video data-autoplay src="assets/video/loaded-cheese.mp4" poster="assets/img/poster-loaded-cheese.webp" muted playsinline loop preload="none" aria-label="ポテトにチーズソースがかかる映像"></video></div>
+        <div class="loaded__v"><img src="assets/img/st-loaded-cheese.webp" alt="ポテトにチーズソースがかかる写真" width="540" height="960" loading="lazy" decoding="async"></div>
         <p class="loaded__no">01</p><h3>CHEESE</h3><p>チェダーとモントレージャックを、目の前でとろり。</p>
       </li>
       <li class="reveal" style="--d:.12s">
-        <div class="loaded__v"><video data-autoplay src="assets/video/loaded-fire.mp4" poster="assets/img/poster-loaded-fire.webp" muted playsinline loop preload="none" aria-label="牛肉を炎で焼く映像"></video></div>
+        <div class="loaded__v"><img src="assets/img/st-loaded-fire.webp" alt="牛肉を炎で焼く写真" width="540" height="960" loading="lazy" decoding="async"></div>
         <p class="loaded__no">02</p><h3>FIRE</h3><p>薄切りの牛肉を、炭火の炎でさっと焼いてのせます。</p>
       </li>
       <li class="reveal" style="--d:.24s">
-        <div class="loaded__v"><video data-autoplay src="assets/video/loaded-jalapeno.mp4" poster="assets/img/poster-loaded-jalapeno.webp" muted playsinline loop preload="none" aria-label="ハラペーニョを盛りつける映像"></video></div>
+        <div class="loaded__v"><img src="assets/img/st-loaded-jalapeno.webp" alt="ハラペーニョを盛りつける写真" width="540" height="960" loading="lazy" decoding="async"></div>
         <p class="loaded__no">03</p><h3>JALAPEÑO</h3><p>酢漬けのハラペーニョで、最後にキリッと。</p>
       </li>
     </ul>
@@ -378,11 +377,11 @@ try{if(sessionStorage.getItem('sg-visited')){d.classList.add('revisit');}}catch(
 
 <!-- 9. 注文 -->
 <section class="order slant" id="order" aria-labelledby="orderTitle">
-  <div class="order__bg" aria-hidden="true"><video data-autoplay src="assets/video/order-bg.mp4" poster="assets/img/poster-order-bg.webp" muted playsinline loop preload="none"></video></div>
+  <div class="order__bg" aria-hidden="true"><img src="assets/img/st-order-bg.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
   <div class="order__rays" aria-hidden="true"></div>
   <div class="order__bars" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="order__inner">
-    <div class="order__v"><video data-autoplay src="assets/video/order.mp4" poster="assets/img/poster-order.webp" muted playsinline loop preload="none" aria-label="揚げたてのポテトの寄り"></video></div>
+    <div class="order__v"><img src="assets/img/st-order.webp" alt="揚げたてのポテトの寄り" width="540" height="960" loading="lazy" decoding="async"></div>
     <div class="order__text">
       <p class="script">Order Ahead</p>
       <h2 id="orderTitle">揚げたて、<br>3分で。</h2>
