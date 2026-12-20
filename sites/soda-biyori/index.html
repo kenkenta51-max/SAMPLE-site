@@ -5,145 +5,232 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>喫茶 ソーダ日和 — スクロールで注ぐ、クリームソーダの店</title>
 <meta name="description" content="クリームソーダ専門の喫茶店「ソーダ日和」。スクロールで一杯が注がれていくサンプルサイトです（架空のお店のデモ）。">
-<meta name="theme-color" content="#120d0a">
+<meta name="theme-color" content="#123a2c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Zen+Antique&family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>
+  /* 2回目以降の訪問と、動きを減らす設定では扉を出さない */
+  (function () {
+    var skip = false;
+    try { skip = sessionStorage.getItem('sodabiyori.opened') === '1'; } catch (e) {}
+    if (skip || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('no-door');
+  })();
+</script>
 </head>
 <body data-flavor="melon">
 
+<!-- 店章（あちこちで使い回す） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="emblem" viewBox="0 0 200 200">
+      <path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" fill="none"/>
+      <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width=".8"/>
+      <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width=".8"/>
+      <text font-family="Limelight, serif" font-size="13.5" letter-spacing="3.1" fill="currentColor"><textPath href="#ring" startOffset="0">KISSA ・ SODA BIYORI ・ CREAM SODA ・ SINCE 1978 ・</textPath></text>
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M80 82 L84 128 Q86 134 92 136 L92 146 L82 150 L118 150 L108 146 L108 136 Q114 134 116 128 L120 82"/>
+        <path d="M78 82 Q100 70 122 82"/>
+        <path d="M86 96 L114 96" stroke-width="1.2"/>
+        <path d="M108 66 Q112 56 120 50"/>
+      </g>
+      <circle cx="104" cy="68" r="6.5" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===== 扉：読み込みのあいだ閉じていて、読めたら開く ===== -->
+<div class="door" id="door" aria-hidden="true">
+  <div class="door-leaf left"><span class="door-glass"><b>喫茶</b></span><i class="door-handle"></i></div>
+  <div class="door-leaf right"><span class="door-glass"><b>ソーダ日和</b></span><i class="door-handle"></i></div>
+  <div class="door-sign">
+    <svg class="door-emblem"><use href="#emblem"/></svg>
+    <p class="door-open">OPEN</p>
+    <p class="door-load">ただいま、ご用意しています <span id="doorPct">0</span>%</p>
+    <span class="door-bar"><i id="doorBar"></i></span>
+  </div>
+  <button class="door-skip" id="doorSkip" type="button">スキップ</button>
+</div>
+
 <header class="site-header">
-  <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>ソーダ日和</a>
+  <a class="logo" href="#top">
+    <svg class="logo-emblem" aria-hidden="true"><use href="#emblem"/></svg>
+    <span class="logo-text"><small>喫茶</small>ソーダ日和</span>
+  </a>
   <nav class="nav" aria-label="メインメニュー">
     <a href="#flavor">味をえらぶ</a>
-    <a href="#menu">メニュー</a>
-    <a href="#access">お店のこと</a>
+    <a href="#menu">おしながき</a>
+    <a href="#shop">お店のこと</a>
     <a class="nav-cta" href="#reserve">席を予約</a>
   </nav>
 </header>
 
 <main id="top">
 
-<!-- ===== 冒頭：小さな窓が広がり、スクロールで一杯が注がれる ===== -->
+<!-- ===== 冒頭：店のカウンター。スクロールした分だけ一杯が注がれる ===== -->
 <section class="pour" id="pour" aria-label="クリームソーダができるまで">
-  <div class="pour-stage">
-    <p class="giant" aria-hidden="true"><span>CREAM</span><span>SODA</span></p>
+  <div class="pour-stage" id="stage">
+    <canvas id="pourCanvas" role="img" aria-label="店のカウンターで、グラスに氷が入り、メロンソーダが注がれ、アイスとさくらんぼがのる映像"></canvas>
+    <div class="shade" id="shade"></div>
+    <div class="menu-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-    <div class="frame" id="frame">
-      <canvas id="pourCanvas" role="img" aria-label="スクロールに合わせて、グラスにメロンソーダが注がれ、アイスとさくらんぼがのる映像"></canvas>
-      <div class="shade" id="shade"></div>
+    <div class="intro" id="intro">
+    <div class="hero" id="hero">
+      <h1 class="hero-v" id="heroV">
+        <span class="line"><span>注ぐところから、</span></span>
+        <span class="line"><span>ごちそう。</span></span>
+      </h1>
+      <span class="hanko" id="hanko" aria-hidden="true">ソーダ<br>日和</span>
     </div>
 
-    <div class="hero-copy" id="heroCopy">
-      <p class="eyebrow">喫茶 ソーダ日和 ｜ CREAM SODA &amp; KISSA</p>
-      <h1>注ぐところから、<br>ごちそう。</h1>
-      <p class="hero-lead">クリームソーダだけを作りつづける、小さな喫茶店です。</p>
+    <div class="hero-plate" id="heroPlate">
+      <p class="plate-no">No.01</p>
+      <p class="plate-name">メロンクリームソーダ</p>
+      <p class="plate-price">780<small>円</small></p>
     </div>
-    <p class="scroll-hint" id="scrollHint"><span class="scroll-arrow" aria-hidden="true"></span>スクロールで注ぐ</p>
+
+    <p class="hero-info" id="heroInfo">
+      <span>クリームソーダだけを作りつづける、十二席の喫茶店。</span>
+      <span>11:00–18:30　火曜定休　ひより町駅 北口 4分</span>
+    </p>
+
+    <p class="scroll-hint" id="scrollHint"><span>スクロールで、注ぐ</span><i aria-hidden="true"></i></p>
+    </div>
 
     <ol class="steps" id="steps">
       <li data-step="1">
-        <span class="step-no">01 <i>ICE</i></span>
+        <span class="step-no">一<small>/ 四</small></span>
         <h2>氷を入れる</h2>
         <p>48時間かけて凍らせた、溶けにくい角氷。最後のひと口まで味が薄まりません。</p>
       </li>
       <li data-step="2">
-        <span class="step-no">02 <i>POUR</i></span>
+        <span class="step-no">二<small>/ 四</small></span>
         <h2>メロンソーダを注ぐ</h2>
         <p>果汁を煮つめた自家製シロップを、強炭酸で割って。氷に当てず、そっと。</p>
       </li>
       <li data-step="3">
-        <span class="step-no">03 <i>ICE CREAM</i></span>
+        <span class="step-no">三<small>/ 四</small></span>
         <h2>アイスをのせる</h2>
         <p>毎朝お店で仕込むバニラアイス。ソーダに触れたところがシャリっと凍ります。</p>
       </li>
       <li data-step="4">
-        <span class="step-no">04 <i>CHERRY</i></span>
+        <span class="step-no">四<small>/ 四</small></span>
         <h2>さくらんぼで、<wbr>できあがり</h2>
         <p>お待たせしました。泡が消えないうちに、どうぞ。</p>
         <a class="btn" href="#reserve">この一杯を予約する</a>
       </li>
     </ol>
 
-    <div class="pour-bar" aria-hidden="true"><i id="pourBar"></i></div>
+    <div class="pour-gauge" aria-hidden="true"><span>注いだ量</span><b id="pourPct">0</b><i><em id="pourBar"></em></i></div>
   </div>
 </section>
 
-<!-- ===== 味をえらぶ ===== -->
+<!-- ===== 味をえらぶ（日よけテントの波で区切る） ===== -->
 <section class="flavor" id="flavor">
+  <div class="awning" aria-hidden="true"></div>
+  <p class="flavor-giant" aria-hidden="true"><span id="giantName">MELON</span></p>
   <div class="wrap flavor-grid">
-    <div class="arch">
-      <img class="flavor-photo" id="flavorPhoto" src="assets/flavor-melon.webp" width="480" height="800" alt="メロンクリームソーダ">
+    <div class="glass-stage">
+      <div class="arch" id="arch">
+        <img class="flavor-photo is-in" src="assets/flavor-melon.webp" width="480" height="800" alt="メロンクリームソーダ">
+        <span class="sweep" aria-hidden="true"></span>
+      </div>
+      <p class="arch-cap">カウンター席から見た、<span id="capName">メロン</span>の一杯</p>
     </div>
     <div class="flavor-body" aria-live="polite">
-      <p class="eyebrow">FLAVOR</p>
+      <p class="label">本日の四色</p>
       <h2 class="sec-title">今日は、どの色に<wbr>しますか。</h2>
       <div class="flavor-tabs" role="radiogroup" aria-label="味をえらぶ">
-        <button role="radio" aria-checked="true" data-flavor="melon"><i style="--c:#22c777"></i>メロン</button>
-        <button role="radio" aria-checked="false" data-flavor="ichigo"><i style="--c:#f0456a"></i>いちご</button>
-        <button role="radio" aria-checked="false" data-flavor="blue"><i style="--c:#2aa5ee"></i>ブルーハワイ</button>
-        <button role="radio" aria-checked="false" data-flavor="lemon"><i style="--c:#f2c51d"></i>はちみつレモン</button>
+        <button role="radio" aria-checked="true" data-flavor="melon"><i style="--c:#1fa463"></i><span>メロン</span></button>
+        <button role="radio" aria-checked="false" data-flavor="ichigo"><i style="--c:#e0365c"></i><span>いちご</span></button>
+        <button role="radio" aria-checked="false" data-flavor="blue"><i style="--c:#1f86d6"></i><span>ブルーハワイ</span></button>
+        <button role="radio" aria-checked="false" data-flavor="lemon"><i style="--c:#e3ad14"></i><span>はちみつレモン</span></button>
       </div>
-      <p class="flavor-en" id="flavorEn">MELON</p>
-      <h3 id="flavorName">メロンクリームソーダ</h3>
-      <p id="flavorText">いちばん人気の、あの緑。静岡のメロン果汁を使った、香りのやさしい一杯です。</p>
-      <dl class="meters">
-        <div><dt>甘さ</dt><dd><span class="bar"><span id="mSweet"></span></span></dd></div>
-        <div><dt>酸味</dt><dd><span class="bar"><span id="mSour"></span></span></dd></div>
-        <div><dt>炭酸</dt><dd><span class="bar"><span id="mFizz"></span></span></dd></div>
-      </dl>
-      <p class="price"><span id="flavorPrice">780</span>円<small>（税込）</small></p>
+      <div class="flavor-card">
+        <h3 id="flavorName">メロンクリームソーダ</h3>
+        <p id="flavorText">いちばん人気の、あの緑。静岡のメロン果汁を使った、香りのやさしい一杯です。</p>
+        <dl class="meters">
+          <div><dt>甘さ</dt><dd><span class="dots" id="mSweet"></span></dd></div>
+          <div><dt>酸味</dt><dd><span class="dots" id="mSour"></span></dd></div>
+          <div><dt>炭酸</dt><dd><span class="dots" id="mFizz"></span></dd></div>
+        </dl>
+        <p class="price"><span id="flavorPrice">780</span><small>円（税込）</small></p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== メニュー ===== -->
+<!-- ===== おしながき（写真が区切りをまたぐ） ===== -->
 <section class="menu" id="menu">
+  <figure class="menu-photo">
+    <img src="assets/food.webp" width="1440" height="960" loading="lazy" alt="鉄板ナポリタン、厚焼きたまごサンド、かためプリン、銅板ホットケーキ">
+    <figcaption>ソーダのあとに、もうひと皿。</figcaption>
+  </figure>
   <div class="wrap">
-    <div class="menu-head">
-      <div>
-        <p class="eyebrow">MENU</p>
+    <div class="menu-book">
+      <div class="menu-title">
+        <svg class="menu-emblem" aria-hidden="true"><use href="#emblem"/></svg>
         <h2 class="sec-title">おしながき</h2>
-        <p class="sec-lead">ソーダのあとに、もうひと皿。昔ながらの喫茶店の味を、少しだけ。</p>
+        <p>品名をおすと、ひとこと説明がひらきます。</p>
       </div>
-      <img class="menu-photo" src="assets/food.webp" width="1440" height="960" loading="lazy" alt="鉄板ナポリタン、厚焼きたまごサンド、かためプリン、銅板ホットケーキ">
+      <div class="menu-cols">
+        <div class="menu-board">
+          <h3><span>クリームソーダ</span><small>CREAM SODA</small></h3>
+          <ul>
+            <li><button data-detail="メロン果汁のシロップと強炭酸、自家製バニラアイス。迷ったらこれです。"><span>メロンクリームソーダ</span><b>780</b></button></li>
+            <li><button data-detail="とちおとめを煮つめた赤いシロップ。甘ずっぱく、アイスとの相性がいちばん。"><span>いちごクリームソーダ</span><b>820</b></button></li>
+            <li><button data-detail="夏の空の色。ラムネに近い、すっきりした後味です。"><span>ブルーハワイクリームソーダ</span><b>780</b></button></li>
+            <li><button data-detail="瀬戸内レモンと国産はちみつ。甘さひかえめで、大人の方にも。"><span>はちみつレモンクリームソーダ</span><b>820</b></button></li>
+            <li><button data-detail="上の4色から2色をえらんで、小さなグラスでお出しします。"><span>ふたいろ飲みくらべ</span><b>1,100</b></button></li>
+          </ul>
+        </div>
+        <div class="menu-board">
+          <h3><span>かるい食事とおやつ</span><small>KISSA FOOD</small></h3>
+          <ul>
+            <li><button data-detail="太めの麺をしっかり炒めた、昔ながらの味。粉チーズはお好みで。"><span>鉄板ナポリタン</span><b>980</b></button></li>
+            <li><button data-detail="厚焼きのたまごを、やわらかい食パンではさみました。"><span>厚焼きたまごサンド</span><b>760</b></button></li>
+            <li><button data-detail="卵が多めの、かためプリン。ほろ苦いカラメルで。"><span>かためプリン</span><b>520</b></button></li>
+            <li><button data-detail="銅板で一枚ずつ焼きます。焼き上がりまで15分ほど。"><span>銅板ホットケーキ</span><b>880</b></button></li>
+          </ul>
+          <p class="menu-foot">価格はすべて税込（円）です。</p>
+        </div>
+      </div>
     </div>
-    <div class="menu-cols">
-      <div class="menu-board">
-        <h3>クリームソーダ</h3>
-        <ul>
-          <li><button data-detail="メロン果汁のシロップと強炭酸、自家製バニラアイス。迷ったらこれです。"><span>メロンクリームソーダ</span><b>780円</b></button></li>
-          <li><button data-detail="とちおとめを煮つめた赤いシロップ。甘ずっぱく、アイスとの相性がいちばん。"><span>いちごクリームソーダ</span><b>820円</b></button></li>
-          <li><button data-detail="夏の空の色。ラムネに近い、すっきりした後味です。"><span>ブルーハワイクリームソーダ</span><b>780円</b></button></li>
-          <li><button data-detail="瀬戸内レモンと国産はちみつ。甘さひかえめで、大人の方にも。"><span>はちみつレモンクリームソーダ</span><b>820円</b></button></li>
-          <li><button data-detail="上の4色から2色をえらんで、小さなグラスでお出しします。"><span>ふたいろ飲みくらべ</span><b>1,100円</b></button></li>
-        </ul>
-      </div>
-      <div class="menu-board">
-        <h3>かるい食事とおやつ</h3>
-        <ul>
-          <li><button data-detail="太めの麺をしっかり炒めた、昔ながらの味。粉チーズはお好みで。"><span>鉄板ナポリタン</span><b>980円</b></button></li>
-          <li><button data-detail="厚焼きのたまごを、やわらかい食パンではさみました。"><span>厚焼きたまごサンド</span><b>760円</b></button></li>
-          <li><button data-detail="卵が多めの、かためプリン。ほろ苦いカラメルで。"><span>かためプリン</span><b>520円</b></button></li>
-          <li><button data-detail="銅板で一枚ずつ焼きます。焼き上がりまで15分ほど。"><span>銅板ホットケーキ</span><b>880円</b></button></li>
-        </ul>
-      </div>
-    </div>
-    <p class="menu-note">品名をタップすると、ひとこと説明がひらきます。</p>
   </div>
 </section>
 
-<!-- ===== 予約 ===== -->
+<!-- ===== お店のこと（写真がゆっくり寄る） ===== -->
+<section class="shop" id="shop">
+  <div class="shop-photo"><img src="assets/shop.webp" width="1440" height="960" loading="lazy" alt="窓ぎわの席に置かれたメロンクリームソーダと、赤いいすの並ぶ店内"></div>
+  <div class="shop-inner">
+    <h2 class="shop-v reveal-v"><span>赤いいすと、</span><span>窓ぎわの緑。</span></h2>
+    <div class="shop-text">
+      <p class="label">お店のこと</p>
+      <p>ひより町の商店街のはずれ、十二席だけの小さな喫茶店です。昭和の終わりから、メニューの一番上はずっとクリームソーダ。</p>
+      <p>シロップは毎朝、果物を煮つめて作ります。窓ぎわの席は午後になると、グラスの色が机に映ってきれいです。</p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track"><span>CREAM SODA</span><span>喫茶 ソーダ日和</span><span>11:00–18:30</span><span>火曜定休</span><span>十二席</span><span>CREAM SODA</span><span>喫茶 ソーダ日和</span><span>11:00–18:30</span><span>火曜定休</span><span>十二席</span></div>
+</div>
+
+<!-- ===== 予約（伝票がテーブルに置かれる） ===== -->
 <section class="reserve" id="reserve">
   <div class="wrap">
-    <p class="eyebrow">RESERVE</p>
-    <h2 class="sec-title">席を予約する</h2>
-    <p class="sec-lead">お席は90分制です。当日でも、空きがあれば予約できます。</p>
-    <p class="demo-inline">※ 架空のお店のデモです。予約は実際には送信されず、このブラウザの中だけに保存されます。</p>
+    <div class="reserve-head">
+      <p class="label">ご予約</p>
+      <h2 class="sec-title">席を予約する</h2>
+      <p class="sec-lead">お席は90分制です。当日でも、空きがあれば予約できます。</p>
+      <p class="demo-inline">※ 架空のお店のデモです。予約は実際には送信されず、このブラウザの中だけに保存されます。</p>
+    </div>
 
     <div class="reserve-grid">
-      <form class="reserve-form" id="reserveForm" novalidate>
+      <form class="reserve-form slip" id="reserveForm" novalidate>
+        <p class="slip-head"><span>御 予 約 票</span><small>SODA BIYORI</small></p>
         <fieldset>
           <legend><span class="no">1</span>日にち</legend>
           <div class="date-row" id="dateRow" role="radiogroup" aria-label="日にち"></div>
@@ -189,7 +276,7 @@
       </form>
 
       <aside class="reserve-side">
-        <div class="ticket" id="ticket">
+        <div class="ticket coaster" id="ticket">
           <p class="ticket-head">ご予約内容</p>
           <dl>
             <div><dt>日にち</dt><dd id="tDate">—</dd></div>
@@ -213,13 +300,11 @@
   </div>
 </section>
 
-<!-- ===== お店のこと ===== -->
+<!-- ===== 営業案内 ===== -->
 <section class="access" id="access">
-  <img class="access-bg" src="assets/shop.webp" width="1440" height="960" loading="lazy" alt="窓ぎわの席に置かれたメロンクリームソーダと、赤いいすの並ぶ店内">
   <div class="wrap access-grid">
-    <div class="access-card">
-      <p class="eyebrow">SHOP</p>
-      <h2 class="sec-title">お店のこと</h2>
+    <div>
+      <p class="label">営業案内</p>
       <dl class="info">
         <div><dt>営業時間</dt><dd>11:00 〜 18:30（最後の注文 18:00）</dd></div>
         <div><dt>定休日</dt><dd>火曜日</dd></div>
@@ -238,13 +323,14 @@
 </main>
 
 <footer class="site-footer">
+  <svg class="foot-emblem" id="footEmblem" aria-hidden="true"><use href="#emblem"/></svg>
   <p class="foot-word">ごちそうさまでした。</p>
   <p class="foot-small">喫茶 ソーダ日和　／　架空のお店のデモサイトです　／　<a href="admin.html">スタッフ用の予約管理</a></p>
 </footer>
 
 <!-- ===== チャット ===== -->
 <button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatPanel" aria-label="きいてみる（案内チャットを開く）">
-  <span aria-hidden="true">💬</span><span class="fab-text">きいてみる</span>
+  <span class="fab-dot" aria-hidden="true"></span><span class="fab-text">きいてみる</span>
 </button>
 <section class="chat-panel" id="chatPanel" aria-label="お問い合わせチャット" hidden>
   <header>
