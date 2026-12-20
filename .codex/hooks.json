@@ -1,0 +1,18 @@
+{
+  "description": "有料API（Gemini・OpenAI API）を、音声生成のとき以外は止める見張り。中身は .codex/hooks/guard-paid-api.py（Claude のときと同じもの）。",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:/Users/kenke/Documents/SAMPLE-site/.codex/hooks/guard-paid-api.py\"",
+            "statusMessage": "有料APIの呼び出しを確認中",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
