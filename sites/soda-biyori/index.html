@@ -60,7 +60,7 @@
     <span class="logo-text"><small>喫茶</small>ソーダ日和</span>
   </a>
   <nav class="nav" aria-label="メインメニュー">
-    <a href="#flavor">味をえらぶ</a>
+    <a href="#build">一杯をつくる</a>
     <a href="#menu">おしながき</a>
     <a href="#shop">お店のこと</a>
     <a class="nav-cta" href="#reserve">席を予約</a>
@@ -127,28 +127,77 @@
   </div>
 </section>
 
-<!-- ===== 味をえらぶ（日よけテントの波で区切る） ===== -->
-<section class="flavor" id="flavor">
+<!-- ===== 一杯の中身（スクロールで分解図になる） ===== -->
+<section class="anatomy" id="anatomy" aria-label="一杯の中身">
   <div class="awning" aria-hidden="true"></div>
-  <p class="flavor-giant" aria-hidden="true"><span id="giantName">MELON</span></p>
-  <div class="wrap flavor-grid">
-    <div class="glass-stage">
-      <div class="arch" id="arch">
-        <img class="flavor-photo is-in" src="assets/flavor-melon.webp" width="480" height="800" alt="メロンクリームソーダ">
-        <span class="sweep" aria-hidden="true"></span>
-      </div>
-      <p class="arch-cap">カウンター席から見た、<span id="capName">メロン</span>の一杯</p>
+  <div class="anatomy-stage" id="anatomyStage">
+    <div class="anatomy-head">
+      <p class="label">一杯の中身</p>
+      <h2 class="sec-title">ばらしてみると、<br>六つの仕事。</h2>
+      <p class="anatomy-lead">スクロールすると、一杯がほどけていきます。</p>
     </div>
-    <div class="flavor-body" aria-live="polite">
-      <p class="label">本日の四色</p>
-      <h2 class="sec-title">今日は、どの色に<wbr>しますか。</h2>
-      <div class="flavor-tabs" role="radiogroup" aria-label="味をえらぶ">
-        <button role="radio" aria-checked="true" data-flavor="melon"><i style="--c:#1fa463"></i><span>メロン</span></button>
-        <button role="radio" aria-checked="false" data-flavor="ichigo"><i style="--c:#e0365c"></i><span>いちご</span></button>
-        <button role="radio" aria-checked="false" data-flavor="blue"><i style="--c:#1f86d6"></i><span>ブルーハワイ</span></button>
-        <button role="radio" aria-checked="false" data-flavor="lemon"><i style="--c:#e3ad14"></i><span>はちみつレモン</span></button>
+    <div class="exploded" id="exploded">
+      <div class="part" data-part="cherry"><img src="assets/parts/cherry.webp" width="166" height="374" alt="">
+        <p class="tag"><b>一</b><span>さくらんぼ</span><small>シロップ漬けを、ひと粒だけ。</small></p></div>
+      <div class="part" data-part="scoop"><img src="assets/parts/scoop.webp" width="317" height="317" alt="">
+        <p class="tag"><b>二</b><span>バニラアイス</span><small>毎朝お店で仕込む、卵多めの味。</small></p></div>
+      <div class="part" data-part="ice"><img src="assets/parts/ice.webp" width="295" height="267" alt="">
+        <p class="tag"><b>三</b><span>角氷</span><small>48時間かけて凍らせ、溶けにくい。</small></p></div>
+      <div class="part" data-part="glass"><img src="assets/parts/glass.webp" width="320" height="791" alt="">
+        <p class="tag" data-at="fizz"><b>四</b><span>強炭酸</span><small>注ぐ直前に、ガス圧を上げて。</small></p>
+        <p class="tag" data-at="syrup"><b>五</b><span>自家製シロップ</span><small>果物を毎朝、煮つめて作る。</small></p>
+        <p class="tag" data-at="foot"><b>六</b><span>脚つきのグラス</span><small>昭和の型を復刻した、厚手のガラス。</small></p></div>
+    </div>
+    <p class="sr-only">一杯の中身：さくらんぼ、バニラアイス、角氷、強炭酸、自家製シロップ、脚つきのグラス。</p>
+  </div>
+</section>
+
+<!-- ===== 一杯をつくる ===== -->
+<section class="build" id="build">
+  <p class="flavor-giant" aria-hidden="true"><span id="giantName">MELON</span></p>
+  <div class="wrap build-grid">
+    <div class="build-stage" aria-hidden="true">
+      <div class="cup" id="cup">
+        <img class="c-wafer" src="assets/parts/wafer.webp" width="204" height="582" alt="">
+        <img class="c-glass" src="assets/parts/glass.webp" width="320" height="791" alt="">
+        <img class="c-scoop one" src="assets/parts/scoop.webp" width="317" height="317" alt="">
+        <img class="c-scoop two" src="assets/parts/scoop.webp" width="317" height="317" alt="">
+        <img class="c-cherry" src="assets/parts/cherry.webp" width="166" height="374" alt="">
       </div>
-      <div class="flavor-card">
+      <span class="cup-shadow"></span>
+    </div>
+    <div class="build-body">
+      <p class="label">一杯をつくる</p>
+      <h2 class="sec-title">あなたの一杯を、<wbr>組み立てる。</h2>
+
+      <div class="build-step">
+        <p class="step-title"><span>一</span>シロップの色</p>
+        <div class="flavor-tabs" role="radiogroup" aria-label="シロップの色">
+          <button role="radio" aria-checked="true" data-flavor="melon"><i style="--c:#1fa463"></i><span>メロン</span></button>
+          <button role="radio" aria-checked="false" data-flavor="ichigo"><i style="--c:#e0365c"></i><span>いちご</span></button>
+          <button role="radio" aria-checked="false" data-flavor="blue"><i style="--c:#1f86d6"></i><span>ブルーハワイ</span></button>
+          <button role="radio" aria-checked="false" data-flavor="lemon"><i style="--c:#e3ad14"></i><span>はちみつレモン</span></button>
+        </div>
+      </div>
+
+      <div class="build-step">
+        <p class="step-title"><span>二</span>アイス</p>
+        <div class="pill-row" role="radiogroup" aria-label="アイスの数" id="scoopRow">
+          <button role="radio" aria-checked="false" data-scoop="0">なし<small>−120円</small></button>
+          <button role="radio" aria-checked="true" data-scoop="1">ひとつ</button>
+          <button role="radio" aria-checked="false" data-scoop="2">ふたつ<small>＋180円</small></button>
+        </div>
+      </div>
+
+      <div class="build-step">
+        <p class="step-title"><span>三</span>のせるもの</p>
+        <div class="pill-row" id="topRow">
+          <button aria-pressed="true" data-top="cherry">さくらんぼ</button>
+          <button aria-pressed="false" data-top="wafer">ウエハース<small>＋60円</small></button>
+        </div>
+      </div>
+
+      <div class="flavor-card" aria-live="polite">
         <h3 id="flavorName">メロンクリームソーダ</h3>
         <p id="flavorText">いちばん人気の、あの緑。静岡のメロン果汁を使った、香りのやさしい一杯です。</p>
         <dl class="meters">
@@ -156,7 +205,10 @@
           <div><dt>酸味</dt><dd><span class="dots" id="mSour"></span></dd></div>
           <div><dt>炭酸</dt><dd><span class="dots" id="mFizz"></span></dd></div>
         </dl>
-        <p class="price"><span id="flavorPrice">780</span><small>円（税込）</small></p>
+        <div class="build-foot">
+          <p class="price"><span id="flavorPrice">780</span><small>円（税込）</small></p>
+          <a class="btn" href="#reserve" id="buildReserve">この一杯で予約する</a>
+        </div>
       </div>
     </div>
   </div>
