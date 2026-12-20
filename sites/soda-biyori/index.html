@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>喫茶 ソーダ日和 — スクロールで注ぐ、クリームソーダの店</title>
 <meta name="description" content="クリームソーダ専門の喫茶店「ソーダ日和」。スクロールで一杯が注がれていくサンプルサイトです（架空のお店のデモ）。">
+<meta name="theme-color" content="#120d0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-flavor="melon">
-
-<p class="demo-note">架空のお店のデモです。予約は実際には送信されず、このブラウザの中だけに保存されます。</p>
 
 <header class="site-header">
   <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>ソーダ日和</a>
@@ -26,151 +25,75 @@
 
 <main id="top">
 
-<!-- ===== 注ぐパート ===== -->
+<!-- ===== 冒頭：小さな窓が広がり、スクロールで一杯が注がれる ===== -->
 <section class="pour" id="pour" aria-label="クリームソーダができるまで">
   <div class="pour-stage">
-    <div class="pour-copy">
-      <div class="hero-copy" id="heroCopy">
-        <p class="eyebrow">CREAM SODA &amp; KISSA</p>
-        <h1>一杯ずつ、<br>目の前で<br>注ぎます。</h1>
-        <p class="hero-lead">クリームソーダだけを作りつづける、小さな喫茶店です。</p>
-        <p class="scroll-hint"><span class="scroll-arrow" aria-hidden="true"></span>スクロールで注ぐ</p>
-      </div>
+    <p class="giant" aria-hidden="true"><span>CREAM</span><span>SODA</span></p>
 
-      <ol class="steps" id="steps">
-        <li data-step="1">
-          <span class="step-no">01</span>
-          <h2>氷を入れる</h2>
-          <p>48時間かけて凍らせた、溶けにくい角氷。最後のひと口まで味が薄まりません。</p>
-        </li>
-        <li data-step="2">
-          <span class="step-no">02</span>
-          <h2>シロップを注ぐ</h2>
-          <p>果汁を煮つめた自家製シロップ。着色料にたよらず、果物の色をそのまま。</p>
-        </li>
-        <li data-step="3">
-          <span class="step-no">03</span>
-          <h2>強炭酸で満たす</h2>
-          <p>注文を受けてから栓をあける強炭酸。氷に当てず、そっとグラスの縁から。</p>
-        </li>
-        <li data-step="4">
-          <span class="step-no">04</span>
-          <h2>アイスをのせる</h2>
-          <p>毎朝お店で仕込むバニラアイス。ソーダに触れたところがシャリっと凍ります。</p>
-        </li>
-        <li data-step="5">
-          <span class="step-no">05</span>
-          <h2>さくらんぼで、<wbr>できあがり</h2>
-          <p>赤いさくらんぼとストローを添えて。お待たせしました。</p>
-          <a class="btn" href="#reserve">この一杯を予約する</a>
-        </li>
-      </ol>
+    <div class="frame" id="frame">
+      <canvas id="pourCanvas" role="img" aria-label="スクロールに合わせて、グラスにメロンソーダが注がれ、アイスとさくらんぼがのる映像"></canvas>
+      <div class="shade" id="shade"></div>
     </div>
 
-    <div class="pour-glass">
-      <svg id="glass" viewBox="0 0 300 520" role="img" aria-label="スクロールに合わせてクリームソーダが注がれていくグラス">
-        <defs>
-          <clipPath id="innerClip">
-            <path d="M64 122 L236 122 L213 428 Q212 438 202 438 L98 438 Q88 438 87 428 Z"/>
-          </clipPath>
-          <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="var(--soda)"/>
-            <stop offset="1" stop-color="var(--soda-deep)"/>
-          </linearGradient>
-          <radialGradient id="creamGrad" cx="0.38" cy="0.3" r="0.8">
-            <stop offset="0" stop-color="#fffdf4"/>
-            <stop offset="0.7" stop-color="#f6e9c4"/>
-            <stop offset="1" stop-color="#e2cd9a"/>
-          </radialGradient>
-          <radialGradient id="cherryGrad" cx="0.35" cy="0.3" r="0.8">
-            <stop offset="0" stop-color="#ff7b7b"/>
-            <stop offset="0.55" stop-color="#e02b33"/>
-            <stop offset="1" stop-color="#a3121c"/>
-          </radialGradient>
-          <pattern id="strawPat" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-            <rect width="14" height="14" fill="#fffaf0"/>
-            <rect width="7" height="14" fill="#e5383b"/>
-          </pattern>
-        </defs>
-
-        <!-- 影 -->
-        <ellipse cx="150" cy="484" rx="92" ry="10" fill="#17332b" opacity=".12"/>
-
-        <!-- ストロー（グラスの中） -->
-        <g id="straw" opacity="0">
-          <rect x="196" y="-10" width="13" height="440" rx="6" fill="url(#strawPat)" transform="rotate(11 202 430)"/>
-        </g>
-
-        <!-- 注がれる筋 -->
-        <rect id="stream" x="143" y="-600" width="12" height="0" rx="6" fill="var(--soda-deep)" opacity="0"/>
-
-        <!-- グラスの中身 -->
-        <g clip-path="url(#innerClip)">
-          <rect id="liquid" x="50" y="438" width="200" height="0" fill="url(#liquidGrad)"/>
-          <rect id="surface" x="50" y="438" width="200" height="7" fill="#fff" opacity="0"/>
-          <g id="bubbles"></g>
-          <g id="ice">
-            <rect class="cube" width="52" height="50" rx="9"/>
-            <rect class="cube" width="48" height="46" rx="9"/>
-            <rect class="cube" width="50" height="48" rx="9"/>
-            <rect class="cube" width="46" height="44" rx="9"/>
-          </g>
-        </g>
-
-        <!-- アイス -->
-        <g id="cream" opacity="0">
-          <path d="M92 132 Q88 160 104 164 Q112 150 122 164 Q134 178 146 162 Q160 150 172 166 Q186 176 198 160 Q212 156 208 132 Z" fill="#f6e9c4"/>
-          <circle cx="150" cy="104" r="64" fill="url(#creamGrad)"/>
-          <path d="M108 78 Q128 52 160 56" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
-        </g>
-
-        <!-- さくらんぼ -->
-        <g id="cherry" opacity="0">
-          <path d="M186 46 Q196 10 226 4" fill="none" stroke="#3d6b3a" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="184" cy="60" r="19" fill="url(#cherryGrad)"/>
-          <ellipse cx="177" cy="52" rx="5" ry="3.4" fill="#fff" opacity=".75"/>
-        </g>
-
-        <!-- グラス本体 -->
-        <path d="M58 116 L242 116 L218 432 Q216 446 202 446 L98 446 Q84 446 82 432 Z" fill="#fff" fill-opacity=".1" stroke="#17332b" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M112 446 L188 446 L196 470 Q198 478 188 478 L112 478 Q102 478 104 470 Z" fill="#fff" fill-opacity=".35" stroke="#17332b" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M78 140 L96 410" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".55"/>
-        <path d="M100 150 L108 250" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
-      </svg>
-      <p class="pour-meter" aria-hidden="true"><span id="meterNum">0</span>%</p>
+    <div class="hero-copy" id="heroCopy">
+      <p class="eyebrow">喫茶 ソーダ日和 ｜ CREAM SODA &amp; KISSA</p>
+      <h1>注ぐところから、<br>ごちそう。</h1>
+      <p class="hero-lead">クリームソーダだけを作りつづける、小さな喫茶店です。</p>
     </div>
+    <p class="scroll-hint" id="scrollHint"><span class="scroll-arrow" aria-hidden="true"></span>スクロールで注ぐ</p>
+
+    <ol class="steps" id="steps">
+      <li data-step="1">
+        <span class="step-no">01 <i>ICE</i></span>
+        <h2>氷を入れる</h2>
+        <p>48時間かけて凍らせた、溶けにくい角氷。最後のひと口まで味が薄まりません。</p>
+      </li>
+      <li data-step="2">
+        <span class="step-no">02 <i>POUR</i></span>
+        <h2>メロンソーダを注ぐ</h2>
+        <p>果汁を煮つめた自家製シロップを、強炭酸で割って。氷に当てず、そっと。</p>
+      </li>
+      <li data-step="3">
+        <span class="step-no">03 <i>ICE CREAM</i></span>
+        <h2>アイスをのせる</h2>
+        <p>毎朝お店で仕込むバニラアイス。ソーダに触れたところがシャリっと凍ります。</p>
+      </li>
+      <li data-step="4">
+        <span class="step-no">04 <i>CHERRY</i></span>
+        <h2>さくらんぼで、<wbr>できあがり</h2>
+        <p>お待たせしました。泡が消えないうちに、どうぞ。</p>
+        <a class="btn" href="#reserve">この一杯を予約する</a>
+      </li>
+    </ol>
+
+    <div class="pour-bar" aria-hidden="true"><i id="pourBar"></i></div>
   </div>
 </section>
 
 <!-- ===== 味をえらぶ ===== -->
 <section class="flavor" id="flavor">
-  <div class="wrap">
-    <p class="eyebrow">FLAVOR</p>
-    <h2 class="sec-title">今日は、どの色にしますか。</h2>
-    <p class="sec-lead">色をえらぶと、グラスの中身とページの色が変わります。</p>
-
-    <div class="flavor-grid">
+  <div class="wrap flavor-grid">
+    <div class="arch">
+      <img class="flavor-photo" id="flavorPhoto" src="assets/flavor-melon.webp" width="480" height="800" alt="メロンクリームソーダ">
+    </div>
+    <div class="flavor-body" aria-live="polite">
+      <p class="eyebrow">FLAVOR</p>
+      <h2 class="sec-title">今日は、どの色に<wbr>しますか。</h2>
       <div class="flavor-tabs" role="radiogroup" aria-label="味をえらぶ">
-        <button role="radio" aria-checked="true" data-flavor="melon"><i style="--c:#19b46b"></i>メロン</button>
+        <button role="radio" aria-checked="true" data-flavor="melon"><i style="--c:#22c777"></i>メロン</button>
         <button role="radio" aria-checked="false" data-flavor="ichigo"><i style="--c:#f0456a"></i>いちご</button>
-        <button role="radio" aria-checked="false" data-flavor="blue"><i style="--c:#1e9be0"></i>ブルーハワイ</button>
+        <button role="radio" aria-checked="false" data-flavor="blue"><i style="--c:#2aa5ee"></i>ブルーハワイ</button>
         <button role="radio" aria-checked="false" data-flavor="lemon"><i style="--c:#f2c51d"></i>はちみつレモン</button>
       </div>
-
-      <div class="flavor-card" aria-live="polite">
-        <img class="flavor-photo" id="flavorPhoto" src="assets/flavor-melon.webp" width="380" height="880" alt="メロンクリームソーダ">
-        <div>
-          <p class="flavor-en" id="flavorEn">MELON</p>
-          <h3 id="flavorName">メロンクリームソーダ</h3>
-          <p id="flavorText">いちばん人気の、あの緑。静岡のメロン果汁を使った、香りのやさしい一杯です。</p>
-          <dl class="meters">
-            <div><dt>甘さ</dt><dd><span class="bar"><span id="mSweet"></span></span></dd></div>
-            <div><dt>酸味</dt><dd><span class="bar"><span id="mSour"></span></span></dd></div>
-            <div><dt>炭酸</dt><dd><span class="bar"><span id="mFizz"></span></span></dd></div>
-          </dl>
-          <p class="price"><span id="flavorPrice">780</span>円<small>（税込）</small></p>
-        </div>
-      </div>
+      <p class="flavor-en" id="flavorEn">MELON</p>
+      <h3 id="flavorName">メロンクリームソーダ</h3>
+      <p id="flavorText">いちばん人気の、あの緑。静岡のメロン果汁を使った、香りのやさしい一杯です。</p>
+      <dl class="meters">
+        <div><dt>甘さ</dt><dd><span class="bar"><span id="mSweet"></span></span></dd></div>
+        <div><dt>酸味</dt><dd><span class="bar"><span id="mSour"></span></span></dd></div>
+        <div><dt>炭酸</dt><dd><span class="bar"><span id="mFizz"></span></span></dd></div>
+      </dl>
+      <p class="price"><span id="flavorPrice">780</span>円<small>（税込）</small></p>
     </div>
   </div>
 </section>
@@ -178,9 +101,14 @@
 <!-- ===== メニュー ===== -->
 <section class="menu" id="menu">
   <div class="wrap">
-    <p class="eyebrow">MENU</p>
-    <h2 class="sec-title">おしながき</h2>
-    <img class="wide-photo" src="assets/food.webp" width="1440" height="960" loading="lazy" alt="鉄板ナポリタン、厚焼きたまごサンド、かためプリン、銅板ホットケーキ">
+    <div class="menu-head">
+      <div>
+        <p class="eyebrow">MENU</p>
+        <h2 class="sec-title">おしながき</h2>
+        <p class="sec-lead">ソーダのあとに、もうひと皿。昔ながらの喫茶店の味を、少しだけ。</p>
+      </div>
+      <img class="menu-photo" src="assets/food.webp" width="1440" height="960" loading="lazy" alt="鉄板ナポリタン、厚焼きたまごサンド、かためプリン、銅板ホットケーキ">
+    </div>
     <div class="menu-cols">
       <div class="menu-board">
         <h3>クリームソーダ</h3>
@@ -212,6 +140,7 @@
     <p class="eyebrow">RESERVE</p>
     <h2 class="sec-title">席を予約する</h2>
     <p class="sec-lead">お席は90分制です。当日でも、空きがあれば予約できます。</p>
+    <p class="demo-inline">※ 架空のお店のデモです。予約は実際には送信されず、このブラウザの中だけに保存されます。</p>
 
     <div class="reserve-grid">
       <form class="reserve-form" id="reserveForm" novalidate>
@@ -286,9 +215,9 @@
 
 <!-- ===== お店のこと ===== -->
 <section class="access" id="access">
-  <div class="wrap"><img class="wide-photo shop-photo" src="assets/shop.webp" width="1440" height="960" loading="lazy" alt="窓ぎわの席に置かれたメロンクリームソーダと、赤いいすの並ぶ店内"></div>
+  <img class="access-bg" src="assets/shop.webp" width="1440" height="960" loading="lazy" alt="窓ぎわの席に置かれたメロンクリームソーダと、赤いいすの並ぶ店内">
   <div class="wrap access-grid">
-    <div>
+    <div class="access-card">
       <p class="eyebrow">SHOP</p>
       <h2 class="sec-title">お店のこと</h2>
       <dl class="info">
@@ -309,14 +238,13 @@
 </main>
 
 <footer class="site-footer">
-  <svg class="mini-glass empty" viewBox="0 0 300 520" aria-hidden="true"><use href="#emptyGlass"/></svg>
   <p class="foot-word">ごちそうさまでした。</p>
   <p class="foot-small">喫茶 ソーダ日和　／　架空のお店のデモサイトです　／　<a href="admin.html">スタッフ用の予約管理</a></p>
 </footer>
 
 <!-- ===== チャット ===== -->
-<button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatPanel">
-  <span aria-hidden="true">💬</span>きいてみる
+<button class="chat-fab" id="chatFab" aria-expanded="false" aria-controls="chatPanel" aria-label="きいてみる（案内チャットを開く）">
+  <span aria-hidden="true">💬</span><span class="fab-text">きいてみる</span>
 </button>
 <section class="chat-panel" id="chatPanel" aria-label="お問い合わせチャット" hidden>
   <header>
@@ -339,37 +267,6 @@
   <p class="done-note">予約番号は、確認や取り消しのときに使います。<br>（デモのため、メールは届きません）</p>
   <form method="dialog"><button class="btn">閉じる</button></form>
 </dialog>
-
-<!-- 使い回す小さなグラス -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <clipPath id="miniClip"><path d="M64 122 L236 122 L213 428 Q212 438 202 438 L98 438 Q88 438 87 428 Z"/></clipPath>
-    <symbol id="miniGlass" viewBox="0 0 300 520">
-      <g clip-path="url(#miniClip)">
-        <rect x="50" y="160" width="200" height="280" fill="url(#liquidGrad)"/>
-        <rect x="74" y="190" width="50" height="48" rx="9" fill="#fff" opacity=".42" transform="rotate(-8 99 214)"/>
-        <rect x="150" y="230" width="48" height="46" rx="9" fill="#fff" opacity=".42" transform="rotate(12 174 253)"/>
-        <rect x="104" y="300" width="50" height="48" rx="9" fill="#fff" opacity=".34" transform="rotate(5 129 324)"/>
-      </g>
-      <path d="M92 132 Q88 160 104 164 Q112 150 122 164 Q134 178 146 162 Q160 150 172 166 Q186 176 198 160 Q212 156 208 132 Z" fill="#f6e9c4"/>
-      <circle cx="150" cy="104" r="64" fill="url(#creamGrad)"/>
-      <path d="M186 46 Q196 10 226 4" fill="none" stroke="#3d6b3a" stroke-width="3.5" stroke-linecap="round"/>
-      <circle cx="184" cy="60" r="19" fill="url(#cherryGrad)"/>
-      <path d="M58 116 L242 116 L218 432 Q216 446 202 446 L98 446 Q84 446 82 432 Z" fill="#fff" fill-opacity=".1" stroke="#17332b" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M112 446 L188 446 L196 470 Q198 478 188 478 L112 478 Q102 478 104 470 Z" fill="#fff" fill-opacity=".35" stroke="#17332b" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M78 140 L96 410" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".55"/>
-    </symbol>
-    <symbol id="emptyGlass" viewBox="0 0 300 520">
-      <g clip-path="url(#miniClip)">
-        <rect x="50" y="418" width="200" height="22" fill="url(#liquidGrad)" opacity=".5"/>
-        <rect x="96" y="384" width="50" height="48" rx="9" fill="#fff" opacity=".5" transform="rotate(-10 121 408)"/>
-        <rect x="152" y="390" width="46" height="44" rx="9" fill="#fff" opacity=".5" transform="rotate(14 175 412)"/>
-      </g>
-      <path d="M58 116 L242 116 L218 432 Q216 446 202 446 L98 446 Q84 446 82 432 Z" fill="#fff" fill-opacity=".06" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M112 446 L188 446 L196 470 Q198 478 188 478 L112 478 Q102 478 104 470 Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-    </symbol>
-  </defs>
-</svg>
 
 <script src="js/store.js"></script>
 <script src="js/main.js"></script>

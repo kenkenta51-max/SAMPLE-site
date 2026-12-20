@@ -1,132 +1,122 @@
-/* 注ぐ演出・味の切り替え・メニュー・営業カレンダー */
+/* 冒頭の注ぐ演出・味の切り替え・メニュー・営業カレンダー */
 (function () {
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ================= 注ぐ ================= */
+  /* ================= 冒頭：窓が広がり、スクロールで注がれる ================= */
   const pour = $('#pour');
-  const liquid = $('#liquid'), surface = $('#surface'), stream = $('#stream');
-  const cream = $('#cream'), cherry = $('#cherry'), straw = $('#straw');
-  const cubes = $$('#ice .cube');
-  const bubbleG = $('#bubbles');
-  const heroCopy = $('#heroCopy');
+  const stage = $('.pour-stage');
+  const canvas = $('#pourCanvas');
+  const ctx = canvas.getContext('2d');
+  const frameEl = $('#frame'), shade = $('#shade');
+  const heroCopy = $('#heroCopy'), hint = $('#scrollHint'), giant = $('.giant');
   const steps = $$('#steps li');
-  const meterNum = $('#meterNum');
+  const bar = $('#pourBar');
 
-  const BOTTOM = 438, SYRUP_TOP = 398, FULL = 168;
-  /* 氷：落ちる順番・置き場所・回転 */
-  const CUBE = [
-    { x: 96, rest: 386, rot: -8, w: 52 },
-    { x: 152, rest: 390, rot: 12, w: 48 },
-    { x: 118, rest: 338, rot: 6, w: 50 },
-    { x: 160, rest: 344, rot: -14, w: 46 },
-  ];
-  /* 浮いたときに、水面からどれだけ下にいるか */
-  const FLOAT = [70, 58, 14, 8];
-
-  const NS = 'http://www.w3.org/2000/svg';
-  const bubbles = Array.from({ length: 16 }, (_, i) => {
-    const c = document.createElementNS(NS, 'circle');
-    c.setAttribute('r', (1.6 + (i % 4) * 0.9).toFixed(1));
-    c.setAttribute('fill', '#fff');
-    bubbleG.appendChild(c);
-    return { el: c, x: 96 + ((i * 53) % 108), speed: 0.22 + ((i * 7) % 10) / 28, phase: (i * 0.37) % 1 };
-  });
-
+  const FRAMES = 123;
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-  const easeBounce = (t) => {
-    if (t < 0.72) return (t / 0.72) * (t / 0.72);
-    const u = (t - 0.72) / 0.28;
-    return 1 - Math.sin(u * Math.PI) * 0.06 * (1 - u);
-  };
   const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  let target = 0, current = 0, level = BOTTOM, fizz = 0;
+  /* 縦長の画面では、中央を切り出した軽いコマを使う */
+  let folder = '', imgs = [], W = 0, H = 0, lastDrawn = -1;
+  function pickFolder() { return window.innerWidth / window.innerHeight < 0.9 ? 'sp' : 'pc'; }
+  function loadFrames() {
+    const f = pickFolder();
+    if (f === folder) return;
+    folder = f; lastDrawn = -1;
+    imgs = new Array(FRAMES);
+    /* 1枚目をまず出し、残りは「全体をあらく → すき間を埋める」順に読む */
+    const order = [0];
+    [8, 4, 2, 1].forEach((step) => {
+      for (let i = step; i < FRAMES; i += step) if (!order.includes(i)) order.push(i);
+    });
+    let next = 0;
+    const pump = () => {
+      if (next >= order.length || f !== folder) return;
+      const i = order[next++];
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { imgs[i] = im; lastDrawn = -1; pump(); };
+      im.onerror = pump;
+      im.src = 'assets/pour/' + f + '/f' + String(i + 1).padStart(3, '0') + '.webp';
+    };
+    for (let k = 0; k < 6; k++) pump();
+  }
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = stage.clientWidth; H = stage.clientHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    lastDrawn = -1;
+    loadFrames();
+    readScroll();
+  }
+  /* まだ読めていないコマは、いちばん近い読み込み済みのコマで代用する */
+  function nearest(i) {
+    for (let d = 0; d < FRAMES; d++) {
+      if (imgs[i - d]) return i - d;
+      if (imgs[i + d]) return i + d;
+    }
+    return -1;
+  }
+  function draw(i) {
+    const n = nearest(i);
+    if (n < 0 || n === lastDrawn) return;
+    lastDrawn = n;
+    const im = imgs[n];
+    const s = Math.max(canvas.width / im.naturalWidth, canvas.height / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+  }
 
+  let target = 0, current = 0;
   function readScroll() {
     const r = pour.getBoundingClientRect();
-    const total = r.height - window.innerHeight;
-    target = clamp(-r.top / total);
+    target = clamp(-r.top / (r.height - window.innerHeight));
   }
 
   function render(p) {
-    const ice = seg(p, 0.07, 0.25);
-    const syrup = seg(p, 0.27, 0.40);
-    const soda = seg(p, 0.42, 0.68);
-    const scoop = seg(p, 0.70, 0.84);
-    const top = seg(p, 0.86, 0.95);
+    /* 1. 小さなアーチ窓 → 画面いっぱい */
+    const open = ease(seg(p, 0, 0.12));
+    const narrow = W < 860;
+    const wh = narrow ? Math.min(H * 0.46, W * 0.62 * 1.5) : H * 0.66;
+    const ww = narrow ? W * 0.62 : Math.min(W * 0.27, wh * 0.62);
+    const cy = narrow ? H * 0.43 : H * 0.5;
+    const top = lerp(cy - wh / 2, 0, open), bottom = lerp(H - (cy + wh / 2), 0, open);
+    const side = lerp((W - ww) / 2, 0, open);
+    const rTop = lerp(ww / 2, 0, open), rBot = lerp(18, 0, open);
+    frameEl.style.clipPath = 'inset(' + top + 'px ' + side + 'px ' + bottom + 'px ' + side + 'px round ' + rTop + 'px ' + rTop + 'px ' + rBot + 'px ' + rBot + 'px)';
+    canvas.style.transform = 'translateY(' + lerp(cy - H / 2, 0, open) + 'px) scale(' + lerp(narrow ? 0.62 : 0.8, 1, open) + ')';
 
-    /* 液体の高さ */
-    level = syrup < 1 ? lerp(BOTTOM, SYRUP_TOP, syrup) : lerp(SYRUP_TOP, FULL, easeOut(soda) * 0.35 + soda * 0.65);
-    liquid.setAttribute('y', level);
-    liquid.setAttribute('height', BOTTOM + 4 - level);
-    surface.setAttribute('y', level - 1);
-    surface.setAttribute('opacity', soda > 0 ? 0.55 * Math.min(1, soda * 4) * (1 - scoop * 0.6) : 0);
+    const leave = seg(p, 0.015, 0.08);
+    heroCopy.style.opacity = 1 - leave;
+    heroCopy.style.transform = 'translateY(' + (-30 * leave) + 'px)';
+    heroCopy.style.visibility = leave >= 1 ? 'hidden' : 'visible';
+    hint.style.opacity = 1 - leave;
+    giant.style.opacity = 1 - seg(p, 0.03, 0.11);
+    giant.style.setProperty('--spread', (open * 14) + 'vw');
+    shade.style.opacity = seg(p, 0.09, 0.16);
 
-    /* 注がれる筋 */
-    const pouring = (syrup > 0 && syrup < 1) || (soda > 0 && soda < 1);
-    const t = syrup > 0 && syrup < 1 ? syrup : soda;
-    const thick = pouring ? Math.sin(Math.min(1, t * 6) * Math.PI / 2) * Math.sin(Math.min(1, (1 - t) * 6) * Math.PI / 2) : 0;
-    const w = (soda > 0 ? 14 : 9) * thick;
-    stream.setAttribute('x', 150 - w / 2);
-    stream.setAttribute('width', Math.max(0, w));
-    stream.setAttribute('height', pouring ? level + 600 : 0);
-    stream.setAttribute('opacity', pouring ? 0.92 : 0);
-    stream.style.fill = soda > 0 ? 'var(--soda)' : 'var(--soda-deep)';
+    /* 2. スクロールした分だけ、注ぐ映像を進める */
+    draw(Math.round(seg(p, 0.2, 0.9) * (FRAMES - 1)));
 
-    /* 氷 */
-    cubes.forEach((el, i) => {
-      const c = CUBE[i];
-      const t0 = seg(ice, i * 0.2, i * 0.2 + 0.4);
-      const fall = lerp(-90, c.rest, easeBounce(t0));
-      const floatY = level + FLOAT[i];
-      const y = t0 < 1 ? fall : Math.min(c.rest, floatY);
-      const lifted = c.rest - y;
-      el.setAttribute('x', c.x);
-      el.setAttribute('y', y);
-      el.setAttribute('transform', `rotate(${c.rot + lifted * 0.05 * (i % 2 ? 1 : -1)} ${c.x + c.w / 2} ${y + c.w / 2})`);
-      el.style.opacity = t0 > 0 ? 1 : 0;
-    });
-
-    /* 泡 */
-    fizz = soda > 0 ? Math.min(1, soda * 3) : 0;
-
-    /* アイス・さくらんぼ・ストロー */
-    cream.setAttribute('opacity', scoop > 0 ? 1 : 0);
-    cream.setAttribute('transform', `translate(0 ${lerp(-260, 0, easeBounce(scoop))})`);
-    straw.setAttribute('opacity', top > 0 ? 1 : 0);
-    straw.setAttribute('transform', `translate(0 ${lerp(-460, 0, easeOut(seg(top, 0, 0.6)))})`);
-    cherry.setAttribute('opacity', top > 0.3 ? 1 : 0);
-    cherry.setAttribute('transform', `translate(0 ${lerp(-220, 0, easeBounce(seg(top, 0.3, 1)))})`);
-
-    /* 文章 */
-    heroCopy.style.opacity = 1 - seg(p, 0.02, 0.07);
-    heroCopy.style.visibility = p > 0.07 ? 'hidden' : 'visible';
-    const active = p < 0.07 ? 0 : p < 0.26 ? 1 : p < 0.41 ? 2 : p < 0.69 ? 3 : p < 0.85 ? 4 : 5;
+    const active = p < 0.1 ? 0 : p < 0.23 ? 1 : p < 0.52 ? 2 : p < 0.74 ? 3 : 4;
     steps.forEach((li, i) => li.classList.toggle('is-active', i + 1 === active));
-    meterNum.textContent = Math.round(seg(p, 0.07, 0.95) * 100);
+    bar.style.transform = 'scaleX(' + seg(p, 0.12, 0.92) + ')';
   }
 
-  function tick(ms) {
+  function tick() {
     const diff = target - current;
-    current = reduce || Math.abs(diff) < 0.0004 ? target : current + diff * 0.14;
+    current = reduce || Math.abs(diff) < 0.0004 ? target : current + diff * 0.16;
     render(current);
-    const time = ms / 1000;
-    bubbles.forEach((b) => {
-      const k = (time * b.speed + b.phase) % 1;
-      b.el.setAttribute('cx', b.x + Math.sin(time * 2 + b.phase * 9) * 3);
-      b.el.setAttribute('cy', lerp(BOTTOM - 6, level + 6, k));
-      b.el.setAttribute('opacity', reduce ? fizz * 0.5 : fizz * 0.75 * Math.sin(k * Math.PI));
-    });
     requestAnimationFrame(tick);
   }
 
   window.addEventListener('scroll', readScroll, { passive: true });
-  window.addEventListener('resize', readScroll);
-  readScroll();
+  window.addEventListener('resize', resize);
+  resize();
   current = target;
   requestAnimationFrame(tick);
 
@@ -138,13 +128,18 @@
     lemon: { en: 'HONEY LEMON', name: 'はちみつレモンクリームソーダ', text: '瀬戸内レモンと国産はちみつ。甘さひかえめで、食事のあとにもおすすめです。', price: '820', m: [45, 85, 75] },
   };
   const tabs = $$('.flavor-tabs button');
+  const photo = $('#flavorPhoto');
   function setFlavor(id) {
     const f = FLAVORS[id];
     document.body.dataset.flavor = id;
     tabs.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.flavor === id)));
-    const photo = $('#flavorPhoto');
-    photo.src = `assets/flavor-${id}.webp`;
-    photo.alt = f.name;
+    const src = 'assets/flavor-' + id + '.webp';
+    if (!photo.getAttribute('src').endsWith(src)) {
+      photo.classList.add('is-swap');
+      const im = new Image();
+      im.onload = () => { photo.src = src; photo.alt = f.name; photo.classList.remove('is-swap'); };
+      im.src = src;
+    }
     $('#flavorEn').textContent = f.en;
     $('#flavorName').textContent = f.name;
     $('#flavorText').textContent = f.text;
@@ -163,7 +158,7 @@
   });
   setFlavor('melon');
   /* ほかの味の写真を先に読んでおく */
-  Object.keys(FLAVORS).forEach((id) => { new Image().src = `assets/flavor-${id}.webp`; });
+  Object.keys(FLAVORS).forEach((id) => { new Image().src = 'assets/flavor-' + id + '.webp'; });
 
   /* ================= メニュー ================= */
   $$('.menu-board button').forEach((b) => {
@@ -192,7 +187,7 @@
     const li = document.createElement('li');
     if (i === 0) li.classList.add('today');
     if (closed) li.classList.add('closed');
-    li.innerHTML = `<span>${d.getMonth() + 1}/${d.getDate()}（${S.WEEK[d.getDay()]}）</span><span>${closed ? 'お休み' : '11:00〜18:30'}</span>`;
+    li.innerHTML = '<span>' + (d.getMonth() + 1) + '/' + d.getDate() + '（' + S.WEEK[d.getDay()] + '）</span><span>' + (closed ? 'お休み' : '11:00〜18:30') + '</span>';
     week.appendChild(li);
   }
 })();
