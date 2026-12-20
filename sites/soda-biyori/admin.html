@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>予約管理 — 喫茶 ソーダ日和</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+<p class="demo-note">架空のお店のデモです。ここに出る予約は、このブラウザで入れたものだけです。合言葉は見せかけで、本当のログインではありません。</p>
+
+<form class="gate" id="gate">
+  <h1 class="sec-title">スタッフ用の入口</h1>
+  <p>デモ用の合言葉は <b>soda</b> です。</p>
+  <label>合言葉<input type="text" id="gateWord" autocomplete="off"></label>
+  <p class="form-error" id="gateError" role="alert" hidden>合言葉がちがいます。</p>
+  <button class="btn" type="submit">入る</button>
+  <a href="index.html">← お店のページへもどる</a>
+</form>
+
+<main class="admin-wrap" id="admin" hidden>
+  <div class="admin-head">
+    <h1 class="sec-title">予約管理</h1>
+    <div class="admin-tools">
+      <label>日にち<select id="daySelect"></select></label>
+      <button class="btn btn-line" id="sampleBtn" type="button">見本の予約を入れる</button>
+      <a href="index.html">お店のページ</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><p>この日の予約</p><b id="sCount">0<small>件</small></b></div>
+    <div class="stat"><p>来店予定</p><b id="sPeople">0<small>名</small></b></div>
+    <div class="stat"><p>まだ確定していない</p><b id="sNew">0<small>件</small></b></div>
+    <div class="stat"><p>取り消し</p><b id="sCancel">0<small>件</small></b></div>
+  </div>
+
+  <section class="panel">
+    <h2>時間ごとの埋まりぐあい（12席）</h2>
+    <div class="occ" id="occ"></div>
+    <p class="legend"><span><i style="background:var(--soda-deep)"></i>このサイトからの予約</span><span><i style="background:#b9c4bd"></i>電話・店頭（見本の数）</span></p>
+  </section>
+
+  <section class="panel">
+    <h2>予約の一覧</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>時間</th><th>番号</th><th>お名前</th><th>人数</th><th>連絡先</th><th>最初の一杯・備考</th><th>状態</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="emptyMsg" hidden>この日の予約は、まだありません。</p>
+  </section>
+</main>
+
+<p class="notice" id="notice" role="status" hidden></p>
+
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
