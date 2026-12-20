@@ -142,6 +142,9 @@
     const f = FLAVORS[id];
     document.body.dataset.flavor = id;
     tabs.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.flavor === id)));
+    const photo = $('#flavorPhoto');
+    photo.src = `assets/flavor-${id}.webp`;
+    photo.alt = f.name;
     $('#flavorEn').textContent = f.en;
     $('#flavorName').textContent = f.name;
     $('#flavorText').textContent = f.text;
@@ -159,6 +162,8 @@
     });
   });
   setFlavor('melon');
+  /* ほかの味の写真を先に読んでおく */
+  Object.keys(FLAVORS).forEach((id) => { new Image().src = `assets/flavor-${id}.webp`; });
 
   /* ================= メニュー ================= */
   $$('.menu-board button').forEach((b) => {

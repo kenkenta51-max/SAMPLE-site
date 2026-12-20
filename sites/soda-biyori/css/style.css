@@ -127,10 +127,13 @@ h1 { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 6.4vw
 .flavor-tabs button[aria-checked="true"] { border-color: var(--ink); }
 .flavor-card {
   background: var(--paper); border-radius: 24px; padding: 32px;
-  display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center;
+  display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: center;
   border: 2px solid var(--ink);
 }
 .mini-glass { width: 100%; height: auto; overflow: visible; }
+.flavor-photo { width: 100%; height: auto; display: block; border-radius: 16px; mix-blend-mode: multiply; }
+.wide-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 24px; border: 2px solid var(--ink); margin-top: 32px; }
+.shop-photo { margin: 0 0 56px; aspect-ratio: 21 / 9; object-position: 50% 60%; }
 .flavor-en { font-family: var(--display); letter-spacing: .14em; color: var(--accent); font-size: 14px; transition: color .5s; }
 .flavor-card h3 { font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2.8vw, 32px); line-height: 1.35; margin: 4px 0 10px; }
 .meters { margin-top: 18px; display: grid; gap: 8px; }
@@ -323,7 +326,9 @@ tr.is-cancel td { opacity: .5; }
   .flavor-grid, .menu-cols, .reserve-grid, .access-grid { grid-template-columns: minmax(0, 1fr); }
   .flavor-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flavor-tabs button { padding: 10px 12px; font-size: 14px; }
-  .flavor-card { grid-template-columns: 96px minmax(0, 1fr); padding: 20px; gap: 16px; }
+  .wide-photo { aspect-ratio: 3 / 2; border-radius: 18px; }
+  .shop-photo { margin-bottom: 36px; }
+  .flavor-card { grid-template-columns: 104px minmax(0, 1fr); padding: 20px; gap: 16px; }
   .reserve-form { padding: 20px 16px; }
   .reserve-side { position: static; }
   .field-grid { grid-template-columns: 1fr; }
