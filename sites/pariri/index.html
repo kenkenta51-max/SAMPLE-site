@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ぱりり PARIRI — 日本の味のポテトチップス</title>
+<meta name="description" content="うす塩、のり塩、梅かつお、わさび、焦がし醤油バター、柚子こしょう。日本の味だけで作る、架空のポテトチップスブランド「ぱりり」のデモサイトです。">
+<meta name="theme-color" content="#b3123f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- 読み込み画面 -->
+<div class="loader" id="loader" aria-hidden="true">
+  <img class="loader__chip" src="assets/chip.webp" alt="" width="360" height="360">
+  <p class="loader__count"><span id="loaderCount">0</span></p>
+</div>
+
+<header class="header" id="header">
+  <a class="header__logo" href="#top" aria-label="ぱりり トップへ">ぱりり</a>
+  <nav class="header__nav" aria-label="ページ内メニュー">
+    <a href="#story">はじまり</a>
+    <a href="#lineup">味</a>
+    <a href="#set">3袋セット</a>
+    <a href="#cut">切り方</a>
+    <a href="#news">お知らせ</a>
+  </nav>
+  <button class="header__cart" id="cartOpen" type="button" aria-haspopup="dialog">
+    カート<span class="header__cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- 味のカルーセル -->
+  <section class="hero" id="hero" aria-roledescription="カルーセル" aria-label="味の一覧">
+    <div class="hero__rings" aria-hidden="true"></div>
+    <p class="hero__lead">日本の味だけで、6つ。</p>
+    <div class="hero__stage" id="heroStage"></div>
+    <div class="hero__text" aria-live="polite">
+      <h1 class="hero__name" id="heroName">梅かつお</h1>
+      <p class="hero__desc" id="heroDesc"></p>
+      <button class="btn btn--light" id="heroAdd" type="button">カートに入れる</button>
+    </div>
+    <div class="hero__arrows">
+      <button class="hero__arrow" id="heroPrev" type="button" aria-label="前の味">←</button>
+      <button class="hero__arrow" id="heroNext" type="button" aria-label="次の味">→</button>
+    </div>
+    <p class="hero__num" aria-hidden="true"><span id="heroNum">03</span></p>
+    <button class="hero__auto" id="heroAuto" type="button" aria-pressed="true">自動めくり 入</button>
+  </section>
+
+  <!-- はじまり -->
+  <section class="story" id="story">
+    <div class="story__chips" id="storyChips" aria-hidden="true"></div>
+    <div class="story__inner">
+      <div class="story__copy">
+        <p class="eyebrow">はじまり</p>
+        <h2 class="story__title">はじまりは、<br>北の畑。</h2>
+        <p>ぱりりのじゃがいもは、北海道の畑で育ちます。昼と夜の気温差が、いもの甘みを育てます。</p>
+        <p>収穫したら、皮ごと薄く切って、米油でからりと揚げる。味つけは、日本の台所にあるものだけ。塩、のり、梅、わさび、醤油、柚子。</p>
+        <ol class="story__steps">
+          <li><b>01</b>畑でじっくり育てる</li>
+          <li><b>02</b>皮ごと切って、米油で揚げる</li>
+          <li><b>03</b>揚げたてに、味をまぶす</li>
+        </ol>
+      </div>
+      <div class="story__visual">
+        <img class="story__bag" id="storyBag" src="assets/bag-ume.webp" alt="ぱりり 梅かつお味の袋" loading="lazy" width="800" height="1200">
+      </div>
+    </div>
+  </section>
+
+  <!-- 味の一覧 -->
+  <section class="lineup" id="lineup">
+    <div class="section-head">
+      <p class="eyebrow">味</p>
+      <h2 class="section-title">ひと袋、どうぞ。</h2>
+      <p class="section-note">1袋 60g・税込180円。気になる味を選んでください。</p>
+    </div>
+    <ul class="lineup__grid" id="lineupGrid"></ul>
+  </section>
+
+  <!-- 3袋セット -->
+  <section class="set" id="set">
+    <div class="set__inner">
+      <div class="set__copy">
+        <p class="eyebrow">3袋セット</p>
+        <h2 class="section-title">えらべる3袋で、<br>60円おトク。</h2>
+        <p class="section-note">好きな味を3つ選ぶと、540円が480円になります。同じ味を重ねても大丈夫です。</p>
+        <div class="set__slots" id="setSlots" aria-label="選んだ3袋"></div>
+        <div class="set__total">
+          <p class="set__price"><s id="setBefore">540円</s><strong id="setAfter">480円</strong></p>
+          <button class="btn btn--light" id="setAdd" type="button" disabled>あと3袋 選んでください</button>
+        </div>
+      </div>
+      <ul class="set__picker" id="setPicker" aria-label="味を選ぶ"></ul>
+    </div>
+  </section>
+
+  <!-- 切り方 -->
+  <section class="cut" id="cut">
+    <div class="section-head">
+      <p class="eyebrow">切り方</p>
+      <h2 class="section-title">歯ごたえを、選ぶ。</h2>
+      <p class="section-note">同じいもでも、切り方で食感が変わります。</p>
+    </div>
+    <div class="cut__bags" id="cutBags" aria-hidden="true"></div>
+    <div class="cut__tabs" role="tablist" aria-label="切り方">
+      <button class="cut__tab is-active" role="tab" aria-selected="true" data-cut="0" type="button">うす切り</button>
+      <button class="cut__tab" role="tab" aria-selected="false" data-cut="1" type="button">厚切り</button>
+      <button class="cut__tab" role="tab" aria-selected="false" data-cut="2" type="button">波切り</button>
+    </div>
+    <div class="cut__panel" id="cutPanel" role="tabpanel">
+      <h3 class="cut__name" id="cutName"></h3>
+      <p class="cut__desc" id="cutDesc"></p>
+      <dl class="cut__meters">
+        <div><dt>ぱりぱり</dt><dd><span class="meter"><i id="meterA"></i></span></dd></div>
+        <div><dt>ざくざく</dt><dd><span class="meter"><i id="meterB"></i></span></dd></div>
+        <div><dt>味のからみ</dt><dd><span class="meter"><i id="meterC"></i></span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- お知らせ登録 -->
+  <section class="news" id="news">
+    <div class="news__inner">
+      <div>
+        <p class="eyebrow">お知らせ</p>
+        <h2 class="news__title">新しい味を、<br>いちばんに。</h2>
+        <p class="news__text">季節ごとに、限定の味を出します。発売の前の日に、メールでお知らせします。</p>
+        <form class="news__form" id="newsForm" novalidate>
+          <label class="visually-hidden" for="newsMail">メールアドレス</label>
+          <input id="newsMail" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス" required>
+          <button class="btn btn--light" type="submit">登録する</button>
+        </form>
+        <p class="news__msg" id="newsMsg" role="status"></p>
+      </div>
+      <img class="news__bag" src="assets/bag-yuzu.webp" alt="ぱりり 柚子こしょう味の袋" loading="lazy" width="800" height="1200">
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer__logo">ぱりり</p>
+  <p class="footer__demo">「ぱりり」は架空のブランドのデモです。商品・価格は実在しません。注文や登録の送信は行いません。画像は生成画像です。</p>
+  <p class="footer__copy">© 2026 PARIRI demo</p>
+</footer>
+
+<!-- カート -->
+<div class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="cart__backdrop" data-cart-close></div>
+  <div class="cart__panel">
+    <div class="cart__head">
+      <h2 id="cartTitle">カート</h2>
+      <button class="cart__close" type="button" data-cart-close aria-label="カートを閉じる">×</button>
+    </div>
+    <ul class="cart__list" id="cartList"></ul>
+    <p class="cart__empty" id="cartEmpty">まだ何も入っていません。</p>
+    <div class="cart__foot">
+      <p class="cart__total">合計<strong id="cartTotal">0円</strong></p>
+      <button class="btn btn--dark" id="cartOrder" type="button">注文へ進む</button>
+      <p class="cart__msg" id="cartMsg" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<p class="toast" id="toast" role="status"></p>
+
+<script src="js/main.js"></script>
+</body>
+</html>
