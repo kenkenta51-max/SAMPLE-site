@@ -127,7 +127,7 @@
       const c = document.createElement('button');
       c.type = 'button'; c.className = 'text-btn'; c.textContent = 'この予約を取り消す';
       c.addEventListener('click', () => {
-        if (!confirm(`${S.label(r.date)} ${r.slot}〜 の予約を取り消します。よろしいですか？`)) return;
+        if (!c.dataset.armed) { c.dataset.armed = '1'; c.textContent = '本当に取り消す（もう一度押す）'; return; }
         S.update(r.code, { status: 'cancel' });
         showLookup(r.code); draw();
       });

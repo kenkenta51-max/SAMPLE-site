@@ -302,6 +302,8 @@ tr.is-cancel td { opacity: .5; }
 .admin-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .admin-tools select { width: auto; }
 
+.notice { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; background: var(--ink); color: var(--paper); font-weight: 700; padding: 12px 22px; border-radius: 999px; box-shadow: 0 8px 24px rgba(23,51,43,.3); max-width: calc(100vw - 32px); }
+
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .nav a:not(.nav-cta) { display: none; }

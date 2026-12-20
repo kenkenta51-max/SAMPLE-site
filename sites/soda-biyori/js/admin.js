@@ -41,10 +41,19 @@
         S.add({ date: sel.value, slot, people, drink: drinks[i], name: names[i], tel: '090-0000-00' + (10 + i), mail: `sample${i + 1}@example.com`, note: i === 1 ? 'ベビーカーあり' : '', status: i === 0 ? 'confirmed' : 'new' });
         made++;
       });
-      if (!made) alert('この日は、もう空きがありません。');
+      if (!made) notice('この日は、もう空きがありません。');
       draw();
     });
     draw();
+  }
+
+  /* 画面の下に、短いお知らせを出す */
+  let noticeTimer;
+  function notice(msg) {
+    const n = $('#notice');
+    n.textContent = msg; n.hidden = false;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { n.hidden = true; }, 3500);
   }
 
   function cell(text) { const td = document.createElement('td'); td.textContent = text; return td; }
@@ -81,7 +90,7 @@
       S.SLOTS.forEach((s) => { const o = document.createElement('option'); o.textContent = s; slotSel.appendChild(o); });
       slotSel.value = r.slot;
       slotSel.addEventListener('change', () => {
-        if (r.status !== 'cancel' && S.remaining(key, slotSel.value, r.code) < r.people) { alert('その時間は、席が足りません。'); slotSel.value = r.slot; return; }
+        if (r.status !== 'cancel' && S.remaining(key, slotSel.value, r.code) < r.people) { notice('その時間は、席が足りません。'); slotSel.value = r.slot; return; }
         S.update(r.code, { slot: slotSel.value }); draw();
       });
       slotTd.appendChild(slotSel);
@@ -92,7 +101,7 @@
       num.setAttribute('aria-label', '人数');
       num.addEventListener('change', () => {
         const n = Math.max(1, Math.min(6, parseInt(num.value, 10) || r.people));
-        if (r.status !== 'cancel' && S.remaining(key, r.slot, r.code) < n) { alert('席が足りません。'); num.value = r.people; return; }
+        if (r.status !== 'cancel' && S.remaining(key, r.slot, r.code) < n) { notice('席が足りません。'); num.value = r.people; return; }
         S.update(r.code, { people: n }); draw();
       });
       peopleTd.appendChild(num);
@@ -103,7 +112,7 @@
       Object.entries(S.STATUS).forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; st.appendChild(o); });
       st.value = r.status;
       st.addEventListener('change', () => {
-        if (r.status === 'cancel' && st.value !== 'cancel' && S.remaining(key, r.slot, r.code) < r.people) { alert('席が足りないため、もとに戻せません。'); st.value = 'cancel'; return; }
+        if (r.status === 'cancel' && st.value !== 'cancel' && S.remaining(key, r.slot, r.code) < r.people) { notice('席が足りないため、もとに戻せません。'); st.value = 'cancel'; return; }
         S.update(r.code, { status: st.value }); draw();
       });
       stTd.appendChild(st);
@@ -111,7 +120,11 @@
       const delTd = document.createElement('td');
       const del = document.createElement('button');
       del.type = 'button'; del.className = 'text-btn'; del.textContent = '削除';
-      del.addEventListener('click', () => { if (confirm(`${r.name} さまの予約（${r.code}）を一覧から消します。もとに戻せません。`)) { S.remove(r.code); draw(); } });
+      del.addEventListener('click', () => {
+        if (del.dataset.armed) { S.remove(r.code); draw(); return; }
+        del.dataset.armed = '1'; del.textContent = '本当に消す';
+        setTimeout(() => { delete del.dataset.armed; del.textContent = '削除'; }, 4000);
+      });
       delTd.appendChild(del);
 
       tr.append(slotTd, cell(r.code), cell(r.name), peopleTd, cell(`${r.tel}\n${r.mail}`), cell([r.drink, r.note].filter(Boolean).join(' ／ ') || '—'), stTd, delTd);
