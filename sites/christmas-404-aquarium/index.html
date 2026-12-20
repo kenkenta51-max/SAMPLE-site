@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クリスマスの404水槽</title>
+<meta name="description" content="窓をつかんで振ると水が波打つ、クリスマス仕様の404ページ。金魚が泳ぐ水槽の中で、404の数字やオーナメントをつかんで投げられます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Zen+Old+Mincho:wght@500;700&family=IBM+Plex+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 単一テーマ。配置: 夕暮れの壁紙の上にブラウザ窓が一枚、その中身が水槽。下端に小さな操作バー。 */
+:root {
+  color-scheme: dark;
+  --sky-top: #071127;
+  --sky-low: #5f86b8;
+  --page: #0b0e13;         /* 窓の中のページ地 */
+  --ivory: #f3ead8;        /* 見出し */
+  --muted: #9aa3ad;        /* 補助の文字 */
+  --aqua: #58d6c6;         /* アクセント（水） */
+  --shu: #e8432a;          /* 朱（金魚と数字） */
+  --font-display: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "IBM Plex Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--sky-top); color: var(--ivory); font-family: var(--font-body);
+  overflow: hidden; -webkit-user-select: none; user-select: none; touch-action: none;
+}
+.desktop {
+  position: fixed; inset: 0; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 110%, #2b4a80 0%, #12224a 45%, var(--sky-top) 100%);
+}
+canvas#snowbg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.menubar {
+  position: absolute; top: 0; left: 0; right: 0; height: 26px; padding: 0 14px;
+  display: flex; align-items: center; gap: 16px; font-size: 12px; font-weight: 500;
+  background: rgba(20, 22, 40, .38); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: rgba(255,255,255,.9);
+}
+.menubar b { font-weight: 600; }
+.menubar .sp { flex: 1; }
+.menubar span.opt { opacity: .8; }
+
+.win {
+  position: absolute; left: 0; top: 0; border-radius: 12px; overflow: hidden; will-change: transform;
+  background: var(--page);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.12);
+  display: flex; flex-direction: column;
+}
+.bar {
+  flex: none; height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+  background: #1b1e24; border-bottom: 1px solid rgba(255,255,255,.07); cursor: grab;
+}
+.win.dragging .bar, .win.dragging canvas { cursor: grabbing; }
+.dots { display: flex; gap: 7px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.dots i:nth-child(2) { background: #febc2e; }
+.dots i:nth-child(3) { background: #28c840; }
+.addr {
+  flex: 1; max-width: 420px; margin: 0 auto; height: 24px; border-radius: 7px; background: #0f1115;
+  color: var(--muted); font-size: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap;
+}
+.bar .pad { width: 47px; }
+
+.page { position: relative; flex: 1; min-height: 0; background: var(--page); overflow: hidden; }
+.site { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(4,7,20,.72) 0%, rgba(4,7,20,.38) 34%, rgba(4,7,20,0) 58%); display: flex; flex-direction: column; align-items: center; padding: 16px 20px; gap: 8px; }
+.nav { width: 100%; display: flex; align-items: center; gap: 10px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; letter-spacing: .06em; font-size: 15px; }
+.brand svg { width: 20px; height: 20px; }
+.nav .links { flex: 1; display: flex; justify-content: center; gap: 8px; }
+.pill { font-size: 12px; padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: #d6dbe1; white-space: nowrap; }
+.pill.cta { background: var(--aqua); color: #062822; border-color: transparent; font-weight: 600; text-decoration: none; pointer-events: auto; }
+.pill.cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.eyebrow { margin-top: clamp(4px, 2vh, 18px); font-family: var(--font-display); font-size: clamp(12px, 1.5vw, 15px); letter-spacing: .3em; color: #ff8d8d; font-weight: 700; }
+h1 {
+  margin: 0; font-family: "Berkshire Swash", var(--font-display); font-weight: 400; text-align: center; text-wrap: balance;
+  font-size: clamp(34px, 7.4vw, 84px); letter-spacing: .01em; line-height: 1.12; padding: 0 .1em .08em;
+  background: linear-gradient(180deg, #fff6dc 0%, #f4cf7a 46%, #c98a2b 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #7c1420) drop-shadow(0 0 18px rgba(244, 196, 96, .35));
+}
+.sub { margin: 0; max-width: 30em; text-align: center; font-size: clamp(12px, 1.6vw, 15px); line-height: 1.75; color: #eef1f5; text-shadow: 0 1px 6px rgba(0,0,0,.9); }
+canvas#tank { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.glass {   /* 水槽のガラス：左右と底の縁、表面の映り込み */
+  position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background:
+    linear-gradient(90deg, rgba(190,255,236,.42) 0, rgba(190,255,236,.12) 3px, rgba(255,255,255,.05) 7px, transparent 12px),
+    linear-gradient(270deg, rgba(190,255,236,.42) 0, rgba(190,255,236,.12) 3px, rgba(255,255,255,.05) 7px, transparent 12px),
+    linear-gradient(0deg, rgba(190,255,236,.4) 0, rgba(190,255,236,.1) 4px, transparent 9px),
+    linear-gradient(112deg, transparent 0 14%, rgba(255,255,255,.055) 14% 22%, transparent 22% 27%, rgba(255,255,255,.03) 27% 30%, transparent 30% 100%);
+}
+.fallback { position: absolute; inset: auto 0 20% 0; text-align: center; color: var(--muted); font-size: 14px; padding: 0 20px; display: none; }
+
+.dock {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 5;
+  display: flex; gap: 8px; padding: 7px; border-radius: 16px;
+  background: rgba(24, 26, 44, .55); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.14);
+}
+button {
+  font: 500 13px var(--font-body); letter-spacing: .06em; color: #eef1f4; min-height: 38px; padding: 8px 15px;
+  background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; cursor: pointer; white-space: nowrap;
+}
+button:hover { background: rgba(255,255,255,.17); }
+button:focus-visible { outline: 2px solid var(--aqua); outline-offset: 2px; }
+button#shake { background: var(--aqua); color: #062822; border-color: transparent; font-weight: 600; }
+button[aria-pressed="true"] { border-color: var(--aqua); }
+@media (max-width: 560px) {
+  .nav .links, .menubar .opt { display: none; }
+  .nav { justify-content: space-between; }
+}
+</style>
+</head>
+<body>
+<div class="desktop" id="desktop">
+    <canvas id="snowbg" aria-hidden="true"></canvas>
+  <div class="menubar"><b>Mizunowa</b><span class="opt">ファイル</span><span class="opt">編集</span><span class="opt">表示</span><span class="opt">ウインドウ</span><span class="sp"></span><span id="clock"></span></div>
+
+  <div class="win" id="win">
+    <div class="bar" id="bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="addr">mizunowa.example/404</div>
+      <div class="pad"></div>
+    </div>
+    <div class="page">
+      <div class="site">
+        <div class="nav">
+          <div class="brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#58d6c6" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5" opacity=".6"/></svg>
+            mizunowa
+          </div>
+          <div class="links"><span class="pill">水槽</span><span class="pill">生きもの</span><span class="pill">よみもの</span></div>
+          <a class="pill cta" href="../../">トップへ</a>
+        </div>
+        <div class="eyebrow">404 · ページが見つかりません</div>
+        <h1>Merry Christmas</h1>
+        <p class="sub">お探しのページは、水槽の底に沈んでしまったようです。この窓をつかんで振ってみてください。数字もオーナメントも、小さなブラウザ画面もAIアイコンも、つかんで投げられます。</p>
+      </div>
+      <canvas id="tank" aria-label="水の入った水槽。窓をつかんで動かすと水が揺れ、浮かんだ数字はつかんで投げられます。"></canvas>
+      <div class="glass" aria-hidden="true"></div>
+      <p class="fallback" id="fallback">このブラウザでは3D表示（WebGL）が使えないため、水槽を表示できません。</p>
+    </div>
+  </div>
+
+  <div class="dock">
+    <button id="shake">窓を振る</button>
+    <button id="reset">数字を戻す</button>
+    <button id="sound" aria-pressed="false">音を出す</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+(function () {
+'use strict';
+var T = window.THREE;
+var canvas = document.getElementById('tank');
+var win = document.getElementById('win');
+var desktop = document.getElementById('desktop');
+var renderer = null;
+try { if (T) renderer = new T.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true }); } catch (err) { renderer = null; }
+if (!renderer) { document.getElementById('fallback').style.display = 'block'; return; }
+
+/* ---------- 定数（世界の単位。窓の中身の高さ = 6） ---------- */
+var HW = 6, CAMD = 9, DEPTH = 4.5, N = 96, M = 8, G = 30, H0 = 2.5;
+var WF = 9, dx = WF / (N - 1), aspect = 1.5, objScale = 1;
+var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function halfW(z) { return WF / 2 * (CAMD - z) / CAMD; }
+function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+function lin(hex) { return new T.Color(hex).convertSRGBToLinear(); }
+function floorY(xn, z) { return 0.42 + 0.09 * Math.sin(xn * 7.3 + z * 1.7) * Math.cos(z * 2.1 + xn * 3.0) - z * 0.045; }
+
+/* ---------- レンダラーとシーン ---------- */
+renderer.setClearColor(0x000000, 0);
+renderer.outputEncoding = T.sRGBEncoding;
+renderer.toneMapping = T.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false;
+
+var scene = new T.Scene();
+var camera = new T.PerspectiveCamera(2 * Math.atan(HW / 2 / CAMD) * 180 / Math.PI, aspect, 1, 40);
+camera.position.set(0, HW / 2, CAMD); camera.lookAt(0, HW / 2, 0);
+
+// 映り込み用の環境（明るい天井と左右のやわらかい光）
+(function () {
+  var es = new T.Scene(); es.background = new T.Color(0.02, 0.03, 0.04);
+  var box = new T.BoxGeometry(1, 1, 1);
+  function panel(c, x, y, z, sx, sy, sz) { var m = new T.Mesh(box, new T.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); m.scale.set(sx, sy, sz); es.add(m); }
+  panel(new T.Color(3.2, 3.6, 3.9), 0, 9, 0, 14, 0.2, 14);
+  panel(new T.Color(2.4, 1.6, 1.1), -10, 2, 2, 0.2, 6, 8);
+  panel(new T.Color(0.7, 1.6, 1.8), 10, 1, -2, 0.2, 7, 8);
+  panel(new T.Color(1.2, 1.3, 1.4), 0, 2, 10, 10, 5, 0.2);
+  var pm = new T.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(es, 0.03).texture;
+  pm.dispose();
+})();
+
+scene.add(new T.HemisphereLight(0xcfeaff, 0x1d2a2c, 0.4));
+var sun = new T.DirectionalLight(0xfff4e6, 1.7);
+sun.position.set(3, 14, 6); sun.target.position.set(0, 1, -2); scene.add(sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+var sc = sun.shadow.camera; sc.left = -11; sc.right = 11; sc.top = 9; sc.bottom = -4; sc.near = 1; sc.far = 34;
+scene.add(sun);
+
+/* ---------- 砂・岩 ---------- */
+var sandTex = (function () {
+  var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d');
+  g.fillStyle = '#e4dccb'; g.fillRect(0, 0, 256, 256);
+  for (var i = 0; i < 9000; i++) {
+    var s = Math.random(); g.fillStyle = s < 0.5 ? 'rgba(120,98,66,' + (0.15 + Math.random() * 0.3) + ')' : 'rgba(255,244,214,' + (0.15 + Math.random() * 0.35) + ')';
+    g.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 1.6, 1 + Math.random() * 1.6);
+  }
+  var t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+})();
+var sandMat = new T.MeshStandardMaterial({ map: sandTex, color: 0xdcd8d0, bumpMap: sandTex, bumpScale: 0.02, roughness: 1, metalness: 0 });
+var floorMesh = new T.Mesh(new T.BufferGeometry(), sandMat); floorMesh.receiveShadow = true; scene.add(floorMesh);
+var stripMesh = new T.Mesh(new T.BufferGeometry(), new T.MeshStandardMaterial({ map: sandTex, color: 0xb9a888, roughness: 1 })); scene.add(stripMesh);
+
+function buildFloor() {
+  var FX = 56, FZ = 14, pos = [], uv = [], idx = [], i, j;   // 砂は背景の壁まで
+  for (j = 0; j <= FZ; j++) for (i = 0; i <= FX; i++) {
+    var xn = i / FX * 2 - 1, z = -j / FZ * (DEPTH + 1.9);
+    pos.push(xn * halfW(z) * 1.04, floorY(xn, z), z); uv.push(xn * 2.2 * aspect, j / FZ * 3);
+  }
+  for (j = 0; j < FZ; j++) for (i = 0; i < FX; i++) {
+    var a = j * (FX + 1) + i, b = a + FX + 1; idx.push(a, a + 1, b, a + 1, b + 1, b);
+  }
+  var g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  floorMesh.geometry.dispose(); floorMesh.geometry = g;
+  pos = []; uv = []; idx = [];
+  for (i = 0; i <= FX; i++) {
+    var x2 = i / FX * 2 - 1;
+    pos.push(x2 * WF / 2 * 1.04, floorY(x2, 0), -0.005, x2 * WF / 2 * 1.04, -0.5, -0.005);
+    uv.push(x2 * 2.2 * aspect, 0.2, x2 * 2.2 * aspect, 0);
+    if (i < FX) { var k = i * 2; idx.push(k, k + 1, k + 2, k + 2, k + 1, k + 3); }
+  }
+  g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals();
+  stripMesh.geometry.dispose(); stripMesh.geometry = g;
+}
+
+// 水槽の背景：クリスマスの街の写真（水槽の奥の壁。水の中では屈折して青く見える）
+var BACKZ = -(DEPTH + 1.9), backdrop = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: 0xcfd6e2 }));
+backdrop.visible = false; scene.add(backdrop);
+var backTex = new T.TextureLoader().load('town.jpg', function (t) { t.encoding = T.sRGBEncoding; backdrop.material.map = t; backdrop.material.needsUpdate = true; backdrop.visible = true; fitBackdrop(); }, undefined, function () { backdrop.visible = false; });
+function fitBackdrop() {
+  var hgt = HW * (CAMD - BACKZ) / CAMD * 1.02, wid = halfW(BACKZ) * 2 * 1.06;
+  backdrop.scale.set(wid, hgt, 1); backdrop.position.set(0, HW / 2, BACKZ);
+  var img = backTex.image; if (!img || !img.width) return;
+  var ia = img.width / img.height, pa = wid / hgt;                 // 写真を切り抜いて全面に合わせる
+  if (ia > pa) { backTex.repeat.set(pa / ia, 1); backTex.offset.set((1 - pa / ia) / 2, 0); }
+  else { backTex.repeat.set(1, ia / pa); backTex.offset.set(0, (1 - ia / pa) * 0.35); }
+}
+
+var rocks = [];
+(function () {
+  var defs = [[-0.9, -1.2, 0.62], [-0.62, -2.6, 0.5], [-0.3, -3.6, 0.7], [0.18, -2.9, 0.36], [0.55, -1.9, 0.46], [0.9, -1.0, 0.7], [0.75, -3.4, 0.8], [-0.05, -0.7, 0.2], [0.36, -0.6, 0.16]];
+  var mat = new T.MeshStandardMaterial({ color: lin('#4d5a55'), roughness: 0.92, metalness: 0 });
+  defs.forEach(function (d, k) {
+    var g = new T.IcosahedronGeometry(1, 3), p = g.attributes.position;
+    for (var i = 0; i < p.count; i++) {
+      var x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      var n = 1 + 0.16 * Math.sin(x * 3.1 + k) * Math.cos(y * 2.7 + k * 2) + 0.1 * Math.sin(z * 4.3 + x * 2 + k);
+      p.setXYZ(i, x * n, y * n * 0.62, z * n);
+    }
+    g.computeVertexNormals();
+    var m = new T.Mesh(g, mat); m.scale.setScalar(d[2]); m.rotation.y = k * 1.7; m.castShadow = m.receiveShadow = true;
+    scene.add(m); rocks.push({ m: m, xn: d[0], z: d[1], s: d[2] });
+  });
+})();
+
+/* ---------- もみの木（水草の代わり） ---------- */
+var trees = [], bulbMats = [];
+(function () {
+  ['#ff3b3b', '#ffd35a', '#6fc3ff', '#ffffff'].forEach(function (c) { bulbMats.push(new T.MeshStandardMaterial({ color: lin(c), emissive: lin(c), emissiveIntensity: 1.6, roughness: 0.4 })); });
+  var starMat = new T.MeshStandardMaterial({ color: lin('#ffd76a'), emissive: lin('#ffb72e'), emissiveIntensity: 1.2, roughness: 0.3, metalness: 0.6 });
+  var trunkMat = new T.MeshStandardMaterial({ color: lin('#5a3b22'), roughness: 1 });
+  var bulb = new T.SphereGeometry(0.035, 8, 6);
+  var starShape = new T.Shape();
+  for (var q = 0; q < 10; q++) { var ang = q / 10 * 6.2832 + 1.5708, rr = q % 2 ? 0.055 : 0.13; if (q) starShape.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr); else starShape.moveTo(Math.cos(ang) * rr, Math.sin(ang) * rr); }
+  var starGeo = new T.ExtrudeGeometry(starShape, { depth: 0.04, bevelEnabled: false }); starGeo.translate(0, 0, -0.02);
+  var defs = [[-0.92, -3.4, 2.1], [-0.7, -4.1, 1.6], [-0.46, -3.7, 1.15], [0.52, -3.9, 1.3], [0.74, -3.5, 2.25], [0.95, -4.2, 1.7], [0.12, -4.3, 0.95], [-0.97, -1.9, 1.2], [0.98, -1.7, 1.05]];
+  defs.forEach(function (d, k) {
+    var g = new T.Group(), hT = d[2], tiers = 4, y = hT * 0.12;
+    var leaf = new T.MeshStandardMaterial({ color: lin(['#0f5a2e', '#136535', '#0c4f2b'][k % 3]), roughness: 0.8, flatShading: true });
+    var trunk = new T.Mesh(new T.CylinderGeometry(hT * 0.04, hT * 0.05, hT * 0.16, 8), trunkMat); trunk.position.y = hT * 0.06; g.add(trunk);
+    for (var t = 0; t < tiers; t++) {
+      var f = 1 - t / tiers, r = hT * 0.34 * (0.35 + 0.65 * f), ch = hT * 0.36;
+      var cone = new T.Mesh(new T.ConeGeometry(r, ch, 14, 1), leaf); cone.position.y = y + ch / 2; cone.castShadow = true; g.add(cone);
+      var snowCap = new T.Mesh(new T.ConeGeometry(r * 0.3, ch * 0.3, 14, 1), new T.MeshStandardMaterial({ color: 0xf2f6fb, roughness: 0.9 }));
+      snowCap.position.y = y + ch * 0.86; snowCap.scale.setScalar(1.04); g.add(snowCap);
+      var nb = 4 + (tiers - t);
+      for (var b = 0; b < nb; b++) {
+        var a = b / nb * 6.2832 + t * 0.7, fr = 0.25 + ((b * 37 + t * 11) % 10) / 10 * 0.45;
+        var m = new T.Mesh(bulb, bulbMats[(b + t + k) % 4]); m.position.set(Math.cos(a) * r * (1 - fr) * 1.02, y + ch * fr, Math.sin(a) * r * (1 - fr) * 1.02); g.add(m);
+      }
+      y += ch * 0.56;
+    }
+    var star = new T.Mesh(starGeo, starMat); star.position.y = y + hT * 0.2; star.scale.setScalar(0.7 + hT * 0.35); g.add(star);
+    scene.add(g); trees.push({ g: g, xn: d[0], z: d[1], flow: 0, ph: k });
+  });
+})();
+function updatePlants(dt) {
+  for (var i = 0; i < trees.length; i++) {
+    var t = trees[i]; t.flow += (clamp(uAtN(clamp(t.xn, -1, 1)), -3, 3) - t.flow) * Math.min(1, dt * 2.5);
+    t.g.rotation.z = -t.flow * 0.05 + Math.sin(time * 0.7 + t.ph) * 0.012;
+  }
+  for (var k = 0; k < bulbMats.length; k++) bulbMats[k].emissiveIntensity = 1.1 + 0.9 * Math.sin(time * 2.3 + k * 1.7);
+}
+
+/* ---------- 浮かぶもの（404 とオーナメントなど） ---------- */
+// 404の数字は本物のフォント（Berkshire Swash, SIL OFL）の輪郭を押し出して立体にする
+var GLYPHS = {"0":{"w":0.507,"h":0.515,"c":[["M",0.285,-0.008],["L",0.285,-0.008],["Q",0.232,-0.008,0.187,0.007],["Q",0.141,0.022,0.106,0.054],["Q",0.072,0.085,0.052,0.134],["Q",0.032,0.183,0.032,0.249],["L",0.032,0.249],["Q",0.032,0.315,0.052,0.364],["Q",0.072,0.413,0.106,0.445],["Q",0.141,0.476,0.187,0.491],["Q",0.232,0.507,0.285,0.507],["L",0.285,0.507],["Q",0.338,0.507,0.384,0.491],["Q",0.43,0.476,0.465,0.445],["Q",0.499,0.413,0.519,0.364],["Q",0.539,0.315,0.539,0.249],["L",0.539,0.249],["Q",0.539,0.183,0.519,0.134],["Q",0.499,0.085,0.465,0.054],["Q",0.43,0.022,0.384,0.007],["Q",0.338,-0.008,0.285,-0.008],["Z"],["M",0.285,0.464],["L",0.285,0.464],["Q",0.276,0.464,0.266,0.461],["Q",0.255,0.459,0.245,0.451],["Q",0.235,0.443,0.227,0.429],["Q",0.218,0.415,0.211,0.391],["Q",0.204,0.367,0.2,0.332],["Q",0.196,0.297,0.196,0.248],["L",0.196,0.248],["Q",0.196,0.199,0.2,0.164],["Q",0.204,0.129,0.211,0.106],["Q",0.218,0.083,0.227,0.069],["Q",0.235,0.055,0.245,0.047],["Q",0.255,0.04,0.266,0.038],["Q",0.276,0.036,0.285,0.036],["L",0.285,0.036],["Q",0.294,0.036,0.305,0.038],["Q",0.315,0.04,0.325,0.047],["Q",0.335,0.055,0.344,0.069],["Q",0.354,0.083,0.36,0.106],["Q",0.367,0.129,0.371,0.164],["Q",0.375,0.199,0.375,0.248],["L",0.375,0.248],["Q",0.375,0.297,0.371,0.332],["Q",0.367,0.367,0.36,0.391],["Q",0.354,0.415,0.344,0.429],["Q",0.335,0.443,0.325,0.451],["Q",0.315,0.459,0.305,0.461],["Q",0.294,0.464,0.285,0.464],["Z"]]},"4":{"w":0.486,"h":0.708,"c":[["M",0.256,-0.129],["L",0.256,0.02],["L",0.025,0.02],["L",0.025,0.065],["L",0.252,0.449],["Q",0.258,0.458,0.265,0.469],["Q",0.271,0.479,0.281,0.487],["Q",0.291,0.496,0.305,0.501],["Q",0.318,0.507,0.338,0.507],["L",0.338,0.507],["Q",0.359,0.507,0.374,0.502],["Q",0.388,0.498,0.397,0.489],["Q",0.406,0.481,0.41,0.469],["Q",0.414,0.458,0.414,0.444],["L",0.414,0.444],["L",0.414,0.065],["L",0.511,0.065],["L",0.511,0.02],["L",0.414,0.02],["L",0.414,-0.129],["Q",0.414,-0.167,0.395,-0.184],["Q",0.376,-0.201,0.335,-0.201],["L",0.335,-0.201],["Q",0.294,-0.201,0.275,-0.184],["Q",0.256,-0.167,0.256,-0.129],["L",0.256,-0.129],["Z"],["M",0.089,0.065],["L",0.256,0.065],["L",0.256,0.354],["L",0.089,0.065],["Z"]]}};
+function caneTex() {            // キャンディケインの縞
+  var c = document.createElement('canvas'); c.width = 128; c.height = 128; var g = c.getContext('2d');
+  g.fillStyle = '#fbf6ee'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#d3202a';
+  for (var k = -1; k < 3; k++) { g.beginPath(); g.moveTo(k * 64, 0); g.lineTo(k * 64 + 30, 0); g.lineTo(k * 64 + 94, 128); g.lineTo(k * 64 + 64, 128); g.closePath(); g.fill(); }
+  var t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(2.6, 2.6); t.encoding = T.sRGBEncoding; return t;
+}
+function digit(ch, color) {
+  var gl = GLYPHS[ch], sp = new T.ShapePath();
+  gl.c.forEach(function (c) {
+    if (c[0] === 'M') sp.moveTo(c[1], c[2]); else if (c[0] === 'L') sp.lineTo(c[1], c[2]);
+    else if (c[0] === 'Q') sp.quadraticCurveTo(c[1], c[2], c[3], c[4]); else if (c[0] === 'C') sp.bezierCurveTo(c[1], c[2], c[3], c[4], c[5], c[6]);
+  });
+  var geo = new T.ExtrudeGeometry(sp.toShapes(), { depth: 0.2, curveSegments: 10, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.022, bevelSegments: 5 });
+  geo.center(); var k = (ch === '0' ? 1.08 : 1.36) / gl.h; geo.scale(k, k, k);
+  var mat = new T.MeshPhysicalMaterial({ color: color === 'cane' ? 0xffffff : lin(color), map: color === 'cane' ? caneTex() : null, roughness: 0.26, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.15 });
+  var m = new T.Mesh(geo, mat); m.castShadow = true;
+  var g = new T.Group(); g.add(m); return g;
+}
+function rr2(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function slab(w, h, r, depth, tex) {        // 角丸の板。表と裏に絵を貼る
+  var s = new T.Shape(), x = -w / 2, y = -h / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+  var geo = new T.ExtrudeGeometry(s, { depth: depth, curveSegments: 8, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 3 });
+  geo.translate(0, 0, -depth / 2);
+  tex.encoding = T.sRGBEncoding; tex.anisotropy = 4; tex.repeat.set(1 / w, 1 / h); tex.offset.set(0.5, 0.5);
+  var face = new T.MeshPhysicalMaterial({ map: tex, roughness: 0.45, clearcoat: 0.35, clearcoatRoughness: 0.15, envMapIntensity: 0.35 });
+  var side = new T.MeshPhysicalMaterial({ color: lin('#d9dde3'), roughness: 0.3, clearcoat: 1 });
+  var m = new T.Mesh(geo, [face, side]); m.castShadow = true;
+  var g = new T.Group(); g.add(m); return g;
+}
+function iconClaude() {
+  var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d');
+  g.fillStyle = '#d97757'; g.fillRect(0, 0, 256, 256);
+  g.translate(128, 112); g.fillStyle = '#fbf3e6';
+  var lens = [70, 52, 66, 48, 72, 55, 64, 50, 70, 54, 62, 50];
+  for (var i = 0; i < 12; i++) { g.save(); g.rotate(i / 12 * 6.2832 + 0.13); g.beginPath(); g.moveTo(-3.5, 0); g.lineTo(-7.5, -lens[i]); g.lineTo(7.5, -lens[i]); g.lineTo(3.5, 0); g.closePath(); g.fill(); g.restore(); }
+  g.beginPath(); g.arc(0, 0, 13, 0, 6.2832); g.fill();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.font = '600 34px Georgia, serif'; g.textAlign = 'center'; g.fillText('Claude', 128, 232);
+  return slab(0.74, 0.74, 0.17, 0.13, new T.CanvasTexture(c));
+}
+function iconGPT() {
+  var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d');
+  g.fillStyle = '#101112'; g.fillRect(0, 0, 256, 256);
+  g.translate(128, 110); g.strokeStyle = '#ffffff'; g.lineWidth = 11; g.lineJoin = 'round';
+  for (var i = 0; i < 6; i++) { g.save(); g.rotate(i / 6 * 6.2832); rr2(g, -24, -70, 48, 82, 24); g.stroke(); g.restore(); }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#ffffff'; g.font = '600 32px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('ChatGPT', 128, 234);
+  return slab(0.74, 0.74, 0.17, 0.13, new T.CanvasTexture(c));
+}
+function miniBrowser() {
+  var c = document.createElement('canvas'); c.width = 640; c.height = 416; var g = c.getContext('2d');
+  g.fillStyle = '#fbfaf7'; g.fillRect(0, 0, 640, 416);
+  g.fillStyle = '#e7e4de'; g.fillRect(0, 0, 640, 58);
+  ['#ff5f57', '#febc2e', '#28c840'].forEach(function (col, i) { g.fillStyle = col; g.beginPath(); g.arc(30 + i * 26, 29, 8.5, 0, 6.2832); g.fill(); });
+  g.fillStyle = '#ffffff'; rr2(g, 130, 13, 400, 32, 16); g.fill();
+  g.fillStyle = '#8a8f98'; g.font = '18px Helvetica, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('your-site.example/404', 330, 36);
+  g.textAlign = 'left';
+  g.fillStyle = '#ece8df'; rr2(g, 250, 84, 360, 62, 20); g.fill();
+  g.fillStyle = '#2b2f36'; g.font = '600 22px "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif'; g.fillText('404ページを水族館にして', 272, 123);
+  g.fillStyle = '#d97757'; g.beginPath(); g.arc(52, 196, 20, 0, 6.2832); g.fill();
+  g.fillStyle = '#2b2f36'; g.font = '22px "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif'; g.fillText('できました。窓を振ってみてください。', 86, 190);
+  g.fillStyle = '#c9ced6'; rr2(g, 86, 208, 420, 14, 7); g.fill(); rr2(g, 86, 234, 300, 14, 7); g.fill();
+  g.fillStyle = '#0f6b63'; rr2(g, 86, 268, 190, 46, 23); g.fill();
+  g.fillStyle = '#ffffff'; g.font = '600 20px "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif'; g.fillText('水槽をひらく', 118, 298);
+  g.strokeStyle = '#d5d1c8'; g.lineWidth = 2; rr2(g, 30, 340, 580, 52, 26); g.stroke();
+  g.fillStyle = '#a3a8b0'; g.font = '20px "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif'; g.fillText('メッセージを入力…', 56, 373);
+  return slab(1.6, 1.04, 0.09, 0.07, new T.CanvasTexture(c));
+}
+function glassFloat(color) {      // クリスマスのオーナメント
+  var g = new T.Group();
+  var m = new T.Mesh(new T.SphereGeometry(0.3, 36, 24), new T.MeshPhysicalMaterial({ color: lin(color), roughness: 0.16, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.6 }));
+  m.castShadow = true; g.add(m);
+  var gold = new T.MeshStandardMaterial({ color: lin('#e3b85a'), roughness: 0.3, metalness: 1 });
+  var cap = new T.Mesh(new T.CylinderGeometry(0.075, 0.085, 0.09, 18), gold); cap.position.y = 0.32; g.add(cap);
+  var ring = new T.Mesh(new T.TorusGeometry(0.045, 0.012, 8, 20), gold); ring.position.y = 0.4; g.add(ring);
+  return g;
+}
+var bodies = [];
+function addBody(mesh, xn, z, circles, density) {
+  scene.add(mesh);
+  bodies.push({ mesh: mesh, xn0: xn, z: z, base: circles, c: [], density: density, keel: circles.length === 1 && circles[0][2] > 0.34, x: 0, y: 0, vx: 0, vy: 0, a: 0, w: 0, sub: 1, grabbed: false, gx: 0, gy: 0 });
+}
+addBody(digit('4', '#d3202a'), -0.4, -1.6, [[0, 0.34, 0.46], [0, -0.32, 0.5]], 0.6);
+addBody(digit('0', 'cane'), 0.02, -1.0, [[0, 0.16, 0.5], [0, -0.16, 0.5]], 0.55);
+addBody(digit('4', '#1c8a4a'), 0.42, -2.2, [[0, 0.34, 0.48], [0, -0.34, 0.5]], 0.62);
+addBody(glassFloat('#d8a13a'), -0.78, -0.42, [[0, 0, 0.3]], 0.38);
+addBody(glassFloat('#c2182b'), 0.8, -2.85, [[0, 0, 0.3]], 0.42);
+addBody(miniBrowser(), -0.12, -2.6, [[-0.38, 0, 0.46], [0.38, 0, 0.46]], 0.5);
+addBody(iconClaude(), -0.62, -1.3, [[0, 0, 0.38]], 0.46);
+addBody(iconGPT(), 0.66, -1.9, [[0, 0, 0.38]], 0.46);
+function resetBodies() {
+  bodies.forEach(function (b, i) {
+    b.x = b.xn0 * halfW(b.z); b.y = H0 + 0.4 + (i % 4) * 0.3; b.vx = 0; b.vy = 0; b.a = ((i % 5) - 2) * 0.1; b.w = 0; b.sub = 0; b.grabbed = false;
+    b.mesh.scale.setScalar(objScale);
+    b.c = b.base.map(function (c) { return { ox: c[0] * objScale, oy: c[1] * objScale, r: c[2] * objScale }; });
+  });
+}
+
+/* ---------- 金魚 ---------- */
+function fanGeo(len, spread, fork, c0, c1) {
+  var RS = 6, TS = 10, pos = [], col = [], idx = [];
+  for (var i = 0; i <= RS; i++) for (var j = 0; j <= TS; j++) {
+    var r = i / RS, th = (j / TS * 2 - 1) * spread, rr = r * len * (1 - fork + fork * Math.pow(Math.abs(Math.sin(th / spread * 1.5708)), 0.7));
+    pos.push(-rr * Math.cos(th), rr * Math.sin(th), Math.sin(th * 3 + r * 2) * 0.02 * r);
+    var c = c0.clone().lerp(c1, r); col.push(c.r, c.g, c.b);
+    if (i < RS && j < TS) { var a = i * (TS + 1) + j, b = a + TS + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  }
+  var g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new T.Float32BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+var fishes = [];
+(function () {
+  var shu = lin('#f0481f'), white = lin('#fff3e4'), gold = lin('#f79a2c');
+  var finMat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, transparent: true, opacity: 0.82, roughness: 0.4, depthWrite: false });
+  var eyeMat = new T.MeshStandardMaterial({ color: 0x050505, roughness: 0.1 });
+  var lanes = [-0.72, -1.3, -1.9, -2.55, -3.3, -3.75, -2.75];
+  lanes.forEach(function (z, k) {
+    var g = new T.Group(), inner = new T.Group(); g.add(inner);
+    var geo = new T.SphereGeometry(0.5, 26, 18), p = geo.attributes.position, cols = [];
+    var seed = k * 2.3, mostlyWhite = k % 3 === 1;
+    for (var i = 0; i < p.count; i++) {
+      var x = p.getX(i), y = p.getY(i), z0 = p.getZ(i);
+      var tp = 0.3 + 0.7 * T.MathUtils.smoothstep(x, -0.5, 0.08);
+      var head = 1 - 0.25 * T.MathUtils.smoothstep(x, 0.25, 0.5);
+      y *= 0.66 * tp * head * (y < 0 ? 1.12 : 1); z0 *= 0.46 * tp * head;
+      p.setXYZ(i, x, y, z0);
+      var n = Math.sin(x * 7 + seed) * Math.cos(y * 9 + seed * 1.7) + Math.sin(z0 * 6 + x * 4 + seed);
+      var c = (mostlyWhite ? n > 0.75 : n > -0.45) ? shu.clone().lerp(gold, T.MathUtils.smoothstep(x, 0.1, 0.5) * 0.6) : white.clone();
+      if (y < -0.12) c.lerp(white, 0.7);
+      cols.push(c.r, c.g, c.b);
+    }
+    geo.setAttribute('color', new T.Float32BufferAttribute(cols, 3)); geo.computeVertexNormals();
+    var body = new T.Mesh(geo, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.15, envMapIntensity: 1.2 }));
+    body.castShadow = true; inner.add(body);
+    var tailC0 = mostlyWhite ? white : shu, tailC1 = lin('#ffd9c0');
+    var tail = new T.Group(); tail.position.set(-0.44, 0, 0);
+    var t1 = new T.Mesh(fanGeo(0.62, 0.95, 0.45, tailC0, tailC1), finMat), t2 = t1.clone();
+    t1.rotation.x = 0.38; t2.rotation.x = -0.38; tail.add(t1, t2); inner.add(tail);
+    var dorsal = new T.Mesh(fanGeo(0.26, 0.7, 0.1, tailC0, tailC1), finMat); dorsal.position.set(0.05, 0.27, 0); dorsal.rotation.z = -1.25; inner.add(dorsal);
+    var pf = new T.Mesh(fanGeo(0.17, 0.6, 0.1, tailC0, tailC1), finMat), pf2;
+    pf.position.set(0.16, -0.14, 0.12); pf.rotation.set(0.9, 0.5, -0.5); pf2 = pf.clone(); pf2.position.z = -0.12; pf2.rotation.set(-0.9, -0.5, -0.5); inner.add(pf, pf2);
+    [0.135, -0.135].forEach(function (ez) { var e = new T.Mesh(new T.SphereGeometry(0.04, 10, 8), eyeMat); e.position.set(0.36, 0.05, ez); inner.add(e); });
+    var s = 0.62 + (k * 37 % 10) / 10 * 0.38; g.scale.setScalar(s);
+    scene.add(g);
+    fishes.push({ g: g, inner: inner, tail: tail, z: z, s: s, x: 0, y: 1.2 + (k % 4) * 0.3, vx: 0, vy: 0, dir: k % 2 ? 1 : -1, yaw: k % 2 ? 0 : Math.PI, ph: k * 1.3, speed: 0.5 + (k % 3) * 0.2, depth: 0.3 + (k * 0.23 % 0.5), scare: 0, xn0: (k / 6) * 1.5 - 0.75 });
+  });
+})();
+
+/* ---------- 水しぶきと泡 ---------- */
+var MAXD = 110, MAXB = 90, dummy = new T.Object3D();
+var dropMesh = new T.InstancedMesh(new T.SphereGeometry(1, 10, 8), new T.MeshPhysicalMaterial({ color: lin('#c9efe9'), roughness: 0.04, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.85, envMapIntensity: 2 }), MAXD);
+var bubMesh = new T.InstancedMesh(new T.SphereGeometry(1, 10, 8), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.08, transparent: true, opacity: 0.38, envMapIntensity: 2.2, depthWrite: false }), MAXB);
+dropMesh.frustumCulled = bubMesh.frustumCulled = false; scene.add(dropMesh, bubMesh);
+var drops = [], bubs = [];
+
+/* ---------- 雪とダイヤモンドダスト ---------- */
+var SNOW = 300, DUST = 380, snow = [], dust = [];
+var snowPos = new Float32Array(SNOW * 3), snowSize = new Float32Array(SNOW), dustPos = new Float32Array(DUST * 3), dustPh = new Float32Array(DUST * 2);
+var airMat = new T.ShaderMaterial({
+  uniforms: { uTime: { value: 0 }, uPx: { value: 600 }, uMode: { value: 0 } },
+  transparent: true, depthWrite: false, blending: T.AdditiveBlending, toneMapped: false,
+  vertexShader: [
+    'attribute vec2 aPh; uniform float uTime, uPx, uMode; varying float vA;',
+    'void main(){',
+    '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
+    '  float tw = pow(max(0.0, sin(uTime*(1.6 + aPh.y*3.4) + aPh.x)), 10.0);',
+    '  vA = mix(0.82, 0.10 + tw*1.6, uMode);',
+    '  float size = mix(aPh.y, 0.05 + aPh.y*0.05 + tw*0.16, uMode);',
+    '  gl_PointSize = max(1.5, size * uPx / -mv.z);',
+    '  gl_Position = projectionMatrix * mv;',
+    '}'
+  ].join('\n'),
+  fragmentShader: [
+    'uniform float uMode; varying float vA;',
+    'void main(){',
+    '  vec2 c = gl_PointCoord - 0.5; float d = length(c);',
+    '  float soft = smoothstep(0.5, 0.08, d);',
+    '  float star = exp(-d*d*90.0) + max(0.0, 1.0 - abs(c.x)*26.0) * max(0.0, 1.0 - abs(c.y)*2.3) + max(0.0, 1.0 - abs(c.y)*26.0) * max(0.0, 1.0 - abs(c.x)*2.3);',
+    '  float a = mix(soft, min(1.0, star), uMode) * vA;',
+    '  vec3 col = mix(vec3(0.93, 0.97, 1.0), vec3(0.8, 0.93, 1.0), uMode);',
+    '  gl_FragColor = vec4(col * a, a);',
+    '}'
+  ].join('\n')
+});
+var dustMat = airMat.clone(); dustMat.uniforms.uMode.value = 1;
+var snowGeo = new T.BufferGeometry(), dustGeo = new T.BufferGeometry();
+(function () {
+  var i, sp = new Float32Array(SNOW * 2);
+  for (i = 0; i < SNOW; i++) {
+    snow.push({ xn: Math.random() * 2 - 1, y: Math.random() * HW, z: -0.2 - Math.random() * (DEPTH - 0.4), vx: 0, vy: -(0.45 + Math.random() * 0.7), ph: Math.random() * 6.28 });
+    sp[i * 2] = Math.random() * 6.28; sp[i * 2 + 1] = 0.05 + Math.random() * 0.09;
+  }
+  snowGeo.setAttribute('position', new T.BufferAttribute(snowPos, 3)); snowGeo.setAttribute('aPh', new T.BufferAttribute(sp, 2));
+  for (i = 0; i < DUST; i++) {
+    dust.push({ xn: Math.random() * 2 - 1, y: Math.random() * HW, z: -0.1 - Math.random() * (DEPTH - 0.2), ph: Math.random() * 6.28 });
+    dustPh[i * 2] = Math.random() * 6.28; dustPh[i * 2 + 1] = Math.random();
+  }
+  dustGeo.setAttribute('position', new T.BufferAttribute(dustPos, 3)); dustGeo.setAttribute('aPh', new T.BufferAttribute(dustPh, 2));
+})();
+var snowPts = new T.Points(snowGeo, airMat), dustPts = new T.Points(dustGeo, dustMat);
+snowPts.frustumCulled = dustPts.frustumCulled = false; snowPts.renderOrder = dustPts.renderOrder = 1; scene.add(snowPts, dustPts);
+function updateAir(dt) {
+  var i, f, hw, push = clamp(gxE * 0.12, -6, 6);
+  for (i = 0; i < SNOW; i++) {
+    f = snow[i]; hw = halfW(f.z);
+    f.vx += (push + Math.sin(time * 0.9 + f.ph) * 0.35 - f.vx) * Math.min(1, dt * 2.5);
+    f.xn += f.vx * dt / hw; f.y += f.vy * dt;
+    if (f.xn > 1) f.xn -= 2; else if (f.xn < -1) f.xn += 2;
+    if (f.y < heightAtN(f.xn)) {                           // 水面に落ちた雪は溶ける
+      f.y = HW + Math.random() * 0.8; f.xn = Math.random() * 2 - 1;
+    }
+    snowPos[i * 3] = f.xn * hw; snowPos[i * 3 + 1] = f.y; snowPos[i * 3 + 2] = f.z;
+  }
+  for (i = 0; i < DUST; i++) {
+    f = dust[i]; hw = halfW(f.z);
+    f.xn += (Math.sin(time * 0.5 + f.ph) * 0.12 + push * 0.5) * dt / hw; f.y -= 0.1 * dt;
+    if (f.xn > 1) f.xn -= 2; else if (f.xn < -1) f.xn += 2;
+    if (f.y < heightAtN(f.xn) - 0.05) f.y = HW + Math.random() * 0.3;
+    dustPos[i * 3] = f.xn * hw; dustPos[i * 3 + 1] = f.y; dustPos[i * 3 + 2] = f.z;
+  }
+  snowGeo.attributes.position.needsUpdate = true; dustGeo.attributes.position.needsUpdate = true;
+  airMat.uniforms.uTime.value = dustMat.uniforms.uTime.value = time;
+}
+
+// 壁紙側の雪ときらめき（2D）
+var bg = document.getElementById('snowbg'), bgc = bg.getContext('2d'), bgFlakes = [];
+function sizeBg() {
+  var d = Math.min(window.devicePixelRatio || 1, 2); bg.width = window.innerWidth * d; bg.height = window.innerHeight * d; bgc.setTransform(d, 0, 0, d, 0, 0);
+  bgFlakes = [];
+  for (var i = 0; i < 170; i++) bgFlakes.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, r: Math.random() * 2 + 0.6, s: 14 + Math.random() * 34, ph: Math.random() * 6.28, dust: i % 3 === 0 });
+}
+function drawBg(dt) {
+  var w = window.innerWidth, hh = window.innerHeight; bgc.clearRect(0, 0, w, hh);
+  for (var i = 0; i < bgFlakes.length; i++) {
+    var f = bgFlakes[i]; f.y += f.s * dt * (f.dust ? 0.25 : 1); f.x += Math.sin(time * 0.8 + f.ph) * 12 * dt;
+    if (f.y > hh + 4) { f.y = -4; f.x = Math.random() * w; }
+    if (f.dust) {
+      var tw = Math.pow(Math.max(0, Math.sin(time * (1.5 + f.r) + f.ph)), 10);
+      bgc.fillStyle = 'rgba(215,238,255,' + (0.12 + tw * 0.9) + ')';
+      var q = 0.8 + tw * 4; bgc.fillRect(f.x - q, f.y - 0.5, q * 2, 1); bgc.fillRect(f.x - 0.5, f.y - q, 1, q * 2);
+    } else {
+      bgc.fillStyle = 'rgba(255,255,255,' + (0.35 + f.r * 0.2) + ')'; bgc.beginPath(); bgc.arc(f.x, f.y, f.r, 0, 6.2832); bgc.fill();
+    }
+  }
+}
+
+/* ---------- 水：2次元のFLIP流体（粒子で水そのものを計算するので、波が崩れ、しぶきがちぎれて飛ぶ） ---------- */
+var h = new Float32Array(N), v = new Float32Array(N), u = new Float32Array(N);   // 粒子から求めた列ごとの水位・上下速度・流れ（浮力や魚が使う）
+for (var q = 0; q < N; q++) h[q] = H0;
+function colN(xn) { return clamp(Math.round((xn + 1) / 2 * (N - 1)), 0, N - 1); }
+function heightAtN(xn) { var p = clamp((xn + 1) / 2 * (N - 1), 0, N - 1.001), i = Math.floor(p), t = p - i; return h[i] * (1 - t) + h[i + 1] * t; }
+function uAtN(xn) { return u[colN(xn)]; }
+var impulses = [], stir = null;
+function ripple(xn, power, wide) { if (impulses.length < 24) impulses.push({ x: xn * WF / 2, p: power, w: (wide || 3) * dx * 1.6 }); }
+
+var FL = null, solveIters = 40, stepMs = 2;
+function fluidInit() {
+  var ny = 78, hc = HW / ny, nx = Math.ceil(WF / hc) + 2, n = nx * ny, jf = Math.round(0.42 / hc), r = 0.3 * hc;
+  var f = FL = { nx: nx, ny: ny, hc: hc, jf: jf, r: r, ox: -nx * hc / 2,
+    u: new Float32Array(n), v: new Float32Array(n), du: new Float32Array(n), dv: new Float32Array(n), pu: new Float32Array(n), pv: new Float32Array(n),
+    s: new Float32Array(n), type: new Int8Array(n), dens: new Float32Array(n), rest: 0, colTop: new Float32Array(nx) };
+  for (var i = 0; i < nx; i++) for (var j = 0; j < ny; j++) f.s[i * ny + j] = (i === 0 || i === nx - 1 || j < jf || j === ny - 1) ? 0 : 1;
+  var dxp = 2 * r, dyp = Math.sqrt(3) * r, x0 = hc + r, x1 = (nx - 1) * hc - r, y0 = jf * hc + r, pts = [];
+  for (var row = 0, y = y0; y < H0 - 0.3; y += dyp, row++) for (var x = x0 + (row % 2 ? r : 0); x < x1; x += dxp) pts.push(x, y);
+  f.np = pts.length / 2; f.pos = new Float32Array(pts); f.vel = new Float32Array(f.np * 2);
+  f.pInv = 1 / (2.2 * r); f.pnx = Math.floor(nx * hc * f.pInv) + 1; f.pny = Math.floor(ny * hc * f.pInv) + 1;
+  f.cellCount = new Int32Array(f.pnx * f.pny + 1); f.cellIds = new Int32Array(f.np);
+  for (i = 0; i < nx; i++) f.colTop[i] = H0;
+  fluidGeo.setAttribute('position', new T.BufferAttribute(new Float32Array(f.np * 3), 3));
+  fluidGeo.setAttribute('aSpeed', new T.BufferAttribute(new Float32Array(f.np), 1));
+}
+function fluidStep(dt, gx, gy) {
+  var f = FL, nx = f.nx, ny = f.ny, hc = f.hc, r = f.r, np = f.np, pos = f.pos, vel = f.vel, i, j, k, n = ny, hInv = 1 / hc, h2 = 0.5 * hc;
+  var damp = Math.exp(-0.9 * dt);
+  // 1) 粒子を進める（つかんだ物・カーソル・波紋の力もここで受ける）
+  var nb = 0, bc = fluidStep.bc || (fluidStep.bc = new Float32Array(64));
+  for (i = 0; i < bodies.length; i++) {
+    var b = bodies[i], bs = Math.hypot(b.vx, b.vy); if (bs < (b.grabbed ? 2.5 : 5)) continue;   // ただ浮いているだけの物は水を押さない（押し合いで波が止まらなくなるため）
+    var sc2 = WF / 2 / halfW(b.z), ca = Math.cos(b.a), sa = Math.sin(b.a);
+    for (k = 0; k < b.c.length && nb < 60; k++) { var c = b.c[k]; bc[nb++] = (b.x + c.ox * ca - c.oy * sa) * sc2 - f.ox; bc[nb++] = b.y + c.ox * sa + c.oy * ca; bc[nb++] = c.r * 1.05; bc[nb++] = b.vx; bc[nb++] = b.vy; }
+  }
+  var imp = impulses, ni = imp.length, st = stir;
+  for (i = 0; i < np; i++) {
+    var px = pos[2 * i], py = pos[2 * i + 1], vx = vel[2 * i] * damp + gx * dt, vy = vel[2 * i + 1] * damp + gy * dt;
+    for (k = 0; k < nb; k += 5) {
+      var ddx = px - bc[k], ddy = py - bc[k + 1], rr = bc[k + 2];
+      if (ddx * ddx + ddy * ddy < rr * rr) { var m = Math.min(1, dt * 6); vx += (bc[k + 3] - vx) * m; vy += (bc[k + 4] - vy) * m; }
+    }
+    for (k = 0; k < ni; k++) {
+      var e = imp[k], ex = (px + f.ox - e.x) / e.w;
+      if (ex > -2.2 && ex < 2.2 && py > heightAtN(clamp(e.x / (WF / 2), -1, 1)) - 0.7) vy -= e.p * Math.exp(-ex * ex);
+    }
+    if (st) { var sx = px + f.ox - st.x, sy = py - st.y, sd = sx * sx + sy * sy; if (sd < 0.3) { var sm = (1 - sd / 0.3) * Math.min(1, dt * 20); vx += (st.vx - vx) * sm; vy += (st.vy - vy) * sm; } }
+    var spd = vx * vx + vy * vy; if (spd > 196) { spd = 14 / Math.sqrt(spd); vx *= spd; vy *= spd; }
+    vel[2 * i] = vx; vel[2 * i + 1] = vy; pos[2 * i] = px + vx * dt; pos[2 * i + 1] = py + vy * dt;
+  }
+  impulses.length = 0; if (st && (st.life -= dt) < 0) stir = null;
+
+  // 2) 粒子どうしを離す
+  var pInv = f.pInv, pnx = f.pnx, pny = f.pny, cc = f.cellCount, ids = f.cellIds, pn = pnx * pny;
+  cc.fill(0);
+  for (i = 0; i < np; i++) cc[clamp(Math.floor(pos[2 * i] * pInv), 0, pnx - 1) * pny + clamp(Math.floor(pos[2 * i + 1] * pInv), 0, pny - 1)]++;
+  var first = 0; for (i = 0; i < pn; i++) { first += cc[i]; cc[i] = first; } cc[pn] = first;
+  for (i = 0; i < np; i++) { var cn = clamp(Math.floor(pos[2 * i] * pInv), 0, pnx - 1) * pny + clamp(Math.floor(pos[2 * i + 1] * pInv), 0, pny - 1); cc[cn]--; ids[cc[cn]] = i; }
+  var minD = 2 * r, minD2 = minD * minD;
+  for (var it = 0; it < 2; it++) for (i = 0; i < np; i++) {
+    var ax = pos[2 * i], ay = pos[2 * i + 1], cxi = Math.floor(ax * pInv), cyi = Math.floor(ay * pInv);
+    var xa = Math.max(cxi - 1, 0), ya = Math.max(cyi - 1, 0), xb = Math.min(cxi + 1, pnx - 1), yb = Math.min(cyi + 1, pny - 1);
+    for (var xi = xa; xi <= xb; xi++) for (var yi = ya; yi <= yb; yi++) {
+      var cell = xi * pny + yi;
+      for (j = cc[cell]; j < cc[cell + 1]; j++) {
+        var id = ids[j]; if (id === i) continue;
+        var qx = pos[2 * id] - ax, qy = pos[2 * id + 1] - ay, d2 = qx * qx + qy * qy;
+        if (d2 > minD2 || d2 === 0) continue;
+        var d = Math.sqrt(d2), sep = 0.5 * (minD - d) / d; qx *= sep; qy *= sep;
+        ax -= qx; ay -= qy; pos[2 * id] += qx; pos[2 * id + 1] += qy;
+      }
+    }
+    pos[2 * i] = ax; pos[2 * i + 1] = ay;
+  }
+  // 3) 壁・底・ふた
+  var minX = hc + r, maxX = (nx - 1) * hc - r, minY = f.jf * hc + r, maxY = (ny - 1) * hc - r;
+  for (i = 0; i < np; i++) {
+    if (pos[2 * i] < minX) { pos[2 * i] = minX; vel[2 * i] = 0; } else if (pos[2 * i] > maxX) { pos[2 * i] = maxX; vel[2 * i] = 0; }
+    if (pos[2 * i + 1] < minY) { pos[2 * i + 1] = minY; vel[2 * i + 1] = 0; } else if (pos[2 * i + 1] > maxY) { pos[2 * i + 1] = maxY; vel[2 * i + 1] = 0; }
+  }
+  // 4) 粒子 → 格子、圧力を解いて非圧縮に、格子 → 粒子（FLIP 0.9）
+  flipTransfer(true); flipDensity(); flipSolve(dt); flipTransfer(false);
+}
+function flipTransfer(toGrid) {
+  var f = FL, nx = f.nx, ny = f.ny, n = ny, hc = f.hc, hInv = 1 / hc, h2 = 0.5 * hc, np = f.np, pos = f.pos, vel = f.vel, i, comp;
+  if (toGrid) {
+    f.pu.set(f.u); f.pv.set(f.v); f.du.fill(0); f.dv.fill(0); f.u.fill(0); f.v.fill(0);
+    for (i = 0; i < nx * ny; i++) f.type[i] = f.s[i] === 0 ? 2 : 1;                     // 2=壁 1=空気 0=水
+    for (i = 0; i < np; i++) { var ci = clamp(Math.floor(pos[2 * i] * hInv), 0, nx - 1) * n + clamp(Math.floor(pos[2 * i + 1] * hInv), 0, ny - 1); if (f.type[ci] === 1) f.type[ci] = 0; }
+  }
+  for (comp = 0; comp < 2; comp++) {
+    var ddx = comp === 0 ? 0 : h2, ddy = comp === 0 ? h2 : 0, g = comp === 0 ? f.u : f.v, pg = comp === 0 ? f.pu : f.pv, dg = comp === 0 ? f.du : f.dv;
+    for (i = 0; i < np; i++) {
+      var x = clamp(pos[2 * i], hc, (nx - 1) * hc), y = clamp(pos[2 * i + 1], hc, (ny - 1) * hc);
+      var x0 = Math.min(Math.floor((x - ddx) * hInv), nx - 2), tx = ((x - ddx) - x0 * hc) * hInv, x1 = Math.min(x0 + 1, nx - 2);
+      var y0 = Math.min(Math.floor((y - ddy) * hInv), ny - 2), ty = ((y - ddy) - y0 * hc) * hInv, y1 = Math.min(y0 + 1, ny - 2);
+      var sx = 1 - tx, sy = 1 - ty, d0 = sx * sy, d1 = tx * sy, d2 = tx * ty, d3 = sx * ty;
+      var n0 = x0 * n + y0, n1 = x1 * n + y0, n2 = x1 * n + y1, n3 = x0 * n + y1;
+      if (toGrid) { var pv = vel[2 * i + comp]; g[n0] += pv * d0; dg[n0] += d0; g[n1] += pv * d1; dg[n1] += d1; g[n2] += pv * d2; dg[n2] += d2; g[n3] += pv * d3; dg[n3] += d3; }
+      else {
+        var off = comp === 0 ? n : 1, ty2 = f.type;
+        var v0 = ty2[n0] !== 1 || ty2[n0 - off] !== 1 ? 1 : 0, v1 = ty2[n1] !== 1 || ty2[n1 - off] !== 1 ? 1 : 0, v2 = ty2[n2] !== 1 || ty2[n2 - off] !== 1 ? 1 : 0, v3 = ty2[n3] !== 1 || ty2[n3 - off] !== 1 ? 1 : 0;
+        var dsum = v0 * d0 + v1 * d1 + v2 * d2 + v3 * d3;
+        if (dsum > 0) {
+          var pic = (v0 * d0 * g[n0] + v1 * d1 * g[n1] + v2 * d2 * g[n2] + v3 * d3 * g[n3]) / dsum;
+          var corr = (v0 * d0 * (g[n0] - pg[n0]) + v1 * d1 * (g[n1] - pg[n1]) + v2 * d2 * (g[n2] - pg[n2]) + v3 * d3 * (g[n3] - pg[n3])) / dsum;
+          vel[2 * i + comp] = 0.22 * pic + 0.78 * (vel[2 * i + comp] + corr);
+        }
+      }
+    }
+    if (toGrid) {
+      for (i = 0; i < g.length; i++) if (dg[i] > 0) g[i] /= dg[i];
+      for (i = 0; i < nx; i++) for (var j = 0; j < ny; j++) {            // 壁の速度は元に戻す
+        var solid = f.type[i * n + j] === 2;
+        if (solid || (i > 0 && f.type[(i - 1) * n + j] === 2)) f.u[i * n + j] = f.pu[i * n + j];
+        if (solid || (j > 0 && f.type[i * n + j - 1] === 2)) f.v[i * n + j] = f.pv[i * n + j];
+      }
+    }
+  }
+}
+function flipDensity() {
+  var f = FL, nx = f.nx, ny = f.ny, n = ny, hc = f.hc, hInv = 1 / hc, h2 = 0.5 * hc, d = f.dens, pos = f.pos, i;
+  d.fill(0);
+  for (i = 0; i < f.np; i++) {
+    var x = clamp(pos[2 * i], hc, (nx - 1) * hc), y = clamp(pos[2 * i + 1], hc, (ny - 1) * hc);
+    var x0 = Math.floor((x - h2) * hInv), tx = ((x - h2) - x0 * hc) * hInv, x1 = Math.min(x0 + 1, nx - 2);
+    var y0 = Math.floor((y - h2) * hInv), ty = ((y - h2) - y0 * hc) * hInv, y1 = Math.min(y0 + 1, ny - 2), sx = 1 - tx, sy = 1 - ty;
+    if (x0 < nx && y0 < ny) d[x0 * n + y0] += sx * sy; if (x1 < nx && y0 < ny) d[x1 * n + y0] += tx * sy;
+    if (x1 < nx && y1 < ny) d[x1 * n + y1] += tx * ty; if (x0 < nx && y1 < ny) d[x0 * n + y1] += sx * ty;
+  }
+  if (f.rest === 0) { var sum = 0, cnt = 0; for (i = 0; i < nx * ny; i++) if (f.type[i] === 0) { sum += d[i]; cnt++; } if (cnt > 0) f.rest = sum / cnt; }
+}
+function flipSolve(dt) {
+  var f = FL, nx = f.nx, ny = f.ny, n = ny, u2 = f.u, v2 = f.v, s = f.s, ty = f.type, i, j;
+  f.pu.set(u2); f.pv.set(v2);
+  for (var iter = 0; iter < solveIters; iter++) for (i = 1; i < nx - 1; i++) for (j = 1; j < ny - 1; j++) {
+    var c = i * n + j; if (ty[c] !== 0) continue;
+    var l = (i - 1) * n + j, r = (i + 1) * n + j, b = c - 1, t = c + 1, sl = s[l], sr = s[r], sb = s[b], st = s[t], ss = sl + sr + sb + st;
+    if (ss === 0) continue;
+    var div = u2[r] - u2[c] + v2[t] - v2[c];
+    if (f.rest > 0) { var comp = f.dens[c] - f.rest; if (comp > 0) div -= comp; }      // 体積が減らないよう補正
+    var pr = -div / ss * 1.9;
+    u2[c] -= sl * pr; u2[r] += sr * pr; v2[c] -= sb * pr; v2[t] += st * pr;
+  }
+}
+// 粒子 → 列ごとの水位・流れ（浮力、魚、雪、音が使う）
+function fluidColumns(dt) {
+  var f = FL, nx = f.nx, ny = f.ny, hc = f.hc, i, j, e = 0;
+  for (i = 1; i < nx - 1; i++) {
+    j = f.jf; var gap = 0, top = j;
+    for (; j < ny - 1; j++) { if (f.type[i * ny + j] === 0) { top = j + 1; gap = 0; } else if (++gap > 2) break; }
+    f.colTop[i] += (Math.max(top * hc, f.jf * hc + 0.05) - f.colTop[i]) * 0.2;
+  }
+  for (var k = 0; k < N; k++) {
+    var gxp = clamp(((k / (N - 1) * 2 - 1) * WF / 2 - f.ox) / hc - 0.5, 1, nx - 2.001), gi = Math.floor(gxp), gt = gxp - gi;
+    var hn = f.colTop[gi] * (1 - gt) + f.colTop[gi + 1] * gt, us = 0, cnt = 0;
+    for (j = f.jf; j < ny - 1; j += 2) if (f.type[gi * ny + j] === 0) { us += f.u[gi * ny + j]; cnt++; }
+    v[k] += (clamp((hn - h[k]) / dt, -14, 14) - v[k]) * 0.12; h[k] = hn; u[k] += ((cnt ? us / cnt : 0) - u[k]) * 0.4;
+    e += Math.abs(v[k]);
+  }
+  return e / N;
+}
+
+// 粒子を密度の場に描き込み、その場から水の形・縁・泡を作る
+var fluidGeo = new T.BufferGeometry(), fluidScene = new T.Scene(), fluidCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 10), fluidRT = null;
+var splatMat = new T.ShaderMaterial({
+  uniforms: { uSize: { value: 10 } }, blending: T.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, toneMapped: false,
+  vertexShader: 'attribute float aSpeed; uniform float uSize; varying float vS; void main(){ vS = aSpeed; gl_PointSize = uSize; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'varying float vS; void main(){ vec2 c = gl_PointCoord*2.0 - 1.0; float d2 = dot(c, c); if (d2 > 1.0) discard; float w = exp(-d2*3.5) * (1.0 - d2) * 0.155; gl_FragColor = vec4(w, w*vS, 0.0, 1.0); }'
+});
+var fluidPts = new T.Points(fluidGeo, splatMat); fluidPts.frustumCulled = false; fluidScene.add(fluidPts);
+var colTex = new T.DataTexture(new Uint16Array(N), N, 1, T.RedFormat, T.HalfFloatType); colTex.magFilter = colTex.minFilter = T.LinearFilter;
+
+var rt = null;
+var waterMat = new T.ShaderMaterial({
+  uniforms: { tScene: { value: null }, tDepth: { value: null }, tFluid: { value: null }, tCol: { value: colTex }, uRes: { value: new T.Vector2(1, 1) }, uFRes: { value: new T.Vector2(1, 1) },
+    uTime: { value: 0 }, uAgit: { value: 0 }, uNear: { value: camera.near }, uFar: { value: camera.far }, uCamD: { value: CAMD }, uHW: { value: HW }, uWF: { value: WF } },
+  transparent: true, depthWrite: false, depthTest: false,
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: [
+    'uniform sampler2D tScene, tDepth, tFluid, tCol; uniform vec2 uRes, uFRes; uniform float uTime, uAgit, uNear, uFar, uCamD, uHW, uWF; varying vec2 vUv;',
+    '#include <common>',
+    '#include <packing>',
+    'float n2(vec2 p){ return sin(p.x*1.3 + sin(p.y*1.7 + uTime*0.9)*1.2) * sin(p.y*1.1 + sin(p.x*1.9 - uTime*0.7)*1.3); }',
+    'void main(){',
+    '  vec2 px = 1.0 / uFRes;',
+    '  vec4 F = texture2D(tFluid, vUv);',
+    '  float d = F.r, TH = 0.11;',
+    '  float mask = smoothstep(TH*0.75, TH*1.3, d);',
+    '  if (mask < 0.004) discard;',
+    '  vec2 grad = vec2(texture2D(tFluid, vUv + vec2(px.x*1.5, 0.0)).r - texture2D(tFluid, vUv - vec2(px.x*1.5, 0.0)).r, texture2D(tFluid, vUv + vec2(0.0, px.y*1.5)).r - texture2D(tFluid, vUv - vec2(0.0, px.y*1.5)).r);',
+    '  float gl = length(grad);',
+    '  vec2 nrm = -grad / (gl + 0.004);                       // 水の外向き',
+    '  float inside = smoothstep(TH, 0.62, d);                  // 0=縁 1=水の中',
+    '  float rim = 1.0 - inside;',
+    '  float speed = F.g / max(d, 0.02);',
+    '  vec2 W = vec2((vUv.x - 0.5) * uWF, vUv.y * uHW);',
+    '  float surf = texture2D(tCol, vec2(vUv.x, 0.5)).r;',
+    '  float below = max(surf - W.y, 0.0);',
+    '  float body = smoothstep(0.0, 0.25, surf - W.y + 0.12);   // 水の本体か、ちぎれたしぶきか',
+    // 屈折
+    '  vec2 uv = gl_FragCoord.xy / uRes;',
+    '  vec2 off = vec2(n2(W*2.3), n2(W.yx*2.7 + 3.1)) * (0.0018 + uAgit*0.005) * inside - nrm * rim * 0.022;',
+    '  vec4 sc = texture2D(tScene, uv + off);',
+    '  float dep = texture2D(tDepth, uv + off).x;',
+    '  float dist = max(-perspectiveDepthToViewZ(dep, uNear, uFar) - uCamD, 0.0);',
+    '  if (sc.a < 0.02) dist = 30.0;',
+    '  dist *= mix(0.12, 1.0, body);',
+    // 吸収と散乱（赤が先に消え、奥ほど青緑に）
+    '  vec3 absorb = exp(-vec3(0.30, 0.055, 0.045) * (dist*0.9 + below*0.55));',
+    '  float fog = 1.0 - exp(-dist*0.13);',
+    '  vec3 shallow = vec3(0.05, 0.31, 0.34), deep = vec3(0.008, 0.07, 0.11);',
+    '  vec3 wcol = mix(deep, shallow, exp(-below*0.5));',
+    '  float ca = pow(1.0 - abs(n2(vec2(W.x + dist*0.5, dist*1.4 + W.y*0.6)*1.6)), 7.0);',
+    '  vec3 col = sc.rgb * absorb * (0.9 + ca*0.55*exp(-below*0.08)*body);',
+    '  col = mix(col, wcol, fog);',
+    '  float rx = W.x + below*0.38;',
+    '  float ray = pow(0.5 + 0.5*sin(rx*2.1 + sin(uTime*0.31)*1.3), 5.0) + 0.6*pow(0.5 + 0.5*sin(rx*4.7 - uTime*0.23 + 1.7), 6.0);',
+    '  col += vec3(0.5, 0.9, 0.95) * ray * exp(-below*0.42) * 0.035 * body;',
+    // 水面の帯・メニスカス・しずくの縁
+    '  float up = max(nrm.y, 0.0), dn = max(-nrm.y, 0.0);',
+    '  col += vec3(0.20, 0.42, 0.46) * rim * up * 0.55 * body;',
+    '  col *= 1.0 - 0.38 * rim * (dn + (1.0 - body) * 0.5);',
+    '  vec3 L = normalize(vec3(-0.35, 0.75, 0.55)), nn = normalize(vec3(nrm * rim * 1.4, 0.55 + inside));',
+    '  float spec = pow(max(dot(nn, L), 0.0), 26.0);',
+    '  col += vec3(1.0) * spec * (0.55 + 0.6 * (1.0 - body));',
+    '  col += vec3(0.9, 1.0, 1.0) * smoothstep(0.75, 1.0, rim) * up * 0.5;',
+    // 白波と泡
+    '  float foam = smoothstep(0.30, 0.85, speed) * (0.25 + 0.75 * rim) + smoothstep(0.5, 1.2, speed) * 0.25;',
+    '  foam *= 0.75 + 0.25 * n2(W * 9.0 + uTime);',
+    '  col = mix(col, vec3(0.86, 0.95, 0.98), clamp(foam, 0.0, 0.85));',
+    '  float edge = smoothstep(0.0, 0.05, vUv.x) * smoothstep(1.0, 0.95, vUv.x);',
+    '  col *= 0.84 + 0.16 * edge;',
+    '  gl_FragColor = vec4(col, 1.0);',
+    '  #include <tonemapping_fragment>',
+    '  #include <encodings_fragment>',
+    '  gl_FragColor.a = mask;',
+    '}'
+  ].join('\n')
+});
+var waterMesh = new T.Mesh(new T.PlaneGeometry(1, 1), waterMat); waterMesh.frustumCulled = false; waterMesh.renderOrder = 2; scene.add(waterMesh);
+var uniforms = waterMat.uniforms;
+function updateWaterMesh() {
+  var f = FL, pa = fluidGeo.attributes.position.array, sa = fluidGeo.attributes.aSpeed.array, i;
+  for (i = 0; i < f.np; i++) { pa[i * 3] = f.pos[2 * i] + f.ox; pa[i * 3 + 1] = f.pos[2 * i + 1]; sa[i] = Math.min(1.5, Math.hypot(f.vel[2 * i], f.vel[2 * i + 1]) / 11); }
+  fluidGeo.attributes.position.needsUpdate = true; fluidGeo.attributes.aSpeed.needsUpdate = true;
+  var cd = colTex.image.data; for (i = 0; i < N; i++) cd[i] = T.DataUtils.toHalfFloat(h[i]); colTex.needsUpdate = true;
+}
+
+/* ---------- 窓（つかんで動かす。加速度が水に伝わる） ---------- */
+var W = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, hx: 0, hy: 0, w: 800, h: 560 };
+var aS = { x: 0, y: 0 }, unitsPerPx = 0.01, shakeT = -1, shakeAmp = 0, shakeF = 11, time = 0, prevDown = G;
+var gxE = 0, gDown = G;
+var winDrag = null, grab = null, hover = null;
+
+function layout() {
+  var vw = window.innerWidth, vh = window.innerHeight, mx = Math.max(14, vw * 0.105);
+  W.w = Math.round(Math.min(vw - mx * 2, 1160));
+  var availH = vh - 26 - 70 - 20;
+  W.h = Math.round(clamp(vw < 620 ? W.w * 1.3 : W.w * 0.64, 300, Math.max(300, availH)));
+  win.style.width = W.w + 'px'; win.style.height = W.h + 'px';
+  W.hx = (vw - W.w) / 2; W.hy = 26 + 10 + Math.max(0, (availH - W.h) / 2);
+  W.x = W.tx = W.hx; W.y = W.ty = W.hy; W.vx = W.vy = 0;
+  win.style.transform = 'translate3d(' + W.x + 'px,' + W.y + 'px,0)';
+  var cw = canvas.clientWidth, ch = canvas.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+  aspect = cw / ch; WF = HW * aspect; dx = WF / (N - 1); unitsPerPx = HW / ch;
+  objScale = clamp(WF / 8.6, 0.5, 1);
+  renderer.setPixelRatio(dpr); renderer.setSize(cw, ch, false);
+  camera.aspect = aspect; camera.updateProjectionMatrix();
+  var pw = Math.round(cw * dpr), ph = Math.round(ch * dpr);
+  if (rt) { rt.depthTexture.dispose(); rt.dispose(); }
+  var hf = renderer.capabilities.isWebGL2 && renderer.extensions.get('EXT_color_buffer_float');
+  rt = new T.WebGLRenderTarget(pw, ph, { type: hf ? T.HalfFloatType : T.UnsignedByteType, depthTexture: new T.DepthTexture(pw, ph) });
+  uniforms.tScene.value = rt.texture; uniforms.tDepth.value = rt.depthTexture; uniforms.uRes.value.set(pw, ph);
+  var fh = 432, fw = Math.round(fh * aspect);
+  if (fluidRT) fluidRT.dispose();
+  fluidRT = new T.WebGLRenderTarget(fw, fh, { type: hf ? T.HalfFloatType : T.UnsignedByteType, depthBuffer: false });
+  fluidRT.texture.minFilter = fluidRT.texture.magFilter = T.LinearFilter;
+  uniforms.tFluid.value = fluidRT.texture; uniforms.uFRes.value.set(fw, fh); uniforms.uWF.value = WF;
+  fluidCam.left = -WF / 2; fluidCam.right = WF / 2; fluidCam.bottom = 0; fluidCam.top = HW; fluidCam.position.z = 5; fluidCam.updateProjectionMatrix();
+  waterMesh.scale.set(WF, HW, 1); waterMesh.position.set(0, HW / 2, 0.005);
+  fluidInit(); splatMat.uniforms.uSize.value = 4.0 * FL.hc / HW * fh;
+  airMat.uniforms.uPx.value = dustMat.uniforms.uPx.value = ph / (2 * Math.tan(camera.fov * Math.PI / 360));
+  sizeBg(); buildFloor(); fitBackdrop();
+  rocks.forEach(function (r) { r.m.position.set(r.xn * halfW(r.z), floorY(r.xn, r.z) + r.s * 0.12, r.z); });
+  trees.forEach(function (t) { t.g.position.set(t.xn * halfW(t.z) * 0.96, floorY(t.xn, t.z) - 0.04, t.z); });
+  fishes.forEach(function (f) { f.x = f.xn0 * halfW(f.z); });
+  resetBodies();
+}
+
+/* ---------- 物理 ---------- */
+function step(dt) {
+  time += dt;
+  if (shakeT >= 0) {
+    shakeT += dt; var dec = Math.max(0, 1 - shakeT / 1.6);
+    W.tx = W.hx + Math.sin(shakeT * shakeF) * shakeAmp * dec; W.ty = W.hy + Math.sin(shakeT * shakeF * 1.37) * shakeAmp * 0.2 * dec;
+    if (shakeT > 1.6) { shakeT = -1; W.tx = W.hx; W.ty = W.hy; }
+  }
+  var ax = (W.tx - W.x) * 300 - W.vx * 26, ay = (W.ty - W.y) * 300 - W.vy * 26;
+  W.vx += ax * dt; W.vy += ay * dt; W.x += W.vx * dt; W.y += W.vy * dt;
+  var kS = Math.min(1, dt * 18); aS.x += (ax - aS.x) * kS; aS.y += (ay - aS.y) * kS;
+
+  // 見かけの重力 = 重力 − 窓の加速度（少し誇張し、上限をかける）
+  gxE = clamp(-aS.x * unitsPerPx * 0.6, -1.3 * G, 1.3 * G);
+  gDown = clamp(G - aS.y * unitsPerPx * 0.5, 0.6 * G, 1.8 * G);
+  var tS = performance.now(); fluidStep(dt, gxE, -gDown);
+  stepMs += (performance.now() - tS - stepMs) * 0.05; solveIters = stepMs > 5.5 ? 16 : stepMs > 3.5 ? 26 : 40;   // 遅い端末では計算を軽くする
+  var energy = fluidColumns(dt) * N, i;
+  uniforms.uAgit.value += (Math.min(1, energy / N / 3.2) - uniforms.uAgit.value) * Math.min(1, dt * 6);
+
+  // しぶき
+  for (i = drops.length - 1; i >= 0; i--) {
+    var d = drops[i], hwd = halfW(d.z);
+    d.vx += gxE * dt; d.vy -= gDown * dt; d.x += d.vx * dt; d.y += d.vy * dt;
+    if (Math.abs(d.x) > hwd - 0.05) { d.x = clamp(d.x, -hwd + 0.05, hwd - 0.05); d.vx *= -0.4; }
+    if (d.y > HW - 0.05) { d.y = HW - 0.05; d.vy *= -0.3; }
+    if (d.y < heightAtN(d.x / hwd)) drops.splice(i, 1);
+  }
+
+  // 泡
+  if (bubs.length < MAXB && Math.random() < dt * (2.5 + uniforms.uAgit.value * 60)) {
+    var bz = -0.3 - Math.random() * 3.6, bxn = Math.random() * 2 - 1;
+    bubs.push({ x: bxn * halfW(bz) * 0.97, y: floorY(bxn, bz) + Math.random() * (uniforms.uAgit.value > 0.2 ? 1.6 : 0.1), z: bz, r: 0.018 + Math.random() * 0.035, ph: Math.random() * 6.28 });
+  }
+  for (i = bubs.length - 1; i >= 0; i--) {
+    var b = bubs[i], hwb = halfW(b.z), xb = clamp(b.x / hwb, -1, 1);
+    b.y += (0.9 + b.r * 26) * dt; b.x = clamp(b.x + (Math.sin(time * 5 + b.ph) * 0.25 + uAtN(xb) * 0.8) * dt, -hwb + 0.05, hwb - 0.05);
+    if (b.y > heightAtN(xb) - b.r) bubs.splice(i, 1);
+  }
+
+  // 浮かぶもの
+  for (i = 0; i < bodies.length; i++) stepBody(bodies[i], dt);
+  // 金魚
+  for (i = 0; i < fishes.length; i++) stepFish(fishes[i], dt);
+  updateAudio(energy / N);
+}
+
+function stepBody(b, dt) {
+  var hw = halfW(b.z), ca = Math.cos(b.a), sa = Math.sin(b.a), nc = b.c.length;
+  var fx = gxE, fy = -gDown, tq = 0, subSum = 0, k;
+  for (k = 0; k < nc; k++) {
+    var c = b.c[k], rx = c.ox * ca - c.oy * sa, ry = c.ox * sa + c.oy * ca, cx = b.x + rx, cy = b.y + ry;
+    var xn = clamp(cx / hw, -1, 1), hs = heightAtN(xn), col = colN(xn);
+    var sub = clamp((hs - (cy - c.r)) / (2 * c.r), 0, 1); subSum += sub;
+    if (sub > 0) {
+      var bu = sub / b.density / nc;                       // 浮力（見かけの重力の逆向き）
+      var pvx = b.vx - b.w * ry, pvy = b.vy + b.w * rx;
+      var dfx = -3.2 * sub * (pvx - u[col] * 0.7) / nc, dfy = -4.2 * sub * (pvy - v[col] * 0.25) / nc;
+      var Fx = -gxE * bu + dfx, Fy = gDown * bu + dfy;
+      fx += Fx; fy += Fy; tq += (rx * Fy - ry * Fx) * 0.35;
+    }
+    // 壁・底・天井
+    if (cx < -hw + c.r) { b.x += -hw + c.r - cx; if (b.vx < 0) b.vx *= -0.35; }
+    if (cx > hw - c.r) { b.x += hw - c.r - cx; if (b.vx > 0) b.vx *= -0.35; }
+    var fl = floorY(xn, b.z) + c.r;
+    if (cy < fl) { b.y += fl - cy; if (b.vy < 0) b.vy *= -0.25; b.vx *= 0.96; tq += -rx * 20; }
+    if (cy > HW - c.r) { b.y += HW - c.r - cy; if (b.vy > 0) b.vy *= -0.3; }
+  }
+  subSum /= nc;
+  if (nc > 1 || b.keel) tq += -Math.sin(b.a) * 9 * subSum;            // 重心が下にあるので起き上がる
+  if (b.grabbed) { fx += 130 * (b.gx - b.x) - 15 * b.vx; fy += 130 * (b.gy - b.y) - 15 * b.vy; }
+  b.vx += fx * dt; b.vy += fy * dt; b.w += tq / 0.22 * dt;
+  b.w *= Math.exp(-dt * (0.5 + subSum * 2.6));
+  var sp = Math.hypot(b.vx, b.vy); if (sp > 30) { b.vx *= 30 / sp; b.vy *= 30 / sp; }
+  b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.w * dt;
+  if (b.sub < 0.02 && subSum > 0.05 && b.vy < -2.5) {       // 着水
+    var p = Math.min(9, -b.vy * 0.55) * objScale; ripple(clamp(b.x / hw, -1, 1), p, 4); plop(Math.min(1, p / 7));
+    for (k = 0; k < 10 && drops.length < MAXD; k++) drops.push({ x: b.x + (Math.random() - 0.5) * 0.7, y: heightAtN(clamp(b.x / hw, -1, 1)) + 0.05, z: b.z + (Math.random() - 0.5) * 0.5, vx: (Math.random() - 0.5) * 6 + b.vx * 0.3, vy: 2 + Math.random() * p * 1.1, r: 0.03 + Math.random() * 0.05 });
+    for (k = 0; k < 8 && bubs.length < MAXB; k++) bubs.push({ x: b.x + (Math.random() - 0.5) * 0.6, y: b.y - Math.random() * 0.8, z: b.z, r: 0.02 + Math.random() * 0.04, ph: Math.random() * 6 });
+  }
+  b.sub = subSum;
+  b.mesh.position.set(b.x, b.y, b.z); b.mesh.rotation.z = b.a;
+}
+
+function stepFish(f, dt) {
+  var hw = halfW(f.z), xn = clamp(f.x / hw, -1, 1), col = colN(xn), surf = h[col], fl = floorY(xn, f.z) + 0.3;
+  f.scare = Math.max(0, f.scare - dt);
+  if (uniforms.uAgit.value > 0.35) f.scare = Math.max(f.scare, 0.6);
+  if (hover && hover.under) {
+    var px = hover.xn * hw, ddx = f.x - px, ddy = f.y - hover.y;
+    if (ddx * ddx + ddy * ddy < 1.1) { f.scare = 1; f.dir = ddx > 0 ? 1 : -1; }
+  }
+  if (f.x > hw - 0.7) f.dir = -1; else if (f.x < -hw + 0.7) f.dir = 1; else if (Math.random() < dt * 0.06) f.dir *= -1;
+  var sp = f.speed * (1 + f.scare * 3.2);
+  f.vx += (f.dir * sp + u[col] * 0.7 - f.vx) * Math.min(1, dt * 2.4);
+  var want = fl + (surf - 0.35 - fl) * (f.depth + 0.12 * Math.sin(time * 0.4 + f.ph));
+  if (f.y > surf + 0.05) f.vy -= gDown * dt;                               // 水から出たら落ちる
+  else f.vy += ((want - f.y) * 1.4 + v[col] * 0.25 - f.vy) * Math.min(1, dt * 2.2);
+  f.x = clamp(f.x + f.vx * dt, -hw + 0.3, hw - 0.3); f.y = Math.max(fl, f.y + f.vy * dt);
+  var ty = f.dir > 0 ? 0 : Math.PI; f.yaw += (ty - f.yaw) * Math.min(1, dt * 4.5);
+  f.ph += dt * (5 + Math.abs(f.vx) * 7);
+  f.g.position.set(f.x, f.y, f.z);
+  f.g.rotation.y = f.yaw; f.g.rotation.z = clamp(f.vy * 0.3, -0.6, 0.6) * Math.cos(f.yaw);
+  f.inner.rotation.y = Math.sin(f.ph - 1) * 0.13;
+  f.tail.rotation.y = Math.sin(f.ph) * 0.55;
+}
+
+/* ---------- 描画 ---------- */
+function syncInstances() {
+  var i;
+  for (i = 0; i < drops.length; i++) { var d = drops[i]; dummy.position.set(d.x, d.y, d.z); dummy.scale.set(d.r, d.r * (1 + Math.min(1.2, Math.abs(d.vy) * 0.06)), d.r); dummy.updateMatrix(); dropMesh.setMatrixAt(i, dummy.matrix); }
+  dropMesh.count = drops.length; dropMesh.instanceMatrix.needsUpdate = true;
+  for (i = 0; i < bubs.length; i++) { var b = bubs[i]; dummy.position.set(b.x, b.y, b.z); dummy.scale.setScalar(b.r); dummy.updateMatrix(); bubMesh.setMatrixAt(i, dummy.matrix); }
+  bubMesh.count = bubs.length; bubMesh.instanceMatrix.needsUpdate = true;
+}
+var last = 0, acc = 0, STEP = 1 / 120;
+function frame(t) {
+  var dt = Math.min(0.033, (t - last) / 1000 || 0.016); last = t;
+  acc = Math.min(acc + dt, 0.034); var ns = 0; while (acc >= STEP && ns < 4) { step(STEP); acc -= STEP; ns++; }   // 1/120秒の固定刻み
+  win.style.transform = 'translate3d(' + W.x.toFixed(2) + 'px,' + W.y.toFixed(2) + 'px,0)';
+  updatePlants(dt); updateWaterMesh(); syncInstances(); updateAir(dt); drawBg(dt);
+  uniforms.uTime.value = time;
+  renderer.shadowMap.needsUpdate = true;
+  renderer.setRenderTarget(fluidRT); renderer.clear(); renderer.render(fluidScene, fluidCam);
+  waterMesh.visible = snowPts.visible = dustPts.visible = false;
+  renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, camera);
+  renderer.setRenderTarget(null);
+  waterMesh.visible = snowPts.visible = dustPts.visible = true;
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- 入力 ---------- */
+function ptWorld(ev, z) {
+  var r = canvas.getBoundingClientRect(), nx = (ev.clientX - r.left) / r.width * 2 - 1, ny = -((ev.clientY - r.top) / r.height * 2 - 1);
+  return { x: nx * halfW(z), y: HW / 2 + ny * HW / 2 * (CAMD - z) / CAMD, nx: nx };
+}
+function pick(ev) {
+  var best = null;
+  bodies.forEach(function (b) {
+    var p = ptWorld(ev, b.z), ca = Math.cos(b.a), sa = Math.sin(b.a);
+    b.c.forEach(function (c) {
+      var cx = b.x + c.ox * ca - c.oy * sa, cy = b.y + c.ox * sa + c.oy * ca;
+      if (Math.hypot(p.x - cx, p.y - cy) < c.r * 1.25 && (!best || b.z > best.z)) best = b;
+    });
+  });
+  return best;
+}
+win.addEventListener('pointerdown', function (ev) {
+  if (ev.target.closest && ev.target.closest('button, a')) return;
+  shakeT = -1;
+  var b = ev.target === canvas ? pick(ev) : null;
+  if (b) { grab = { b: b, id: ev.pointerId }; b.grabbed = true; var p = ptWorld(ev, b.z); b.gx = p.x; b.gy = p.y; }
+  else winDrag = { ox: ev.clientX - W.x, oy: ev.clientY - W.y, id: ev.pointerId, sx: ev.clientX, sy: ev.clientY, moved: 0, t0: performance.now(), onCanvas: ev.target === canvas };
+  try { win.setPointerCapture(ev.pointerId); } catch (err) {}
+  win.classList.add('dragging'); ev.preventDefault();
+});
+win.addEventListener('pointermove', function (ev) {
+  if (grab && ev.pointerId === grab.id) { var p = ptWorld(ev, grab.b.z); grab.b.gx = p.x; grab.b.gy = clamp(p.y, 0.3, HW - 0.2); return; }
+  if (winDrag && ev.pointerId === winDrag.id) {
+    winDrag.moved = Math.max(winDrag.moved, Math.hypot(ev.clientX - winDrag.sx, ev.clientY - winDrag.sy));
+    var vw = window.innerWidth, vh = window.innerHeight;
+    W.tx = clamp(ev.clientX - winDrag.ox, -W.w * 0.45, vw - W.w * 0.55);
+    W.ty = clamp(ev.clientY - winDrag.oy, 26, vh - W.h * 0.45);
+    W.hx = W.tx; W.hy = W.ty;
+    return;
+  }
+  // 水をなでる
+  var q = ptWorld(ev, 0), now = performance.now(), xn = clamp(q.nx, -1, 1), under = q.y < heightAtN(xn);
+  if (hover && under) {
+    var dtm = Math.max(8, now - hover.t);
+    stir = { x: q.x, y: q.y, vx: clamp((q.x - hover.x) / dtm * 1000, -12, 12), vy: clamp((q.y - hover.y) / dtm * 1000, -12, 12), life: 0.08 };
+  }
+  hover = { x: q.x, y: q.y, xn: xn, t: now, under: under };
+});
+function release(ev) {
+  if (grab && ev.pointerId === grab.id) { grab.b.grabbed = false; grab = null; }
+  if (winDrag && ev.pointerId === winDrag.id) {
+    if (winDrag.onCanvas && winDrag.moved < 7 && performance.now() - winDrag.t0 < 320) {       // 軽くたたくと波紋
+      var q = ptWorld(ev, 0); if (q.y < heightAtN(clamp(q.nx, -1, 1)) + 0.4) { ripple(clamp(q.nx, -1, 1), 3.2, 3); plop(0.4); }
+    }
+    winDrag = null;
+  }
+  win.classList.remove('dragging');
+}
+win.addEventListener('pointerup', release);
+win.addEventListener('pointercancel', release);
+canvas.addEventListener('pointerleave', function () { hover = null; });
+
+function shake(amp, f) { shakeT = 0; shakeAmp = amp; shakeF = f || 11; }
+document.getElementById('shake').addEventListener('click', function () { shake(Math.min(80, window.innerWidth * 0.09), 9); });
+document.getElementById('reset').addEventListener('click', resetBodies);
+
+/* ---------- 音（ボタンを押したときだけ） ---------- */
+var audio = null, lastPlop = 0;
+function startAudio() {
+  var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+  try {
+    var ac = new AC(), len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), b = 0;
+    for (var i = 0; i < len; i++) { b = b * 0.97 + (Math.random() * 2 - 1) * 0.03; d[i] = b * 6; }
+    var src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+    var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 500; bp.Q.value = 0.7;
+    var ng = ac.createGain(); ng.gain.value = 0; var master = ac.createGain(); master.gain.value = 0.6;
+    src.connect(bp); bp.connect(ng); ng.connect(master); master.connect(ac.destination); src.start();
+    audio = { ac: ac, ng: ng, bp: bp, master: master, on: true }; return true;
+  } catch (err) { audio = null; return false; }
+}
+function updateAudio(e) {
+  if (!audio || !audio.on) return;
+  var s = Math.min(1, e / 4);
+  audio.ng.gain.setTargetAtTime(0.025 + s * 0.55, audio.ac.currentTime, 0.08);
+  audio.bp.frequency.setTargetAtTime(380 + s * 1000, audio.ac.currentTime, 0.1);
+}
+function plop(vol) {
+  if (!audio || !audio.on) return;
+  var now = audio.ac.currentTime; if (now - lastPlop < 0.07) return; lastPlop = now;
+  var o = audio.ac.createOscillator(), g = audio.ac.createGain(), f = 380 + Math.random() * 260;
+  o.frequency.setValueAtTime(f, now); o.frequency.exponentialRampToValueAtTime(f * 0.32, now + 0.16);
+  g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(0.22 * vol, now + 0.008); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+  o.connect(g); g.connect(audio.master); o.start(now); o.stop(now + 0.25);
+}
+document.getElementById('sound').addEventListener('click', function () {
+  if (!audio) { if (!startAudio()) { this.textContent = '音は使えません'; return; } }
+  else { audio.on = !audio.on; audio.master.gain.setTargetAtTime(audio.on ? 0.6 : 0, audio.ac.currentTime, 0.05); }
+  if (audio.ac.state === 'suspended') audio.ac.resume().catch(function () {});
+  this.setAttribute('aria-pressed', String(audio.on)); this.textContent = audio.on ? '音を止める' : '音を出す';
+});
+
+/* ---------- 起動 ---------- */
+function tick() { var d = new Date(); document.getElementById('clock').textContent = d.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }); }
+tick(); setInterval(tick, 20000);
+var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(layout, 120); });
+layout();
+if (!reduced) setTimeout(function () { if (!winDrag && !grab) shake(Math.min(26, window.innerWidth * 0.035), 5.5); }, 1600);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

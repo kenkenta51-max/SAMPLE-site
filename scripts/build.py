@@ -73,6 +73,12 @@ def main():
     )
     template = (ROOT / 'web/index.html').read_text()
     (OUTPUT / 'index.html').write_text(template.replace('{{SITE_LIST}}', cards).replace('{{SITE_COUNT}}', str(len(sites))))
+    # site-wide 404 page: the Christmas aquarium, with its links pointed at the published paths
+    not_found = OUTPUT / 'sites' / 'christmas-404-aquarium'
+    if (not_found / 'index.html').is_file():
+        page = (not_found / 'index.html').read_text()
+        page = page.replace("'town.jpg'", "'" + BASE + "sites/christmas-404-aquarium/town.jpg'").replace('href="../../"', 'href="' + BASE + '"')
+        (OUTPUT / '404.html').write_text(page)
     (OUTPUT / '.nojekyll').touch()
     print(f'Built {len(sites)} sites at {BASE}')
 
