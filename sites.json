@@ -282,5 +282,13 @@
     "source_commit": null,
     "original_url": null,
     "public_directory": "."
+  },
+  {
+    "slug": "pariri",
+    "title": "ぱりり PARIRI — 日本の味のポテトチップス",
+    "source_repository": "kenkenta51-max/SAMPLE-site",
+    "source_commit": null,
+    "original_url": null,
+    "public_directory": "."
   }
 ]

@@ -120,7 +120,7 @@
   });
   const layout = () => {
     const mobile = innerWidth <= 820;
-    const step = mobile ? 40 : 17;      // 画面の幅に対する、となりの袋までの距離
+    const step = mobile ? 40 : 18;      // 画面の幅に対する、となりの袋までの距離
     bags.forEach((b, i) => {
       let d = i - active;
       if (d > N / 2) d -= N;
@@ -129,7 +129,7 @@
       b.style.setProperty('--x', `${d * step}vw`);
       b.style.setProperty('--y', `${-a * a * (mobile ? 6 : 12)}px`);
       b.style.setProperty('--r', `${d * 7}deg`);
-      b.style.setProperty('--s', a === 0 ? 1.12 : Math.max(0.5, 0.78 - (a - 1) * 0.14));
+      b.style.setProperty('--s', a === 0 ? 1.08 : Math.max(0.5, 0.78 - (a - 1) * 0.14));
       b.style.setProperty('--o', a > 2.5 ? 0 : 1);
       b.style.setProperty('--z', 10 - Math.round(a));
       b.classList.toggle('is-active', a === 0);
