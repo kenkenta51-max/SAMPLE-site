@@ -1,6 +1,6 @@
 # Sample Site
 
-37件のサンプルサイトを、1つのリポジトリで管理します。ブラウザゲームは [sample-game](https://github.com/kenkenta51-max/sample-game) に移しました（一覧：https://kenkenta51-max.github.io/sample-game/ ）。
+38件のサンプルサイトを、1つのリポジトリで管理します。ブラウザゲームは [sample-game](https://github.com/kenkenta51-max/sample-game) に移しました（一覧：https://kenkenta51-max.github.io/sample-game/ ）。
 
 **公開URL:** https://kenkenta51-max.github.io/SAMPLE-site/
 
@@ -312,3 +312,20 @@ MONSTER TRAILはViteで制作しています。再ビルド: `cd sites/monster-t
 `sites/salt-and-gold/` に、揚げたてフライドポテト専門店の架空ブランドサイトを追加しています。油の温度で進むローディング、縦長動画を額縁にしたFV（斜めの帯・見出しドン・動画からこぼれるスパイス）、スクロールで4場面を進む「こだわり」、タップで「サクッ」と鳴る音の章、カット切り替え、味の粉とソースの小皿が回る章、LOADED、メニュー、店舗、注文を含みます。企画書は `sites/salt-and-gold/PLAN.md` です。FVは約5秒のCM風モンタージュ（効果音の文字・画面の揺れ・ワイプ）から始まり、効果音はボタンでONにしたときだけ鳴ります。一部の映像はMixkitの無料素材（商用利用可・クレジット表記不要）です。写真はCodexで生成し、元のPNGは `inputs/`（公開対象外）に置いています。地図・注文・SNSはデモ表示のみです。
 
 公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/salt-and-gold/
+
+## ぱりり PARIRI の追加
+
+`sites/pariri/` に、日本の味だけで作る架空のポテトチップスブランド「ぱりり」のサイトを追加しました。海外のスナック菓子のブランドサイト（リール動画）の構成を参考に、題材・名前・文章・画像はすべてオリジナルで作っています。
+
+動きは transitions.dev の一覧（3Dの傾きと光の反射、数字のドラム、紙吹雪、文字の立ち上がり、タブのピル、エラーの揺れ、チェックを描く動き、物理つきのドラッグ＆ドロップなど）と 21st.dev・motionsites.ai の考え方を参考に、ライブラリを使わず自前のHTML・CSS・JavaScriptで書いています（コードのコピーはしていません）。
+
+- 読み込み画面（チップスと0〜100のカウント）
+- 味のカルーセル：なぞって回せて、離した速さで進む数が変わる。味を変えると背景色と、まわりに浮く素材（塩・のり・梅など）が入れ替わる。袋はカーソルで3Dに傾く
+- 流れる帯：スクロールの速さで速くなり、傾く
+- 「音まで、おいしい。」：チップスを押すとかじれる。音はブラウザの中で合成（右上のボタンで切れる）
+- ものがたり：畑・釜揚げ・味つけの3枚の写真
+- 味の一覧、つかんで運べる3袋セット、つまみで形が変わる切り方、お知らせ登録、カート
+
+商品画像・素材・写真はCodexで生成しました。注文・登録はデモ表示のみで、送信はしません。動きを減らす設定（prefers-reduced-motion）にも対応しています。
+
+公開URL: https://kenkenta51-max.github.io/SAMPLE-site/sites/pariri/

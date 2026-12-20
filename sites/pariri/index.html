@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ぱりり PARIRI — 音まで、おいしい。日本の味のポテトチップス</title>
+<meta name="description" content="うす塩、のり塩、梅かつお、わさび、醤油バター、柚子こしょう。日本の味だけで作る、架空のポテトチップスブランド「ぱりり」のデモサイトです。袋を回して、チップスをかじって、遊べます。">
+<meta name="theme-color" content="#b3123f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- 読み込み画面 -->
+<div class="loader" id="loader" aria-hidden="true">
+  <img class="loader__chip" src="assets/chip.webp" alt="" width="360" height="360">
+  <p class="loader__word">ぱ り り</p>
+  <p class="loader__count"><span id="loaderCount">0</span></p>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+<canvas class="fx" id="fx" aria-hidden="true"></canvas>
+
+<header class="header" id="header">
+  <a class="header__logo" href="#top" aria-label="ぱりり トップへ"><span class="hanko" aria-hidden="true">ぱ</span>ぱりり</a>
+  <nav class="header__nav" aria-label="ページ内メニュー">
+    <a href="#bite">かじる</a>
+    <a href="#story">ものがたり</a>
+    <a href="#lineup">味</a>
+    <a href="#set">3袋セット</a>
+    <a href="#cut">切り方</a>
+  </nav>
+  <button class="header__sound" id="soundBtn" type="button" aria-pressed="true">音 入</button>
+  <button class="header__cart" id="cartOpen" type="button" aria-haspopup="dialog">
+    カート<span class="header__cart-count"><span class="roll" id="cartCount">0</span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- 味のカルーセル -->
+  <section class="hero" id="hero" aria-roledescription="カルーセル" aria-label="味の一覧">
+    <div class="hero__rings" aria-hidden="true"></div>
+    <div class="hero__pattern" aria-hidden="true"></div>
+    <p class="hero__tate" aria-hidden="true">日本の味だけで、六つ。</p>
+    <div class="hero__float" id="heroFloat" aria-hidden="true"></div>
+    <div class="hero__stage" id="heroStage" data-cursor="まわす"></div>
+    <div class="hero__text" aria-live="polite">
+      <h1 class="hero__name" id="heroName">梅かつお</h1>
+      <p class="hero__desc" id="heroDesc"></p>
+      <button class="btn btn--light magnet" id="heroAdd" type="button">カートに入れる</button>
+    </div>
+    <div class="hero__arrows">
+      <button class="hero__arrow" id="heroPrev" type="button" aria-label="前の味">←</button>
+      <button class="hero__arrow" id="heroNext" type="button" aria-label="次の味">→</button>
+    </div>
+    <p class="hero__num" aria-hidden="true"><span class="roll" id="heroNum">03</span></p>
+    <button class="hero__auto" id="heroAuto" type="button" aria-pressed="true">自動めくり 入</button>
+    <ol class="hero__dots" id="heroDots" aria-label="味を選ぶ"></ol>
+  </section>
+
+  <!-- 流れる帯 -->
+  <div class="marquee" id="marquee" aria-hidden="true">
+    <div class="marquee__row" data-dir="1"></div>
+    <div class="marquee__row marquee__row--line" data-dir="-1"></div>
+  </div>
+
+  <!-- かじる -->
+  <section class="bite" id="bite">
+    <div class="bite__copy">
+      <p class="eyebrow" data-reveal>ためしに、ひとくち</p>
+      <h2 class="section-title" data-reveal>音まで、<br>おいしい。</h2>
+      <p class="section-note" data-reveal>「ぱりり」は、かじったときの音から名前をつけました。右のチップスを押して、かじってみてください。音が出ます。</p>
+      <p class="bite__count" data-reveal><span class="bite__word" id="biteWord">ぱりっ</span><span class="bite__x">×</span><span class="roll" id="biteCount">0</span></p>
+      <button class="btn btn--dark bite__btn magnet" id="biteBtn" type="button">ひとくち かじる</button>
+    </div>
+    <div class="bite__stage" id="biteStage">
+      <p class="bite__tate" aria-hidden="true">ぱりっ</p>
+      <canvas class="bite__canvas" id="biteCanvas" width="640" height="640" data-cursor="かじる" role="img" aria-label="ポテトチップス。押すとかじれます"></canvas>
+      <p class="bite__done" id="biteDone" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ものがたり -->
+  <section class="story" id="story">
+    <div class="story__head">
+      <p class="eyebrow" data-reveal>ものがたり</p>
+      <h2 class="story__title" data-reveal>畑から、<br>ぱりりまで。</h2>
+    </div>
+    <article class="scene">
+      <div class="scene__photo"><img src="assets/scene-field.webp" alt="朝もやのじゃがいも畑と、かごに盛った掘りたてのじゃがいも" loading="lazy" width="1500" height="1000"></div>
+      <div class="scene__body">
+        <p class="scene__kanji" aria-hidden="true">壱</p>
+        <h3 class="scene__title" data-reveal>はじまりは、北の畑。</h3>
+        <p data-reveal>ぱりりのじゃがいもは、北海道の畑で育ちます。昼と夜の気温差が、いもの甘みを育てます。朝のうちに掘って、その日のうちに工場へ運びます。</p>
+      </div>
+    </article>
+    <article class="scene scene--flip">
+      <div class="scene__photo"><img src="assets/scene-fry.webp" alt="鉄の釜で薄切りのじゃがいもを揚げ、網じゃくしですくい上げるところ" loading="lazy" width="1500" height="1000"></div>
+      <div class="scene__body">
+        <p class="scene__kanji" aria-hidden="true">弐</p>
+        <h3 class="scene__title" data-reveal>皮ごと切って、釜で揚げる。</h3>
+        <p data-reveal>皮は、むきません。香りがいちばん強いところだからです。薄く切って、米油の釜で少しずつ。泡の音が小さくなったら、揚げあがりです。</p>
+      </div>
+    </article>
+    <article class="scene">
+      <div class="scene__photo"><img src="assets/scene-season.webp" alt="木の台に並んだ六つの豆皿。塩、青のり、梅干し、わさび、バター、柚子" loading="lazy" width="1500" height="1000"></div>
+      <div class="scene__body">
+        <p class="scene__kanji" aria-hidden="true">参</p>
+        <h3 class="scene__title" data-reveal>味つけは、台所にあるものだけ。</h3>
+        <p data-reveal>塩、のり、梅、わさび、醤油、柚子。日本の台所にあるものだけで、六つの味を作りました。揚げたてのうちに、手早くまぶします。</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- 味の一覧 -->
+  <section class="lineup" id="lineup">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>味</p>
+      <h2 class="section-title" data-reveal>ひと袋、どうぞ。</h2>
+      <p class="section-note" data-reveal>1袋 60g・税込180円。袋にふれると、傾きます。</p>
+    </div>
+    <ul class="lineup__grid" id="lineupGrid"></ul>
+  </section>
+
+  <!-- 3袋セット -->
+  <section class="set" id="set">
+    <div class="set__inner">
+      <div class="set__copy">
+        <p class="eyebrow" data-reveal>3袋セット</p>
+        <h2 class="section-title" data-reveal>えらべる3袋で、<br>60円おトク。</h2>
+        <p class="section-note" data-reveal>袋をつかんで、下の枠へ運んでください。押すだけでも入ります。同じ味を重ねても大丈夫です。</p>
+        <div class="set__slots" id="setSlots" aria-label="選んだ3袋"></div>
+        <div class="set__total">
+          <p class="set__price"><s>540円</s><strong><span class="roll" id="setAfter">540</span>円</strong></p>
+          <button class="btn btn--light magnet" id="setAdd" type="button" disabled>あと3袋 選んでください</button>
+        </div>
+      </div>
+      <ul class="set__picker" id="setPicker" aria-label="味を選ぶ"></ul>
+    </div>
+  </section>
+
+  <!-- 切り方 -->
+  <section class="cut" id="cut">
+    <div class="section-head">
+      <p class="eyebrow" data-reveal>切り方</p>
+      <h2 class="section-title" data-reveal>歯ごたえを、選ぶ。</h2>
+      <p class="section-note" data-reveal>つまみを動かすと、チップスの厚さと形が変わります。</p>
+    </div>
+    <div class="cut__inner">
+      <div class="cut__view">
+        <svg class="cut__svg" viewBox="0 0 600 220" role="img" aria-label="チップスを横から見た形">
+          <path id="cutPath" d=""/>
+        </svg>
+        <p class="cut__mm"><span class="roll" id="cutMm">1.2</span>ミリ</p>
+      </div>
+      <div class="cut__control">
+        <div class="cut__tabs" id="cutTabs" role="tablist" aria-label="切り方">
+          <span class="cut__pill" id="cutPill" aria-hidden="true"></span>
+          <button class="cut__tab" role="tab" aria-selected="true" data-cut="0" type="button">うす切り</button>
+          <button class="cut__tab" role="tab" aria-selected="false" data-cut="1" type="button">厚切り</button>
+          <button class="cut__tab" role="tab" aria-selected="false" data-cut="2" type="button">波切り</button>
+        </div>
+        <label class="visually-hidden" for="cutRange">切り方のつまみ</label>
+        <input class="cut__range" id="cutRange" type="range" min="0" max="2" step="0.01" value="0" data-cursor="うごかす">
+        <div class="cut__panel" role="tabpanel">
+          <h3 class="cut__name" id="cutName"></h3>
+          <p class="cut__desc" id="cutDesc"></p>
+          <dl class="cut__meters">
+            <div><dt>ぱりぱり</dt><dd><span class="meter"><i id="meterA"></i></span></dd></div>
+            <div><dt>ざくざく</dt><dd><span class="meter"><i id="meterB"></i></span></dd></div>
+            <div><dt>味のからみ</dt><dd><span class="meter"><i id="meterC"></i></span></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お知らせ登録 -->
+  <section class="news" id="news">
+    <div class="news__inner">
+      <div>
+        <p class="eyebrow" data-reveal>お知らせ</p>
+        <h2 class="news__title" data-reveal>新しい味を、<br>いちばんに。</h2>
+        <p class="news__text" data-reveal>季節ごとに、限定の味を出します。発売の前の日に、メールでお知らせします。</p>
+        <form class="news__form" id="newsForm" novalidate>
+          <label class="visually-hidden" for="newsMail">メールアドレス</label>
+          <input id="newsMail" type="email" inputmode="email" autocomplete="email" placeholder="メールアドレス" required>
+          <button class="btn btn--light" id="newsBtn" type="submit">
+            <span class="news__btn-label">登録する</span>
+            <svg class="news__check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+        </form>
+        <p class="news__msg" id="newsMsg" role="status"></p>
+      </div>
+      <div class="news__bagwrap tilt" data-cursor="さわる">
+        <img class="news__bag" src="assets/bag-yuzu.webp" alt="ぱりり 柚子こしょう味の袋" loading="lazy" width="800" height="1200">
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer__big" aria-hidden="true">ぱりり</p>
+  <p class="footer__demo">「ぱりり」は架空のブランドのデモです。商品・価格は実在しません。注文や登録の送信は行いません。画像は生成画像、音はブラウザの中で作っています。</p>
+  <p class="footer__copy">© 2026 PARIRI demo</p>
+</footer>
+
+<!-- カート -->
+<div class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="cart__backdrop" data-cart-close></div>
+  <div class="cart__panel">
+    <div class="cart__head">
+      <h2 id="cartTitle">カート</h2>
+      <button class="cart__close" type="button" data-cart-close aria-label="カートを閉じる">×</button>
+    </div>
+    <ul class="cart__list" id="cartList"></ul>
+    <p class="cart__empty" id="cartEmpty">まだ何も入っていません。</p>
+    <div class="cart__foot">
+      <p class="cart__total">合計<strong><span class="roll" id="cartTotal">0</span>円</strong></p>
+      <button class="btn btn--dark" id="cartOrder" type="button">注文へ進む</button>
+      <p class="cart__msg" id="cartMsg" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<p class="toast" id="toast" role="status"></p>
+
+<script src="js/main.js"></script>
+</body>
+</html>
