@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ぱりり LP組み立てアニメーション</title>
+<style>
+/*FONTS*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f0d0c;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#12100e;color:#f3ecdf;font:500 15px/1.6 Kaku,sans-serif}
+.abs{position:absolute}
+#tint{inset:0;opacity:0}
+#bar{left:0;top:0;width:1920px;height:58px;display:flex;align-items:center;padding:0 26px;border-bottom:1px solid #2a2522}
+#bar b{font-weight:900;font-size:17px}#bar span{margin-left:16px;color:#a2968a;font-size:14px}
+#bar em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-weight:700;font-size:16px}
+#bar i{margin-left:auto;font-style:normal;font-weight:700;font-size:15px;display:flex;align-items:center;gap:9px;z-index:1}
+#bar i:before{content:"";width:9px;height:9px;border-radius:50%;background:#7ed07a}
+.side{top:58px;width:304px;height:1022px;padding:24px 22px}
+#L{left:0}#R{right:0}
+.me{background:#f3ecdf;color:#1b1512;border-radius:14px 14px 3px 14px;padding:13px 16px;font-weight:700;font-size:16px;line-height:1.55;margin-left:20px}
+.ai{margin:18px 0 12px;font-size:15px;color:#d9cfc1}
+.log{font-size:14.5px;height:28px;color:#d9cfc1;white-space:nowrap}.log:before{content:"✓";color:#ffd45c;font-weight:900;margin-right:9px}
+h4{font-size:13px;font-weight:700;color:#a2968a;margin:0 0 10px}
+#team{left:22px;top:532px;width:262px}#team div{position:absolute;font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px;width:126px;height:34px;padding:0 9px;border-radius:7px}
+#team u{width:10px;height:10px;border-radius:3px}
+#pct{font:400 62px/1 Dela;color:#fff}#pbar{height:5px;background:#2e2825;margin:14px 0 26px;border-radius:3px;overflow:hidden}#pbar i{display:block;height:100%;background:#ffd45c;transform-origin:0 0}
+.lay{height:34px;display:flex;align-items:center;gap:11px;font-size:15px;font-weight:700}.lay u{width:12px;height:12px;border-radius:50%;border:2px solid #6b6057}
+#sw{display:flex;gap:9px;margin:0 0 26px}#sw i{width:35px;height:35px;border-radius:8px}
+.sl{height:34px;display:flex;align-items:center;font-size:14px;color:#d9cfc1}.sl span{width:74px}.sl div{position:relative;flex:1;height:2px;background:#443b36}.sl i{position:absolute;top:-7px;width:16px;height:16px;border-radius:50%;background:#f3ecdf}
+.qc{height:32px;font-size:14.5px;display:flex;justify-content:space-between}.qc b{color:#7ed07a}
+#win{left:316px;top:78px;width:1288px;height:972px;border-radius:14px;overflow:hidden}
+#tb{border-radius:14px 14px 0 0;left:0;top:0;width:100%;height:38px;background:#26211e;display:flex;align-items:center;gap:8px;padding-left:16px}#tb i{width:12px;height:12px;border-radius:50%}
+#tb span{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:#a2968a}
+#lp{left:0;top:38px;width:1288px;height:934px;overflow:hidden;color:#fff}
+#lp .bg{inset:0}
+#rings{inset:-20%;background:repeating-radial-gradient(circle at 50% 46%,rgba(0,0,0,0) 0 116px,rgba(0,0,0,.09) 116px 232px)}
+#pat{inset:0;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Ccircle cx='40' cy='40' r='38'/%3E%3Ccircle cx='40' cy='40' r='27'/%3E%3Ccircle cx='40' cy='40' r='16'/%3E%3Ccircle cx='0' cy='20' r='38'/%3E%3Ccircle cx='0' cy='20' r='27'/%3E%3Ccircle cx='0' cy='20' r='16'/%3E%3Ccircle cx='80' cy='20' r='38'/%3E%3Ccircle cx='80' cy='20' r='27'/%3E%3Ccircle cx='80' cy='20' r='16'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(transparent 45%,#000);mask-image:linear-gradient(transparent 45%,#000)}
+.wf{border:2px dashed #b5a895;border-radius:12px}
+#hd{left:64px;top:14px;width:1160px;height:62px;border-radius:99px;background:rgba(21,17,15,.86)}
+.nav{font-weight:700;font-size:16px;white-space:nowrap;line-height:24px}
+.c{transform:translate(-50%,-50%)}
+#btn{width:214px;height:58px;border-radius:99px;background:#fff;color:#1b1512;font-weight:900;font-size:17px;display:grid;place-items:center}
+#nm{left:0;width:1288px;top:556px;height:150px}
+.ch{position:absolute;top:0;font:400 118px/150px Dela;text-shadow:0 6px 0 rgba(0,0,0,.18);width:130px;margin-left:-65px;text-align:center}
+.ds{left:0;width:1288px;top:714px;text-align:center;font-weight:700;font-size:19px;white-space:nowrap;height:32px}
+#num{font:400 118px/1 Dela;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.6);right:30px;bottom:50px}
+.bag{width:250px;height:375px;margin:-187px 0 0 -125px;filter:drop-shadow(0 24px 20px rgba(0,0,0,.35))}
+.ing{filter:drop-shadow(0 14px 12px rgba(0,0,0,.25))}
+.ing img{width:100%;display:block}
+.cur{left:0;top:0;z-index:60}.cur svg{display:block;width:26px;height:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.cur b{position:absolute;left:19px;top:21px;padding:3px 9px 4px;border-radius:6px;font-weight:900;font-size:14px;line-height:19px;color:#191412;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sel{border:2px solid;z-index:40}.sel:before,.sel:after{content:"";position:absolute;width:9px;height:9px;background:#fff;border:2px solid;border-color:inherit}.sel:before{left:-5px;top:-5px}.sel:after{right:-5px;bottom:-5px}
+.rip{border:3px solid;border-radius:50%;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:55}
+.gd{background:#fff;z-index:45}
+#gap{z-index:46;background:#ffd45c;color:#1b1512;font-weight:900;font-size:15px;padding:3px 10px;border-radius:5px;white-space:nowrap}
+</style></head><body><div id="stage">
+<div id="tint" class="abs"></div>
+<div id="bar" class="abs"><b>LP制作ルーム</b><span>制作イメージ</span><em>ぱりり 商品LP（見本）</em><i>AI 18人が作業中</i></div>
+<div id="L" class="abs side"><div class="me">ポテチのLP作って。<br>味ごとに色が変わるやつ</div><p class="ai">了解です。18人で手分けして<br>同時に組み立てます。</p><div id="logs"></div><div id="team" class="abs"><h4>チーム</h4></div></div>
+<div id="R" class="abs side"><h4>組み立て</h4><div id="pct">0%</div><div id="pbar"><i></i></div><div id="lays"></div><h4 style="margin-top:24px">味の色</h4><div id="sw"></div><h4>調整</h4><div id="sls"></div><h4 style="margin-top:24px">検品</h4><div id="qcs"></div></div>
+<div id="win" class="abs"><div id="tb" class="abs"><i style="background:#ee6a5f"></i><i style="background:#f5bd4f"></i><i style="background:#61c454"></i><span>pariri（見本）</span></div><div id="lp" class="abs"></div></div>
+<div id="ov"></div>
+</div>
+<script>
+const A=/*ASSETS*/{};
+const DUR=14.5, X0=316, Y0=116;
+const FL=[['usushio','うす塩','#1f4fa8','瀬戸内の塩だけ。いもの甘みが、いちばんわかる味です。'],['norishio','のり塩','#1d6b3c','青のりとあおさを二重にかけました。袋を開けると磯の香り。'],['ume','梅かつお','#b3123f','紀州の梅のすっぱさに、かつお節のうまみを重ねました。'],['wasabi','わさび','#5f8f1c','安曇野の本わさび。鼻にツンと来て、すっと消えます。'],['shoyu','醤油バター','#a8571a','焦がした醤油に、北海道のバター。手が止まらない甘じょっぱさ。'],['yuzu','柚子こしょう','#c79a00','九州の柚子こしょう。さわやかな香りのあとに、ぴりっと辛い。']];
+const $=s=>document.querySelector(s), clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), P=(t,a,b)=>clamp((t-a)/(b-a)), mix=(a,b,p)=>a+(b-a)*p;
+const io=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, out=p=>1-Math.pow(1-p,4), back=p=>p<=0?0:p>=1?1:1+2.4*Math.pow(p-1,3)+1.4*Math.pow(p-1,2);
+let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647}, R=(a,b)=>a+rnd()*(b-a);
+const mk=(par,cls,css='',html='')=>{const e=document.createElement('div');e.className=cls;e.style.cssText=css;e.innerHTML=html;par.appendChild(e);return e};
+const lp=$('#lp'),ov=$('#ov'),show=(e,v)=>{e.style.visibility=v?'visible':'hidden'};
+
+/* 18人のカーソル */
+const NM=['構成-01','配置-01','ロゴ-01','ロゴ-02','文字-01','文字-02','色-01','色-02','写真-01','写真-02','写真-03','素材-01','動き-01','動き-02','ボタン-01','スマホ-01','検品-01','検品-02'];
+const CO=['#ffc46b','#f4f1ea','#7fe3b0','#ffd98a','#d8f07a','#c3e85e','#c5a3ff','#7fd4f7','#6fc3f5','#8fb6ff','#5fd9d9','#ffb39a','#ff9f80','#e6f089','#9fb0ff','#d3a6ff','#ff8fb8','#86ecc4'];
+const cs=NM.map((n,i)=>({n,i,col:CO[i],k:[],busy:[]})), C=n=>cs.find(c=>c.n===n);
+cs.forEach(c=>{c.el=mk(ov,'abs cur','',`<svg viewBox="0 0 24 24"><path d="M3 2l7 19 3-8 8-3z" fill="${c.col}" stroke="#191412" stroke-width="1.4" stroke-linejoin="round"/></svg><b style="background:${c.col}">${c.n}</b>`)});
+const key=(c,t,x,y,o={})=>c.k.push({t,x,y,...o});
+const pos=(c,t)=>{const k=c.k;let i=0;while(i<k.length-1&&k[i+1].t<=t)i++;const a=k[i],b=k[i+1];const jx=Math.sin(t*2.1+c.i*2)*2.5,jy=Math.cos(t*1.7+c.i)*2.5;
+ if(!b||t<=a.t)return[a.x+jx,a.y+jy];const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy),gap=b.t-a.t,d=Math.min(gap,b.d||clamp(L/1300,.26,.7)),p=io(P(t,b.t-d,b.t)),arc=Math.sin(p*Math.PI)*Math.min(70,L*.13)*(c.i%2?1:-1);
+ return[a.x+dx*p-(L?dy/L:0)*arc+jx,a.y+dy*p+(L?dx/L:0)*arc+jy]};
+const rips=[],click=(c,t,x,y,o)=>{key(c,t,x,y,o);rips.push({t,x,y,e:mk(ov,'abs rip',`left:${x}px;top:${y}px;border-color:${c.col}`)})};
+const sels=[],sel=(n,t0,t1,x,y,w,h,tr=.4)=>{const c=C(n);key(c,t0,X0+x,Y0+y);key(c,t0+tr,X0+x+w,Y0+y+h,{d:tr});c.busy.push([t0,t1]);sels.push({c,t0,t1,tr,x:X0+x,y:Y0+y,w,h,e:mk(ov,'abs sel',`border-color:${c.col}`)})};
+/* つかんで運ぶ：部品はカーソルにくっついて動く */
+const drags=[],drag=(n,e,t0,t1,from,to,o={})=>{const c=C(n),gx=X0+to[0]+(o.gx||0),gy=Y0+to[1]+(o.gy||0);key(c,t0,from[0],from[1]);key(c,t1,gx,gy,{d:t1-t0});c.busy.push([t0-.1,t1+.15]);const d={c,e,t0,t1,gx,gy};drags.push(d);return d};
+const dstate=(d,t)=>{if(t<d.t0-.12)return null;const g=back(P(t,d.t0-.12,d.t0+.12));if(t<d.t1){const p=pos(d.c,t);return{x:p[0]-d.gx,y:p[1]-d.gy,s:.72*g+.2*P(t,d.t0,d.t1)*g,r:Math.sin((t-d.t0)*7)*4*(1-P(t,d.t0,d.t1))}}return{x:0,y:0,s:.92+.08*back(P(t,d.t1,d.t1+.3)),r:0}};
+const types=[],type=(n,e,txt,t0,t1,x0,y0,x1,y1)=>{const c=C(n);key(c,t0,X0+x0,Y0+y0);key(c,t1,X0+x1,Y0+y1,{d:t1-t0});c.busy.push([t0,t1]);types.push({e,txt,t0,t1})};
+
+/* ---- LP の部品 ---- */
+const WF=[[64,14,1160,62],[186,190,150,250],[330,165,190,310],[519,140,250,400],[768,165,190,310],[952,190,150,250],[380,560,528,140],[340,712,608,34],[537,776,214,58]];
+const bgx=mk(lp,'abs','inset:0;overflow:hidden;border-radius:0 0 14px 14px;background:#ece5d8');
+const wfs=WF.map((b,i)=>({t:-.35+i*.13,e:mk(lp,'abs wf',`left:${b[0]}px;top:${b[1]}px;width:${b[2]}px;height:${b[3]}px`)}));
+const SW=[{t:8.15,f:3},{t:9.55,f:4},{t:10.6,f:5},{t:11.65,f:0},{t:12.7,f:1}], SD=.75;
+const wipes=[{t:.95,f:2,x:300,y:640},...SW.map((s,i)=>({...s,x:i?1240-i*30:128,y:i?420:868}))].map(w=>({...w,e:mk(bgx,'abs bg',`background:${FL[w.f][2]}`)}));
+const rings=mk(bgx,'abs','');rings.id='rings';const pat=mk(bgx,'abs','');pat.id='pat';
+const spots=[[118,300,90],[250,590,128],[395,122,66],[905,128,80],[1140,300,138],[1190,560,78],[1010,790,60],[300,800,72]];
+const ings=spots.map((s,i)=>({s,e:mk(lp,'abs ing',`left:${s[0]-s[2]/2}px;top:${s[1]-s[2]/2}px;width:${s[2]}px;${i%4==2?'filter:blur(2.5px)':''}`,'<img>')}));
+const bags=FL.map(f=>mk(lp,'abs bag','left:644px;top:342px',`<img src="${A['bag-'+f[0]]}" width="250" height="375">`));
+const hd=mk(lp,'abs');hd.id='hd';
+const hanko=mk(lp,'abs','left:86px;top:27px;width:36px;height:36px;border-radius:30% 34% 28% 36%;background:#d7263d;display:grid;place-items:center;font:400 20px/1 Antique','ぱ');
+const logo=mk(lp,'abs','left:132px;top:27px;font:400 23px/36px Dela;letter-spacing:.06em;white-space:nowrap','ぱりり');
+const NAV=[['かじる',630],['ものがたり',704],['味',812],['3袋セット',856],['切り方',958]];
+const navs=NAV.map(n=>mk(lp,'abs nav',`left:${n[1]}px;top:33px`));
+const cart=mk(lp,'abs','left:1096px;top:23px;width:118px;height:44px;border-radius:99px;background:#fff;color:#1b1512;font-weight:900;font-size:16px;line-height:44px;padding-left:18px','カート<b id="cc" style="position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;color:#fff;text-align:center;line-height:28px;font-size:14px">0</b>');
+const tate=mk(lp,'abs','left:34px;top:116px;writing-mode:vertical-rl;font:400 19px/1.6 Antique;letter-spacing:.5em;height:330px');
+const nm=mk(lp,'abs');nm.id='nm';
+const names=FL.map(f=>[...f[1]].map((ch,i,a)=>{const x=644+(i-(a.length-1)/2)*120;const e=mk(nm,'ch',`left:${x}px`);e.textContent=ch;e._x=x;return e}));
+const dss=FL.map(f=>mk(lp,'abs ds','',f[3]));
+const btn=mk(lp,'abs','left:537px;top:776px','カートに入れる');btn.id='btn';
+const dots=FL.map((_,i)=>mk(lp,'abs','top:868px;height:12px;border-radius:9px'));
+const arr=[0,1].map(i=>mk(lp,'abs',`left:${38+i*64}px;top:840px;width:54px;height:54px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center`,`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${i?'M4 12h16M13 5l7 7-7 7':'M20 12H4M11 5l-7 7 7 7'}"/></svg>`));
+const num=mk(lp,'abs','','03');num.id='num';
+const note=mk(lp,'abs','right:34px;bottom:22px;font-size:13px;font-weight:700','※架空のブランドです');
+
+/* ---- 段取り ---- */
+sel('構成-01',.05,.75,64,14,1160,62,.4); sel('配置-01',.25,1.0,380,560,528,140,.35); sel('スマホ-01',.1,.95,340,165,630,320,.45);
+click(C('色-01'),.95,X0+300,Y0+640);C('色-01').busy.push([.6,1.2]);
+click(C('動き-01'),1.35,X0+644,Y0+420);
+sel('構成-01',1.2,1.75,64,14,1160,62,.35);
+drag('ロゴ-01',hanko,1.55,2.0,[230,470],[104,45]); 
+type('ロゴ-02',logo,'ぱりり',1.8,2.3,134,70,212,70);
+type('文字-02',null,'',2.0,3.0,632,66,1018,66);navs.forEach((e,i)=>types.push({e,txt:NAV[i][0],t0:2+i*.2,t1:2.2+i*.2}));
+drag('ボタン-01',cart,2.2,2.75,[1700,640],[1155,45]);
+/* 袋：左右の外から運び込む */
+const bagTo=(d)=>[644+d*232,342-d*d*12];
+const bd=[];[[0,-2,'写真-01',1.95,2.75,[180,900]],[1,-1,'写真-02',2.35,3.15,[250,420]],[3,1,'写真-03',2.6,3.4,[1760,360]],[4,2,'素材-01',2.2,3.05,[1740,900]],[2,0,'配置-01',3.05,3.95,[960,1040]]].forEach(b=>{bd[b[0]]=drag(b[2],bags[b[0]],b[3],b[4],b[5],bagTo(b[1]),{gx:30,gy:60})});
+sel('スマホ-01',3.1,3.95,519,140,250,405,.4);
+/* 商品名：一文字ずつ別の人が置く */
+const cd=[['文字-01',3.75,4.4,[200,760]],['ロゴ-01',3.95,4.6,[1000,1050]],['動き-02',4.1,4.75,[1300,1050]],['ロゴ-02',4.25,4.95,[1720,800]]].map((c,i)=>drag(c[0],names[2][i],c[1],c[2],c[3],[names[2][i]._x,631],{gx:22,gy:24}));
+sel('構成-01',4.1,5.05,392,562,504,138,.4);
+type('文字-01',dss[2],FL[2][3],4.75,5.6,420,742,880,742);
+type('文字-02',tate,'日本の味だけで、六つ。',4.0,5.0,62,130,62,430);
+const btd=drag('ボタン-01',btn,4.85,5.45,[1690,560],[644,805],{gx:60,gy:14});
+const nud=drag('動き-01',num,5.0,5.6,[1720,1000],[1170,830]);
+const and=drag('動き-02',arr[0],5.15,5.7,[260,1000],[90,867],{gx:24,gy:14});
+click(C('配置-01'),5.45,X0+644,Y0+886);
+/* 素材を散らす */
+const idr=[['素材-01',5.2,5.7,[1730,700]],['写真-01',5.0,5.5,[160,820]],['写真-02',5.25,5.75,[230,300]],['写真-03',5.1,5.65,[1760,300]],['素材-01',5.95,6.45,[1740,420]],['色-02',5.5,6.0,[1750,520]],['写真-03',6.0,6.5,[1640,1060]],['写真-01',5.85,6.35,[170,980]]].map((c,i)=>drag(c[0],ings[i].e,c[1],c[2],c[3],[spots[i][0],spots[i][1]],{gx:10,gy:10}));
+/* 検品：ボタンのずれを見つけて直す */
+const OFF=[38,12],F0=6.95,F1=7.4;sel('検品-02',6.3,7.65,520,762,290,86,.4);
+{const c=C('検品-01');click(c,F0,X0+704+OFF[0],Y0+819+OFF[1]);key(c,F1,X0+704,Y0+819,{d:F1-F0});c.busy.push([6.5,7.6])}
+click(C('検品-01'),7.85,1690,1003);
+click(C('動き-01'),8.12,X0+140,Y0+872);C('動き-01').busy.push([7.9,8.4]);
+/* すき間の動き：右パネルとLPの上を見て回る */
+const poi=()=>{const q=rnd();return q<.32?[R(1640,1820),R(230,980)]:q<.5?[R(30,170),R(600,960)]:[X0+R(60,1080),Y0+R(100,860)]};
+cs.forEach(c=>{c.k.sort((a,b)=>a.t-b.t);const s=poi();c.k.unshift({t:-.9,x:s[0],y:s[1]});
+ const ex=8.75+(c.i*7%18)*.022;const n=[c.k[0]];for(let i=1;i<=c.k.length;i++){const nx=c.k[i]||{t:ex-.5};let t=n[n.length-1].t;for(;;){t+=R(.55,1.05);if(t>nx.t-.55)break;const p=poi();n.push({t,x:p[0],y:p[1]})}if(c.k[i])n.push(c.k[i])}
+ const l=n[n.length-1],a=Math.atan2(l.y-560,l.x-960+c.i-9);n.push({t:Math.max(ex,l.t+.1),x:l.x,y:l.y});n.push({t:Math.max(ex,l.t+.1)+.6,x:960+Math.cos(a)*1500,y:560+Math.sin(a)*1500,d:.6});c.k=n});
+
+/* ---- パネル ---- */
+const LG=[['骨組みを決めた',.8],['ブランドの色を敷いた',1.4],['ロゴとメニューを置いた',3.0],['袋を5つ並べた',4.0],['商品名を一文字ずつ配置',5.0],['説明文を書いた',5.6],['素材を散らした',6.5],['ボタンのずれを直した',7.45],['検品が通った',7.9]].map(l=>({t:l[1],e:mk($('#logs'),'log','',l[0])}));
+const LY=[['骨組み',.8],['背景と色',1.4],['ロゴ',2.3],['メニュー',3.0],['商品の袋',4.0],['商品名',5.0],['説明文',5.6],['ボタン',5.75],['まわりの素材',6.5],['検品',7.9]].map(l=>({t:l[1],e:mk($('#lays'),'lay','','<u></u>'+l[0])}));
+const sws=FL.map(f=>mk($('#sw'),'','')&&$('#sw').lastChild);sws.forEach((e,i)=>e.style.cssText=`width:35px;height:35px;border-radius:8px;background:${FL[i][2]}`);
+const SL=['袋の傾き','文字の間','影の濃さ'].map((n,i)=>{mk($('#sls'),'sl','',`<span>${n}</span><div><i></i></div>`);const k=[];for(let t=-1;t<9;t+=R(.7,1.3))k.push([t,R(5,92)]);return{k,e:$('#sls').lastChild.querySelector('i')}});
+const QC=[['文字の切れ',6.7],['ボタンの位置',7.45],['スマホ表示',7.7]].map(q=>{const e=mk($('#qcs'),'qc','',`<span>${q[0]}</span><b>OK</b>`);return{t:q[1],e:e.lastChild}});
+cs.forEach((c,i)=>{c.row=mk($('#team'),'',`left:${i%2*132}px;top:${32+(i>>1)*42}px`,`<u style="background:${c.col}"></u>${c.n}`)});
+const gd=[mk(ov,'abs gd',`left:${X0+643}px;top:${Y0+540}px;width:2px;height:330px`),mk(ov,'abs gd',`left:${X0+643+OFF[0]}px;top:${Y0+740}px;width:2px;height:130px;background:#ffd45c`)];
+const gap=mk(ov,'abs','','');gap.id='gap';
+/* チップスのかけら */
+const chips=[...Array(26)].map((_,i)=>({x:R(200,1088),v:R(-700,-300),vx:R(-160,160),r:R(-400,400),s:R(34,84),e:mk(lp,'abs','',`<img src="${A.chip}" style="width:100%;display:block">`)}));
+
+function render(t){
+ wfs.forEach(w=>{const p=out(P(t,w.t,w.t+.35));show(w.e,p>0&&t<2.9);w.e.style.clipPath=`inset(0 ${100-p*100}% ${100-p*100}% 0)`;w.e.style.borderColor=t>1.15?'rgba(255,255,255,.55)':'#b5a895';w.e.style.opacity=1-P(t,2.3,2.9)});
+ wipes.forEach(w=>{const p=P(t,w.t,w.t+.8);show(w.e,p>0);w.e.style.clipPath=p<1?`circle(${io(p)*1520}px at ${w.x}px ${w.y}px)`:'none'});
+ const bp=out(P(t,1.4,2));rings.style.opacity=bp;rings.style.transform=`scale(${mix(.6,1,bp)+.03*Math.sin(t*.7)})`;pat.style.opacity=.1*bp;
+ let act=2,cur=2,ts=-1;SW.forEach(s=>{act+=io(P(t,s.t,s.t+SD));if(t>=s.t+.2){cur=s.f;ts=s.t}});
+ bags.forEach((e,i)=>{let d=i-act;while(d>3)d-=6;while(d<-3)d+=6;const a=Math.abs(d);let x=d*232,y=-a*a*12,s=a<1?mix(1.08,.78,a):Math.max(.5,.78-(a-1)*.14),r=d*7,o=clamp((2.75-a)/.4),k=bd[i]?dstate(bd[i],t):(t>8?{x:0,y:0,s:1,r:0}:null);
+  if(t>4)y+=Math.sin(t*1.5)*5*Math.max(0,1-a);if(!k)o=0;else{x+=k.x;y+=k.y;s*=k.s;r+=k.r}
+  show(e,o>0);e.style.opacity=o;e.style.zIndex=k&&bd[i]&&t<bd[i].t1?20:10-Math.round(a);e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`});
+ [hd].forEach(e=>{const p=out(P(t,1.2,1.6));show(e,p>0);e.style.clipPath=`inset(0 ${100-p*100}% 0 0 round 99px)`;e.style.zIndex=21});
+ [[hanko,0],[cart,1],[btn,2],[num,3],[arr[0],4]].forEach(([e])=>{const d=drags.find(q=>q.e===e),k=dstate(d,t);show(e,!!k);e.style.zIndex=23;if(k){let x=k.x,y=k.y,s=k.s;if(e===btn){const p=1-io(P(t,F0,F1));x+=OFF[0]*p;y+=OFF[1]*p;const h=P(t,F1,F1+.3);s+=Math.sin(h*Math.PI)*.07}if(e===arr[0]&&t>8)s-=.1*Math.sin(P(t,8.1,8.35)*Math.PI);e.style.transform=`translate(${x}px,${y}px) rotate(${k.r+(e===hanko?-8:0)}deg) scale(${s})`}});
+ {const p=back(P(t,5.7,6));show(arr[1],p>0);arr[1].style.transform=`scale(${p})`}
+ types.forEach(q=>{if(!q.e)return;const n=Math.round(P(t,q.t0,q.t1)*q.txt.length);if(q.e._n!==n){q.e._n=n;q.e.textContent=q.txt.slice(0,n)}q.e.style.zIndex=23});
+ nm.style.overflow=t>8?'hidden':'visible';nm.style.zIndex=22;
+ const seq=[{t:-9,f:2},...SW];names.forEach((g,f)=>{const j=seq.findIndex(s=>s.f===f),s=seq[j],e2=seq[j+1];g.forEach((e,i)=>{let v=false,y=0,x=0,sc=1,r=0;
+  if(f===2&&t<8.1){const k=dstate(cd[i],t);if(k){v=true;x=k.x;y=k.y;sc=k.s;r=k.r}}
+  else if(s&&t>=s.t){const a=f===2?1:back(P(t,s.t+.22+i*.045,s.t+.68+i*.045)),b=e2?P(t,e2.t+i*.02,e2.t+.22+i*.02):0;v=a>0&&b<1;y=(1-a)*165-b*b*165;r=(1-a)*8}
+  show(e,v);e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`})});
+ dss.forEach((e,f)=>{const j=seq.findIndex(s=>s.f===f),s=seq[j],e2=seq[j+1];const a=f===2?1:s?P(t,s.t+.3,s.t+.65):0,b=e2?P(t,e2.t,e2.t+.2):0;e.style.opacity=s?a*(1-b):0;e.style.zIndex=22});
+ dots.forEach((e,i)=>{const p=back(P(t,5.45+i*.05,5.75+i*.05)),w=i===cur?mix(12,38,ts<0?1:back(P(t,ts+.2,ts+.5))):12;let x=549+i*20+(i>cur?26:0);show(e,p>0);e.style.left=x+'px';e.style.width=w+'px';e.style.background=i===cur?'#fff':'rgba(255,255,255,.45)';e.style.transform=`scale(${p})`;e.style.zIndex=22});
+ num.textContent='0'+(cur+1);$('#cc').style.background=FL[cur][2];
+ note.style.opacity=P(t,6,6.4);tate.style.zIndex=22;
+ ings.forEach((g,i)=>{const k=dstate(idr[i],t);show(g.e,!!k);if(!k)return;let s=k.s,f=2;SW.forEach(w=>{const q=P(t,w.t+i*.03,w.t+.6+i*.03);if(q>=.4)f=w.f;if(q>0&&q<1)s*=q<.4?1-q/.4:back((q-.4)/.6)});if(g.f!==f){g.f=f;g.e.firstChild.src=A['ing-'+FL[f][0]]}
+  const w=t>idr[i].t1?P(t,idr[i].t1,idr[i].t1+.6):0;g.e.style.zIndex=t<idr[i].t1?24:i%4==2?1:3;g.e.style.transform=`translate(${k.x}px,${k.y+Math.sin(t*1.2+i)*9*w}px) rotate(${k.r+Math.sin(t*.9+i*2)*9*w}deg) scale(${Math.max(0,s)})`});
+ chips.forEach((c,i)=>{const T=9.3+i*.012,q=t-T;show(c.e,q>0&&q<2.4);if(q>0&&q<2.4){c.e.style.cssText+=`;left:${c.x}px;top:960px;width:${c.s}px;z-index:${i%3?26:2}`;c.e.style.transform=`translate(${c.vx*q}px,${c.v*1.75*q+560*q*q}px) rotate(${c.r*q}deg)`}});
+ {const o=t>8?'hidden':'visible';$('#win').style.overflow=o;lp.style.overflow=o}
+ /* 重ね描き */
+ sels.forEach(s=>{const on=t>=s.t0&&t<s.t1;show(s.e,on);if(on){const p=t<s.t0+s.tr?pos(s.c,t):[s.x+s.w,s.y+s.h];s.e.style.left=s.x+'px';s.e.style.top=s.y+'px';s.e.style.width=clamp(p[0]-s.x,4,s.w)+'px';s.e.style.height=clamp(p[1]-s.y,4,s.h)+'px';s.e.style.opacity=1-P(t,s.t1-.15,s.t1)}});
+ rips.forEach(r=>{const p=P(t,r.t,r.t+.45);show(r.e,p>0&&p<1);r.e.style.transform=`scale(${.2+out(p)*1.3})`;r.e.style.opacity=1-p});
+ {const v=t>6.6&&t<7.6,p=1-io(P(t,F0,F1));gd.forEach(g=>{show(g,v)});gd[1].style.transform=`translateX(${-OFF[0]*(1-p)}px)`;show(gap,v);gap.style.left=X0+800+'px';gap.style.top=Y0+742+'px';const m=Math.round(OFF[0]*p);gap.textContent=m?`ずれ ${m}px`:'ぴったり';}
+ cs.forEach(c=>{const p=pos(c,t);c.el.style.transform=`translate(${p[0]}px,${p[1]}px)`;const b=c.busy.some(q=>t>=q[0]&&t<q[1]);c.row.style.background=b?c.col+'33':'transparent';c.row.style.color=b?'#fff':'#a2968a'});
+ /* パネル */
+ LG.forEach(l=>{const p=out(P(t,l.t,l.t+.3));l.e.style.opacity=p;l.e.style.transform=`translateY(${(1-p)*8}px)`});
+ let pc=0;LY.forEach(l=>{const d=t>=l.t;pc+=10*io(P(t,l.t-.35,l.t));const u=l.e.firstChild;u.style.background=d?'#ffd45c':'transparent';u.style.borderColor=d?'#ffd45c':'#6b6057';l.e.style.color=d?'#f3ecdf':'#8a7e73'});
+ $('#pct').textContent=Math.round(pc)+'%';$('#pbar i').style.transform=`scaleX(${pc/100})`;
+ sws.forEach((e,i)=>e.style.boxShadow=t>1&&i===cur?'0 0 0 2px #12100e,0 0 0 4px #fff':'none');
+ SL.forEach(s=>{let i=0;while(i<s.k.length-1&&s.k[i+1][0]<=t)i++;const a=s.k[i],b=s.k[i+1]||a;s.e.style.left=`calc(${mix(a[1],b[1],io(P(t,b[0]-.4,b[0]||1)))}% - 8px)`});
+ QC.forEach(q=>q.e.style.opacity=P(t,q.t,q.t+.15));
+ /* 仕上げ：作業画面が引いて、LPが前に出る */
+ const z=io(P(t,8.9,9.8));$('#bar').style.transform=`translateY(${-z*70}px)`;$('#L').style.transform=`translateX(${-z*330}px)`;$('#R').style.transform=`translateX(${z*330}px)`;
+ $('#win').style.transform=`translateY(${-24*z}px) scale(${1+.09*z})`;$('#tint').style.opacity=z*.42;$('#tint').style.background=FL[cur][2];
+}
+Promise.all([document.fonts.ready,...['Dela','Antique','Kaku'].map(f=>document.fonts.load(`20px ${f}`,'ぱ')),document.fonts.load('900 20px Kaku','ぱ'),...[...document.images].map(i=>i.src?i.decode().catch(()=>{}):0)]).then(()=>{
+ window.render=render;window.DUR=DUR;window.READY=true;
+ if(new URLSearchParams(location.search).has('capture')){render(0);return}
+ const fit=()=>{const s=Math.min(innerWidth/1920,innerHeight/1080);$('#stage').style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`};fit();addEventListener('resize',fit);
+ const s0=performance.now();(function f(n){render(((n-s0)/1000)%(DUR+.6)>DUR?DUR:((n-s0)/1000)%(DUR+.6));requestAnimationFrame(f)})(s0)});
+</script></body></html>
