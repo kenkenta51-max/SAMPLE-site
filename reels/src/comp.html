@@ -2,18 +2,21 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Shippori+Mincho:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Shippori+Mincho:wght@500;700&family=Inter:wght@400;500&family=Zen+Old+Mincho:wght@500;700;900&family=Yuji+Syuku&family=Zen+Maru+Gothic:wght@700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;background:#040404;overflow:hidden}
 body{font-family:"Noto Sans JP",sans-serif;color:#fff;position:relative}
 /* captions */
 .cap{z-index:9;position:absolute;left:0;width:1080px;text-align:center;font-weight:900;letter-spacing:.04em;line-height:1.75;will-change:opacity}
-#capTop{top:232px;font-size:66px}
-#capEnd{top:196px}
-#capEnd .l1{font-size:62px}
-#capEnd .l2{font-size:50px;margin-top:6px}
-#capEnd .l3{font-size:36px;font-weight:700;margin-top:14px;opacity:.92}
+#title{display:none!important;z-index:9;position:absolute;left:0;top:0;width:1080px;height:580px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:36px;text-align:center;will-change:opacity,transform}
+#kick{display:flex;align-items:center;gap:22px;font:700 34px "Noto Sans JP";letter-spacing:.2em;color:var(--kick,#fff)}
+#kick::before,#kick::after{content:"";width:64px;height:2px;background:currentColor;opacity:.75}
+#kick.pill{padding:9px 30px 11px;border-radius:40px;background:var(--kickbg,#fff);color:var(--kickfg,#000);letter-spacing:.14em}
+#kick.pill::before,#kick.pill::after{display:none}
+#ttl{margin-top:26px;font-size:70px;line-height:1.42;letter-spacing:.06em;font-weight:700}
+#ttl .g{background:var(--tgrad,linear-gradient(#fff,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;filter:var(--tglow,none);padding:0 .1em}
+#demo{margin-top:22px;font:500 24px "Noto Sans JP";letter-spacing:.24em;color:rgba(255,255,255,.62)}
 /* laptop lid */
 #lid{position:absolute;left:22px;top:555px;width:1036px;height:712px;border-radius:30px 30px 8px 8px;
   background:linear-gradient(180deg,#141416 0%,#0b0b0c 12%,#08080a 100%);
@@ -75,8 +78,7 @@ html,body{background:#000}
 </style>
 </head>
 <body>
-<div class="cap" id="capTop"></div>
-<div class="cap" id="capEnd"><div class="l1"></div><div class="l2"></div><div class="l3"></div></div>
+<div id="title"><div id="kick"></div><div id="ttl"><span class="g"></span></div><div id="demo">制作サンプル（デモ）</div></div>
 
 <div id="screen">
     <div id="page">
@@ -122,8 +124,10 @@ async function init(cfg){
   $('#brand b').textContent=cfg.brand; $('#brand span').textContent=cfg.brandEn;
   $('#brand b').style.fontFamily=$('#room b').style.fontFamily=cfg.font||'';
   $('#back').textContent=cfg.back;
-  $('#capTop').innerHTML=cfg.capTop;
-  $('#capEnd .l1').innerHTML=cfg.capEnd[0];$('#capEnd .l2').innerHTML=cfg.capEnd[1];$('#capEnd .l3').innerHTML=cfg.capEnd[2];
+  const T=cfg.title, rs=document.documentElement.style;
+  $('#kick').textContent=T.kick; $('#kick').className=T.pill?'pill':'';
+  $('#ttl .g').innerHTML=T.text; $('#ttl').style.fontFamily=T.font; $('#ttl').style.fontWeight=T.weight||700; $('#ttl').style.fontSize=(T.size||70)+'px'; $('#ttl').style.letterSpacing=T.ls||'.06em';
+  rs.setProperty('--tgrad',T.grad); rs.setProperty('--tglow',T.glow||'none'); rs.setProperty('--kick',T.kickColor||'#fff'); rs.setProperty('--kickbg',T.kickBg||'#fff'); rs.setProperty('--kickfg',T.kickFg||'#000');
   // timeline: scenes with start times
   TL=cfg.scenes.map(s=>({...s}));
   let t=0; for(const s of TL){s.t0=t; t+=s.len;} DUR=t;
@@ -134,7 +138,8 @@ async function init(cfg){
   const pins=$('#pins'); pins.innerHTML='';
   (cfg.pins||[]).forEach(p=>{const d=document.createElement('div');d.className='pin';d.style.left=p.x+'px';d.style.top=p.y+'px';d.innerHTML='<em>'+p.label+'</em>';pins.appendChild(d);});
   await document.fonts.ready;
-  for(const f of ['900 60px "Noto Sans JP"','700 40px "Shippori Mincho"','500 15px Inter','700 30px "Noto Sans JP"','500 11px "Noto Sans JP"']) await document.fonts.load(f,(cfg.brand+cfg.capTop+cfg.capEnd.join('')+cfg.back+cfg.tab+TL.map(s=>s.label||'').join('')+(cfg.pins||[]).map(p=>p.label).join('')).replace(/<[^>]+>/g,''));
+  const txt=(cfg.brand+cfg.back+cfg.tab+T.kick+T.text+'制作サンプル（デモ）'+TL.map(s=>s.label||'').join('')+(cfg.pins||[]).map(p=>p.label).join('')).replace(/<[^>]+>/g,'');
+  for(const f of [(T.weight||700)+' 70px '+T.font,'700 34px "Noto Sans JP"','500 24px "Noto Sans JP"','700 40px "Shippori Mincho"','500 15px Inter','500 11px "Noto Sans JP"']) await document.fonts.load(f,txt);
   return DUR;
 }
 
@@ -190,9 +195,7 @@ async function render(t){
   $('#counter').textContent=s.hero?'':(s.no||'');
   // captions
   const first=TL[0], last=TL[TL.length-1];
-  const topEnd=CFG.single?2.8:first.len, endStart=CFG.single?DUR-1.9:last.t0+.15;
-  $('#capTop').style.opacity=Math.min(clamp(t/.4),clamp((topEnd-.1-t)/.5));
-  $('#capEnd').style.opacity=clamp((t-endStart)/.5);
+  $('#title').style.opacity=easeOut(clamp(t/.5)); $('#title').style.transform=`translateY(${(1-easeOut(clamp(t/.6)))*14}px)`;
   // screen light spill on the deck
   $('#spill').style.background=s.spill||CFG.spill||'#a98';
   return true;
