@@ -6,6 +6,7 @@ const FPS = 30, W = 4, name = process.argv[2] || 'index', vert = name === 'verti
   const b = await chromium.launch(), errs = [];
   const open = async () => { const p = await b.newPage({ viewport: vert ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 } }); p.on('pageerror', e => errs.push(e.message)); await p.goto('file://' + path.join(__dirname, name + '.html') + '?capture'); await p.waitForFunction('window.READY', null, { timeout: 20000 }).catch(() => { throw new Error(errs.join() || 'not ready') }); return p; };
   const pages = await Promise.all(Array.from({ length: only ? 1 : W }, open));
+  if (!only) fs.writeFileSync(path.join(__dirname, 'events.json'), JSON.stringify(await pages[0].evaluate('EV')));
   const n = only ? only.length : Math.round(await pages[0].evaluate('DUR') * FPS); let i = 0;
   await Promise.all(pages.map(async p => { while (i < n) { const f = i++; await p.evaluate(t => new Promise(r => { render(t); requestAnimationFrame(() => r()) }), only ? only[f] : f / FPS); await p.screenshot({ path: path.join(dir, String(f).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 95 }); } }));
   await b.close(); if (errs.length) console.log('ERR', errs);
