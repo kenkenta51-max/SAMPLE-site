@@ -1,4 +1,4 @@
-"""src.html に画像とフォントを埋め込み、1ファイルで動く index.html を作る。"""
+"""src.html に画像とフォントを埋め込み、1ファイルで動く index.html（横長）と vertical.html（縦長）を作る。"""
 import base64, json, re, subprocess, pathlib, urllib.parse
 H = pathlib.Path(__file__).parent
 AS = H / '../../sites/pariri/assets'
@@ -16,5 +16,6 @@ for name, fam, ws in [('Dela', 'Dela Gothic One', [400]), ('Antique', 'Zen Antiq
         for u in re.findall(r'url\((https:[^)]+)\)', c):
             css += f"@font-face{{font-family:{name};font-weight:{w};src:url(data:font/woff2;base64,{b64(get(u))})}}\n"
 out = src.replace('/*FONTS*/', css).replace('/*ASSETS*/{}', json.dumps(assets))
-(H / 'index.html').write_text(out, 'utf-8')
+(H / 'index.html').write_text(out, 'utf-8')                                          # 横長 1920x1080
+(H / 'vertical.html').write_text(out.replace('/*VERTICAL*/false', 'true'), 'utf-8')  # 縦長 1080x1920
 print(len(out) // 1024, 'KB')
