@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Klee+One:wght@400;600&family=Pinyon+Script&family=Shippori+Mincho+B1:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <link rel="preload" as="image" href="assets/img/counter.webp">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../_cinema/film.css">
 <script>
   (function(){var h=document.documentElement;h.classList.add('js');
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('rm');})();
@@ -79,66 +80,21 @@
 <!-- ============ 扉 ============ -->
 <section class="door" id="top" aria-label="喫茶 夜角">
   <div class="door-stage" id="doorStage">
-    <div class="door-wall" aria-hidden="true"></div>
-
-    <!-- 店の外観（夜） -->
-    <div class="facade" aria-hidden="true">
-      <div class="fa-sky-haze"></div><div class="fa-wires"></div><div class="fa-far"></div><div class="fa-pole"></div><div class="fa-grass"></div><div class="fa-vend"></div>
-      <div class="fa-front"></div>
-      <div class="fa-awning">
-        <span class="fa-canvas"></span>
-        <span class="fa-valance"><span>COFFEE</span><b>喫茶 夜角</b><span>RECORDS</span></span>
-      </div>
-      <div class="fa-window">
-        <span class="fw-inside"></span>
-        <span class="fw-glow"></span>
-        <span class="fw-letter"><i>Yorukado</i><small>coffee &amp; records ・ since the night</small></span>
-        <span class="fw-curtain"></span>
-        <span class="fw-bars"></span>
-        <span class="fw-rain"></span>
-      </div>
-      <div class="fa-sill"></div>
-      <div class="fa-tiles"></div>
-      <div class="fa-step"></div>
-      <svg class="fa-plant" viewBox="0 0 120 260">
-        <path d="M60 250 C58 190 52 150 30 110" fill="none" stroke="#1d2a1f" stroke-width="4"/>
-        <path d="M60 250 C62 180 70 140 92 92" fill="none" stroke="#1d2a1f" stroke-width="4"/>
-        <path d="M60 250 C60 200 58 160 60 70" fill="none" stroke="#1d2a1f" stroke-width="4"/>
-        <g fill="#1a271d"><path d="M30 110 C 0 100 -2 60 22 48 C 40 62 46 92 30 110Z"/><path d="M92 92 C 122 80 124 42 100 30 C 82 46 76 76 92 92Z"/><path d="M60 70 C 34 56 38 14 60 2 C 82 14 86 56 60 70Z"/><path d="M48 150 C 18 150 8 118 22 102 C 44 108 54 132 48 150Z"/><path d="M72 140 C 100 142 112 112 100 96 C 78 100 66 122 72 140Z"/></g>
-        <g fill="none" stroke="rgba(242,194,123,.28)" stroke-width="1.4"><path d="M22 48 C 40 62 46 92 30 110"/><path d="M60 2 C 82 14 86 56 60 70"/><path d="M100 96 C 78 100 66 122 72 140"/></g>
-        <path d="M34 196 H86 L80 252 H40Z" fill="#3b261a"/><path d="M34 196 H86" stroke="rgba(242,194,123,.4)" stroke-width="2"/>
-      </svg>
-      <div class="fa-board">
-        <span class="fb-face"><b>本日の珈琲</b>夜角ブレンド<em>450</em><span>プリン、あります</span></span>
-      </div>
-      <div class="fa-street"></div>
-      <div class="fa-rain"></div>
-    </div>
-
-    <div class="wall-lamp" id="wallLamp" aria-hidden="true">
-      <span class="wl-arm"></span>
-      <span class="wl-shade"></span>
-      <span class="wl-bulb"></span>
-      <span class="wl-cone"></span>
-    </div>
-
     <div class="door-glass" id="doorGlass">
       <img src="assets/img/counter.webp" alt="ペンダントライトが灯る、夜角のカウンター席" class="door-interior" id="doorInterior" width="1125" height="2000">
       <video class="door-smoke" src="assets/video/smoke.mp4" poster="assets/video/smoke.webp" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
-      <svg class="glass-letter" viewBox="0 0 400 200" aria-hidden="true">
-        <defs><path id="arcPath" d="M60 170 A140 140 0 0 1 340 170"/></defs>
-        <text><textPath href="#arcPath" startOffset="50%" text-anchor="middle">KISSA · YORUKADO · COFFEE &amp; RECORDS</textPath></text>
-      </svg>
-      <span class="glass-sheen" aria-hidden="true"></span>
     </div>
-    <div class="door-frame" id="doorFrame">
-      <span class="door-handle" aria-hidden="true"></span>
-    </div>
+    <div class="door-approach">
+      <picture class="front-photo">
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/img/storefront-tall.webp">
+        <img src="assets/img/storefront.webp" alt="雨上がりの路地に、えんじ色のひさしと木の扉。喫茶 夜角の窓に灯りがともる。" fetchpriority="high">
+      </picture>
+      <div class="door-frame" id="doorFrame" aria-hidden="true"></div>
 
-    <button class="hang-sign" id="hangSign" type="button" aria-label="営業中の札（クリックで揺れます）">
-      <span class="hs-string" aria-hidden="true"></span>
-      <span class="hs-board"><span class="hs-ja" id="signJa">営業中</span><span class="hs-en" id="signEn">open</span></span>
-    </button>
+      <button class="hang-sign" id="hangSign" type="button" aria-label="営業中の札（クリックで揺れます）">
+        <span class="hs-board"><span class="hs-ja" id="signJa">営業中</span><span class="hs-en" id="signEn">open</span></span>
+      </button>
+    </div>
 
     <div class="door-copy">
       <h1 class="door-title"><span class="v">夜に、</span><span class="v">立ち寄る。</span></h1>
@@ -471,6 +427,16 @@
   <p class="footer-copy">© Kissa Yorukado</p>
 </footer>
 
+<div id="shop-film" class="cm-night" hidden>
+  <div class="cm-ground"></div>
+  <video muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <div class="cm-intro" aria-hidden="true">
+    <div class="cm-title"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34V6h28M26 15v4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="26" cy="26" r="5.5" fill="#ffdc88"/></svg><b>喫茶 夜角</b><small>COFFEE &amp; RECORDS</small></div>
+  </div>
+  <div class="cm-ember"></div>
+  <button class="cm-skip" type="button" aria-label="オープニングをスキップ">スキップ<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 8h14m-6-6 6 6-6 6m9-13v14"/></svg></button>
+</div>
+<script src="../_cinema/film.js" data-scene="coffee" data-src="assets/night.mp4"></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>

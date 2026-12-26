@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../_cinema/film.css">
 </head>
 <body class="is-loading">
 
@@ -228,6 +229,16 @@
 
 <p class="toast" id="toast" role="status"></p>
 
+<div id="shop-film" class="cm-chips" hidden>
+  <div class="cm-ground"></div>
+  <video muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <div class="cm-intro" aria-hidden="true">
+    <div class="cm-title"><b><i>ぱ</i><i>り</i><i>り</i></b><small>音まで、おいしい。</small></div>
+  </div>
+  <div class="cm-sun"></div><img class="cm-pack" src="assets/bag-ume.webp" alt="">
+  <button class="cm-skip" type="button" aria-label="オープニングをスキップ">スキップ<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 8h14m-6-6 6 6-6 6m9-13v14"/></svg></button>
+</div>
+<script src="../_cinema/film.js" data-scene="chips" data-src="assets/chips.mp4"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

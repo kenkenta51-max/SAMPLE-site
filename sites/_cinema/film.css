@@ -1,0 +1,69 @@
+#shop-film[hidden]{display:none}
+#shop-film{
+ position:fixed;inset:0;isolation:isolate;z-index:2147483000;
+ overflow:hidden;cursor:default;touch-action:pan-y;color:#fff7df;
+ --ink:#fff3cd;--ground:#080402;
+}
+#shop-film :is(.cm-ground,.cm-intro,video,.cm-sun,.cm-glass,.cm-counter,.cm-ember){
+ position:absolute;display:block;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;
+}
+#shop-film .cm-ground,#shop-film .cm-intro{background:var(--ground)}
+#shop-film :is(video,.cm-sun,.cm-pack,.cm-ember,.cm-glass){opacity:0}
+#shop-film .cm-skip {
+ position:absolute;z-index:10;bottom:max(4.6%,env(safe-area-inset-bottom));right:4%;
+ padding:0 12px;min-height:48px;min-width:114px;margin:0;border:0;border-radius:0;
+ display:flex;justify-content:center;align-items:center;gap:12px;cursor:pointer;
+ background:radial-gradient(ellipse closest-side,#13080aac 20%,transparent 100%);
+ font:500 12px/1.2 "Yu Gothic",sans-serif;letter-spacing:.13em;color:white;text-shadow:0 1px 4px #130404;
+}
+#shop-film .cm-skip svg{fill:none;stroke:currentColor;stroke-width:1.4;height:16px;width:17px}
+#shop-film .cm-skip::after,#shop-film .cm-skip::before{content:"";position:absolute;bottom:3px;left:7%;width:86%;height:1px;background:#fff6}
+#shop-film .cm-skip::after{background:var(--ink);transform:scaleX(var(--progress,0));transform-origin:left}
+#shop-film .cm-skip:focus-visible{outline:2px solid var(--ink)}
+#shop-film .cm-skip:hover{color:var(--ink)}
+#shop-film .cm-title{position:absolute;text-align:center;white-space:nowrap}
+#shop-film .cm-title small{display:block;letter-spacing:.32em;font:normal clamp(10px,1vw,16px) Georgia,serif;letter-spacing:.32em}
+#shop-film .cm-title b{font-weight:600;display:block}
+@keyframes cmRise{from{opacity:0;transform:translateY(.3em);filter:blur(5px)}}
+#shop-film .cm-title b{animation:cmRise .73s .08s both}
+#shop-film .cm-title small{animation:cmRise .65s .23s both}
+/* Night coffee */
+#shop-film.cm-night .cm-intro{background:radial-gradient(ellipse at 50% 49%,#6b300c 0,#281206 24%,#0a0604 56%,#010101 92%)}
+#shop-film.cm-night .cm-title{left:50%;top:50%;transform:translate(-50%,-50%);color:#ffdb95}
+#shop-film.cm-night .cm-title b{font:500 clamp(53px,8.5vmin,106px)/1.47 "Shippori Mincho B1","Yu Mincho",serif;letter-spacing:.21em;text-indent:.21em;color:#fff3d9}
+#shop-film.cm-night .cm-title small{font:500 clamp(11px,1.4vmin,18px)/2 "Cormorant Garamond",serif;letter-spacing:.36em}
+#shop-film.cm-night .cm-title svg{width:54px;height:54px;overflow:visible;margin:0 auto 2.2vh}
+#shop-film.cm-night .cm-title circle{filter:drop-shadow(0 0 6px #ffab3b);animation:cmRise .55s both}
+#shop-film.cm-night .cm-ember{background:radial-gradient(ellipse at 50% 52%,#ffb14742,#13050114 44%,transparent 70%)}
+/* Soda fountain */
+#shop-film.cm-soda{--ground:#0b2f20}
+#shop-film .cm-counter{transform-origin:54% 19%}
+#shop-film.cm-soda .cm-intro:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#001e18c9,transparent 51%,#081a0e40);pointer-events:none}
+#shop-film.cm-soda .cm-title{z-index:1;left:23%;top:47%;transform:translate(-50%,-50%);text-shadow:0 2px 13px #11261bc9}
+#shop-film.cm-soda .cm-title b{font:400 clamp(28px,4.8vw,96px)/1.48 "Zen Antique","Yu Mincho",serif;letter-spacing:.08em}
+#shop-film .cm-seal{display:block;margin:0 auto 3vh;width:clamp(72px,9vw,155px);height:auto;aspect-ratio:1}
+#shop-film.cm-soda .cm-title small{font:400 clamp(11px,1vw,17px) Limelight,serif;letter-spacing:.28em;color:#ffdfa0}
+#shop-film .cm-glass{transform-origin:50% 55%}
+@media(max-aspect-ratio:9/10){
+ #shop-film.cm-soda .cm-title{left:50%;top:73%}
+ #shop-film.cm-soda .cm-title b{font-size:10vw}
+ #shop-film.cm-soda .cm-intro:after{background:linear-gradient(0deg,#011c15e6,transparent 61%)}
+ #shop-film .cm-seal{display:none}
+}
+/* Ume */
+#shop-film.cm-chips{--ground:#ab093a}
+#shop-film .cm-sun,#shop-film.cm-chips .cm-intro{
+ background:radial-gradient(ellipse at center,#ff85813b,transparent 64%),repeating-conic-gradient(from 8deg,#ff908820 0 8deg,transparent 8deg 16deg),radial-gradient(#d7184d,#840525)
+}
+#shop-film .cm-pack{position:absolute;top:0;left:0;max-width:none;filter:drop-shadow(0 22px 20px #29011259)}
+#shop-film.cm-chips .cm-title{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-7deg)}
+#shop-film.cm-chips .cm-title b{font:400 min(23vw,27vh)/1.3 "Dela Gothic One","Yu Gothic",sans-serif;letter-spacing:-.065em;text-shadow:0 .044em #84102d,0 .057em #ffb333;animation:none}
+#shop-film.cm-chips .cm-title i{display:inline-block;font-style:normal;animation:cmPop .58s cubic-bezier(.22,.8,.25,1.45) both}
+#shop-film.cm-chips .cm-title i:nth-child(2){animation-delay:.09s}
+#shop-film.cm-chips .cm-title i:nth-child(3){animation-delay:.18s}
+.film-active .hero__bag.is-active .hero__tilt img{opacity:var(--pack-in,0)}
+.film-active .hero__bag.is-active .hero__tilt{animation:none}
+#shop-film.cm-chips .cm-title b.cm-fallback{font-weight:900;-webkit-text-stroke:.036em;paint-order:stroke fill}
+#shop-film.cm-chips .cm-title small{font:bold clamp(12px,2.3vh,24px) "Zen Kaku Gothic New",sans-serif;letter-spacing:.24em;margin-top:2.7vh}
+@keyframes cmPop{from{transform:scale(.1) rotate(-23deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#shop-film{display:none}}

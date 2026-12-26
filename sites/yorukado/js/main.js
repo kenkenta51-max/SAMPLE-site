@@ -184,17 +184,28 @@
 
   /* ---------------- 扉（スクロールで店内へ） ---------------- */
   var door = $('#top'), stage = $('#doorStage');
-  var arch = {};
+  var signBoard = $('#hangSign');
+  var tallPhoto = matchMedia($('.front-photo source').media);
   function measureArch() {
-    var W = innerWidth, H = stage.clientHeight || innerHeight, aw, ax, ah, ay;
-    if (W < 760) { aw = W * .56; ax = W * .1; ah = Math.min(H * .6, aw * 1.9); ay = H * .2; }
-    else { aw = Math.min(400, W * .27); ah = Math.min(H * .64, aw * 1.75); ax = (W - aw) / 2 + W * .03; ay = (H - ah) * .66; }
-    arch = { t: ay, l: ax, r: W - ax - aw, b: H - ay - ah, rad: aw / 2, W: W, H: H };
-    // 外観のパーツは、扉が閉じているときの位置を基準に並べる
-    var st = stage.style;
-    st.setProperty('--al', ax.toFixed(1) + 'px'); st.setProperty('--at', ay.toFixed(1) + 'px');
-    st.setProperty('--aw', aw.toFixed(1) + 'px'); st.setProperty('--ah', ah.toFixed(1) + 'px');
-    st.setProperty('--ww', Math.max(0, Math.min(380, ax - 200)).toFixed(1) + 'px');
+    var W = stage.clientWidth, H = stage.clientHeight;
+    // 元画像上のガラスの内枠と、扉にかかる札の中心。object-fit:cover の切り抜き分を引く。
+    var photo = tallPhoto.matches
+      ? { w:941, h:1672, left:350, top:700, right:521, bottom:1017, x:487.5, y:971.5, sign:51 }
+      : { w:1672, h:941, left:729, top:280, right:935, bottom:618, x:898, y:575, sign:56 };
+    var width = Math.min(W, H * 2);
+    var scale = Math.max(width / photo.w, H / photo.h);
+    var x = (W - photo.w * scale) / 2, y = (H - photo.h * scale) / 2;
+    var frame = $('#doorFrame').style;
+    frame.setProperty('--t', (y + photo.top * scale) + 'px');
+    frame.setProperty('--l', (x + photo.left * scale) + 'px');
+    frame.setProperty('--r', (W - x - photo.right * scale) + 'px');
+    frame.setProperty('--b', (H - y - photo.bottom * scale) + 'px');
+    stage.style.setProperty('--focus-x', (x + (photo.left + photo.right) * scale / 2) + 'px');
+    stage.style.setProperty('--focus-y', (y + (photo.top + photo.bottom) * scale / 2) + 'px');
+    stage.style.setProperty('--photo-width', width + 'px');
+    stage.style.setProperty('--sign-x', (x + photo.x * scale) + 'px');
+    stage.style.setProperty('--sign-y', (y + photo.y * scale) + 'px');
+    stage.style.setProperty('--sign-w', Math.max(52, photo.sign * scale) + 'px');
   }
   var doorBelled = false, lastP = -1;
   function updateDoor() {
@@ -204,13 +215,8 @@
     e = e * e * (3 - 2 * e);
     if (Math.abs(e - lastP) < .0005 && lastP >= 0) return;
     lastP = e;
-    var s = stage.style;
-    s.setProperty('--p', e.toFixed(4));
-    s.setProperty('--t', (arch.t * (1 - e)).toFixed(1) + 'px');
-    s.setProperty('--l', (arch.l * (1 - e)).toFixed(1) + 'px');
-    s.setProperty('--r', (arch.r * (1 - e)).toFixed(1) + 'px');
-    s.setProperty('--b', (arch.b * (1 - e)).toFixed(1) + 'px');
-    s.setProperty('--rad', (arch.rad * (1 - e)).toFixed(1) + 'px');
+    signBoard.inert = e > .235;
+    stage.style.setProperty('--p', e.toFixed(4));
     if (e > .3 && !doorBelled) { doorBelled = true; Sound.bell(1); }
     if (e < .05) doorBelled = false;
   }
@@ -221,8 +227,6 @@
   function frame() {
     lx = lerp(lx, mx, .14); ly = lerp(ly, my, .14);
     if (pointerOK) lampEl.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0)';
-    stage.style.setProperty('--mxr', ((lx / innerWidth) - .5).toFixed(3));
-    stage.style.setProperty('--lx', (20 + (lx / innerWidth) * 16).toFixed(1) + '%');
     requestAnimationFrame(frame);
   }
   if (!RM) requestAnimationFrame(frame);

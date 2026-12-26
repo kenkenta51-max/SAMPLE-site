@@ -28,6 +28,8 @@ def main():
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir()
+    # Shared by the three food and drink openings, at the same relative URL as in development.
+    shutil.copytree(ROOT / 'sites' / '_cinema', OUTPUT / 'sites' / '_cinema')
     sites = json.loads((ROOT / 'sites.json').read_text())
     for site in sites:
         source = ROOT / 'sites' / site['slug'] / site.get('public_directory', '.')

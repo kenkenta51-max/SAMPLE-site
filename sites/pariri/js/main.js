@@ -165,7 +165,10 @@
     if (count >= 100) return setTimeout(finishLoad, 250);
     setTimeout(tick, 28);
   };
-  if (reduced) finishLoad(); else tick();
+  if (reduced || root.classList.contains('film-active')) {
+    loader.remove();
+    document.body.classList.remove('is-loading');
+  } else tick();
   addEventListener('load', () => { loaded = true; });
   setTimeout(() => { loaded = true; }, 4000);
 
@@ -358,7 +361,11 @@
   };
   let auto = !reduced;
   let timer;
-  const schedule = () => { clearInterval(timer); if (auto) timer = setInterval(() => go(active + 1), 4200); };
+  const schedule = () => {
+    clearInterval(timer);
+    if (auto && !root.classList.contains('film-active')) timer = setInterval(() => go(active + 1), 4200);
+  };
+  document.addEventListener('filmend', schedule, { once:true });
   function go(i, byUser) {
     active = ((i % N) + N) % N;
     paint();

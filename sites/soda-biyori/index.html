@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Zen+Antique&family=Zen+Old+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../_cinema/film.css">
 <script>
   /* 2回目以降の訪問と、動きを減らす設定では扉を出さない */
   (function () {
@@ -406,6 +407,17 @@
   <form method="dialog"><button class="btn">閉じる</button></form>
 </dialog>
 
+<div id="shop-film" class="cm-soda" hidden>
+  <div class="cm-ground"></div>
+  <video muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  <div class="cm-intro" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio:9/10)" srcset="assets/pour/sp/f123.webp"><img class="cm-counter" src="assets/pour/pc/f123.webp" alt=""></picture>
+    <div class="cm-title"><svg class="cm-seal" viewBox="0 0 200 200"><use href="#emblem"/></svg><b>ソーダ日和</b><small>CREAM SODA</small></div>
+  </div>
+  <picture><source media="(max-aspect-ratio:9/10)" srcset="assets/pour/sp/f001.webp"><img class="cm-glass" src="assets/pour/pc/f001.webp" alt=""></picture>
+  <button class="cm-skip" type="button" aria-label="オープニングをスキップ">スキップ<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 8h14m-6-6 6 6-6 6m9-13v14"/></svg></button>
+</div>
+<script src="../_cinema/film.js" data-scene="soda" data-src="assets/soda.mp4"></script>
 <script src="js/store.js"></script>
 <script src="js/main.js"></script>
 <script src="js/booking.js"></script>
