@@ -1,0 +1,63 @@
+/* The reveal sits inside the existing hero, never over the rest of the shop. */
+#akari-film {
+  position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:8;
+  color:#fff7e9;touch-action:pan-y;background:transparent;
+}
+#akari-film .studio, #akari-film .alpine, #akari-film video, #akari-film .veil {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+#akari-film .studio {
+  background:radial-gradient(ellipse at 54% 39%,#222431 0,#0a1426 23%,#040913 56%,#020409 83%);
+}
+#akari-film .studio::after {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 48% 6% at 50% var(--floor,80%),#cf9e594d,transparent);
+}
+#akari-film video {object-fit:cover;opacity:0}
+#akari-film .alpine {
+  background:linear-gradient(0deg,#01050ad9,transparent 65%),linear-gradient(90deg,#0209180f,#0309124a 54%,#03071366),url(mountain.webp) 24% center / cover;
+}
+#akari-film .veil {background:radial-gradient(ellipse at center,#03091700 30%,#02040b99)}
+#akari-film .seal {position:absolute;text-align:center;left:64%;top:48%;transform:translate(-50%,-50%);white-space:nowrap}
+#akari-film .seal svg {width:clamp(57px,6.4vw,105px);height:auto;color:#f4cf91;stroke-width:1.15}
+#akari-film .seal strong {
+  display:block;font-size:clamp(39px,5.1vw,91px);font-weight:500;line-height:1.5;
+  letter-spacing:.25em;text-indent:.25em;margin:1.5vh 0 .65vh;text-shadow:0 3px 22px #050912;
+}
+#akari-film .seal small {text-indent:.42em;font:normal clamp(10px,.85vw,16px) Georgia;letter-spacing:.42em;color:#f6d59d}
+#akari-film .seal small::before,#akari-film .seal small::after {
+  content:"";display:inline-block;width:2.1em;margin:0 1.1em;vertical-align:middle;border-top:1px solid #c5a3689e;
+}
+#akari-film .fall {position:absolute;inset:0;pointer-events:none}
+#akari-film .fall i {position:absolute;display:block;background:#fffaf2;border-radius:50%}
+#akari-film .ensemble {position:absolute;inset:0;pointer-events:none}
+#akari-film .ensemble img {position:absolute;top:0;left:0;will-change:transform;transform-origin:left top;max-width:none}
+#akari-film .ensemble .reflection {
+  mask-image:linear-gradient(to top,#000,transparent 26%);
+}
+#akari-film .skip {
+  position:absolute;right:4.3%;bottom:max(4.5%,env(safe-area-inset-bottom));padding:0 7px;
+  display:flex;align-items:center;gap:16px;min-height:48px;letter-spacing:.18em;
+  font-size:13px;color:#fff9eb;text-shadow:0 1px 3px #03050b,0 0 6px #02050b;z-index:1;
+}
+#akari-film .skip:before,#akari-film .skip:after {pointer-events:none}
+#akari-film .skip {background:radial-gradient(ellipse 66% 55% at 50% 50%,#0208179e 38%,transparent 95%)}
+#akari-film .skip svg {width:21px;height:18px;stroke:#f9d49e;stroke-width:1.25}
+#akari-film .skip::before,#akari-film .skip::after {
+  position:absolute;content:"";bottom:4px;left:5%;width:90%;height:1px;background:#fbdeb85c;
+}
+#akari-film .skip::after {transform:scaleX(var(--progress,0));transform-origin:left;background:#ffdc9e}
+#akari-film .skip:hover {color:#ffd596}
+#top.in-cinema #rail, #top.in-cinema #choice,#top.in-cinema .pager,#top.in-cinema .heading, #top.in-cinema header {opacity:0}
+#top.has-opening #rail .display img {animation:none}
+#top.has-opening .heading :is(h1 span,p,.winter-link){animation:none}
+@media (max-aspect-ratio:1/1) {
+  #akari-film .alpine {background-position:8% 50%}
+  #akari-film .seal {left:50%;top:61%}
+  #akari-film .seal strong {font-size:clamp(44px,12vw,75px)}
+  #akari-film .skip {font-size:12px}
+}
+@media (min-aspect-ratio:16/9) {
+  #akari-film video {object-fit:contain;mask-image:linear-gradient(90deg,transparent calc(50% - 88.9svh),black calc(50% - 77svh),black calc(50% + 77svh),transparent calc(50% + 88.9svh))}
+}
+@media(prefers-reduced-motion:reduce){#akari-film{display:none}}

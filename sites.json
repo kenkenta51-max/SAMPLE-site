@@ -290,5 +290,13 @@
     "source_commit": null,
     "original_url": null,
     "public_directory": "."
+  },
+  {
+    "slug": "koshinoakari",
+    "title": "越ノ灯 — 富山の日本酒専門店（架空のお店のデモ）",
+    "source_repository": "kenkenta51-max/SAMPLE-site",
+    "source_commit": null,
+    "original_url": null,
+    "public_directory": "."
   }
 ]

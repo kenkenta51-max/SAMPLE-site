@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>越ノ灯 ｜ 富山の日本酒専門店</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="winter.css">
+<link rel="stylesheet" href="opening.css">
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.6 12C-2 5.5 7 0 12 6.4 17 0 26 5.5 20.4 12Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M3 3l18 18M21 3 3 21"/></symbol>
+</defs></svg>
+<div id="home"><main id="top">
+<header>
+<div class="brand"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25"/><path d="M3 32 17 19l5 4 9-11 19 20M10 34l9-8 3 2 9-11 14 16M16 35l15-13 8 11M4 37q11-6 23 0t23-1M8 42q9-6 19-2t19 2M14 46q5-5 13-2t13 2"/></svg><div>越ノ灯<small>KOSHI NO AKARI</small></div></div>
+<nav><a href="#gifts">冬の贈り物</a><a href="#list">地酒一覧</a><a href="#map">酒蔵へ</a><button id="about">越ノ灯について</button><button id="likes" aria-label="お気に入り"><svg><use href="#heart"/></svg><span>お気に入り</span><b>0</b></button><a class="bag" href="#cart" aria-label="カート"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3zM8 9V6a4 4 0 0 1 8 0v3"/></svg><b class="qty">0</b></a></nav>
+</header>
+<div class="flurries" aria-hidden="true"></div>
+<div class="heading">
+ <small>お歳暮・お年賀　／　冬の贈り物</small>
+ <h1><span>富山の地酒に、</span><span>感謝を添えて。</span></h1>
+ <p>富山の四つの酒蔵から選んだ五本。<br>あの人の食卓に、冬の一杯を。</p>
+ <a class="winter-link" href="#gifts">二本セットを選ぶ <span>→</span></a>
+</div>
+<section aria-label="銘柄を選ぶ" id="rail"></section>
+<button id="choice" aria-live="polite"></button>
+<div class="pager">
+ <button aria-label="前の銘柄"><svg class="left"><use href="#arrow"/></svg></button>
+ <div id="selector" aria-label="五つの銘柄"></div>
+ <button aria-label="次の銘柄"><svg><use href="#arrow"/></svg></button>
+</div>
+</main>
+<section id="gifts" class="paper">
+ <div class="intro">
+  <img src="gift.webp" alt="紺色の化粧箱に紅白と金の水引をかけた冬の包装イメージ">
+  <div><small>WINTER GIFTS</small><h2>今年のありがとうを、<br>富山の二本に。</h2>
+  <p>「いつもどんなお酒を飲んでいたかな」。<br>迷ったら、あの人の好きな料理を思い浮かべてみてください。</p>
+  <p>各720ml × 2本。化粧箱・包装込み。<br>御歳暮・御年賀ののしと名入れは無料です。</p>
+  <a class="line" href="#guide">送料とお届け日を確認する　↓</a></div>
+ </div>
+ <div id="pairs"></div>
+</section>
+<section id="list" class="block">
+ <small>THE COLLECTION</small><h2>味で選ぶ、富山の五本</h2>
+ <p>各720ml・税込表示。商品画像は生成イメージです。価格は架空店の設定です。</p>
+ <div id="singles"></div>
+</section>
+<section id="map" aria-label="酒蔵をめぐる">
+ <div id="cellar">
+  <div id="model"><canvas aria-label="越ノ灯の架空の酒蔵。全景は左右にドラッグして回転できます"></canvas><div id="pins"></div></div>
+  <div class="mapHeader"><small>BREWERY TOUR</small><h2>酒蔵をめぐる</h2></div>
+  <div class="tour">
+   <div class="mapTools"><button id="roof">屋根を開く</button><button id="reset">全景に戻る</button></div>
+   <div id="stops" aria-label="見学する工程"></div>
+   <div aria-live="polite"><h3 id="station"></h3><p id="explain"></p></div>
+   <a href="#guide" id="tourExit">見学を抜ける　↓</a>
+  </div>
+  <div class="trail"></div>
+ </div>
+</section>
+<section class="paper block" id="guide">
+ <small>SHOPPING GUIDE</small><h2>贈り物と配送のご案内</h2>
+ <details open><summary>年末年始のお届け日は選べますか？</summary><p>デモではご注文の4日後から30日後まで指定できます。12月31日〜1月3日は配送休止です。年内最終の12月30日着には、12月26日までにご注文ください。</p></details>
+ <details><summary>送料と包装代はいくらですか？</summary><p>送料はお届け先1か所につき全国一律880円です。二本セットは箱・包装込み。単品は1本につき330円で箱を追加できます。すべて税込です。</p></details>
+ <details><summary>のしや送り主の名前を指定できますか？</summary><p>カートで御歳暮・御年賀・御礼を選び、名入れ欄に送り主のお名前を入力してください。のしは注文内の各箱に同じ内容でお付けします。お届け先には金額がわかる書類を入れません。</p></details>
+ <details><summary>自宅用と贈答用を別々に送れますか？</summary><p>1回のご注文につきお届け先は1か所です。送り先ごとに分けてご注文ください。</p></details>
+ <details><summary>実際に注文できますか？</summary><p>越ノ灯は架空のお店のデモです。実際の販売、決済、発送はありません。入力は架空の情報でお試しください。</p></details>
+ <a href="#top" class="line">酒棚に戻る　↑</a>
+</section>
+</div>
+<div id="order" hidden></div>
+<footer>富山の地酒　越ノ灯　｜　架空のお店のデモです。<br>お酒は20歳になってから。商品・酒蔵・包装は生成イメージです。</footer>
+<a class="floatBag" href="#cart">カート <b class="qty">0</b></a>
+<dialog id="detail" aria-labelledby="name">
+<div class="snow"></div>
+<button class="close" aria-label="棚に戻る"><svg><use href="#x"/></svg></button>
+<div class="spread">
+<div class="display"><img id="hero" width="196" height="674" alt=""></div>
+<article aria-live="polite">
+<div class="english" id="category"></div><h2 id="name"></h2>
+<p id="note"></p><dl></dl>
+<div id="price"></div>
+<div class="actions"><button class="buy" id="add">カートに入れる</button><button id="save"><svg><use href="#heart"/></svg><span></span></button></div><p class="fine">商品画像は生成イメージです。　<a id="source" target="_blank" rel="noopener">銘柄情報 ↗</a></p>
+</article>
+</div>
+<div class="pager"><button aria-label="前の銘柄"><svg class="left"><use href="#arrow"/></svg></button><output></output><button aria-label="次の銘柄"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+<dialog id="panel" aria-labelledby="title">
+<button class="close" aria-label="閉じる"><svg><use href="#x"/></svg></button>
+<h2 id="title"></h2><div id="content"></div>
+</dialog>
+<script defer src="three.min.js"></script><script defer src="brewery.js"></script><script src="products.js"></script><script src="app.js"></script><script src="shop.js"></script>
+<script src="opening.js"></script>
+</body></html>
+
+
+
+
+
