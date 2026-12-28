@@ -28,7 +28,7 @@ def main():
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     OUTPUT.mkdir()
-    # Shared by the three food and drink openings, at the same relative URL as in development.
+    # Shared player and media for the opening films.
     shutil.copytree(ROOT / 'sites' / '_cinema', OUTPUT / 'sites' / '_cinema')
     sites = json.loads((ROOT / 'sites.json').read_text())
     for site in sites:
@@ -52,6 +52,9 @@ def main():
                 dest = target / relative
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(file, dest)
+        if site['slug'] == 'togi-running':
+            entry = target / 'index.html'
+            entry.write_text(entry.read_text(encoding='utf-8').replace('../../_cinema/', '../_cinema/'), encoding='utf-8')
         if site['slug'] == 'mirai-code-lab' and any((target / 'designs').glob('*.png')):
             archive = target / 'downloads' / 'MIRAI_CODE_LAB_sections_04-09.zip'
             archive.parent.mkdir(parents=True, exist_ok=True)

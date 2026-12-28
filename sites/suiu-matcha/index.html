@@ -11,8 +11,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;500;600;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/brush.webp">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../_cinema/reel.css">
 </head>
 <body>
+  <div id="opening-reel" data-reel="tea" hidden>
+    <div class="reel-back"></div>
+    <video muted playsinline preload="none" aria-hidden="true"></video>
+    <div class="reel-title" aria-hidden="true">
+      <svg viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="34" cy="34" r="32"/><path d="M34 11Q4 51 34 54Q64 51 34 11ZM34 53Q28 38 36 26M33 48Q34 40 46 37M33 43 23 35"/></svg>
+      <b>翠雨</b><small>抹茶菓子司</small>
+    </div>
+    <button type="button" aria-label="オープニングをスキップ">SKIP <svg width="13" height="12" viewBox="0 0 13 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 1 5 5-5 5m9-10v10"/></svg></button>
+    <div class="reel-line"></div>
+  </div>
+  <script src="../_cinema/reel.js"></script>
 <a class="skip" href="#concept">本文へ移動</a>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><i></i><b></b></div>

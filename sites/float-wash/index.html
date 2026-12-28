@@ -19,8 +19,20 @@
   (function(){var h=document.documentElement;h.classList.add('js');
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('rm');})();
 </script>
+<link rel="stylesheet" href="../_cinema/reel.css">
 </head>
 <body>
+  <div id="opening-reel" data-reel="orbit" hidden>
+    <div class="reel-back"></div>
+    <video muted playsinline preload="none" aria-hidden="true"></video>
+    <div class="reel-title" aria-hidden="true">
+      <svg viewBox="0 0 120 86" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="60" cy="43" r="30"/><circle cx="60" cy="43" r="23" opacity=".45"/><g transform="rotate(-23 60 43)"><ellipse cx="60" cy="43" rx="58" ry="12"/><circle fill="#ffb44c" stroke="none" cx="108" cy="36" r="5"/></g></svg>
+      <b>FLOAT WASH</b><small>24H COIN LAUNDRY</small>
+    </div>
+    <button type="button" aria-label="オープニングをスキップ">SKIP <svg width="13" height="12" viewBox="0 0 13 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 1 5 5-5 5m9-10v10"/></svg></button>
+    <div class="reel-line"></div>
+  </div>
+  <script src="../_cinema/reel.js"></script>
 <a class="skip-link" href="#about">本文へ移動</a>
 
 <header class="site-header" id="siteHeader">

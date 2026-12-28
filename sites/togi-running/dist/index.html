@@ -17,8 +17,20 @@
     <link rel="preload" as="image" href="./img/crimson-side.webp" />
     <script type="module" crossorigin src="./assets/index-BOGVeEp9.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-D_PqIplC.css">
-  </head>
+  <link rel="stylesheet" href="../../_cinema/reel.css">
+</head>
   <body>
+  <div id="opening-reel" data-reel="edge" hidden>
+    <div class="reel-back"></div>
+    <video muted playsinline preload="none" aria-hidden="true"></video>
+    <div class="reel-title" aria-hidden="true">
+      <svg viewBox="0 0 100 44"><path fill="#ef2536" d="M0 44 34 0H67L33 44Z"/><path fill="currentColor" d="M47 44 68 16H99L78 44Z"/></svg>
+      <b>TOGI</b><small>EDGE TR-1</small>
+    </div>
+    <button type="button" aria-label="オープニングをスキップ">SKIP <svg width="13" height="12" viewBox="0 0 13 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 1 5 5-5 5m9-10v10"/></svg></button>
+    <div class="reel-line"></div>
+  </div>
+  <script src="../../_cinema/reel.js"></script>
     <div id="root"></div>
   </body>
 </html>

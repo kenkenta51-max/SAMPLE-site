@@ -152,6 +152,19 @@
   document.addEventListener('visibilitychange', setRun);
   new IntersectionObserver(es => { visible = es[0].isIntersecting; setRun(); }).observe(fv);
 
+  // CMの終盤の粉を受け継ぎ、実際の見出しの粒子を中央から組み直す。
+  document.addEventListener('reel:pour', () => {
+    if (reduce || !parts.length || pTarget > .02) return;
+    t0 = performance.now();
+    for (const q of parts) {
+      q.delay = Math.random() * 360;
+      q.x = W * .5 + (q.ax - W * .5) * 1.45 + (Math.random() - .5) * W * .52;
+      q.y = H * .55 + (Math.random() - .5) * H * .65;
+      q.vx = (Math.random() - .5) * 4;
+      q.vy = -Math.random() * 6;
+    }
+  }, { once: true });
+
   function start() {
     rw = innerWidth; build(); t0 = performance.now();
     document.body.classList.add('is-ready');
