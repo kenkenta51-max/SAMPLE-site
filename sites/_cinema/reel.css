@@ -48,7 +48,21 @@
 @media (prefers-reduced-motion:reduce){#opening-reel{display:none}}
 
 /* These spots open on the first frame, with no title card. */
-#opening-reel[data-reel=moon] video{mask-image:none}
+#opening-reel[data-reel=fruit]{--accent:#ffdc48;--base:#094731;--halo:#229c5d}
+#opening-reel[data-reel=silk]{--accent:#e0b575;--base:#0d0809;--halo:#150b0b}
+#opening-reel[data-reel=ramen]{--accent:#e3a766;--base:#070403;--halo:#100804}
+#opening-reel[data-reel=fruit] video:not(.reel-inset),
+#opening-reel[data-reel=moon] video,
+#opening-reel[data-reel=ramen] video{mask-image:none}
+#opening-reel[data-reel=silk] video{
+  --soft-edge:0%;
+  mask-image:linear-gradient(transparent,#000 var(--soft-edge) calc(100% - var(--soft-edge)),transparent)
+}
+#opening-reel.reel-travelling ~ main #fvCup{opacity:0!important}
+#opening-reel .reel-bowl{object-fit:cover;object-position:50% 60%}
+#opening-reel[data-reel=ramen] ~ main .noren-clip{translate:0 var(--curtain-rise,0%)}
+#opening-reel .reel-kimono{overflow:hidden;transform:none}
+#opening-reel .reel-kimono img{position:absolute;display:block;max-width:none;height:auto;margin:0}
 #opening-reel[data-reel=moon]{--accent:#f2729f;--base:#0c0504;--halo:#1c0d0a}
 #opening-reel.reel-travelling ~ main .fv-moon{opacity:0!important}
 #opening-reel .reel-moon svg{display:block;width:100%;height:auto;overflow:visible}

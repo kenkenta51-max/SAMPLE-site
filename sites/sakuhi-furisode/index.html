@@ -116,8 +116,16 @@ h1,h2,h3{line-break:strict;text-wrap:balance}
 @media(min-width:1600px) and (min-height:1001px) and (max-height:1250px){:root{--zf:min(var(--z),1.3)}}
 @media(min-width:1600px) and (min-height:1251px) and (max-height:1500px){:root{--zf:min(var(--z),1.5)}}
 </style>
+<link rel="stylesheet" href="../_cinema/reel.css">
 </head>
 <body>
+<div id="opening-reel" data-reel="silk" hidden>
+  <div class="reel-back"></div>
+  <video muted playsinline preload="none" aria-hidden="true"></video>
+  <button type="button" aria-label="オープニングをスキップ">SKIP <svg width="13" height="12" viewBox="0 0 13 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 1 5 5-5 5m9-10v10"/></svg></button>
+  <div class="reel-line"></div>
+</div>
+<script src="../_cinema/reel.js"></script>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><symbol id="bloom" viewBox="0 0 100 100"><path d="M50 48C12 14 38-12 50 18C62-12 88 14 52 48C95 24 112 57 79 60C110 78 81 105 53 53C72 98 35 116 41 78C18 109-5 77 47 52C1 70-12 31 23 39C-3 13 31-7 50 48Z"/><circle cx="50" cy="50" r="6" fill="var(--paper)"/></symbol></defs></svg>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="header"><a class="brand" href="#/" aria-label="振袖 咲日 トップ"><svg class="flower" aria-hidden="true"><use href="#bloom"/></svg><span><span class="brand-jp"><b>振袖</b>咲日</span><small>SAKUHI · FURISODE ATELIER</small></span></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="#/collection">振袖を選ぶ</a><a href="#/plans">プラン・料金</a><a href="#/studio">写真を残す</a><a href="#/story">咲日について</a><a href="#/visit">店舗案内</a><a class="favorite-nav" href="#/collection?filter=favorites" aria-label="お気に入り">♡</a><a class="btn" href="#/booking">試着・ご相談 <span>↗</span></a></nav><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span class="menu-label">MENU</span><span class="menu-lines"><i></i><i></i></span></button><div class="header-progress"></div></header>
@@ -246,5 +254,13 @@ const n=h.querySelector('.dye-name');if(n)n.textContent=names[id];}
 function tick(){if(user||calm())return;const h=document.querySelector('.hero');if(!h){idx=-1;return}if(h.getBoundingClientRect().bottom<80||document.hidden)return;idx=(idx+1)%order.length;setDye(order[idx]);}
 document.addEventListener('click',e=>{const b=e.target.closest('.dye-picker button');if(!b)return;user=true;setDye(b.dataset.dye);});
 addEventListener('hashchange',()=>{user=false;idx=-1;});
-setTimeout(()=>{tick();timer=setInterval(tick,3400)},1600);})();
+// Hold the vermilion colourway through the reveal, then restart the colour cycle.
+const opening=document.getElementById('opening-reel');
+if(opening){
+  tick();
+  opening.addEventListener('reel:finish',()=>{timer=setInterval(tick,3400)},{once:true});
+}else{
+  setTimeout(()=>{tick();timer=setInterval(tick,3400)},1600);
+}
+})();
 </script></body></html>

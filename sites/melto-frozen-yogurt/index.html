@@ -16,8 +16,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Mochiy+Pop+One&family=Kiwi+Maru:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/cup-mix.webp">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../_cinema/reel.css">
 </head>
 <body>
+<div id="opening-reel" data-reel="fruit" hidden>
+  <div class="reel-back"></div>
+  <video muted playsinline preload="none" aria-hidden="true"></video>
+  <button type="button" aria-label="オープニングをスキップ">SKIP <svg width="13" height="12" viewBox="0 0 13 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 1 5 5-5 5m9-10v10"/></svg></button>
+  <div class="reel-line"></div>
+</div>
+<script src="../_cinema/reel.js"></script>
 <a class="skip" href="#fruits">本文へ移動</a>
 
 <header class="header" id="header">

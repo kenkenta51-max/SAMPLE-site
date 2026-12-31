@@ -4,8 +4,16 @@
   const root = document.getElementById('opening-reel');
   const type = root.dataset.reel;
   const edge = type === 'edge', orbit = type === 'orbit';
-  const moon = type === 'moon';
+  const fruit = type === 'fruit', silk = type === 'silk', ramen = type === 'ramen', moon = type === 'moon';
   const video = root.querySelector('video');
+  if (silk) {
+    try {
+      if (localStorage.getItem('sakuhi-motion') === 'off') {
+        root.remove();
+        return;
+      }
+    } catch { /* Storage is optional. */ }
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches || navigator.connection?.saveData || location.hash || scrollY > 4 ||
       performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
@@ -21,6 +29,9 @@
     edge:  [1.24,122,1.36,.37,.38,.85],
     orbit: [1.48,120,1.67,.36,.26,1.14],
     tea:   [1.63,122,1.44,1.02,0,.95],
+    fruit: [0,140,1.5,.41,.35,.92],
+    silk:  [0,150,2,.28,.16,1.36],
+    ramen: [0,150,1.625,.28,.18,.98],
     moon:  [0,150,1.7,.62,0,.95]
   }[type];
   const length = frames / 24;
@@ -38,6 +49,8 @@
     clearTimeout(deadline);
     cancelAnimationFrame(frame);
     video.pause();
+    root.dispatchEvent(new Event('reel:finish'));
+    if (ramen) document.documentElement.style.removeProperty('--curtain-rise');
     root.remove();
   }
 
@@ -90,6 +103,84 @@
     land.firstChild.style.transform = 'rotate('+angle+'rad)';
     land.style.opacity = ease(end/.15)*(1-ease((end-1.43)/.22));
   }
+  function cupShot(w,h,vw,end) {
+    const cup = document.querySelector('#fvCup');
+    const photo = cup?.querySelector('img');
+    if (!photo?.naturalWidth) return;
+    if (!land) {
+      land = new Image();
+      land.src = photo.currentSrc || photo.src;
+      land.alt = '';
+      land.className = 'reel-land';
+      root.insertBefore(land,skip);
+    }
+    const box = cup.getBoundingClientRect();
+    const move = ease((end-.05)/1.22);
+    root.classList.toggle('reel-travelling', move < 1);
+    align(box,w,h,move);
+    land.style.width = mix(vw*612/1280,box.width,move)+'px';
+    // Match the cup's ongoing bob, including the rotation on mobile.
+    const transform = getComputedStyle(photo).transform;
+    const pose = new DOMMatrix(transform === 'none' ? undefined : transform);
+    const angle = Math.atan2(pose.b,pose.a)*move;
+    land.style.transform = 'translate(-50%,-50%) translateY('+pose.f*move+'px) rotate('+angle+'rad)';
+    land.style.opacity = ease(end/.1)*(1-ease((end-1.28)/.2));
+  }
+  function kimonoShot(w,h,vw,end) {
+    const photo = document.querySelector('.hero-dye [data-dye="shu"]');
+    if (!photo?.naturalWidth) return;
+    if (!land) {
+      land = document.createElement('div');
+      land.className = 'reel-land reel-kimono';
+      const image = new Image();
+      image.src = photo.currentSrc || photo.src;
+      image.alt = '';
+      land.append(image);
+      root.insertBefore(land,skip);
+    }
+    // The last crop is 620px wide, centred on (1196,654) of the 1536x1024 portrait.
+    // Interpolate the image and the clipping rectangle separately for the mobile layout.
+    const box = photo.getBoundingClientRect();
+    const [px,py] = getComputedStyle(photo).objectPosition.split(' ').map(s => parseFloat(s)/100);
+    const move = ease((end-.04)/1.65);
+    const scale = Math.max(box.width/photo.naturalWidth,box.height/photo.naturalHeight);
+    const start = vw/620;
+    const width = mix(w,box.width,move), height = mix(h,box.height,move);
+    const zoom = Math.exp(mix(Math.log(start),Math.log(scale),move));
+    const image = land.firstChild;
+    land.style.left = box.left*move+'px';
+    land.style.top = box.top*move+'px';
+    land.style.width = width+'px';
+    land.style.height = height+'px';
+    // Keep the image covering its frame throughout the logarithmic zoom.
+    const place = (size,full,centre,pos) => {
+      const wanted = mix(size/2-centre*zoom,(size-full*zoom)*pos,move);
+      return Math.min(0,Math.max(size-full*zoom,wanted));
+    };
+    image.style.width = photo.naturalWidth*zoom+'px';
+    image.style.left = place(width,photo.naturalWidth,1196,px)+'px';
+    image.style.top = place(height,photo.naturalHeight,654,py)+'px';
+    land.style.opacity = ease(end/.1)*(1-ease((end-1.56)/.42));
+  }
+  function bowlShot(w,h,vw,end) {
+    const bowl = document.getElementById('fvBowl');
+    if (!bowl?.naturalWidth) return;
+    if (!land) {
+      land = new Image();
+      land.src = bowl.currentSrc || bowl.src;
+      land.alt = '';
+      land.className = 'reel-land reel-bowl';
+      root.insertBefore(land,skip);
+    }
+    const box = bowl.getBoundingClientRect();
+    const move = ease((end-.05)/1.18);
+    align(box,w,h,move);
+    land.style.width = mix(vw,box.width,move)+'px';
+    land.style.height = mix(vw*9/16,box.height,move)+'px';
+    land.style.opacity = ease(end/.11)*(1-ease((end-1.13)/.38));
+    const lift = 1-ease((end-1.07)/.55);
+    document.documentElement.style.setProperty('--curtain-rise',-56*lift+'%');
+  }
   function moonShot(w,h,vw,end) {
     const luna = document.querySelector('.fv-moon');
     const disc = luna?.querySelector('svg');
@@ -127,7 +218,17 @@
     let fit = 0;
     if (edge) fit = ease((t-1.74)/.64);
     if (type === 'tea') fit = ease((t-2.9)/1.23);
-    const vw = mix(wide, Math.min(wide,w*1.47),fit);
+    if (fruit) {
+      fit = ease((t-4.02)/1.16);
+      video.classList.toggle('reel-inset',wide > w*1.47 && fit > 0);
+    }
+    // Leave room for the golden outline on portrait screens before moving
+    // in towards the dyed fabric. The close-up fills the screen again at 4.4s.
+    if (silk && wide > w*1.86) {
+      fit = ease((t-.38)/1.48)*(1-ease((t-3.36)/1.04));
+      video.style.setProperty('--soft-edge', (fit*13)+'%');
+    }
+    const vw = mix(wide, Math.min(wide,w*(silk ? 1.86 : 1.47)),fit);
     video.style.width = vw+'px';
     video.style.opacity = fade*(1-ease(end/dissolve));
     root.style.setProperty('--played',Math.min(1,(Math.min(elapsed,head)+t+end)/(head+length+tail)));
@@ -140,6 +241,9 @@
     skip.style.opacity = 1-ease((end-.45)/.43);
     if (edge) shoe(w,h,vw,end);
     if (orbit) windowShot(w,h,vw,end);
+    if (fruit) cupShot(w,h,vw,end);
+    if (ramen) bowlShot(w,h,vw,end);
+    if (silk) kimonoShot(w,h,vw,end);
     if (moon) moonShot(w,h,vw,end);
   }
   function tick(now) {
@@ -174,7 +278,7 @@
   video.preload = 'auto';
   if (!title) {
     video.style.opacity = '1';
-    if (moon) video.poster = new URL(type+'.webp',base).href;
+    if (fruit || silk || moon) video.poster = new URL(type+'.webp',base).href;
   }
   video.src = new URL(type+'.mp4',base).href;
   deadline = setTimeout(finish,(head+length+tail+3)*1000);
