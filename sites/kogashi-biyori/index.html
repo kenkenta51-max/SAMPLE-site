@@ -19,9 +19,17 @@
   <link rel="stylesheet" href="./unboxing.css">
   <link rel="stylesheet" href="./guide.css">
   <link rel="stylesheet" href="./order.css">
+  <link rel="stylesheet" href="../_cinema/reel.css">
   <script src="./app.js" defer></script>
 </head>
 <body>
+  <div id="opening-reel" data-reel="bake" hidden>
+    <div class="reel-back"></div>
+    <video muted playsinline preload="none" aria-hidden="true"></video>
+    <button type="button" aria-label="オープニングをスキップ">SKIP <svg width="13" height="12" viewBox="0 0 13 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 1 5 5-5 5m9-10v10"/></svg></button>
+    <div class="reel-line"></div>
+  </div>
+  <script src="../_cinema/reel.js"></script>
   <div class="mobile-page">
     <img class="hero-art" src="./assets/hero-art.webp" width="887" height="1774" fetchpriority="high" alt="こんがり焼けたフィナンシェの断面と、宙に弾けるアーモンドやオレンジピール。6個入りの箱に、オレンジ・ブルー・グリーンの選べるメッセージ帯。">
     <header class="site-header">

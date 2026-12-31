@@ -52,6 +52,7 @@
 #opening-reel[data-reel=silk]{--accent:#e0b575;--base:#0d0809;--halo:#150b0b}
 #opening-reel[data-reel=ramen]{--accent:#e3a766;--base:#070403;--halo:#100804}
 #opening-reel[data-reel=fruit] video:not(.reel-inset),
+#opening-reel[data-reel=bake] video:not(.reel-inset),
 #opening-reel[data-reel=moon] video,
 #opening-reel[data-reel=ramen] video{mask-image:none}
 #opening-reel[data-reel=silk] video{
@@ -66,3 +67,11 @@
 #opening-reel[data-reel=moon]{--accent:#f2729f;--base:#0c0504;--halo:#1c0d0a}
 #opening-reel.reel-travelling ~ main .fv-moon{opacity:0!important}
 #opening-reel .reel-moon svg{display:block;width:100%;height:auto;overflow:visible}
+#opening-reel[data-reel=bake]{--accent:#d84305;--base:#faac16;--halo:#ffec82}
+/* Same yellow falloff as the film, so its edges vanish on portrait screens. */
+#opening-reel[data-reel=bake] .reel-back{background:radial-gradient(circle calc(var(--film,100vw)*.62) at center,var(--halo),var(--base))}
+#opening-reel[data-reel=bake] ~ .mobile-page *{animation-play-state:paused!important}
+#opening-reel.reel-travelling ~ .mobile-page .hero-art{opacity:0!important}
+#opening-reel .reel-bake{--rest:1;mask-composite:intersect;mask-image:
+  linear-gradient(90deg,transparent,#000 calc(var(--rest)*14%) calc(100% - var(--rest)*14%),transparent),
+  linear-gradient(transparent calc(var(--rest)*5%),#000 calc(var(--rest)*15%) calc(100% - var(--rest)*42%),transparent calc(100% - var(--rest)*26%))}

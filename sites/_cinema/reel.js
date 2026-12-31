@@ -4,7 +4,7 @@
   const root = document.getElementById('opening-reel');
   const type = root.dataset.reel;
   const edge = type === 'edge', orbit = type === 'orbit';
-  const fruit = type === 'fruit', silk = type === 'silk', ramen = type === 'ramen', moon = type === 'moon';
+  const fruit = type === 'fruit', silk = type === 'silk', ramen = type === 'ramen', moon = type === 'moon', bake = type === 'bake';
   const video = root.querySelector('video');
   if (silk) {
     try {
@@ -32,7 +32,8 @@
     fruit: [0,140,1.5,.41,.35,.92],
     silk:  [0,150,2,.28,.16,1.36],
     ramen: [0,150,1.625,.28,.18,.98],
-    moon:  [0,150,1.7,.62,0,.95]
+    moon:  [0,150,1.7,.62,0,.95],
+    bake:  [0,128,1.75,.4,.1,1]
   }[type];
   const length = frames / 24;
   const mix = (a,b,p) => a + (b-a)*p;
@@ -202,6 +203,30 @@
     land.style.width = mix(vw*.405,box.width,move)+'px';
     land.style.opacity = ease(end/.3)*(1-ease((end-1.46)/.2));
   }
+  function bakeShot(w,h,vw,end) {
+    const art = document.querySelector('.hero-art');
+    if (!art?.naturalWidth) return;
+    if (!land) {
+      land = new Image();
+      land.src = art.currentSrc || art.src;
+      land.alt = '';
+      land.className = 'reel-land reel-bake';
+      // The film replaces the page's own burst; its headline still plays afterwards.
+      art.style.animation = 'none';
+      document.querySelector('.hero-fx').style.display = 'none';
+      root.insertBefore(land,skip);
+    }
+    // In the last film frame the picture is .98px per pixel at 1280 wide,
+    // with the broken cake (427,724 of 887x1774) in the middle.
+    const box = art.getBoundingClientRect();
+    const move = ease((end-.22)/1.2), rest = 1-move, unit = vw*.98/1280;
+    root.classList.toggle('reel-travelling', move < 1);
+    align(box,w,h,move);
+    land.style.transform = 'translate(-50%,-50%) translate('+16.5*unit*rest+'px,'+163*unit*rest+'px)';
+    land.style.width = mix(887*unit,box.width,move)+'px';
+    land.style.setProperty('--rest',rest);
+    land.style.opacity = ease(end/.36)*(1-ease((end-1.5)/.2));
+  }
   function draw(elapsed,t,end) {
     const w = root.clientWidth, h = root.clientHeight;
     const fade = title ? ease(t/.42) : 1;
@@ -218,6 +243,10 @@
     let fit = 0;
     if (edge) fit = ease((t-1.74)/.64);
     if (type === 'tea') fit = ease((t-2.9)/1.23);
+    if (bake) {
+      fit = ease((t-1.2)/1.1);
+      video.classList.toggle('reel-inset',wide > w*1.47 && fit > 0);
+    }
     if (fruit) {
       fit = ease((t-4.02)/1.16);
       video.classList.toggle('reel-inset',wide > w*1.47 && fit > 0);
@@ -230,6 +259,7 @@
     }
     const vw = mix(wide, Math.min(wide,w*(silk ? 1.86 : 1.47)),fit);
     video.style.width = vw+'px';
+    if (bake) root.style.setProperty('--film',vw+'px');
     video.style.opacity = fade*(1-ease(end/dissolve));
     root.style.setProperty('--played',Math.min(1,(Math.min(elapsed,head)+t+end)/(head+length+tail)));
     if (type === 'tea' && t >= 4.88 && !poured) {
@@ -245,6 +275,7 @@
     if (ramen) bowlShot(w,h,vw,end);
     if (silk) kimonoShot(w,h,vw,end);
     if (moon) moonShot(w,h,vw,end);
+    if (bake) bakeShot(w,h,vw,end);
   }
   function tick(now) {
     first ??= now;
@@ -278,7 +309,7 @@
   video.preload = 'auto';
   if (!title) {
     video.style.opacity = '1';
-    if (fruit || silk || moon) video.poster = new URL(type+'.webp',base).href;
+    if (fruit || silk || moon || bake) video.poster = new URL(type+'.webp',base).href;
   }
   video.src = new URL(type+'.mp4',base).href;
   deadline = setTimeout(finish,(head+length+tail+3)*1000);
