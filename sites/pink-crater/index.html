@@ -14,8 +14,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Mochiy+Pop+One&family=M+PLUS+1p:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../_cinema/reel.css">
 </head>
 <body>
+<div id="opening-reel" data-reel="moon" hidden>
+  <div class="reel-back"></div>
+  <video muted playsinline preload="none" aria-hidden="true"></video>
+  <button type="button" aria-label="オープニングをスキップ">SKIP <svg width="13" height="12" viewBox="0 0 13 12" fill="none" stroke="currentColor" aria-hidden="true"><path d="m2 1 5 5-5 5m9-10v10"/></svg></button>
+  <div class="reel-line"></div>
+</div>
+<script src="../_cinema/reel.js"></script>
 <a class="skip" href="#menu">本文へ移動</a>
 
 <header class="header" id="header">

@@ -4,6 +4,7 @@
   const root = document.getElementById('opening-reel');
   const type = root.dataset.reel;
   const edge = type === 'edge', orbit = type === 'orbit';
+  const moon = type === 'moon';
   const video = root.querySelector('video');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches || navigator.connection?.saveData || location.hash || scrollY > 4 ||
@@ -15,9 +16,14 @@
   const base = document.currentScript.src;
   const $ = s => root.querySelector(s);
   const back = $('.reel-back'), title = $('.reel-title'), skip = $('button');
-  const head = edge ? 1.24 : orbit ? 1.48 : 1.63;
-  const length = orbit ? 5 : 122 / 24;
-  const tail = edge ? 1.36 : orbit ? 1.67 : 1.44;
+  // Title time, film frames at 24 fps, handoff time, film fade, background delay and fade.
+  const [head, frames, tail, dissolve, reveal, duration] = {
+    edge:  [1.24,122,1.36,.37,.38,.85],
+    orbit: [1.48,120,1.67,.36,.26,1.14],
+    tea:   [1.63,122,1.44,1.02,0,.95],
+    moon:  [0,150,1.7,.62,0,.95]
+  }[type];
+  const length = frames / 24;
   const mix = (a,b,p) => a + (b-a)*p;
   function ease(x) {
     x = Math.min(1, Math.max(0,x));
@@ -84,31 +90,57 @@
     land.firstChild.style.transform = 'rotate('+angle+'rad)';
     land.style.opacity = ease(end/.15)*(1-ease((end-1.43)/.22));
   }
+  function moonShot(w,h,vw,end) {
+    const luna = document.querySelector('.fv-moon');
+    const disc = luna?.querySelector('svg');
+    if (!disc) return;
+    if (!land) {
+      land = document.createElement('div');
+      land.className = 'reel-land reel-moon';
+      land.setAttribute('aria-hidden','true');
+      // Skip the page's own moonrise so the two moons share one resting place.
+      luna.style.animation = 'none';
+      land.append(disc.cloneNode(true));
+      root.insertBefore(land,skip);
+    }
+    // The moon spans 40.5% of the last film frame, dead centre.
+    const box = luna.getBoundingClientRect();
+    const move = ease((end-.12)/1.3);
+    root.classList.toggle('reel-travelling', move < 1);
+    align(box,w,h,move);
+    land.style.width = mix(vw*.405,box.width,move)+'px';
+    land.style.opacity = ease(end/.3)*(1-ease((end-1.46)/.2));
+  }
   function draw(elapsed,t,end) {
     const w = root.clientWidth, h = root.clientHeight;
-    const enter = ease(elapsed/(edge ? .46:.82)), fade = ease(t/.42);
-    title.style.opacity = enter*(1-fade);
-    title.style.transform = edge
-      ? 'translateX('+(-9*(1-enter)+7*fade)+'%) scale('+(1.24-.24*enter+.2*fade)+')'
-      : 'scale('+(.9+.1*enter+.16*fade)+')';
-    title.querySelector('small').style.opacity = ease((elapsed-.34)/.52);
-    title.querySelector('svg').style.transform = orbit ? 'rotate('+(elapsed*32-27)+'deg)' : 'translateY('+(-16*(1-enter))+'px)';
+    const fade = title ? ease(t/.42) : 1;
+    if (title) {
+      const enter = ease(elapsed/(edge ? .46:.82));
+      title.style.opacity = enter*(1-fade);
+      title.style.transform = edge
+        ? 'translateX('+(-9*(1-enter)+7*fade)+'%) scale('+(1.24-.24*enter+.2*fade)+')'
+        : 'scale('+(.9+.1*enter+.16*fade)+')';
+      title.querySelector('small').style.opacity = ease((elapsed-.34)/.52);
+      title.firstElementChild.style.transform = orbit ? 'rotate('+(elapsed*32-27)+'deg)' : 'translateY('+(-16*(1-enter))+'px)';
+    }
     const wide = Math.max(w,h*16/9);
-    const fit = edge ? ease((t-1.74)/.64) : orbit ? 0 : ease((t-2.9)/1.23);
-    const vw = mix(wide, Math.max(w,Math.min(wide,w*1.47)),fit);
+    let fit = 0;
+    if (edge) fit = ease((t-1.74)/.64);
+    if (type === 'tea') fit = ease((t-2.9)/1.23);
+    const vw = mix(wide, Math.min(wide,w*1.47),fit);
     video.style.width = vw+'px';
-    video.style.opacity = fade*(1-ease(end/(edge ? .37:orbit ? .36:1.02)));
+    video.style.opacity = fade*(1-ease(end/dissolve));
     root.style.setProperty('--played',Math.min(1,(Math.min(elapsed,head)+t+end)/(head+length+tail)));
     if (type === 'tea' && t >= 4.88 && !poured) {
       poured = true;
       document.dispatchEvent(new Event('reel:pour'));
     }
     if (!end) return;
-    const reveal = edge ? .38 : orbit ? .26 : 0;
-    back.style.opacity = 1-ease((end-reveal)/(edge ? .85 : orbit ? 1.14 : .95));
+    back.style.opacity = 1-ease((end-reveal)/duration);
     skip.style.opacity = 1-ease((end-.45)/.43);
     if (edge) shoe(w,h,vw,end);
     if (orbit) windowShot(w,h,vw,end);
+    if (moon) moonShot(w,h,vw,end);
   }
   function tick(now) {
     first ??= now;
@@ -140,6 +172,10 @@
   root.hidden = false;
   video.muted = true;
   video.preload = 'auto';
+  if (!title) {
+    video.style.opacity = '1';
+    if (moon) video.poster = new URL(type+'.webp',base).href;
+  }
   video.src = new URL(type+'.mp4',base).href;
   deadline = setTimeout(finish,(head+length+tail+3)*1000);
   frame = requestAnimationFrame(tick);

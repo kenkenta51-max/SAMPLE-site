@@ -46,3 +46,9 @@
 #opening-reel .reel-line{position:absolute;inset:auto 0 0;height:2px;background:var(--accent);transform:scaleX(var(--played,0));transform-origin:left}
 @media (max-height:450px){#opening-reel .reel-title{scale:.76}}
 @media (prefers-reduced-motion:reduce){#opening-reel{display:none}}
+
+/* These spots open on the first frame, with no title card. */
+#opening-reel[data-reel=moon] video{mask-image:none}
+#opening-reel[data-reel=moon]{--accent:#f2729f;--base:#0c0504;--halo:#1c0d0a}
+#opening-reel.reel-travelling ~ main .fv-moon{opacity:0!important}
+#opening-reel .reel-moon svg{display:block;width:100%;height:auto;overflow:visible}
